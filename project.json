@@ -1068,7 +1068,8 @@
     "New cabinet construction: full-width 3 mm back, 3 mm sides and bottom between sides, 3 mm top; closed fronts are 1.8 mm overlay, so side and bottom depth 27.2 mm; open cabinet depth 29 mm. Doors 44 mm high. Back counter fixed right corner and left counter fixed left corner; sink doors open. All dimensions draft, not cut-ready until actual appliances and wall fit checked.",
     "Drawer counter: 38 × 32 × 48 mm exterior; three 31 × 26 × 12 mm wooden boxes, 1.8 mm material. Each box has full bottom and two full-depth sides, inner front/back fit between sides (27.4 × 10.2). Two 32 × 27.2 mm divider panels, three 12.8 mm compartments, 0.5 mm side and 0.8 mm height clearance; overlay fronts 37 × 14 mm, independent sliding boxes. Dry-fit and sand before gluing fronts.",
     "Outdoor bed, table and freestanding shelves now have draft cut lists. Existing tree size is a placeholder. Wall blank sizes assume exterior attachment; window, door and trim cuts remain deferred until shrink film calibration. No changes to fridge or oven cut list.",
-    "Back counter divider starts 76 mm from the left edge; 73 mm clear span between left side and divider. Shelf is 72.5 mm wide for 0.5 mm total clearance."
+    "Back counter divider starts 76 mm from the left edge; 73 mm clear span between left side and divider. Shelf is 72.5 mm wide for 0.5 mm total clearance.",
+    "Grain directions are recommended axes on each original part (X along first cut dimension; Y along second). Narrow legs/uprights, drawer walls, braces and aprons require particular care: grain along their length. Large panels have preferred axes, not absolute structural requirements. Existing fridge and oven are historical cuts; no remake for grain alone. Confirm actual sheet grain visually; use grain-aligned layouts where desired, without changing furniture dimensions."
   ],
   "wallParts": [
     [
@@ -1095,5 +1096,547 @@
       3,
       "Mount outside clear floor footprint"
     ]
-  ]
+  ],
+  "grain": {
+    "L:L1": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on the upright cabinet back."
+    },
+    "L:L2": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright side panels."
+    },
+    "L:L3": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright side panels."
+    },
+    "L:L4": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "L:L5": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "L:L6": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Top to bottom for matching cabinet-door grain and hinge-side strength."
+    },
+    "L:L7": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Top to bottom for matching cabinet-door grain and hinge-side strength."
+    },
+    "O:A": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright body panels; already cut."
+    },
+    "O:B": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright body panels; already cut."
+    },
+    "O:C": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright body panels; already cut."
+    },
+    "O:D": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Across the horizontal panel span; already cut."
+    },
+    "O:E": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Across the horizontal panel span; already cut."
+    },
+    "O:F": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Across the horizontal panel span; already cut."
+    },
+    "O:G": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Across the horizontal rails of the future window frame; reinforce fragile corners if needed. Already cut; no remake required."
+    },
+    "O:H": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Across the horizontal panel span; already cut."
+    },
+    "O:I": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Across the horizontal panel span; already cut."
+    },
+    "B:B1": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the broad cabinet back span."
+    },
+    "B:B2": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright side panels."
+    },
+    "B:B3": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright side panels."
+    },
+    "B:B4": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "B:B5": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "B:B6": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Top to bottom for matching cabinet-door grain and hinge-side strength."
+    },
+    "B:B7": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Top to bottom for matching cabinet-door grain and hinge-side strength."
+    },
+    "B:B8": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Top to bottom for matching cabinet-door grain and hinge-side strength."
+    },
+    "B:B9": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Top to bottom for matching cabinet-door grain and hinge-side strength."
+    },
+    "B:B10": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "B:B11": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on the upright divider."
+    },
+    "S:S1": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on the upright cabinet back."
+    },
+    "S:S2": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright side panels."
+    },
+    "S:S3": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright side panels."
+    },
+    "S:S4": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "S:S5": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "S:S6": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Top to bottom for matching cabinet-door grain and hinge-side strength."
+    },
+    "S:S7": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Top to bottom for matching cabinet-door grain and hinge-side strength."
+    },
+    "D:D1": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on the upright cabinet back."
+    },
+    "D:D2": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright side panels."
+    },
+    "D:D3": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright side panels."
+    },
+    "D:D4": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "D:D5": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "D:D6": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the wide decorative drawer front."
+    },
+    "D:DX1-B": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the drawer width; the box supports the bottom edges."
+    },
+    "D:DX1-L": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of each thin drawer wall to avoid splitting."
+    },
+    "D:DX1-R": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of each thin drawer wall to avoid splitting."
+    },
+    "D:DX1-F": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of each thin drawer wall to avoid splitting."
+    },
+    "D:DX1-K": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of each thin drawer wall to avoid splitting."
+    },
+    "D:D7": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the wide decorative drawer front."
+    },
+    "D:DX2-B": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the drawer width; the box supports the bottom edges."
+    },
+    "D:DX2-L": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of each thin drawer wall to avoid splitting."
+    },
+    "D:DX2-R": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of each thin drawer wall to avoid splitting."
+    },
+    "D:DX2-F": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of each thin drawer wall to avoid splitting."
+    },
+    "D:DX2-K": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of each thin drawer wall to avoid splitting."
+    },
+    "D:D8": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the wide decorative drawer front."
+    },
+    "D:DX3-B": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the drawer width; the box supports the bottom edges."
+    },
+    "D:DX3-L": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of each thin drawer wall to avoid splitting."
+    },
+    "D:DX3-R": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of each thin drawer wall to avoid splitting."
+    },
+    "D:DX3-F": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of each thin drawer wall to avoid splitting."
+    },
+    "D:DX3-K": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of each thin drawer wall to avoid splitting."
+    },
+    "D:D9": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "D:D10": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "F:A": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright body panels and doors; already cut, no remake needed."
+    },
+    "F:B": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright body panels and doors; already cut, no remake needed."
+    },
+    "F:C": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright body panels and doors; already cut, no remake needed."
+    },
+    "F:D": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright body panels and doors; already cut, no remake needed."
+    },
+    "F:E": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright body panels and doors; already cut, no remake needed."
+    },
+    "F:F": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Across the shelf or horizontal panel span; already cut."
+    },
+    "F:G": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Across the shelf or horizontal panel span; already cut."
+    },
+    "F:H": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Across the shelf or horizontal panel span; already cut."
+    },
+    "F:I": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Across the shelf or horizontal panel span; already cut."
+    },
+    "F:J": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Across the shelf or horizontal panel span; already cut."
+    },
+    "F:K": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Across the shelf or horizontal panel span; already cut."
+    },
+    "R:R1": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on the upright cabinet back."
+    },
+    "R:R2": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright side panels."
+    },
+    "R:R3": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical grain on upright side panels."
+    },
+    "R:R4": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "R:R5": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "R:R6": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "W:W1": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "W:W2": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "W:WB1": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Grain parallel to one bracket leg; a diagonal-grain bracket or laminated scrap may be stronger. Trim the triangle after cutting the blank."
+    },
+    "W:WB2": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Grain parallel to one bracket leg; a diagonal-grain bracket or laminated scrap may be stronger. Trim the triangle after cutting the blank."
+    },
+    "W:WB3": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Grain parallel to one bracket leg; a diagonal-grain bracket or laminated scrap may be stronger. Trim the triangle after cutting the blank."
+    },
+    "W:WB4": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Grain parallel to one bracket leg; a diagonal-grain bracket or laminated scrap may be stronger. Trim the triangle after cutting the blank."
+    },
+    "G:G1": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Along the longer span of the garden-bed base."
+    },
+    "G:G2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of the narrow brace, apron or bed wall to resist splitting."
+    },
+    "G:G3": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of the narrow brace, apron or bed wall to resist splitting."
+    },
+    "G:G4": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of the narrow brace, apron or bed wall to resist splitting."
+    },
+    "G:G5": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of the narrow brace, apron or bed wall to resist splitting."
+    },
+    "E:E1": {
+      "axis": "y",
+      "priority": "critical",
+      "reason": "Along the entire length of the slender leg or upright to resist snapping."
+    },
+    "E:E2": {
+      "axis": "y",
+      "priority": "critical",
+      "reason": "Along the entire length of the slender leg or upright to resist snapping."
+    },
+    "E:E3": {
+      "axis": "y",
+      "priority": "critical",
+      "reason": "Along the entire length of the slender leg or upright to resist snapping."
+    },
+    "E:E4": {
+      "axis": "y",
+      "priority": "critical",
+      "reason": "Along the entire length of the slender leg or upright to resist snapping."
+    },
+    "E:ES1": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "E:ES2": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "E:ES3": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "E:EB1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of the narrow brace, apron or bed wall to resist splitting."
+    },
+    "E:EB2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of the narrow brace, apron or bed wall to resist splitting."
+    },
+    "T:T1": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the width/span of the countertop, shelf, bottom, or horizontal panel."
+    },
+    "T:TL1": {
+      "axis": "y",
+      "priority": "critical",
+      "reason": "Along the entire length of the slender leg or upright to resist snapping."
+    },
+    "T:TL2": {
+      "axis": "y",
+      "priority": "critical",
+      "reason": "Along the entire length of the slender leg or upright to resist snapping."
+    },
+    "T:TL3": {
+      "axis": "y",
+      "priority": "critical",
+      "reason": "Along the entire length of the slender leg or upright to resist snapping."
+    },
+    "T:TL4": {
+      "axis": "y",
+      "priority": "critical",
+      "reason": "Along the entire length of the slender leg or upright to resist snapping."
+    },
+    "T:TA1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of the narrow brace, apron or bed wall to resist splitting."
+    },
+    "T:TA2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of the narrow brace, apron or bed wall to resist splitting."
+    },
+    "T:TA3": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of the narrow brace, apron or bed wall to resist splitting."
+    },
+    "T:TA4": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the length of the narrow brace, apron or bed wall to resist splitting."
+    },
+    "M:M1": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical wall grain helps resist bending over the wall height; reinforce narrow sections around openings if needed."
+    },
+    "M:M2": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical wall grain helps resist bending over the wall height; reinforce narrow sections around openings if needed."
+    },
+    "M:M3": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Vertical wall grain helps resist bending over the wall height; reinforce narrow sections around openings if needed."
+    }
+  }
 }
