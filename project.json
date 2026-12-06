@@ -1,0 +1,573 @@
+{
+  "version": 1,
+  "title": "MB Miniature",
+  "scale": 19,
+  "material": {
+    "thickness": 3,
+    "board": [
+      304.8,
+      304.8
+    ],
+    "gap": 1,
+    "margin": 0,
+    "dimensions": "Finished pencil outlines; cut in the waste strip and sand to the line. Appliance records predate this convention."
+  },
+  "floor": {
+    "kitchen": [
+      200,
+      150
+    ],
+    "garden": [
+      200,
+      150
+    ],
+    "wallHeight": 135
+  },
+  "units": [
+    {
+      "id": "L",
+      "name": "Left counter",
+      "x": 200,
+      "y": 0,
+      "w": 50,
+      "d": 33,
+      "h": 49,
+      "face": "front",
+      "status": "draft",
+      "parts": [
+        [
+          "L1",
+          "Back",
+          50,
+          46
+        ],
+        [
+          "L2",
+          "Left side",
+          27,
+          46
+        ],
+        [
+          "L3",
+          "Right side",
+          27,
+          46
+        ],
+        [
+          "L4",
+          "Top",
+          50,
+          33
+        ],
+        [
+          "L5",
+          "Bottom",
+          44,
+          27
+        ],
+        [
+          "L6",
+          "Fixed corner",
+          33,
+          45
+        ],
+        [
+          "L7",
+          "Door",
+          16.5,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "O",
+      "name": "Oven",
+      "x": 250,
+      "y": 0,
+      "w": 40,
+      "d": 32,
+      "h": 48,
+      "face": "front",
+      "status": "cut",
+      "parts": [
+        [
+          "A",
+          "Back",
+          41,
+          49
+        ],
+        [
+          "B",
+          "Left side",
+          27,
+          49
+        ],
+        [
+          "C",
+          "Right side",
+          27,
+          49
+        ],
+        [
+          "D",
+          "Cooktop",
+          35,
+          27
+        ],
+        [
+          "E",
+          "Bottom",
+          35,
+          27
+        ],
+        [
+          "F",
+          "Divider",
+          35,
+          27
+        ],
+        [
+          "G",
+          "Door",
+          40,
+          37
+        ],
+        [
+          "H",
+          "Drawer front",
+          40,
+          12
+        ],
+        [
+          "I",
+          "Control panel",
+          41,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Back counter",
+      "x": 290,
+      "y": 0,
+      "w": 110,
+      "d": 33,
+      "h": 49,
+      "face": "front",
+      "status": "draft",
+      "parts": [
+        [
+          "B1",
+          "Back",
+          110,
+          46
+        ],
+        [
+          "B2",
+          "Left side",
+          27,
+          46
+        ],
+        [
+          "B3",
+          "Right side",
+          27,
+          46
+        ],
+        [
+          "B4",
+          "Top",
+          110,
+          33
+        ],
+        [
+          "B5",
+          "Bottom",
+          104,
+          27
+        ],
+        [
+          "B6",
+          "Door",
+          25.5,
+          45
+        ],
+        [
+          "B7",
+          "Door",
+          25.5,
+          45
+        ],
+        [
+          "B8",
+          "Door",
+          25.5,
+          45
+        ],
+        [
+          "B9",
+          "Fixed corner",
+          32.5,
+          45
+        ],
+        [
+          "B10",
+          "Divider",
+          27,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "S",
+      "name": "Sink",
+      "x": 200,
+      "y": 33,
+      "w": 33,
+      "d": 46,
+      "h": 49,
+      "face": "right",
+      "status": "draft",
+      "parts": [
+        [
+          "S1",
+          "Back",
+          46,
+          46
+        ],
+        [
+          "S2",
+          "Left side",
+          27,
+          46
+        ],
+        [
+          "S3",
+          "Right side",
+          27,
+          46
+        ],
+        [
+          "S4",
+          "Sink top",
+          46,
+          33
+        ],
+        [
+          "S5",
+          "Bottom",
+          40,
+          27
+        ],
+        [
+          "S6",
+          "Left door",
+          22.5,
+          45
+        ],
+        [
+          "S7",
+          "Right door",
+          22.5,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Drawer counter",
+      "x": 367,
+      "y": 33,
+      "w": 33,
+      "d": 38,
+      "h": 49,
+      "face": "left",
+      "status": "draft",
+      "parts": [
+        [
+          "D1",
+          "Back",
+          38,
+          46
+        ],
+        [
+          "D2",
+          "Side",
+          27,
+          46
+        ],
+        [
+          "D3",
+          "Side",
+          27,
+          46
+        ],
+        [
+          "D4",
+          "Top",
+          38,
+          33
+        ],
+        [
+          "D5",
+          "Bottom",
+          32,
+          27
+        ],
+        [
+          "D6",
+          "Drawer front",
+          37,
+          14.5
+        ],
+        [
+          "D7",
+          "Drawer front",
+          37,
+          14.5
+        ],
+        [
+          "D8",
+          "Drawer front",
+          37,
+          14.5
+        ]
+      ]
+    },
+    {
+      "id": "F",
+      "name": "Fridge",
+      "x": 360,
+      "y": 72,
+      "w": 40,
+      "d": 40,
+      "h": 89,
+      "face": "left",
+      "status": "partial",
+      "parts": [
+        [
+          "A",
+          "Back",
+          41,
+          90
+        ],
+        [
+          "B",
+          "Left side",
+          35,
+          90
+        ],
+        [
+          "C",
+          "Right side",
+          35,
+          90
+        ],
+        [
+          "D",
+          "Fridge door",
+          40,
+          62
+        ],
+        [
+          "E",
+          "Freezer door",
+          40,
+          27
+        ],
+        [
+          "F",
+          "Top",
+          35,
+          35
+        ],
+        [
+          "G",
+          "Bottom",
+          35,
+          35
+        ],
+        [
+          "H",
+          "Divider 1",
+          35,
+          35
+        ],
+        [
+          "I",
+          "Divider 2",
+          35,
+          35
+        ],
+        [
+          "J",
+          "Shelf 1",
+          34.5,
+          30
+        ],
+        [
+          "K",
+          "Shelf 2",
+          34.5,
+          30
+        ]
+      ]
+    },
+    {
+      "id": "R",
+      "name": "Open shelf counter",
+      "x": 367,
+      "y": 113,
+      "w": 33,
+      "d": 37,
+      "h": 49,
+      "face": "left",
+      "status": "draft",
+      "parts": [
+        [
+          "R1",
+          "Back",
+          37,
+          46
+        ],
+        [
+          "R2",
+          "Side",
+          30,
+          46
+        ],
+        [
+          "R3",
+          "Side",
+          30,
+          46
+        ],
+        [
+          "R4",
+          "Top",
+          37,
+          33
+        ],
+        [
+          "R5",
+          "Bottom",
+          31,
+          30
+        ],
+        [
+          "R6",
+          "Shelf",
+          31,
+          30
+        ]
+      ]
+    },
+    {
+      "id": "W",
+      "name": "Wall shelves",
+      "x": 294,
+      "y": 0,
+      "w": 49,
+      "d": 13,
+      "h": 3,
+      "z": 72,
+      "face": "front",
+      "status": "draft",
+      "parts": [
+        [
+          "W1",
+          "Lower shelf",
+          49,
+          13
+        ],
+        [
+          "W2",
+          "Upper shelf",
+          49,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "P",
+      "name": "Tree",
+      "x": 10,
+      "y": 14,
+      "w": 48,
+      "d": 48,
+      "h": 110,
+      "face": "front",
+      "status": "existing",
+      "parts": []
+    },
+    {
+      "id": "G",
+      "name": "Garden bed",
+      "x": 54,
+      "y": 45,
+      "w": 53,
+      "d": 62,
+      "h": 10,
+      "face": "front",
+      "status": "draft",
+      "parts": []
+    },
+    {
+      "id": "E",
+      "name": "Outdoor standing shelves",
+      "x": 117,
+      "y": 8,
+      "w": 51,
+      "d": 16,
+      "h": 58,
+      "face": "front",
+      "status": "draft",
+      "parts": []
+    },
+    {
+      "id": "T",
+      "name": "Patio table",
+      "x": 111,
+      "y": 109,
+      "w": 43,
+      "d": 34,
+      "h": 39,
+      "face": "front",
+      "status": "draft",
+      "parts": []
+    }
+  ],
+  "openings": {
+    "shared": {
+      "bird": {
+        "start": 24,
+        "width": 60,
+        "sill": 65,
+        "height": 50
+      },
+      "door": {
+        "start": 99,
+        "width": 45,
+        "height": 115,
+        "opens": "garden"
+      }
+    },
+    "back": {
+      "window": {
+        "start": 148,
+        "width": 47,
+        "sill": 65,
+        "height": 50
+      }
+    }
+  },
+  "notes": [
+    "Right wall from front: open shelf counter, 1 mm gap, fridge, 1 mm gap, drawer counter, back counter corner. Fridge faces inward with hinge at back.",
+    "All cabinet parts are draft. Split right counter parts are new proposals, not approved. Verify actual appliances and usable floor; review cabinet joints, door clearances and countertop heights before cutting. Legacy 49 mm counters vs 48 mm oven and zero back-wall clearance need resolution.",
+    "Original appliance marking dimensions retained for reference; fridge partially assembled, oven cut. Only one fridge shelf may be installed; confirm actual build.",
+    "Bird made with shrink plastic; redo after calibration. Keep sheet orientation, measure multiple gridded squares, compute inverse affine correction, validate with another test. Deferred until glass/windows.",
+    "Garden floor already has curved cobblestone area; tree exists; garden bed, freestanding shelves and patio table required. Positions and dimensions provisional. No personal photos in public repo.",
+    "Build in baby steps, one at a time. Finalize before cutting. Drawer boxes, cabinet interior storage, wall openings and outdoor cut lists not finalized."
+  ]
+}
