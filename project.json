@@ -29,53 +29,53 @@
       "name": "Left counter",
       "x": 200,
       "y": 0,
-      "w": 50,
-      "d": 33,
-      "h": 49,
+      "w": 49,
+      "d": 32,
+      "h": 48,
       "face": "front",
       "status": "draft",
       "parts": [
         [
           "L1",
           "Back",
-          50,
-          46
+          49,
+          45
         ],
         [
           "L2",
           "Left side",
-          27,
-          46
+          26,
+          45
         ],
         [
           "L3",
           "Right side",
-          27,
-          46
+          26,
+          45
         ],
         [
           "L4",
-          "Top",
-          50,
-          33
+          "Countertop",
+          49,
+          32
         ],
         [
           "L5",
           "Bottom",
-          44,
-          27
+          43,
+          26
         ],
         [
           "L6",
           "Fixed corner",
-          33,
-          45
+          32,
+          44
         ],
         [
           "L7",
           "Door",
-          16.5,
-          45
+          16,
+          44
         ]
       ]
     },
@@ -149,73 +149,67 @@
     {
       "id": "B",
       "name": "Back counter",
-      "x": 290,
+      "x": 291,
       "y": 0,
-      "w": 110,
-      "d": 33,
-      "h": 49,
+      "w": 109,
+      "d": 32,
+      "h": 48,
       "face": "front",
       "status": "draft",
       "parts": [
         [
           "B1",
           "Back",
-          110,
-          46
+          109,
+          45
         ],
         [
           "B2",
           "Left side",
-          27,
-          46
+          26,
+          45
         ],
         [
           "B3",
           "Right side",
-          27,
-          46
+          26,
+          45
         ],
         [
           "B4",
-          "Top",
-          110,
-          33
+          "Countertop",
+          109,
+          32
         ],
         [
           "B5",
           "Bottom",
-          104,
-          27
+          103,
+          26
         ],
         [
           "B6",
           "Door",
-          25.5,
-          45
+          25,
+          44
         ],
         [
           "B7",
           "Door",
-          25.5,
-          45
+          25,
+          44
         ],
         [
           "B8",
           "Door",
-          25.5,
-          45
+          25,
+          44
         ],
         [
           "B9",
           "Fixed corner",
-          32.5,
-          45
-        ],
-        [
-          "B10",
-          "Divider",
-          27,
-          43
+          32,
+          44
         ]
       ]
     },
@@ -223,65 +217,65 @@
       "id": "S",
       "name": "Sink",
       "x": 200,
-      "y": 33,
-      "w": 33,
-      "d": 46,
-      "h": 49,
+      "y": 32,
+      "w": 32,
+      "d": 45,
+      "h": 48,
       "face": "right",
       "status": "draft",
       "parts": [
         [
           "S1",
           "Back",
-          46,
-          46
+          45,
+          45
         ],
         [
           "S2",
           "Left side",
-          27,
-          46
+          26,
+          45
         ],
         [
           "S3",
           "Right side",
-          27,
-          46
+          26,
+          45
         ],
         [
           "S4",
-          "Sink top",
-          46,
-          33
+          "Countertop",
+          45,
+          32
         ],
         [
           "S5",
           "Bottom",
-          40,
-          27
+          39,
+          26
         ],
         [
           "S6",
           "Left door",
-          22.5,
-          45
+          22,
+          44
         ],
         [
           "S7",
           "Right door",
-          22.5,
-          45
+          22,
+          44
         ]
       ]
     },
     {
       "id": "D",
       "name": "Drawer counter",
-      "x": 367,
-      "y": 33,
-      "w": 33,
+      "x": 368,
+      "y": 32,
+      "w": 32,
       "d": 38,
-      "h": 49,
+      "h": 48,
       "face": "left",
       "status": "draft",
       "parts": [
@@ -289,49 +283,49 @@
           "D1",
           "Back",
           38,
-          46
+          45
         ],
         [
           "D2",
-          "Side",
-          27,
-          46
+          "Left side",
+          26,
+          45
         ],
         [
           "D3",
-          "Side",
-          27,
-          46
+          "Right side",
+          26,
+          45
         ],
         [
           "D4",
-          "Top",
+          "Countertop",
           38,
-          33
+          32
         ],
         [
           "D5",
           "Bottom",
           32,
-          27
+          26
         ],
         [
           "D6",
           "Drawer front",
           37,
-          14.5
+          14
         ],
         [
           "D7",
           "Drawer front",
           37,
-          14.5
+          14
         ],
         [
           "D8",
           "Drawer front",
           37,
-          14.5
+          14
         ]
       ]
     },
@@ -339,7 +333,7 @@
       "id": "F",
       "name": "Fridge",
       "x": 360,
-      "y": 72,
+      "y": 71,
       "w": 40,
       "d": 40,
       "h": 89,
@@ -417,49 +411,49 @@
     {
       "id": "R",
       "name": "Open shelf counter",
-      "x": 367,
-      "y": 113,
-      "w": 33,
-      "d": 37,
-      "h": 49,
+      "x": 368,
+      "y": 112,
+      "w": 32,
+      "d": 38,
+      "h": 48,
       "face": "left",
       "status": "draft",
       "parts": [
         [
           "R1",
           "Back",
-          37,
-          46
+          38,
+          45
         ],
         [
           "R2",
-          "Side",
-          30,
-          46
+          "Left side",
+          29,
+          45
         ],
         [
           "R3",
-          "Side",
-          30,
-          46
+          "Right side",
+          29,
+          45
         ],
         [
           "R4",
-          "Top",
-          37,
-          33
+          "Countertop",
+          38,
+          32
         ],
         [
           "R5",
           "Bottom",
-          31,
-          30
+          32,
+          29
         ],
         [
           "R6",
           "Shelf",
-          31,
-          30
+          32,
+          29
         ]
       ]
     },
@@ -563,11 +557,12 @@
     }
   },
   "notes": [
+    "Revised draft: 48 mm counter height and 32 mm depth match nominal oven; back wall 49 + 1 + 40 + 1 + 109 = 200 mm; right wall 32 + 38 + 1 + 40 + 1 + 38 = 150 mm. Assumes clear interior floor dimensions; verify actual appliance widths/depths, wall attachment and joinery before approving cuts. Fridge and oven only have been cut. New cabinet dimensions supersede all earlier drafts.",
     "Right wall from front: open shelf counter, 1 mm gap, fridge, 1 mm gap, drawer counter, back counter corner. Fridge faces inward with hinge at back.",
-    "All cabinet parts are draft. Split right counter parts are new proposals, not approved. Verify actual appliances and usable floor; review cabinet joints, door clearances and countertop heights before cutting. Legacy 49 mm counters vs 48 mm oven and zero back-wall clearance need resolution.",
     "Original appliance marking dimensions retained for reference; fridge partially assembled, oven cut. Only one fridge shelf may be installed; confirm actual build.",
     "Bird made with shrink plastic; redo after calibration. Keep sheet orientation, measure multiple gridded squares, compute inverse affine correction, validate with another test. Deferred until glass/windows.",
     "Garden floor already has curved cobblestone area; tree exists; garden bed, freestanding shelves and patio table required. Positions and dimensions provisional. No personal photos in public repo.",
-    "Build in baby steps, one at a time. Finalize before cutting. Drawer boxes, cabinet interior storage, wall openings and outdoor cut lists not finalized."
+    "Build in baby steps, one at a time. Finalize before cutting. Drawer boxes, cabinet interior storage, wall openings and outdoor cut lists not finalized.",
+    "Cabinet carcass concept: 45 mm upright panels plus 3 mm top, full-width back, 3 mm overlay fronts where applicable. Draft front gaps and drawer box/runners require dry fit. No wood cut for cabinets yet."
   ]
 }
