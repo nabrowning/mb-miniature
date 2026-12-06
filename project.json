@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "title": "MB Miniature",
   "scale": 19,
   "material": {
@@ -10,7 +10,7 @@
     ],
     "gap": 1,
     "margin": 0,
-    "dimensions": "Finished pencil outlines; cut in the waste strip and sand to the line. Appliance records predate this convention.",
+    "dimensions": "Whole millimeter pencil marks for all new parts; 1 mm waste gap. Cut just on waste side and sand to fit by comparison, not fractional measurements. Existing appliance lists are historical.",
     "thinBalsa": {
       "thickness": 1.8,
       "availability": "One 12 × 8 inch sheet; many just-under-6 × 4 inch sheets",
@@ -25,7 +25,8 @@
       ],
       "smallSizeProvisional": true,
       "exactThicknessVerified": false
-    }
+    },
+    "markingIncrement": 1
   },
   "floor": {
     "kitchen": [
@@ -61,18 +62,18 @@
         [
           "L2",
           "Left side",
-          27.2,
+          27,
           45,
           3,
-          ""
+          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
         ],
         [
           "L3",
           "Right side",
-          27.2,
+          27,
           45,
           3,
-          ""
+          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
         ],
         [
           "L4",
@@ -86,9 +87,9 @@
           "L5",
           "Bottom",
           43,
-          27.2,
+          27,
           3,
-          ""
+          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
         ],
         [
           "L6",
@@ -96,7 +97,7 @@
           32,
           44,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "L7",
@@ -104,7 +105,7 @@
           16,
           44,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ]
       ]
     },
@@ -210,18 +211,18 @@
         [
           "B2",
           "Left side",
-          27.2,
+          27,
           45,
           3,
-          ""
+          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
         ],
         [
           "B3",
           "Right side",
-          27.2,
+          27,
           45,
           3,
-          ""
+          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
         ],
         [
           "B4",
@@ -235,9 +236,9 @@
           "B5",
           "Bottom",
           103,
-          27.2,
+          27,
           3,
-          ""
+          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
         ],
         [
           "B6",
@@ -245,7 +246,7 @@
           25,
           44,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "B7",
@@ -253,7 +254,7 @@
           25,
           44,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "B8",
@@ -261,7 +262,7 @@
           25,
           44,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "B9",
@@ -269,23 +270,23 @@
           32,
           44,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "B10",
           "Internal shelf (working section)",
-          72.5,
-          26.2,
+          73,
+          26,
           1.8,
-          ""
+          "Start at 73 mm wide. Sand the ends gently until the shelf fits between the side and divider without force."
         ],
         [
           "B11",
           "Internal divider",
-          27.2,
+          27,
           42,
           1.8,
-          ""
+          "Fit upright divider against inside of cabinet; sand depth only if it protrudes."
         ]
       ]
     },
@@ -311,18 +312,18 @@
         [
           "S2",
           "Left side",
-          27.2,
+          27,
           45,
           3,
-          ""
+          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
         ],
         [
           "S3",
           "Right side",
-          27.2,
+          27,
           45,
           3,
-          ""
+          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
         ],
         [
           "S4",
@@ -336,9 +337,9 @@
           "S5",
           "Bottom",
           39,
-          27.2,
+          27,
           3,
-          ""
+          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
         ],
         [
           "S6",
@@ -346,7 +347,7 @@
           22,
           44,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "S7",
@@ -354,7 +355,7 @@
           22,
           44,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ]
       ]
     },
@@ -380,18 +381,18 @@
         [
           "D2",
           "Left side",
-          27.2,
+          27,
           45,
           3,
-          ""
+          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
         ],
         [
           "D3",
           "Right side",
-          27.2,
+          27,
           45,
           3,
-          ""
+          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
         ],
         [
           "D4",
@@ -405,9 +406,9 @@
           "D5",
           "Bottom",
           32,
-          27.2,
+          27,
           3,
-          ""
+          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
         ],
         [
           "D6",
@@ -415,7 +416,7 @@
           37,
           14,
           1.8,
-          ""
+          "Align after drawers slide. Use a 1 mm spacer for gaps; center by eye."
         ],
         [
           "DX1-B",
@@ -423,39 +424,39 @@
           31,
           26,
           1.8,
-          ""
+          "Keep all three bottoms equal; test in cabinet opening before assembling."
         ],
         [
           "DX1-L",
           "Drawer 1 left side",
           26,
-          10.2,
+          9,
           1.8,
-          ""
+          "Cut matching drawer sides together; glue on top of drawer bottom. Slightly shorter walls allow easy sliding."
         ],
         [
           "DX1-R",
           "Drawer 1 right side",
           26,
-          10.2,
+          9,
           1.8,
-          ""
+          "Cut matching drawer sides together; glue on top of drawer bottom. Slightly shorter walls allow easy sliding."
         ],
         [
           "DX1-F",
           "Drawer 1 inner front",
-          27.4,
-          10.2,
+          28,
+          9,
           1.8,
-          ""
+          "Mark 28 mm. Sand both ends a little until the piece slips between the drawer sides. Use the assembled box as the gauge."
         ],
         [
           "DX1-K",
           "Drawer 1 back",
-          27.4,
-          10.2,
+          28,
+          9,
           1.8,
-          ""
+          "Mark 28 mm. Sand both ends a little until the piece slips between the drawer sides. Use the assembled box as the gauge."
         ],
         [
           "D7",
@@ -463,7 +464,7 @@
           37,
           14,
           1.8,
-          ""
+          "Align after drawers slide. Use a 1 mm spacer for gaps; center by eye."
         ],
         [
           "DX2-B",
@@ -471,39 +472,39 @@
           31,
           26,
           1.8,
-          ""
+          "Keep all three bottoms equal; test in cabinet opening before assembling."
         ],
         [
           "DX2-L",
           "Drawer 2 left side",
           26,
-          10.2,
+          9,
           1.8,
-          ""
+          "Cut matching drawer sides together; glue on top of drawer bottom. Slightly shorter walls allow easy sliding."
         ],
         [
           "DX2-R",
           "Drawer 2 right side",
           26,
-          10.2,
+          9,
           1.8,
-          ""
+          "Cut matching drawer sides together; glue on top of drawer bottom. Slightly shorter walls allow easy sliding."
         ],
         [
           "DX2-F",
           "Drawer 2 inner front",
-          27.4,
-          10.2,
+          28,
+          9,
           1.8,
-          ""
+          "Mark 28 mm. Sand both ends a little until the piece slips between the drawer sides. Use the assembled box as the gauge."
         ],
         [
           "DX2-K",
           "Drawer 2 back",
-          27.4,
-          10.2,
+          28,
+          9,
           1.8,
-          ""
+          "Mark 28 mm. Sand both ends a little until the piece slips between the drawer sides. Use the assembled box as the gauge."
         ],
         [
           "D8",
@@ -511,7 +512,7 @@
           37,
           14,
           1.8,
-          ""
+          "Align after drawers slide. Use a 1 mm spacer for gaps; center by eye."
         ],
         [
           "DX3-B",
@@ -519,78 +520,84 @@
           31,
           26,
           1.8,
-          ""
+          "Keep all three bottoms equal; test in cabinet opening before assembling."
         ],
         [
           "DX3-L",
           "Drawer 3 left side",
           26,
-          10.2,
+          9,
           1.8,
-          ""
+          "Cut matching drawer sides together; glue on top of drawer bottom. Slightly shorter walls allow easy sliding."
         ],
         [
           "DX3-R",
           "Drawer 3 right side",
           26,
-          10.2,
+          9,
           1.8,
-          ""
+          "Cut matching drawer sides together; glue on top of drawer bottom. Slightly shorter walls allow easy sliding."
         ],
         [
           "DX3-F",
           "Drawer 3 inner front",
-          27.4,
-          10.2,
+          28,
+          9,
           1.8,
-          ""
+          "Mark 28 mm. Sand both ends a little until the piece slips between the drawer sides. Use the assembled box as the gauge."
         ],
         [
           "DX3-K",
           "Drawer 3 back",
-          27.4,
-          10.2,
+          28,
+          9,
           1.8,
-          ""
+          "Mark 28 mm. Sand both ends a little until the piece slips between the drawer sides. Use the assembled box as the gauge."
         ],
         [
           "D9",
           "Lower divider / slide surface",
           32,
-          27.2,
+          27,
           1.8,
-          ""
+          "Fit between cabinet sides; mark underside height at 16 and 30 mm. Sand edges if tight."
         ],
         [
           "D10",
           "Upper divider / slide surface",
           32,
-          27.2,
+          27,
           1.8,
-          ""
+          "Fit between cabinet sides; mark underside height at 16 and 30 mm. Sand edges if tight."
         ]
       ],
       "drawer": {
         "openingWidth": 32,
-        "openingDepth": 27.2,
-        "compartmentHeight": 12.799999999999999,
+        "openingDepth": 27,
+        "compartmentHeight": "about 12–13",
         "boxWidth": 31,
         "boxDepth": 26,
-        "boxHeight": 12,
-        "sideClearance": 0.5,
-        "verticalClearance": 0.7999999999999989,
+        "boxHeight": 11,
+        "sideClearance": "center by eye; 1 mm total",
+        "verticalClearance": "test fit; about 1–2 mm",
         "supportBottomZ": [
-          15.799999999999999,
-          30.4
+          16,
+          30
         ],
         "frontWidth": 37,
         "frontHeight": 14,
         "frontBottomZ": [
-          0.8,
-          15.4,
-          30
+          1,
+          16,
+          31
         ],
-        "extension": 13
+        "extension": 13,
+        "boxBaseZ": [
+          3,
+          17.8,
+          31.8
+        ],
+        "sideHeight": 9
       }
     },
     {
@@ -729,7 +736,7 @@
           32,
           29,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ]
       ]
     },
@@ -751,7 +758,7 @@
           49,
           13,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "W2",
@@ -759,7 +766,7 @@
           49,
           13,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "WB1",
@@ -767,7 +774,7 @@
           9,
           9,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "WB2",
@@ -775,7 +782,7 @@
           9,
           9,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "WB3",
@@ -783,7 +790,7 @@
           9,
           9,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "WB4",
@@ -791,7 +798,7 @@
           9,
           9,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ]
       ]
     },
@@ -824,39 +831,39 @@
           53,
           62,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "G2",
           "Long side",
           62,
-          8.2,
+          8,
           1.8,
-          ""
+          "Match both long walls and the end-wall height."
         ],
         [
           "G3",
           "Long side",
           62,
-          8.2,
+          8,
           1.8,
-          ""
+          "Match both long walls and the end-wall height."
         ],
         [
           "G4",
           "Short end",
-          49.4,
-          8.2,
+          50,
+          8,
           1.8,
-          ""
+          "Start at 50 mm; sand ends to fit between long walls."
         ],
         [
           "G5",
           "Short end",
-          49.4,
-          8.2,
+          50,
+          8,
           1.8,
-          ""
+          "Start at 50 mm; sand ends to fit between long walls."
         ]
       ]
     },
@@ -909,7 +916,7 @@
           51,
           16,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "ES2",
@@ -917,7 +924,7 @@
           51,
           16,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "ES3",
@@ -925,7 +932,7 @@
           51,
           16,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "EB1",
@@ -933,7 +940,7 @@
           45,
           5,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "EB2",
@@ -941,7 +948,7 @@
           45,
           5,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ]
       ]
     },
@@ -962,39 +969,39 @@
           43,
           34,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "TL1",
           "Leg",
           3,
-          37.2,
+          37,
           3,
-          ""
+          "Cut all four legs together or use first leg as a master. Sand as a set until the table stands level."
         ],
         [
           "TL2",
           "Leg",
           3,
-          37.2,
+          37,
           3,
-          ""
+          "Cut all four legs together or use first leg as a master. Sand as a set until the table stands level."
         ],
         [
           "TL3",
           "Leg",
           3,
-          37.2,
+          37,
           3,
-          ""
+          "Cut all four legs together or use first leg as a master. Sand as a set until the table stands level."
         ],
         [
           "TL4",
           "Leg",
           3,
-          37.2,
+          37,
           3,
-          ""
+          "Cut all four legs together or use first leg as a master. Sand as a set until the table stands level."
         ],
         [
           "TA1",
@@ -1002,7 +1009,7 @@
           33,
           5,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "TA2",
@@ -1010,7 +1017,7 @@
           33,
           5,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "TA3",
@@ -1018,7 +1025,7 @@
           24,
           5,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ],
         [
           "TA4",
@@ -1026,7 +1033,7 @@
           24,
           5,
           1.8,
-          ""
+          "Use whole-mm marks; dry-fit and lightly sand if necessary."
         ]
       ]
     }
@@ -1065,11 +1072,10 @@
     "Oven door G is already cut. Retain its actual outer size; cut central opening with 5 mm sides/bottom and 6 mm top rail, then glue clear PET/acetate behind with 2 mm overlap. Example for 39 × 36 mm finished door: opening 29 × 25 mm, plastic 33 × 29 mm. Dry-fit rack and hinge clearance. No shrink film required for plain oven glazing.",
     "Back wall arrangement revised: 47 mm window at X 95–142 measured from kitchen left; two 49 mm shelves at X 148–197. Window now left of shelves; all openings remain provisional.",
     "Material inventory: 3 mm structural sheet 12 × 12 in; one 1.8 mm sheet 12 × 8 in (304.8 × 203.2 mm); many nearly 6 × 4 in sheets. Small layouts use a provisional 148 × 98 mm working area, verify the real dimensions before marking. Preserve large thin sheet where possible.",
-    "New cabinet construction: full-width 3 mm back, 3 mm sides and bottom between sides, 3 mm top; closed fronts are 1.8 mm overlay, so side and bottom depth 27.2 mm; open cabinet depth 29 mm. Doors 44 mm high. Back counter fixed right corner and left counter fixed left corner; sink doors open. All dimensions draft, not cut-ready until actual appliances and wall fit checked.",
-    "Drawer counter: 38 × 32 × 48 mm exterior; three 31 × 26 × 12 mm wooden boxes, 1.8 mm material. Each box has full bottom and two full-depth sides, inner front/back fit between sides (27.4 × 10.2). Two 32 × 27.2 mm divider panels, three 12.8 mm compartments, 0.5 mm side and 0.8 mm height clearance; overlay fronts 37 × 14 mm, independent sliding boxes. Dry-fit and sand before gluing fronts.",
     "Outdoor bed, table and freestanding shelves now have draft cut lists. Existing tree size is a placeholder. Wall blank sizes assume exterior attachment; window, door and trim cuts remain deferred until shrink film calibration. No changes to fridge or oven cut list.",
-    "Back counter divider starts 76 mm from the left edge; 73 mm clear span between left side and divider. Shelf is 72.5 mm wide for 0.5 mm total clearance.",
-    "Grain directions are recommended axes on each original part (X along first cut dimension; Y along second). Narrow legs/uprights, drawer walls, braces and aprons require particular care: grain along their length. Large panels have preferred axes, not absolute structural requirements. Existing fridge and oven are historical cuts; no remake for grain alone. Confirm actual sheet grain visually; use grain-aligned layouts where desired, without changing furniture dimensions."
+    "Grain directions are recommended axes on each original part (X along first cut dimension; Y along second). Narrow legs/uprights, drawer walls, braces and aprons require particular care: grain along their length. Large panels have preferred axes, not absolute structural requirements. Existing fridge and oven are historical cuts; no remake for grain alone. Confirm actual sheet grain visually; use grain-aligned layouts where desired, without changing furniture dimensions.",
+    "Whole-mm hand-tool standard: mark and cut only integer mm dimensions, including all board coordinates. Actual wood remains 1.8 mm and nominal 3 mm; minor differences are handled by test fit, sanding and matching parts. Fridge and oven cut records remain unchanged. No new cuts should require fractional millimeters.",
+    "Cabinets: closed sides and bottoms are 27 mm deep, open cabinet 29 mm, countertops remain 32 mm. A very small front inset/overhang is intentional and does not need measuring. Back shelf starts 73 × 26 mm; sand ends to fit. Drawer box fronts and backs start 28 × 9 mm; sand to fit between sides. Drawer sides 26 × 9 mm; bottoms 31 × 26 mm. Mark divider undersides at 16 and 30 mm from cabinet base. Overlay fronts 37 × 14 mm; use 1 mm spacers between fronts and align by eye. Table legs 37 mm; match as a set. Garden bed ends 50 mm, sand to fit, all sides 8 mm high."
   ],
   "wallParts": [
     [
