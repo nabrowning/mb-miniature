@@ -144,7 +144,20 @@
           41,
           9
         ]
-      ]
+      ],
+      "door": {
+        "part": "G",
+        "type": "bottom-hinged transparent framed door",
+        "border": {
+          "left": 5,
+          "right": 5,
+          "top": 6,
+          "bottom": 5
+        },
+        "plasticOverlap": 2,
+        "material": "thin clear PET or acetate, glued to rear of frame",
+        "status": "draft; measure actual cut door first"
+      }
     },
     {
       "id": "B",
@@ -563,6 +576,7 @@
     "Bird made with shrink plastic; redo after calibration. Keep sheet orientation, measure multiple gridded squares, compute inverse affine correction, validate with another test. Deferred until glass/windows.",
     "Garden floor already has curved cobblestone area; tree exists; garden bed, freestanding shelves and patio table required. Positions and dimensions provisional. No personal photos in public repo.",
     "Build in baby steps, one at a time. Finalize before cutting. Drawer boxes, cabinet interior storage, wall openings and outdoor cut lists not finalized.",
-    "Cabinet carcass concept: 45 mm upright panels plus 3 mm top, full-width back, 3 mm overlay fronts where applicable. Draft front gaps and drawer box/runners require dry fit. No wood cut for cabinets yet."
+    "Cabinet carcass concept: 45 mm upright panels plus 3 mm top, full-width back, 3 mm overlay fronts where applicable. Draft front gaps and drawer box/runners require dry fit. No wood cut for cabinets yet.",
+    "Oven door G is already cut. Retain its actual outer size; cut central opening with 5 mm sides/bottom and 6 mm top rail, then glue clear PET/acetate behind with 2 mm overlap. Example for 39 × 36 mm finished door: opening 29 × 25 mm, plastic 33 × 29 mm. Dry-fit rack and hinge clearance. No shrink film required for plain oven glazing."
   ]
 }
