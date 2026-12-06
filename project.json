@@ -10,7 +10,13 @@
     ],
     "gap": 1,
     "margin": 0,
-    "dimensions": "Finished pencil outlines; cut in the waste strip and sand to the line. Appliance records predate this convention."
+    "dimensions": "Finished pencil outlines; cut in the waste strip and sand to the line. Appliance records predate this convention.",
+    "thinBalsa": {
+      "thicknessApprox": 2,
+      "availability": "plentiful",
+      "exactThicknessVerified": false,
+      "boardSize": null
+    }
   },
   "floor": {
     "kitchen": [
@@ -578,6 +584,7 @@
     "Build in baby steps, one at a time. Finalize before cutting. Drawer boxes, cabinet interior storage, wall openings and outdoor cut lists not finalized.",
     "Cabinet carcass concept: 45 mm upright panels plus 3 mm top, full-width back, 3 mm overlay fronts where applicable. Draft front gaps and drawer box/runners require dry fit. No wood cut for cabinets yet.",
     "Oven door G is already cut. Retain its actual outer size; cut central opening with 5 mm sides/bottom and 6 mm top rail, then glue clear PET/acetate behind with 2 mm overlap. Example for 39 × 36 mm finished door: opening 29 × 25 mm, plastic 33 × 29 mm. Dry-fit rack and hinge clearance. No shrink film required for plain oven glazing.",
-    "Back wall arrangement revised: 47 mm window at X 95–142 measured from kitchen left; two 49 mm shelves at X 148–197. Window now left of shelves; all openings remain provisional."
+    "Back wall arrangement revised: 47 mm window at X 95–142 measured from kitchen left; two 49 mm shelves at X 148–197. Window now left of shelves; all openings remain provisional.",
+    "Plentiful thin balsa, slightly under 2 mm, available. Use 3 mm for structural cabinet carcasses/countertops; thin balsa for drawer boxes, internal supports, shelves, doors/fronts, garden bed, table top, window frames and trim where strength allows. Material assignment and joinery are draft; recalculate all parts before cutting, including overlay/inset clearances. Plan separate material-specific cutting layouts once actual thin sheet size and thickness are measured. All three drawers intended to slide independently on two thin wooden dividers, with no hardware. Cabinet doors intended to open except blocked corner panels."
   ]
 }
