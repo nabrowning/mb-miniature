@@ -26,8 +26,8 @@ if(doors)s+=line(f.x,f.y,f.x-f.d,f.y,'#41664f',2)+line(200,o.door.start,200-o.do
 return svg('-10 -16 430 190',s+txt(100,-6,'Garden · 200 mm',9)+txt(300,-6,'Kitchen · 200 mm',9)+txt(200,167,'OPEN FRONT',9)+txt(413,75,'150 mm',7))}
 function scene(){const A=angle*Math.PI/180,T=tilt*Math.PI/180,C=Math.cos(A),S=Math.sin(A),ct=Math.cos(T),st=Math.sin(T);const project=([x,y,z])=>{x-=200;y-=75;const a=x*C-y*S,b=x*S+y*C;return [a*zoom,(b*st-z*ct)*zoom,b*ct+z*st]};let faces=[],tags=[];
 const shade=(hex,k)=>'#'+hex.slice(1).match(/../g).map(c=>Math.min(255,Math.round(parseInt(c,16)*k)).toString(16).padStart(2,'0')).join('');
-const poly=(v,c)=>{const q=v.map(project),normal=(q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0]);if(normal>=0)return;faces.push({q,c,d:q.reduce((s,a)=>s+a[2],0)/q.length})};
-function box(x,y,z,w,d,h,c){if(Math.min(w,d,h)<=0)return;const a=[x,y,z],b=[x+w,y,z],e=[x+w,y+d,z],f=[x,y+d,z],A=[x,y,z+h],B=[x+w,y,z+h],E=[x+w,y+d,z+h],F=[x,y+d,z+h];poly([a,b,B,A],shade(c,.88));poly([b,e,E,B],shade(c,.82));poly([e,f,F,E],shade(c,.95));poly([f,a,A,F],shade(c,.9));poly([A,B,E,F].reverse(),c)}
+const poly=(v,c)=>{const q=v.map(project),normal=(q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0]);if(normal<=0)return;faces.push({q,c,d:q.reduce((s,a)=>s+a[2],0)/q.length})};
+function box(x,y,z,w,d,h,c){if(Math.min(w,d,h)<=0)return;const a=[x,y,z],b=[x+w,y,z],e=[x+w,y+d,z],f=[x,y+d,z],A=[x,y,z+h],B=[x+w,y,z+h],E=[x+w,y+d,z+h],F=[x,y+d,z+h];poly([a,b,B,A],shade(c,.88));poly([b,e,E,B],shade(c,.82));poly([e,f,F,E],shade(c,.95));poly([f,a,A,F],shade(c,.9));poly([A,B,E,F],c)}
 function front(u,a,z,w,h,c){if(u.face==='front')box(u.x+a,u.y+u.d,z,w,.7,h,c);else if(u.face==='left')box(u.x-.7,u.y+a,z,.7,w,h,c);else box(u.x+u.w,u.y+u.d-a-w,z,.7,w,h,c)}
 box(0,0,-3,200,150,3,'#b3c594');box(200,0,-3,200,150,3,'#bd9166');
 for(let x=200;x<400;x+=7)for(let y=0;y<150;y+=30)box(x,y,0,Math.min(6.8,400-x),Math.min(29.8,150-y),.2,['#bc885b','#cd9a6c','#b58153'][Math.floor((x+y)%3)]);
