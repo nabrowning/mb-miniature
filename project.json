@@ -274,7 +274,7 @@
         [
           "B10",
           "Internal shelf (working section)",
-          75,
+          72.5,
           26.2,
           1.8,
           ""
@@ -1067,7 +1067,8 @@
     "Material inventory: 3 mm structural sheet 12 × 12 in; one 1.8 mm sheet 12 × 8 in (304.8 × 203.2 mm); many nearly 6 × 4 in sheets. Small layouts use a provisional 148 × 98 mm working area, verify the real dimensions before marking. Preserve large thin sheet where possible.",
     "New cabinet construction: full-width 3 mm back, 3 mm sides and bottom between sides, 3 mm top; closed fronts are 1.8 mm overlay, so side and bottom depth 27.2 mm; open cabinet depth 29 mm. Doors 44 mm high. Back counter fixed right corner and left counter fixed left corner; sink doors open. All dimensions draft, not cut-ready until actual appliances and wall fit checked.",
     "Drawer counter: 38 × 32 × 48 mm exterior; three 31 × 26 × 12 mm wooden boxes, 1.8 mm material. Each box has full bottom and two full-depth sides, inner front/back fit between sides (27.4 × 10.2). Two 32 × 27.2 mm divider panels, three 12.8 mm compartments, 0.5 mm side and 0.8 mm height clearance; overlay fronts 37 × 14 mm, independent sliding boxes. Dry-fit and sand before gluing fronts.",
-    "Outdoor bed, table and freestanding shelves now have draft cut lists. Existing tree size is a placeholder. Wall blank sizes assume exterior attachment; window, door and trim cuts remain deferred until shrink film calibration. No changes to fridge or oven cut list."
+    "Outdoor bed, table and freestanding shelves now have draft cut lists. Existing tree size is a placeholder. Wall blank sizes assume exterior attachment; window, door and trim cuts remain deferred until shrink film calibration. No changes to fridge or oven cut list.",
+    "Back counter divider starts 76 mm from the left edge; 73 mm clear span between left side and divider. Shelf is 72.5 mm wide for 0.5 mm total clearance."
   ],
   "wallParts": [
     [
