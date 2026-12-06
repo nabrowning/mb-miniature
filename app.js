@@ -98,6 +98,8 @@ function parts(){
  else{
  const rows=[];
  for(const g of ordered){let rr={h:g.h,items:[],width:0,strip:g.strip};for(const a of g.items.sort((a,b)=>b.w-a.w||a.id.localeCompare(b.id,undefined,{numeric:true}))){if(a.w>bw||a.h>bh){unfit.push(a);continue}if(rr.items.length&&rr.width+1+a.w>bw+1e-6){rows.push(rr);rr={h:g.h,items:[],width:0,strip:g.strip}}const x=rr.items.length?rnd(rr.width+1):0;rr.items.push({...a,x});rr.width=rnd(x+a.w)}if(rr.items.length)rows.push(rr)}
+ // Keep the full panel rows contiguous before isolated panels and narrow strips.
+ if(board==='structure')rows.sort((a,b)=>Number(a.strip)-Number(b.strip)||Number(a.items.length===1)-Number(b.items.length===1)||b.h-a.h||b.width-a.width);
  for(const rr of rows){let k=sheets.findIndex(sh=>sh.y+rr.h<=bh+1e-6);if(k<0){k=sheets.length;sheets.push({rows:[],y:0})}const sh=sheets[k],y=sh.y,r=sh.rows.length;for(const a of rr.items)out.push({...a,y,r,sheet:k});sh.rows.push(rr);sh.y=rnd(y+rr.h+1)}
  }
  return {out,sheets,unfit}
