@@ -1,19 +1,19 @@
 {
-  "version": 4,
+  "version": 5,
   "title": "MB Miniature",
   "scale": 19,
   "material": {
-    "thickness": 3,
+    "thickness": 2.5,
     "board": [
       304.8,
       304.8
     ],
     "gap": 1,
     "margin": 0,
-    "dimensions": "All new pencil marks are whole millimeters. Cut on waste side of the line; match and sand to fit without measuring fractions. Actual stock thicknesses are approximately 1, 1.8 and 3 mm. Existing appliance cut records are historical.",
+    "dimensions": "All new pencil marks are whole millimeters. Photo estimates: 12 × 12 in ~2.5 mm; 12 × 8 and small sheets ~1.5 mm. Stock identity is based on sheet size, not the estimated thickness. Dry-fit and sand to suit actual thickness. Existing appliance lists are historical.",
     "thinBalsa": {
-      "thickness": 1.8,
-      "availability": "One 12 × 8 inch sheet of approximately 1.8 mm balsa",
+      "thickness": 1.5,
+      "availability": "One 12 × 8 inch sheet, estimated 1.5 mm from ruler photo",
       "large": [
         304.8,
         203.2
@@ -25,11 +25,12 @@
       ],
       "smallSizeProvisional": true,
       "exactThicknessVerified": false,
-      "smallThickness": 1,
-      "smallAvailability": "Many just-under-6 × 4 inch sheets, approximately 1 mm; verify thickness",
+      "smallThickness": 1.5,
+      "smallAvailability": "Many nearly 6 × 4 inch sheets, estimated 1.5 mm from ruler photo",
       "smallThicknessProvisional": true
     },
-    "markingIncrement": 1
+    "markingIncrement": 1,
+    "thicknessProvisional": true
   },
   "floor": {
     "kitchen": [
@@ -59,56 +60,63 @@
           "Back",
           49,
           45,
-          3,
-          ""
+          2.5,
+          "",
+          "structure"
         ],
         [
           "L2",
           "Left side",
-          27,
+          28,
           45,
-          3,
-          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
+          2.5,
+          "Match both sides. Dry-fit between the back and overlay front under the countertop; sand only if needed.",
+          "structure"
         ],
         [
           "L3",
           "Right side",
-          27,
+          28,
           45,
-          3,
-          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
+          2.5,
+          "Match both sides. Dry-fit between the back and overlay front under the countertop; sand only if needed.",
+          "structure"
         ],
         [
           "L4",
           "Countertop",
           49,
           32,
-          3,
-          ""
+          2.5,
+          "",
+          "structure"
         ],
         [
           "L5",
           "Bottom",
-          43,
-          27,
-          3,
-          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
+          44,
+          28,
+          2.5,
+          "Start at this whole-mm size; sand ends until the bottom fits between the actual side panels.",
+          "structure"
         ],
         [
           "L6",
           "Fixed corner panel",
           32,
           44,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "L7",
           "Opening door",
           16,
           44,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ]
       ]
     },
@@ -208,88 +216,99 @@
           "Back",
           109,
           45,
-          3,
-          ""
+          2.5,
+          "",
+          "structure"
         ],
         [
           "B2",
           "Left side",
-          27,
+          28,
           45,
-          3,
-          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
+          2.5,
+          "Match both sides. Dry-fit between the back and overlay front under the countertop; sand only if needed.",
+          "structure"
         ],
         [
           "B3",
           "Right side",
-          27,
+          28,
           45,
-          3,
-          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
+          2.5,
+          "Match both sides. Dry-fit between the back and overlay front under the countertop; sand only if needed.",
+          "structure"
         ],
         [
           "B4",
           "Countertop",
           109,
           32,
-          3,
-          ""
+          2.5,
+          "",
+          "structure"
         ],
         [
           "B5",
           "Bottom",
-          103,
-          27,
-          3,
-          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
+          104,
+          28,
+          2.5,
+          "Start at this whole-mm size; sand ends until the bottom fits between the actual side panels.",
+          "structure"
         ],
         [
           "B6",
           "Opening door",
           25,
           44,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "B7",
           "Opening door",
           25,
           44,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "B8",
           "Opening door",
           25,
           44,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "B9",
           "Fixed corner panel",
           32,
           44,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "B10",
           "Internal shelf (working section)",
           73,
-          26,
-          3,
-          "Use 3 mm offcut for stronger shelf; start 73 × 26 mm and sand ends to fit."
+          27,
+          2.5,
+          "Thick-sheet shelf blank. Dry-fit against the installed divider; sand the ends if tight.",
+          "structure"
         ],
         [
           "B11",
           "Internal divider",
-          27,
-          42,
-          3,
-          "Use 3 mm divider for strength; dry-fit against countertop and bottom."
+          28,
+          43,
+          2.5,
+          "Thick-sheet divider blank; fit between actual bottom and countertop; sand to fit.",
+          "structure"
         ]
       ]
     },
@@ -309,56 +328,63 @@
           "Back",
           45,
           45,
-          3,
-          ""
+          2.5,
+          "",
+          "structure"
         ],
         [
           "S2",
           "Left side",
-          27,
+          28,
           45,
-          3,
-          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
+          2.5,
+          "Match both sides. Dry-fit between the back and overlay front under the countertop; sand only if needed.",
+          "structure"
         ],
         [
           "S3",
           "Right side",
-          27,
+          28,
           45,
-          3,
-          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
+          2.5,
+          "Match both sides. Dry-fit between the back and overlay front under the countertop; sand only if needed.",
+          "structure"
         ],
         [
           "S4",
           "Countertop",
           45,
           32,
-          3,
-          ""
+          2.5,
+          "",
+          "structure"
         ],
         [
           "S5",
           "Bottom",
-          39,
-          27,
-          3,
-          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
+          40,
+          28,
+          2.5,
+          "Start at this whole-mm size; sand ends until the bottom fits between the actual side panels.",
+          "structure"
         ],
         [
           "S6",
           "Left opening door",
           22,
           44,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "S7",
           "Right opening door",
           22,
           44,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ]
       ]
     },
@@ -378,211 +404,236 @@
           "Back",
           38,
           45,
-          3,
-          ""
+          2.5,
+          "",
+          "structure"
         ],
         [
           "D2",
           "Left side",
-          27,
+          28,
           45,
-          3,
-          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
+          2.5,
+          "Match both sides. Dry-fit between the back and overlay front under the countertop; sand only if needed.",
+          "structure"
         ],
         [
           "D3",
           "Right side",
-          27,
+          28,
           45,
-          3,
-          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
+          2.5,
+          "Match both sides. Dry-fit between the back and overlay front under the countertop; sand only if needed.",
+          "structure"
         ],
         [
           "D4",
           "Countertop",
           38,
           32,
-          3,
-          ""
+          2.5,
+          "",
+          "structure"
         ],
         [
           "D5",
           "Bottom",
-          32,
-          27,
-          3,
-          "Mark and cut to whole mm. Pair with matching sides; dry-fit the front and countertop. Tiny inset is acceptable."
+          33,
+          28,
+          2.5,
+          "Start at this whole-mm size; sand ends until the bottom fits between the actual side panels.",
+          "structure"
         ],
         [
           "D6",
           "Drawer 1 decorative front",
           37,
           14,
-          1.8,
-          "Align after drawers slide. Use a 1 mm spacer for gaps; center by eye."
+          1.5,
+          "Align after drawers slide. Use a 1 mm spacer for gaps; center by eye.",
+          "thinLarge"
         ],
         [
           "DX1-B",
           "Drawer 1 bottom",
-          31,
+          32,
           26,
-          1,
-          "Approx. 1 mm balsa is fragile; use light knife passes, keep grain along the sides, and glue on top of the bottom. Test one box first."
+          1.5,
+          "Test the first bottom in the assembled cabinet; sand sides until it slides easily.",
+          "thinSmall"
         ],
         [
           "DX1-L",
           "Drawer 1 left side",
           26,
           9,
-          1,
-          "Approx. 1 mm balsa is fragile; use light knife passes, keep grain along the sides, and glue on top of the bottom. Test one box first."
+          1.5,
+          "Use the first drawer as template. Glue matching walls on top of the bottom; keep grain along length.",
+          "thinSmall"
         ],
         [
           "DX1-R",
           "Drawer 1 right side",
           26,
           9,
-          1,
-          "Approx. 1 mm balsa is fragile; use light knife passes, keep grain along the sides, and glue on top of the bottom. Test one box first."
+          1.5,
+          "Use the first drawer as template. Glue matching walls on top of the bottom; keep grain along length.",
+          "thinSmall"
         ],
         [
           "DX1-F",
           "Drawer 1 inner front",
           29,
           9,
-          1,
-          "Start at 29 mm; fit between the actual side walls and sand the ends only if tight."
+          1.5,
+          "Start at 29 mm; fit between actual drawer sides and sand ends only if tight.",
+          "thinSmall"
         ],
         [
           "DX1-K",
           "Drawer 1 back",
           29,
           9,
-          1,
-          "Start at 29 mm; fit between the actual side walls and sand the ends only if tight."
+          1.5,
+          "Start at 29 mm; fit between actual drawer sides and sand ends only if tight.",
+          "thinSmall"
         ],
         [
           "D7",
           "Drawer 2 decorative front",
           37,
           14,
-          1.8,
-          "Align after drawers slide. Use a 1 mm spacer for gaps; center by eye."
+          1.5,
+          "Align after drawers slide. Use a 1 mm spacer for gaps; center by eye.",
+          "thinLarge"
         ],
         [
           "DX2-B",
           "Drawer 2 bottom",
-          31,
+          32,
           26,
-          1,
-          "Approx. 1 mm balsa is fragile; use light knife passes, keep grain along the sides, and glue on top of the bottom. Test one box first."
+          1.5,
+          "Test the first bottom in the assembled cabinet; sand sides until it slides easily.",
+          "thinSmall"
         ],
         [
           "DX2-L",
           "Drawer 2 left side",
           26,
           9,
-          1,
-          "Approx. 1 mm balsa is fragile; use light knife passes, keep grain along the sides, and glue on top of the bottom. Test one box first."
+          1.5,
+          "Use the first drawer as template. Glue matching walls on top of the bottom; keep grain along length.",
+          "thinSmall"
         ],
         [
           "DX2-R",
           "Drawer 2 right side",
           26,
           9,
-          1,
-          "Approx. 1 mm balsa is fragile; use light knife passes, keep grain along the sides, and glue on top of the bottom. Test one box first."
+          1.5,
+          "Use the first drawer as template. Glue matching walls on top of the bottom; keep grain along length.",
+          "thinSmall"
         ],
         [
           "DX2-F",
           "Drawer 2 inner front",
           29,
           9,
-          1,
-          "Start at 29 mm; fit between the actual side walls and sand the ends only if tight."
+          1.5,
+          "Start at 29 mm; fit between actual drawer sides and sand ends only if tight.",
+          "thinSmall"
         ],
         [
           "DX2-K",
           "Drawer 2 back",
           29,
           9,
-          1,
-          "Start at 29 mm; fit between the actual side walls and sand the ends only if tight."
+          1.5,
+          "Start at 29 mm; fit between actual drawer sides and sand ends only if tight.",
+          "thinSmall"
         ],
         [
           "D8",
           "Drawer 3 decorative front",
           37,
           14,
-          1.8,
-          "Align after drawers slide. Use a 1 mm spacer for gaps; center by eye."
+          1.5,
+          "Align after drawers slide. Use a 1 mm spacer for gaps; center by eye.",
+          "thinLarge"
         ],
         [
           "DX3-B",
           "Drawer 3 bottom",
-          31,
+          32,
           26,
-          1,
-          "Approx. 1 mm balsa is fragile; use light knife passes, keep grain along the sides, and glue on top of the bottom. Test one box first."
+          1.5,
+          "Test the first bottom in the assembled cabinet; sand sides until it slides easily.",
+          "thinSmall"
         ],
         [
           "DX3-L",
           "Drawer 3 left side",
           26,
           9,
-          1,
-          "Approx. 1 mm balsa is fragile; use light knife passes, keep grain along the sides, and glue on top of the bottom. Test one box first."
+          1.5,
+          "Use the first drawer as template. Glue matching walls on top of the bottom; keep grain along length.",
+          "thinSmall"
         ],
         [
           "DX3-R",
           "Drawer 3 right side",
           26,
           9,
-          1,
-          "Approx. 1 mm balsa is fragile; use light knife passes, keep grain along the sides, and glue on top of the bottom. Test one box first."
+          1.5,
+          "Use the first drawer as template. Glue matching walls on top of the bottom; keep grain along length.",
+          "thinSmall"
         ],
         [
           "DX3-F",
           "Drawer 3 inner front",
           29,
           9,
-          1,
-          "Start at 29 mm; fit between the actual side walls and sand the ends only if tight."
+          1.5,
+          "Start at 29 mm; fit between actual drawer sides and sand ends only if tight.",
+          "thinSmall"
         ],
         [
           "DX3-K",
           "Drawer 3 back",
           29,
           9,
-          1,
-          "Start at 29 mm; fit between the actual side walls and sand the ends only if tight."
+          1.5,
+          "Start at 29 mm; fit between actual drawer sides and sand ends only if tight.",
+          "thinSmall"
         ],
         [
           "D9",
           "Lower divider / slide surface",
-          32,
-          27,
-          1.8,
-          "Fit between cabinet sides; mark underside height at 16 and 30 mm. Sand edges if tight."
+          33,
+          28,
+          1.5,
+          "Fit between actual cabinet sides; sand if tight. Mark underside at 16 and 30 mm.",
+          "thinLarge"
         ],
         [
           "D10",
           "Upper divider / slide surface",
-          32,
-          27,
-          1.8,
-          "Fit between cabinet sides; mark underside height at 16 and 30 mm. Sand edges if tight."
+          33,
+          28,
+          1.5,
+          "Fit between actual cabinet sides; sand if tight. Mark underside at 16 and 30 mm.",
+          "thinLarge"
         ]
       ],
       "drawer": {
-        "openingWidth": 32,
-        "openingDepth": 27,
-        "compartmentHeight": "about 12–13",
-        "boxWidth": 31,
+        "openingWidth": 33,
+        "openingDepth": 28,
+        "compartmentHeight": "about 12–14",
+        "boxWidth": 32,
         "boxDepth": 26,
-        "boxHeight": 10,
-        "sideClearance": "center by eye; 1 mm total",
-        "verticalClearance": "test fit; at least about 2 mm",
+        "boxHeight": 10.5,
+        "sideClearance": "about 1 mm total; test fit",
+        "verticalClearance": "test sliding before attaching fronts",
         "supportBottomZ": [
           16,
           30
@@ -596,12 +647,12 @@
         ],
         "extension": 13,
         "boxBaseZ": [
-          3,
-          17.8,
-          31.8
+          2.5,
+          17.5,
+          31.5
         ],
         "sideHeight": 9,
-        "boxThickness": 1
+        "boxThickness": 1.5
       }
     },
     {
@@ -699,48 +750,54 @@
           "Back",
           38,
           45,
-          3,
-          ""
+          2.5,
+          "",
+          "structure"
         ],
         [
           "R2",
           "Left side",
           29,
           45,
-          3,
-          ""
+          2.5,
+          "Match both sides. Dry-fit between the back and overlay front under the countertop; sand only if needed.",
+          "structure"
         ],
         [
           "R3",
           "Right side",
           29,
           45,
-          3,
-          ""
+          2.5,
+          "Match both sides. Dry-fit between the back and overlay front under the countertop; sand only if needed.",
+          "structure"
         ],
         [
           "R4",
           "Countertop",
           38,
           32,
-          3,
-          ""
+          2.5,
+          "",
+          "structure"
         ],
         [
           "R5",
           "Bottom",
-          32,
+          33,
           29,
-          3,
-          ""
+          2.5,
+          "Start at this whole-mm size; sand ends until the bottom fits between the actual side panels.",
+          "structure"
         ],
         [
           "R6",
           "Open shelf",
-          32,
+          33,
           29,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Fit between cabinet sides; sand gently if tight.",
+          "thinLarge"
         ]
       ]
     },
@@ -751,7 +808,7 @@
       "y": 0,
       "w": 49,
       "d": 13,
-      "h": 1.8,
+      "h": 1.5,
       "z": 72,
       "face": "front",
       "status": "draft",
@@ -761,48 +818,54 @@
           "Lower shelf",
           49,
           13,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "W2",
           "Upper shelf",
           49,
           13,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "WB1",
           "Shelf bracket blank (trim triangle)",
           9,
           9,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "WB2",
           "Shelf bracket blank (trim triangle)",
           9,
           9,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "WB3",
           "Shelf bracket blank (trim triangle)",
           9,
           9,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "WB4",
           "Shelf bracket blank (trim triangle)",
           9,
           9,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ]
       ]
     },
@@ -834,40 +897,45 @@
           "Bed base",
           53,
           62,
-          1,
-          "1 mm base is supported by the garden floor; glue walls to its top."
+          1.5,
+          "Thin base is supported by the garden floor; glue walls to its top.",
+          "thinSmall"
         ],
         [
           "G2",
           "Long side",
           62,
           9,
-          1.8,
-          "Match both long walls and the end-wall height. Match the walls by eye; reinforce corners with small 3 mm offcuts if needed."
+          1.5,
+          "Match both long walls and the end-wall height. Match the walls by eye; reinforce corners with small thick-sheet offcuts if needed.",
+          "thinLarge"
         ],
         [
           "G3",
           "Long side",
           62,
           9,
-          1.8,
-          "Match both long walls and the end-wall height. Match the walls by eye; reinforce corners with small 3 mm offcuts if needed."
+          1.5,
+          "Match both long walls and the end-wall height. Match the walls by eye; reinforce corners with small thick-sheet offcuts if needed.",
+          "thinLarge"
         ],
         [
           "G4",
           "Short end",
           50,
           9,
-          1.8,
-          "Start at 50 mm; sand ends to fit between long walls. Match the walls by eye; reinforce corners with small 3 mm offcuts if needed."
+          1.5,
+          "Mark 50 mm; dry-fit between long walls and sand if tight.",
+          "thinLarge"
         ],
         [
           "G5",
           "Short end",
           50,
           9,
-          1.8,
-          "Start at 50 mm; sand ends to fit between long walls. Match the walls by eye; reinforce corners with small 3 mm offcuts if needed."
+          1.5,
+          "Mark 50 mm; dry-fit between long walls and sand if tight.",
+          "thinLarge"
         ]
       ]
     },
@@ -887,72 +955,81 @@
           "Upright",
           3,
           58,
-          3,
-          ""
+          2.5,
+          "",
+          "structure"
         ],
         [
           "E2",
           "Upright",
           3,
           58,
-          3,
-          ""
+          2.5,
+          "",
+          "structure"
         ],
         [
           "E3",
           "Upright",
           3,
           58,
-          3,
-          ""
+          2.5,
+          "",
+          "structure"
         ],
         [
           "E4",
           "Upright",
           3,
           58,
-          3,
-          ""
+          2.5,
+          "",
+          "structure"
         ],
         [
           "ES1",
           "Shelf panel (notch 3 × 3 at corners)",
           51,
           16,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "ES2",
           "Shelf panel (notch 3 × 3 at corners)",
           51,
           16,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "ES3",
           "Shelf panel (notch 3 × 3 at corners)",
           51,
           16,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "EB1",
           "Rear upper brace",
           45,
           5,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "EB2",
           "Rear lower brace",
           45,
           5,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ]
       ]
     },
@@ -972,72 +1049,81 @@
           "Tabletop",
           43,
           34,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "TL1",
           "Leg",
           3,
           37,
-          3,
-          "Cut all four legs together or use first leg as a master. Sand as a set until the table stands level."
+          2.5,
+          "Cut all four legs together or use first leg as a master. Sand as a set until the table stands level.",
+          "structure"
         ],
         [
           "TL2",
           "Leg",
           3,
           37,
-          3,
-          "Cut all four legs together or use first leg as a master. Sand as a set until the table stands level."
+          2.5,
+          "Cut all four legs together or use first leg as a master. Sand as a set until the table stands level.",
+          "structure"
         ],
         [
           "TL3",
           "Leg",
           3,
           37,
-          3,
-          "Cut all four legs together or use first leg as a master. Sand as a set until the table stands level."
+          2.5,
+          "Cut all four legs together or use first leg as a master. Sand as a set until the table stands level.",
+          "structure"
         ],
         [
           "TL4",
           "Leg",
           3,
           37,
-          3,
-          "Cut all four legs together or use first leg as a master. Sand as a set until the table stands level."
+          2.5,
+          "Cut all four legs together or use first leg as a master. Sand as a set until the table stands level.",
+          "structure"
         ],
         [
           "TA1",
           "Long apron",
           33,
           5,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "TA2",
           "Long apron",
           33,
           5,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "TA3",
           "Short apron",
           24,
           5,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ],
         [
           "TA4",
           "Short apron",
           24,
           5,
-          1.8,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary."
+          1.5,
+          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "thinLarge"
         ]
       ]
     }
@@ -1077,9 +1163,7 @@
     "Back wall arrangement revised: 47 mm window at X 95–142 measured from kitchen left; two 49 mm shelves at X 148–197. Window now left of shelves; all openings remain provisional.",
     "Outdoor bed, table and freestanding shelves now have draft cut lists. Existing tree size is a placeholder. Wall blank sizes assume exterior attachment; window, door and trim cuts remain deferred until shrink film calibration. No changes to fridge or oven cut list.",
     "Grain directions are recommended axes on each original part (X along first cut dimension; Y along second). Narrow legs/uprights, drawer walls, braces and aprons require particular care: grain along their length. Large panels have preferred axes, not absolute structural requirements. Existing fridge and oven are historical cuts; no remake for grain alone. Confirm actual sheet grain visually; use grain-aligned layouts where desired, without changing furniture dimensions.",
-    "Whole-mm hand-tool standard: mark and cut only integer mm dimensions, including all board coordinates. Actual wood remains 1.8 mm and nominal 3 mm; minor differences are handled by test fit, sanding and matching parts. Fridge and oven cut records remain unchanged. No new cuts should require fractional millimeters.",
-    "Updated inventory: small sheets are approximately 1 mm (many, provisional usable 148 × 98 mm); large 12 × 8 inch sheet is approximately 1.8 mm (one); structural sheet 3 mm. Verify actual thickness before cutting. Small sheets used for 15 drawer-box pieces and the supported garden-bed base. Keep 1.8 mm for doors, drawer fronts/supports, wall shelves, open shelf, outdoor shelf panels, table top and trim. Back-counter shelf and divider use 3 mm for rigidity and to conserve scarce 1.8 mm stock.",
-    "Whole-mm drawer design: 31 × 26 mm bottom, two 26 × 9 mm sides, two 29 × 9 mm inner ends, all approx. 1 mm; nominal box height 10 mm. Mark divider undersides 16 and 30 mm from base, 37 × 14 mm overlay fronts in 1.8 mm. Sand ends to fit the real side spacing; use first drawer as template. Garden bed 1 mm base, 9 mm tall 1.8 mm walls; sand 50 mm end walls to fit. Table legs 37 mm. Cabinet sides and bottoms 27 mm deep (open cabinet 29 mm). Back shelf starts 73 × 26 mm. All new marks are integers; physical thickness and clearance are not measurements to mark."
+    "Photo-based provisional stock thicknesses: 12 × 12 in ~2.5 mm, 12 × 8 in ~1.5 mm, small 6 × 4 in ~1.5 mm. Both thin stocks remain separate by sheet size. Verify with stacked small sheets if practical. All cut sizes and ruler coordinates are whole millimeters. Existing fridge/oven not recut. Cabinet nominal exterior retained; 45 mm sides + estimated 2.5 mm top gives about 48 mm overall. Closed sides/bottoms 28 mm deep; open 29 mm. Internal widths = exterior face width minus 5 mm. Drawer bottom 32 × 26, sides 26 × 9, ends 29 × 9, thin small stock. Divider blanks 33 × 28, underside marks 16 and 30. Sand to actual fit. All dimensions still draft."
   ],
   "wallParts": [
     [
@@ -1087,24 +1171,27 @@
       "Shared garden/kitchen wall blank",
       150,
       135,
-      3,
-      "Bird and door openings deferred"
+      2.5,
+      "Bird and door openings deferred",
+      "walls"
     ],
     [
       "M2",
       "Kitchen back wall blank",
       200,
       135,
-      3,
-      "Window opening deferred"
+      2.5,
+      "Window opening deferred",
+      "walls"
     ],
     [
       "M3",
       "Kitchen right wall blank",
       150,
       135,
-      3,
-      "Mount outside clear floor footprint"
+      2.5,
+      "Mount outside clear floor footprint",
+      "walls"
     ]
   ],
   "grain": {
