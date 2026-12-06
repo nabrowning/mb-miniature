@@ -90,13 +90,16 @@ function parts(){
  const [bw,bh]=stock(),thin=board.startsWith('thin'),wallUnit={id:'M',name:'Wall blanks',x:200};
  const list=board==='walls'?[{...wallUnit,parts:p.wallParts}]:board==='fridge'?[by('F')]:board==='oven'?[by('O')]:p.units.filter(u=>!['F','O','P'].includes(u.id));
  const items=list.flatMap(u=>u.parts.filter(a=>board==='fridge'||board==='oven'||(a[4]||3)===(thin?1.8:3)).map(([id,name,w,h,t,note])=>({key:u.id+':'+id,id,name,w,h,t:t||3,note,u})));
- // First-fit shelf packing: retain exact part orientation and 1 mm separation.
- // Prefer tall parts first and start each sheet directly at its edge.
- if(!['fridge','oven'].includes(board))items.sort((a,b)=>b.h-a.h||b.w-a.w);
- const sheets=[],out=[],unfit=[];
- for(const a of items){if(a.w>bw||a.h>bh){unfit.push(a);continue}let placed=false;for(let k=0;k<sheets.length&&!placed;k++){const sh=sheets[k];for(let j=0;j<sh.rows.length;j++){const rr=sh.rows[j];if(a.h<=rr.h+1e-6&&rr.x+a.w<=bw+1e-6){out.push({...a,x:rnd(rr.x),y:rr.y,r:j,sheet:k});rr.x=rnd(rr.x+a.w+1);placed=true;break}}
- if(!placed&&sh.y+a.h<=bh+1e-6){out.push({...a,x:0,y:sh.y,r:sh.rows.length,sheet:k});sh.rows.push({x:rnd(a.w+1),y:sh.y,h:a.h});sh.y=rnd(sh.y+a.h+1);placed=true}}
- if(!placed){out.push({...a,x:0,y:0,r:0,sheet:sheets.length});sheets.push({rows:[{x:rnd(a.w+1),y:0,h:a.h}],y:rnd(a.h+1)})}}
+ // Straight-cut layout: one exact height per row, skinny strips together.
+ const historical=['fridge','oven'].includes(board),groups=new Map(),sheets=[],out=[],unfit=[];
+ for(const a of items){const strip=board==='structure'&&a.w<=5;const key=(strip?'strip:':'panel:')+a.h;if(!groups.has(key))groups.set(key,{strip,h:a.h,items:[]});groups.get(key).items.push(a)}
+ const ordered=[...groups.values()].sort((a,b)=>Number(a.strip)-Number(b.strip)||b.h-a.h);
+ if(historical){let x=0,y=0,r=0,mh=0;for(const a of items){if(x+a.w>bw){x=0;y=rnd(y+mh+1);mh=0;r++}if(y+a.h>bh){unfit.push(a);continue}out.push({...a,x,y,r,sheet:0});x=rnd(x+a.w+1);mh=Math.max(mh,a.h)}sheets.push({rows:[],y:y+mh});}
+ else{
+ const rows=[];
+ for(const g of ordered){let rr={h:g.h,items:[],width:0,strip:g.strip};for(const a of g.items.sort((a,b)=>b.w-a.w||a.id.localeCompare(b.id,undefined,{numeric:true}))){if(a.w>bw||a.h>bh){unfit.push(a);continue}if(rr.items.length&&rr.width+1+a.w>bw+1e-6){rows.push(rr);rr={h:g.h,items:[],width:0,strip:g.strip}}const x=rr.items.length?rnd(rr.width+1):0;rr.items.push({...a,x});rr.width=rnd(x+a.w)}if(rr.items.length)rows.push(rr)}
+ for(const rr of rows){let k=sheets.findIndex(sh=>sh.y+rr.h<=bh+1e-6);if(k<0){k=sheets.length;sheets.push({rows:[],y:0})}const sh=sheets[k],y=sh.y,r=sh.rows.length;for(const a of rr.items)out.push({...a,y,r,sheet:k});sh.rows.push(rr);sh.y=rnd(y+rr.h+1)}
+ }
  return {out,sheets,unfit}
 }
 let cutZoom=5,cutLabel='sizes',selectedPart='';
