@@ -1,0 +1,41 @@
+# MB Miniature
+
+A browser-based 1:19 kitchen and garden miniature planner. Open the GitHub Pages site, or serve this directory locally (e.g. `python3 -m http.server 8000`). The JSON is loaded over HTTP, not file://.
+
+## Where everything belongs
+
+| File / location | Purpose |
+| --- | --- |
+| `project.json` | Canonical shared design: stock measurements/counts, floor and furniture dimensions, cut lists, grain, openings, draft/historical statuses, decisions and build workflow. |
+| `app.js` | Drawing, layout/packing, geometry, interaction, and local state. No independent inventory values unless derived from project data. |
+| `index.html` | HTML shell, styles, and app script cache version. |
+| `README.md` | Project map, workflow, conventions and current limitations. |
+| `AGENTS.md` | Instructions for anyone or any coding agent modifying the repository. |
+| Browser local storage | Cut checkmarks, completed units, drawing checklists, grain settings, experimental dimensions. Export from Progress or Design & fit. Not automatically synced to GitHub. |
+
+Do not commit personal photos, private details, or local backup files to this public repository. Record measurements and decisions as text in the canonical JSON instead.
+
+## Current inventory (2026-12-06)
+
+- Six large sheets, stack ~17 mm: nominal 3 mm for planning (average ~2.8 mm). Assumed to be existing 12 × 12 in stock; confirm face dimensions before cutting. Furniture and walls draw from the same stock, not six each.
+- Ten small sheets, stack ~15 mm: nominal 1.5 mm. Conservative usable area 148 × 98 mm; check actual edges.
+- Previously recorded separate 12 × 8 in thin sheet, ~1.5 mm, quantity one: provisional and not reverified in the stack photos. Confirm separately before using its layout.
+- Counts describe the reported stacks, not a verified tally of usable uncut material after prior appliance cuts. Check offcuts and remaining sheets.
+
+## Working sequence
+
+1. Record measurements, quantities and uncertainty in project.json; preserve historical cuts and do not upload personal photos.
+2. Review Full miniature, Floor plan, Front views and Design & fit. Confirm actual appliance sizes and joints before approving new parts.
+3. Update project.json cut lists and grain axes together; keep whole-mm cut sizes, 1 mm waste gaps and stable piece IDs. Update app.js only for rendering, calculation and workflow UI.
+4. On Cutting boards choose the stock, verify the actual sheet dimensions and grain, choose a layout, then follow the drawing checklist. Cut one furniture unit or row at a time; label every piece and dry-fit before gluing.
+5. Mark cuts and construction progress locally; export a backup. Local edits do not update GitHub or regenerate cut lists; record approved design changes in project.json.
+6. Commit related data, code and documentation together. Update the index.html cache version when app.js changes. Verify layouts, fit and historical cuts before treating a draft as ready.
+
+### Cutting rules
+
+- All new piece sizes and pencil/ruler coordinates in whole millimeters; stock thickness may be fractional. Use 1 mm waste gaps, zero edge allowance, cut on waste side and sand to fit.
+- Maintain stable IDs. Grain axes refer to original part dimensions: X first, Y second. Narrow legs, braces and drawer walls require grain along their length.
+- Keep oven and fridge cut lists historical; do not remake them due to new stock estimates. The fridge is partially assembled; oven cut.
+- Drafts are not cutting approval. Test the first drawer before duplicating it. Wall/window/door openings are deferred. Do not override actual measured parts with nominal CAD dimensions.
+- Cutting layout checklists reset on a project version change; cut and progress checkmarks persist. Check previously marked wood against the new layout.
+- Validate JSON, whole-mm sizes, grain entries, joint clearances, sheet bounds/overlaps, shared stock capacity and both straight/grain-aligned layouts before approving cuts. The browser model is schematic and not a physical fit guarantee.
