@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "title": "MB Miniature",
   "scale": 19,
   "material": {
@@ -12,10 +12,19 @@
     "margin": 0,
     "dimensions": "Finished pencil outlines; cut in the waste strip and sand to the line. Appliance records predate this convention.",
     "thinBalsa": {
-      "thicknessApprox": 2,
-      "availability": "plentiful",
-      "exactThicknessVerified": false,
-      "boardSize": null
+      "thickness": 1.8,
+      "availability": "One 12 × 8 inch sheet; many just-under-6 × 4 inch sheets",
+      "large": [
+        304.8,
+        203.2
+      ],
+      "largeCount": 1,
+      "small": [
+        148,
+        98
+      ],
+      "smallSizeProvisional": true,
+      "exactThicknessVerified": false
     }
   },
   "floor": {
@@ -45,43 +54,57 @@
           "L1",
           "Back",
           49,
-          45
+          45,
+          3,
+          ""
         ],
         [
           "L2",
           "Left side",
-          26,
-          45
+          27.2,
+          45,
+          3,
+          ""
         ],
         [
           "L3",
           "Right side",
-          26,
-          45
+          27.2,
+          45,
+          3,
+          ""
         ],
         [
           "L4",
           "Countertop",
           49,
-          32
+          32,
+          3,
+          ""
         ],
         [
           "L5",
           "Bottom",
           43,
-          26
+          27.2,
+          3,
+          ""
         ],
         [
           "L6",
-          "Fixed corner",
+          "Fixed corner panel",
           32,
-          44
+          44,
+          1.8,
+          ""
         ],
         [
           "L7",
-          "Door",
+          "Opening door",
           16,
-          44
+          44,
+          1.8,
+          ""
         ]
       ]
     },
@@ -180,55 +203,89 @@
           "B1",
           "Back",
           109,
-          45
+          45,
+          3,
+          ""
         ],
         [
           "B2",
           "Left side",
-          26,
-          45
+          27.2,
+          45,
+          3,
+          ""
         ],
         [
           "B3",
           "Right side",
-          26,
-          45
+          27.2,
+          45,
+          3,
+          ""
         ],
         [
           "B4",
           "Countertop",
           109,
-          32
+          32,
+          3,
+          ""
         ],
         [
           "B5",
           "Bottom",
           103,
-          26
+          27.2,
+          3,
+          ""
         ],
         [
           "B6",
-          "Door",
+          "Opening door",
           25,
-          44
+          44,
+          1.8,
+          ""
         ],
         [
           "B7",
-          "Door",
+          "Opening door",
           25,
-          44
+          44,
+          1.8,
+          ""
         ],
         [
           "B8",
-          "Door",
+          "Opening door",
           25,
-          44
+          44,
+          1.8,
+          ""
         ],
         [
           "B9",
-          "Fixed corner",
+          "Fixed corner panel",
           32,
-          44
+          44,
+          1.8,
+          ""
+        ],
+        [
+          "B10",
+          "Internal shelf (working section)",
+          75,
+          26.2,
+          1.8,
+          ""
+        ],
+        [
+          "B11",
+          "Internal divider",
+          27.2,
+          42,
+          1.8,
+          ""
         ]
       ]
     },
@@ -247,43 +304,57 @@
           "S1",
           "Back",
           45,
-          45
+          45,
+          3,
+          ""
         ],
         [
           "S2",
           "Left side",
-          26,
-          45
+          27.2,
+          45,
+          3,
+          ""
         ],
         [
           "S3",
           "Right side",
-          26,
-          45
+          27.2,
+          45,
+          3,
+          ""
         ],
         [
           "S4",
           "Countertop",
           45,
-          32
+          32,
+          3,
+          ""
         ],
         [
           "S5",
           "Bottom",
           39,
-          26
+          27.2,
+          3,
+          ""
         ],
         [
           "S6",
-          "Left door",
+          "Left opening door",
           22,
-          44
+          44,
+          1.8,
+          ""
         ],
         [
           "S7",
-          "Right door",
+          "Right opening door",
           22,
-          44
+          44,
+          1.8,
+          ""
         ]
       ]
     },
@@ -302,51 +373,225 @@
           "D1",
           "Back",
           38,
-          45
+          45,
+          3,
+          ""
         ],
         [
           "D2",
           "Left side",
-          26,
-          45
+          27.2,
+          45,
+          3,
+          ""
         ],
         [
           "D3",
           "Right side",
-          26,
-          45
+          27.2,
+          45,
+          3,
+          ""
         ],
         [
           "D4",
           "Countertop",
           38,
-          32
+          32,
+          3,
+          ""
         ],
         [
           "D5",
           "Bottom",
           32,
-          26
+          27.2,
+          3,
+          ""
         ],
         [
           "D6",
-          "Drawer front",
+          "Drawer 1 decorative front",
           37,
-          14
+          14,
+          1.8,
+          ""
+        ],
+        [
+          "DX1-B",
+          "Drawer 1 bottom",
+          31,
+          26,
+          1.8,
+          ""
+        ],
+        [
+          "DX1-L",
+          "Drawer 1 left side",
+          26,
+          10.2,
+          1.8,
+          ""
+        ],
+        [
+          "DX1-R",
+          "Drawer 1 right side",
+          26,
+          10.2,
+          1.8,
+          ""
+        ],
+        [
+          "DX1-F",
+          "Drawer 1 inner front",
+          27.4,
+          10.2,
+          1.8,
+          ""
+        ],
+        [
+          "DX1-K",
+          "Drawer 1 back",
+          27.4,
+          10.2,
+          1.8,
+          ""
         ],
         [
           "D7",
-          "Drawer front",
+          "Drawer 2 decorative front",
           37,
-          14
+          14,
+          1.8,
+          ""
+        ],
+        [
+          "DX2-B",
+          "Drawer 2 bottom",
+          31,
+          26,
+          1.8,
+          ""
+        ],
+        [
+          "DX2-L",
+          "Drawer 2 left side",
+          26,
+          10.2,
+          1.8,
+          ""
+        ],
+        [
+          "DX2-R",
+          "Drawer 2 right side",
+          26,
+          10.2,
+          1.8,
+          ""
+        ],
+        [
+          "DX2-F",
+          "Drawer 2 inner front",
+          27.4,
+          10.2,
+          1.8,
+          ""
+        ],
+        [
+          "DX2-K",
+          "Drawer 2 back",
+          27.4,
+          10.2,
+          1.8,
+          ""
         ],
         [
           "D8",
-          "Drawer front",
+          "Drawer 3 decorative front",
           37,
-          14
+          14,
+          1.8,
+          ""
+        ],
+        [
+          "DX3-B",
+          "Drawer 3 bottom",
+          31,
+          26,
+          1.8,
+          ""
+        ],
+        [
+          "DX3-L",
+          "Drawer 3 left side",
+          26,
+          10.2,
+          1.8,
+          ""
+        ],
+        [
+          "DX3-R",
+          "Drawer 3 right side",
+          26,
+          10.2,
+          1.8,
+          ""
+        ],
+        [
+          "DX3-F",
+          "Drawer 3 inner front",
+          27.4,
+          10.2,
+          1.8,
+          ""
+        ],
+        [
+          "DX3-K",
+          "Drawer 3 back",
+          27.4,
+          10.2,
+          1.8,
+          ""
+        ],
+        [
+          "D9",
+          "Lower divider / slide surface",
+          32,
+          27.2,
+          1.8,
+          ""
+        ],
+        [
+          "D10",
+          "Upper divider / slide surface",
+          32,
+          27.2,
+          1.8,
+          ""
         ]
-      ]
+      ],
+      "drawer": {
+        "openingWidth": 32,
+        "openingDepth": 27.2,
+        "compartmentHeight": 12.799999999999999,
+        "boxWidth": 31,
+        "boxDepth": 26,
+        "boxHeight": 12,
+        "sideClearance": 0.5,
+        "verticalClearance": 0.7999999999999989,
+        "supportBottomZ": [
+          15.799999999999999,
+          30.4
+        ],
+        "frontWidth": 37,
+        "frontHeight": 14,
+        "frontBottomZ": [
+          0.8,
+          15.4,
+          30
+        ],
+        "extension": 13
+      }
     },
     {
       "id": "F",
@@ -442,37 +687,49 @@
           "R1",
           "Back",
           38,
-          45
+          45,
+          3,
+          ""
         ],
         [
           "R2",
           "Left side",
           29,
-          45
+          45,
+          3,
+          ""
         ],
         [
           "R3",
           "Right side",
           29,
-          45
+          45,
+          3,
+          ""
         ],
         [
           "R4",
           "Countertop",
           38,
-          32
+          32,
+          3,
+          ""
         ],
         [
           "R5",
           "Bottom",
           32,
-          29
+          29,
+          3,
+          ""
         ],
         [
           "R6",
-          "Shelf",
+          "Open shelf",
           32,
-          29
+          29,
+          1.8,
+          ""
         ]
       ]
     },
@@ -483,7 +740,7 @@
       "y": 0,
       "w": 49,
       "d": 13,
-      "h": 3,
+      "h": 1.8,
       "z": 72,
       "face": "front",
       "status": "draft",
@@ -492,13 +749,49 @@
           "W1",
           "Lower shelf",
           49,
-          13
+          13,
+          1.8,
+          ""
         ],
         [
           "W2",
           "Upper shelf",
           49,
-          13
+          13,
+          1.8,
+          ""
+        ],
+        [
+          "WB1",
+          "Shelf bracket blank (trim triangle)",
+          9,
+          9,
+          1.8,
+          ""
+        ],
+        [
+          "WB2",
+          "Shelf bracket blank (trim triangle)",
+          9,
+          9,
+          1.8,
+          ""
+        ],
+        [
+          "WB3",
+          "Shelf bracket blank (trim triangle)",
+          9,
+          9,
+          1.8,
+          ""
+        ],
+        [
+          "WB4",
+          "Shelf bracket blank (trim triangle)",
+          9,
+          9,
+          1.8,
+          ""
         ]
       ]
     },
@@ -524,7 +817,48 @@
       "h": 10,
       "face": "front",
       "status": "draft",
-      "parts": []
+      "parts": [
+        [
+          "G1",
+          "Bed base",
+          53,
+          62,
+          1.8,
+          ""
+        ],
+        [
+          "G2",
+          "Long side",
+          62,
+          8.2,
+          1.8,
+          ""
+        ],
+        [
+          "G3",
+          "Long side",
+          62,
+          8.2,
+          1.8,
+          ""
+        ],
+        [
+          "G4",
+          "Short end",
+          49.4,
+          8.2,
+          1.8,
+          ""
+        ],
+        [
+          "G5",
+          "Short end",
+          49.4,
+          8.2,
+          1.8,
+          ""
+        ]
+      ]
     },
     {
       "id": "E",
@@ -536,7 +870,80 @@
       "h": 58,
       "face": "front",
       "status": "draft",
-      "parts": []
+      "parts": [
+        [
+          "E1",
+          "Upright",
+          3,
+          58,
+          3,
+          ""
+        ],
+        [
+          "E2",
+          "Upright",
+          3,
+          58,
+          3,
+          ""
+        ],
+        [
+          "E3",
+          "Upright",
+          3,
+          58,
+          3,
+          ""
+        ],
+        [
+          "E4",
+          "Upright",
+          3,
+          58,
+          3,
+          ""
+        ],
+        [
+          "ES1",
+          "Shelf panel (notch 3 × 3 at corners)",
+          51,
+          16,
+          1.8,
+          ""
+        ],
+        [
+          "ES2",
+          "Shelf panel (notch 3 × 3 at corners)",
+          51,
+          16,
+          1.8,
+          ""
+        ],
+        [
+          "ES3",
+          "Shelf panel (notch 3 × 3 at corners)",
+          51,
+          16,
+          1.8,
+          ""
+        ],
+        [
+          "EB1",
+          "Rear upper brace",
+          45,
+          5,
+          1.8,
+          ""
+        ],
+        [
+          "EB2",
+          "Rear lower brace",
+          45,
+          5,
+          1.8,
+          ""
+        ]
+      ]
     },
     {
       "id": "T",
@@ -548,7 +955,80 @@
       "h": 39,
       "face": "front",
       "status": "draft",
-      "parts": []
+      "parts": [
+        [
+          "T1",
+          "Tabletop",
+          43,
+          34,
+          1.8,
+          ""
+        ],
+        [
+          "TL1",
+          "Leg",
+          3,
+          37.2,
+          3,
+          ""
+        ],
+        [
+          "TL2",
+          "Leg",
+          3,
+          37.2,
+          3,
+          ""
+        ],
+        [
+          "TL3",
+          "Leg",
+          3,
+          37.2,
+          3,
+          ""
+        ],
+        [
+          "TL4",
+          "Leg",
+          3,
+          37.2,
+          3,
+          ""
+        ],
+        [
+          "TA1",
+          "Long apron",
+          33,
+          5,
+          1.8,
+          ""
+        ],
+        [
+          "TA2",
+          "Long apron",
+          33,
+          5,
+          1.8,
+          ""
+        ],
+        [
+          "TA3",
+          "Short apron",
+          24,
+          5,
+          1.8,
+          ""
+        ],
+        [
+          "TA4",
+          "Short apron",
+          24,
+          5,
+          1.8,
+          ""
+        ]
+      ]
     }
   ],
   "openings": {
@@ -582,9 +1062,37 @@
     "Bird made with shrink plastic; redo after calibration. Keep sheet orientation, measure multiple gridded squares, compute inverse affine correction, validate with another test. Deferred until glass/windows.",
     "Garden floor already has curved cobblestone area; tree exists; garden bed, freestanding shelves and patio table required. Positions and dimensions provisional. No personal photos in public repo.",
     "Build in baby steps, one at a time. Finalize before cutting. Drawer boxes, cabinet interior storage, wall openings and outdoor cut lists not finalized.",
-    "Cabinet carcass concept: 45 mm upright panels plus 3 mm top, full-width back, 3 mm overlay fronts where applicable. Draft front gaps and drawer box/runners require dry fit. No wood cut for cabinets yet.",
     "Oven door G is already cut. Retain its actual outer size; cut central opening with 5 mm sides/bottom and 6 mm top rail, then glue clear PET/acetate behind with 2 mm overlap. Example for 39 × 36 mm finished door: opening 29 × 25 mm, plastic 33 × 29 mm. Dry-fit rack and hinge clearance. No shrink film required for plain oven glazing.",
     "Back wall arrangement revised: 47 mm window at X 95–142 measured from kitchen left; two 49 mm shelves at X 148–197. Window now left of shelves; all openings remain provisional.",
-    "Plentiful thin balsa, slightly under 2 mm, available. Use 3 mm for structural cabinet carcasses/countertops; thin balsa for drawer boxes, internal supports, shelves, doors/fronts, garden bed, table top, window frames and trim where strength allows. Material assignment and joinery are draft; recalculate all parts before cutting, including overlay/inset clearances. Plan separate material-specific cutting layouts once actual thin sheet size and thickness are measured. All three drawers intended to slide independently on two thin wooden dividers, with no hardware. Cabinet doors intended to open except blocked corner panels."
+    "Material inventory: 3 mm structural sheet 12 × 12 in; one 1.8 mm sheet 12 × 8 in (304.8 × 203.2 mm); many nearly 6 × 4 in sheets. Small layouts use a provisional 148 × 98 mm working area, verify the real dimensions before marking. Preserve large thin sheet where possible.",
+    "New cabinet construction: full-width 3 mm back, 3 mm sides and bottom between sides, 3 mm top; closed fronts are 1.8 mm overlay, so side and bottom depth 27.2 mm; open cabinet depth 29 mm. Doors 44 mm high. Back counter fixed right corner and left counter fixed left corner; sink doors open. All dimensions draft, not cut-ready until actual appliances and wall fit checked.",
+    "Drawer counter: 38 × 32 × 48 mm exterior; three 31 × 26 × 12 mm wooden boxes, 1.8 mm material. Each box has full bottom and two full-depth sides, inner front/back fit between sides (27.4 × 10.2). Two 32 × 27.2 mm divider panels, three 12.8 mm compartments, 0.5 mm side and 0.8 mm height clearance; overlay fronts 37 × 14 mm, independent sliding boxes. Dry-fit and sand before gluing fronts.",
+    "Outdoor bed, table and freestanding shelves now have draft cut lists. Existing tree size is a placeholder. Wall blank sizes assume exterior attachment; window, door and trim cuts remain deferred until shrink film calibration. No changes to fridge or oven cut list."
+  ],
+  "wallParts": [
+    [
+      "M1",
+      "Shared garden/kitchen wall blank",
+      150,
+      135,
+      3,
+      "Bird and door openings deferred"
+    ],
+    [
+      "M2",
+      "Kitchen back wall blank",
+      200,
+      135,
+      3,
+      "Window opening deferred"
+    ],
+    [
+      "M3",
+      "Kitchen right wall blank",
+      150,
+      135,
+      3,
+      "Mount outside clear floor footprint"
+    ]
   ]
 }
