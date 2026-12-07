@@ -39,3 +39,7 @@ Do not commit personal photos, private details, or local backup files to this pu
 - Drafts are not cutting approval. Test the first drawer before duplicating it. Wall/window/door openings are deferred. Do not override actual measured parts with nominal CAD dimensions.
 - Cutting layout checklists reset on a project version change; cut and progress checkmarks persist. Check previously marked wood against the new layout.
 - Validate JSON, whole-mm sizes, grain entries, joint clearances, sheet bounds/overlaps, shared stock capacity and both straight/grain-aligned layouts before approving cuts. The browser model is schematic and not a physical fit guarantee.
+
+### Responsive cutting workspace
+
+The cutting board opens fitted to the available width (including row and ruler labels). Use Detail zoom or the zoom controls, and scroll inside the board, to read small parts; isolate a row for easier marking. Names, IDs and dimensions appear inside each piece by default, with compact labels along narrow sticks. Tap a piece for its full description and exact X/Y marks. Row labels sit outside the wood. Screen zoom is for reading only, not a calibrated physical ruler. Wide tables scroll within the page on small screens. This display-only change does not alter project.json or reset saved drawing checklists.

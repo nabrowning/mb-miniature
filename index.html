@@ -3,4 +3,28 @@
 .cut-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.cut-toolbar label{margin:0}.cut-viewport{width:100%;max-height:72vh;overflow:auto;border:1px solid #b9c5b6;border-radius:10px;background:#f5f2e9;overscroll-behavior:contain;scrollbar-gutter:stable}.cut-viewport svg{display:block;max-height:none;max-width:none;border-radius:0;flex:none}.cut-detail{min-height:64px;background:#edf3e9;border:1px solid #d3dfcf;border-radius:8px;padding:12px;margin:10px 0;line-height:1.5}.cut-row{padding:8px 12px;border:1px solid #e0e6dc;border-radius:8px;margin:8px 0}.cut-row h3{margin:0 0 6px}.cut-table tr[data-part]{cursor:pointer}.cut-table tr[data-part]:hover,.cut-table tr.cut-selected{background:#e8f1e6}.cut-table td:nth-child(n+3){white-space:nowrap}.cut-table th{white-space:nowrap}.cut-table td:nth-child(2){min-width:180px}section{min-width:0}
 .cut-protocol{border:1px solid #d1dacc;border-radius:10px;background:#f7faf5;padding:14px;margin:16px 0}.cut-protocol summary{cursor:pointer}.protocol-step{display:flex;align-items:flex-start;gap:10px;padding:7px 0;margin:0;border-bottom:1px solid #e0e6dc}.protocol-step input{flex:none;margin-top:4px}.protocol-step input:checked+span{color:#65766b;text-decoration:line-through}.cut-protocol button{margin-top:12px}.cut-viewport #cutBoard{max-width:none!important;max-height:none!important;display:block;flex-shrink:0}.cut-viewport{overflow:scroll}
 .grain-panel{border:1px solid #ccd8cf;border-radius:10px;padding:12px;margin:12px 0;background:#f3f7f3}.grain-panel h3{margin:0 0 6px}.grain-panel p{margin:6px 0}.grain-mismatch{color:#a4442e;font-weight:600}.grain-panel .notice{margin:8px 0}
-</style></head><body><header><h1>MB Miniature</h1><p>Kitchen & garden · 1:19 · thick &amp; thin balsa · whole-mm marks</p></header><main><nav id="nav"></nav><section id="panel">Loading project…</section></main><script type="module" src="./app.js?v=20261206-stock9"></script></body></html>
+
+/* Only the deliberately zoomed diagrams and wide tables scroll. */
+main, #panel, nav, .controls, .cut-toolbar, .two>*{min-width:0;max-width:100%}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+button,select,label{max-width:100%;overflow-wrap:anywhere}
+button{white-space:normal;min-height:40px}
+.scroller{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.cut-viewport{overflow:auto;max-height:72vh;max-height:72dvh;scrollbar-gutter:auto;touch-action:pan-x pan-y}
+.cut-viewport #cutBoard{touch-action:pan-x pan-y}
+#panel p,#panel li,.cut-detail,.notice{overflow-wrap:anywhere}
+@media(max-width:650px){
+ header{padding:16px}header h1{font-size:23px}
+ main{padding:8px}section{padding:10px}
+ .two{grid-template-columns:minmax(0,1fr)}
+ nav .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:6px;margin:0}
+ button,select{min-height:44px;padding:8px 10px}
+ .controls button{flex:1 1 auto}
+ .cut-toolbar{gap:6px}.cut-toolbar .muted{flex-basis:100%}
+ .cut-toolbar label{flex:1 1 120px}.cut-toolbar input[type=range]{min-width:70px;max-width:100%;flex:1}
+ .cut-viewport{max-height:65vh;max-height:65dvh}
+ .cut-table td:nth-child(2){min-width:145px}
+ input[type=checkbox]{width:18px;height:18px;flex:none}
+ .grain-panel,.cut-protocol,.cut-detail{padding:10px}
+}
+</style></head><body><header><h1>MB Miniature</h1><p>Kitchen & garden · 1:19 · thick &amp; thin balsa · whole-mm marks</p></header><main><nav id="nav"></nav><section id="panel">Loading project…</section></main><script type="module" src="./app.js?v=20261206-responsive-labels1"></script></body></html>
