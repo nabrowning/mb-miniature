@@ -37,7 +37,7 @@ Do not commit personal photos, private details, or local backup files to this pu
 - Maintain stable IDs. Grain axes refer to original part dimensions: X first, Y second. Narrow legs, braces and drawer walls require grain along their length.
 - Keep oven and fridge cut lists historical; do not remake them due to new stock estimates. The fridge is partially assembled; oven cut.
 - Drafts are not cutting approval. Test the first drawer before duplicating it. Wall/window/door openings are deferred. Do not override actual measured parts with nominal CAD dimensions.
-- Cutting layout checklists reset on a project version change; cut and progress checkmarks persist. Check previously marked wood against the new layout.
+- Cutting layout checklists reset on a project version change unless a targeted migration preserves unaffected boards; cut and progress checkmarks persist. Check previously marked wood against the new layout.
 - Validate JSON, whole-mm sizes, grain entries, joint clearances, sheet bounds/overlaps, shared stock capacity and both straight/grain-aligned layouts before approving cuts. The browser model is schematic and not a physical fit guarantee.
 
 ### Responsive cutting workspace
@@ -47,3 +47,7 @@ The cutting board opens fitted to the available width (including row and ruler l
 ### Kitchen finishes
 
 The five kitchen counter units have a grey/white marble finish (canonical `finishes.countertops` in project.json). The 3D model, floor plan and front views show a schematic marble pattern. The oven cooktop, wall shelves, and outdoor furniture retain their existing finishes. The physical application method is not yet specified; cut dimensions remain unchanged.
+
+### Existing garden bed
+
+The garden bed and tree are already built. Keep the garden bed visible in the model and preserve its old draft parts and grain records for reference only; do not include G1–G5 in new cutting layouts. Patio table and outdoor standing shelves remain draft builds. Version 7 repacks both thin-stock layouts and resets only their drawing checklists when migrating from version 6; thick-stock layouts and their checklists stay unchanged. Verify any pencil marks on thin stock against the new plan. Existing bed dimensions are unverified draft estimates.
