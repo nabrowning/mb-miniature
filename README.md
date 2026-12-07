@@ -63,3 +63,7 @@ All eight narrow legs/uprights require remaking. Open the dedicated 3 mm remake 
 ### Physical sheets and cutting plans
 
 The Cutting plans tab groups the four numbered full-sheet material plans separately from the replacement scrap and historical oven/fridge drawings. In the default straight layout: one thick furniture sheet (already cut), one small thin drawer sheet, one large thin sheet (~1.5 mm), one thick wall sheet (later), plus the replacement offcut. Counts are calculated from the current grain layouts and local cut checkmarks; a partially cut material plan is conservatively counted in full. The original furniture sheet is historical consumption and replacements do not count as another full sheet. No geometry or material inventory changes accompany this UI update.
+
+### UI preference
+
+Less is more: keep cutting drawings, material, grain checks and actionable progress visible. Collapse reference notes, detailed workflow, stock and optional settings by default; avoid redundant warnings and repeated labels. Preserve underlying information and progress. The cutting workspace uses compact plan selectors and keeps the board near the top.
