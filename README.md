@@ -55,3 +55,7 @@ The garden bed and tree are already built. Keep the garden bed visible in the mo
 ### Thick furniture cutting report
 
 All 35 thick furniture pieces were reported cut with vertical sheet grain, some chipping and approximately 50 passes. `cutReports.structure` records the report and defaults the pieces to checked unless locally overridden. Inspect the eight table legs/shelf uprights first; if cross-grain, remake lengthwise from scrap. Inspect and dry-fit other pieces before deciding on repairs. No coordinates or stock dimensions were changed; wall cuts are not included in this report.
+
+### Replacement cuts
+
+All eight narrow legs/uprights require remaking. Open the dedicated 3 mm remake board: 15 × 96 mm minimum usable scrap, vertical grain, four 3 × 58 mm uprights and four 3 × 37 mm legs. Replacement checkboxes are separate from historical original cuts, preserving other progress. The original furniture layout is unchanged. Cut short ends first while the wood is supported, then separate strips along grain using a sharp blade.
