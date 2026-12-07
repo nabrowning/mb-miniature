@@ -1165,7 +1165,8 @@
     "Back wall arrangement revised: 47 mm window at X 95–142 measured from kitchen left; two 49 mm shelves at X 148–197. Window now left of shelves; all openings remain provisional.",
     "Outdoor bed, table and freestanding shelves now have draft cut lists. Existing tree size is a placeholder. Wall blank sizes assume exterior attachment; window, door and trim cuts remain deferred until shrink film calibration. No changes to fridge or oven cut list.",
     "Grain directions are recommended axes on each original part (X along first cut dimension; Y along second). Narrow legs/uprights, drawer walls, braces and aprons require particular care: grain along their length. Large panels have preferred axes, not absolute structural requirements. Existing fridge and oven are historical cuts; no remake for grain alone. Confirm actual sheet grain visually; use grain-aligned layouts where desired, without changing furniture dimensions.",
-    "Stack measurements, December 6: 6 large sheets ~17 mm total (~2.8 mm per sheet; plan 3 mm), 10 small sheets ~15 mm total (~1.5 mm per sheet). Large stack assumed to be 12 × 12 in; verify face size. The previously recorded separate 12 × 8 in thin sheet remains provisional. Small cutting area remains conservatively 148 × 98 mm. New cabinets remain 48 mm tall, with 45 mm sides + 3 mm top, 27 mm closed depths and 29 mm open depth. Internal widths are exterior width minus 6 mm. Drawer bottom 31 × 26, side 26 × 9, ends 28 × 9, slide surfaces 32 × 27. Existing fridge and oven remain unchanged. All new cuts are draft; test fit before marking."
+    "Stack measurements, December 6: 6 large sheets ~17 mm total (~2.8 mm per sheet; plan 3 mm), 10 small sheets ~15 mm total (~1.5 mm per sheet). Large stack assumed to be 12 × 12 in; verify face size. The previously recorded separate 12 × 8 in thin sheet remains provisional. Small cutting area remains conservatively 148 × 98 mm. New cabinets remain 48 mm tall, with 45 mm sides + 3 mm top, 27 mm closed depths and 29 mm open depth. Internal widths are exterior width minus 6 mm. Drawer bottom 31 × 26, side 26 × 9, ends 28 × 9, slide surfaces 32 × 27. Existing fridge and oven remain unchanged. All new cuts are draft; test fit before marking.",
+    "Kitchen countertops (left counter, back counter, sink, drawer counter and open shelf counter): grey/white marble finish. Exact veining and physical application method are not yet specified. Existing countertop cut dimensions and thickness remain unchanged; oven cooktop, shelves and patio table are excluded."
   ],
   "wallParts": [
     [
@@ -1745,5 +1746,21 @@
     "4. On Cutting boards choose the stock, verify the actual sheet dimensions and grain, choose a layout, then follow the drawing checklist. Cut one furniture unit or row at a time; label every piece and dry-fit before gluing.",
     "5. Mark cuts and construction progress locally; export a backup. Local edits do not update GitHub or regenerate cut lists; record approved design changes in project.json.",
     "6. Commit related data, code and documentation together. Update the index.html cache version when app.js changes. Verify layouts, fit and historical cuts before treating a draft as ready."
-  ]
+  ],
+  "finishes": {
+    "countertops": {
+      "material": "Grey and white marble",
+      "unitIds": [
+        "L",
+        "B",
+        "S",
+        "D",
+        "R"
+      ],
+      "base": "#f4f3f1",
+      "vein": "#9b9da1",
+      "edge": "#e6e5e4",
+      "application": "Finish only; physical application method and added thickness not yet specified."
+    }
+  }
 }

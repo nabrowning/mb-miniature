@@ -43,3 +43,7 @@ Do not commit personal photos, private details, or local backup files to this pu
 ### Responsive cutting workspace
 
 The cutting board opens fitted to the available width (including row and ruler labels). Use Detail zoom or the zoom controls, and scroll inside the board, to read small parts; isolate a row for easier marking. Names, IDs and dimensions appear inside each piece by default, with compact labels along narrow sticks. Tap a piece for its full description and exact X/Y marks. Row labels sit outside the wood. Screen zoom is for reading only, not a calibrated physical ruler. Wide tables scroll within the page on small screens. This display-only change does not alter project.json or reset saved drawing checklists.
+
+### Kitchen finishes
+
+The five kitchen counter units have a grey/white marble finish (canonical `finishes.countertops` in project.json). The 3D model, floor plan and front views show a schematic marble pattern. The oven cooktop, wall shelves, and outdoor furniture retain their existing finishes. The physical application method is not yet specified; cut dimensions remain unchanged.
