@@ -59,3 +59,7 @@ All 35 thick furniture pieces were reported cut with vertical sheet grain, some 
 ### Replacement cuts
 
 All eight narrow legs/uprights require remaking. Open the dedicated 3 mm remake board: 15 × 96 mm minimum usable scrap, vertical grain, four 3 × 58 mm uprights and four 3 × 37 mm legs. Replacement checkboxes are separate from historical original cuts, preserving other progress. The original furniture layout is unchanged. Cut short ends first while the wood is supported, then separate strips along grain using a sharp blade.
+
+### Physical sheets and cutting plans
+
+The Cutting plans tab groups the four numbered full-sheet material plans separately from the replacement scrap and historical oven/fridge drawings. In the default straight layout: one thick furniture sheet (already cut), one small thin drawer sheet, one large thin sheet (provisional), one thick wall sheet (later), plus the replacement offcut. Counts are calculated from the current grain layouts and local cut checkmarks; a partially cut material plan is conservatively counted in full. The original furniture sheet is historical consumption and replacements do not count as another full sheet. No geometry or material inventory changes accompany this UI update.
