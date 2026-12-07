@@ -51,3 +51,7 @@ The five kitchen counter units have a grey/white marble finish (canonical `finis
 ### Existing garden bed
 
 The garden bed and tree are already built. Keep the garden bed visible in the model and preserve its old draft parts and grain records for reference only; do not include G1–G5 in new cutting layouts. Patio table and outdoor standing shelves remain draft builds. Version 7 repacks both thin-stock layouts and resets only their drawing checklists when migrating from version 6; thick-stock layouts and their checklists stay unchanged. Verify any pencil marks on thin stock against the new plan. Existing bed dimensions are unverified draft estimates.
+
+### Thick furniture cutting report
+
+All 35 thick furniture pieces were reported cut with vertical sheet grain, some chipping and approximately 50 passes. `cutReports.structure` records the report and defaults the pieces to checked unless locally overridden. Inspect the eight table legs/shelf uprights first; if cross-grain, remake lengthwise from scrap. Inspect and dry-fit other pieces before deciding on repairs. No coordinates or stock dimensions were changed; wall cuts are not included in this report.

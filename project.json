@@ -1169,7 +1169,8 @@
     "Grain directions are recommended axes on each original part (X along first cut dimension; Y along second). Narrow legs/uprights, drawer walls, braces and aprons require particular care: grain along their length. Large panels have preferred axes, not absolute structural requirements. Existing fridge and oven are historical cuts; no remake for grain alone. Confirm actual sheet grain visually; use grain-aligned layouts where desired, without changing furniture dimensions.",
     "Stack measurements, December 6: 6 large sheets ~17 mm total (~2.8 mm per sheet; plan 3 mm), 10 small sheets ~15 mm total (~1.5 mm per sheet). Large stack assumed to be 12 × 12 in; verify face size. The previously recorded separate 12 × 8 in thin sheet remains provisional. Small cutting area remains conservatively 148 × 98 mm. New cabinets remain 48 mm tall, with 45 mm sides + 3 mm top, 27 mm closed depths and 29 mm open depth. Internal widths are exterior width minus 6 mm. Drawer bottom 31 × 26, side 26 × 9, ends 28 × 9, slide surfaces 32 × 27. Existing fridge and oven remain unchanged. All new cuts are draft; test fit before marking.",
     "Kitchen countertops (left counter, back counter, sink, drawer counter and open shelf counter): grey/white marble finish. Exact veining and physical application method are not yet specified. Existing countertop cut dimensions and thickness remain unchanged; oven cooktop, shelves and patio table are excluded.",
-    "Garden bed completed before December 6 update. Exclude G1–G5 from new cutting layouts; retain previous draft dimensions and grain records for reference only. Patio table and outdoor standing shelves still need building. Thin-sheet layouts may have moved; check any existing pencil marks before continuing."
+    "Garden bed completed before December 6 update. Exclude G1–G5 from new cutting layouts; retain previous draft dimensions and grain records for reference only. Patio table and outdoor standing shelves still need building. Thin-sheet layouts may have moved; check any existing pencil marks before continuing.",
+    "All 35 thick furniture pieces reported cut with sheet grain vertical; some chipped and cutting took roughly 50 passes. Straight layout assumed based on prior marking discussion. Inspect eight slender legs/uprights first: if cross-grain, remake lengthwise on scrap, especially if chipped. Other panels: inspect edges, cracks and dry fit before deciding whether to remake. For remaining cuts use a fresh blade, supported straightedge, light passes and score cross-grain cuts first; consider a fine razor saw for resistant thick cross-grain cuts. No blanket recutting required."
   ],
   "wallParts": [
     [
@@ -1764,6 +1765,63 @@
       "vein": "#9b9da1",
       "edge": "#e6e5e4",
       "application": "Finish only; physical application method and added thickness not yet specified."
+    }
+  },
+  "cutReports": {
+    "structure": {
+      "date": "2026-12-06",
+      "status": "cut",
+      "pieceKeys": [
+        "L:L1",
+        "L:L2",
+        "L:L3",
+        "L:L4",
+        "L:L5",
+        "B:B1",
+        "B:B2",
+        "B:B3",
+        "B:B4",
+        "B:B5",
+        "B:B10",
+        "B:B11",
+        "S:S1",
+        "S:S2",
+        "S:S3",
+        "S:S4",
+        "S:S5",
+        "D:D1",
+        "D:D2",
+        "D:D3",
+        "D:D4",
+        "D:D5",
+        "R:R1",
+        "R:R2",
+        "R:R3",
+        "R:R4",
+        "R:R5",
+        "E:E1",
+        "E:E2",
+        "E:E3",
+        "E:E4",
+        "T:TL1",
+        "T:TL2",
+        "T:TL3",
+        "T:TL4"
+      ],
+      "grainAxis": "y",
+      "layout": "straight",
+      "layoutAssumed": true,
+      "condition": "Some pieces chipped; cutting required approximately 50 passes. Individual condition not yet inspected.",
+      "inspectFirst": [
+        "E:E1",
+        "E:E2",
+        "E:E3",
+        "E:E4",
+        "T:TL1",
+        "T:TL2",
+        "T:TL3",
+        "T:TL4"
+      ]
     }
   }
 }
