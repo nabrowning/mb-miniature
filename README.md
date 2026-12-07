@@ -19,7 +19,7 @@ Do not commit personal photos, private details, or local backup files to this pu
 
 - Six large sheets, stack ~17 mm: nominal 3 mm for planning (average ~2.8 mm). Assumed to be existing 12 × 12 in stock; confirm face dimensions before cutting. Furniture and walls draw from the same stock, not six each.
 - Ten small sheets, stack ~15 mm: nominal 1.5 mm. Conservative usable area 148 × 98 mm; check actual edges.
-- Previously recorded separate 12 × 8 in thin sheet, ~1.5 mm, quantity one: provisional and not reverified in the stack photos. Confirm separately before using its layout.
+- Previously recorded separate 12 × 8 in thin sheet, ~1.5 mm, quantity one previously recorded. User reports it appears the same thickness as the small sheets; plan at ~1.5 mm for both. Exact thickness, count and usable area have not been remeasured.
 - Counts describe the reported stacks, not a verified tally of usable uncut material after prior appliance cuts. Check offcuts and remaining sheets.
 
 ## Working sequence
@@ -62,4 +62,4 @@ All eight narrow legs/uprights require remaking. Open the dedicated 3 mm remake 
 
 ### Physical sheets and cutting plans
 
-The Cutting plans tab groups the four numbered full-sheet material plans separately from the replacement scrap and historical oven/fridge drawings. In the default straight layout: one thick furniture sheet (already cut), one small thin drawer sheet, one large thin sheet (provisional), one thick wall sheet (later), plus the replacement offcut. Counts are calculated from the current grain layouts and local cut checkmarks; a partially cut material plan is conservatively counted in full. The original furniture sheet is historical consumption and replacements do not count as another full sheet. No geometry or material inventory changes accompany this UI update.
+The Cutting plans tab groups the four numbered full-sheet material plans separately from the replacement scrap and historical oven/fridge drawings. In the default straight layout: one thick furniture sheet (already cut), one small thin drawer sheet, one large thin sheet (~1.5 mm), one thick wall sheet (later), plus the replacement offcut. Counts are calculated from the current grain layouts and local cut checkmarks; a partially cut material plan is conservatively counted in full. The original furniture sheet is historical consumption and replacements do not count as another full sheet. No geometry or material inventory changes accompany this UI update.
