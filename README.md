@@ -62,7 +62,7 @@ All eight narrow legs/uprights require remaking. Open the dedicated 3 mm remake 
 
 ### Physical sheets and cutting plans
 
-The Cutting plans tab groups the four numbered full-sheet material plans separately from the replacement scrap and historical oven/fridge drawings. Current plan: one thick furniture sheet (already cut), four small thin sheets (one vertical and three horizontal grain), one thick wall sheet (later), plus the replacement offcut. The 12 × 8 thin sheet is reserved.5 mm), one thick wall sheet (later), plus the replacement offcut. Counts are calculated from the current grain layouts and local cut checkmarks; a partially cut material plan is conservatively counted in full. The original furniture sheet is historical consumption and replacements do not count as another full sheet. No geometry or material inventory changes accompany this UI update.
+The Cutting plans tab groups the numbered full-sheet material plans separately from the replacement scrap and historical oven/fridge drawings. Current plan: one thick furniture sheet (already cut), four small thin sheets (one vertical and three horizontal grain), one thick wall sheet (later), plus the replacement offcut. The 12 × 8 thin sheet is reserved. Counts are calculated from the current grain layouts and local cut checkmarks; a partially cut material plan is conservatively counted in full. The original furniture sheet is historical consumption and replacements do not count as another full sheet. Furniture geometry is unchanged; the small-stock inventory and thin-sheet assignments are updated.
 
 ### UI preference
 
