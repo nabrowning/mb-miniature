@@ -15,10 +15,10 @@ A browser-based 1:19 kitchen and garden miniature planner. Open the GitHub Pages
 
 Do not commit personal photos, private details, or local backup files to this public repository. Record measurements and decisions as text in the canonical JSON instead.
 
-## Current inventory (2026-12-06)
+## Current inventory (2026-12-07)
 
 - Six large sheets, stack ~17 mm: nominal 3 mm for planning (average ~2.8 mm). Assumed to be existing 12 × 12 in stock; confirm face dimensions before cutting. Furniture and walls draw from the same stock, not six each.
-- Ten small sheets, stack ~15 mm: nominal 1.5 mm. Conservative usable area 148 × 98 mm; check actual edges.
+- At least 20 small sheets, both grain directions (earlier ten-sheet sample stack ~15 mm): nominal 1.5 mm. Conservative usable area 148 × 98 mm; check actual edges.
 - Previously recorded separate 12 × 8 in thin sheet, ~1.5 mm, quantity one previously recorded. User reports it appears the same thickness as the small sheets; plan at ~1.5 mm for both. Exact thickness, count and usable area have not been remeasured.
 - Counts describe the reported stacks, not a verified tally of usable uncut material after prior appliance cuts. Check offcuts and remaining sheets.
 
@@ -62,8 +62,12 @@ All eight narrow legs/uprights require remaking. Open the dedicated 3 mm remake 
 
 ### Physical sheets and cutting plans
 
-The Cutting plans tab groups the four numbered full-sheet material plans separately from the replacement scrap and historical oven/fridge drawings. In the default straight layout: one thick furniture sheet (already cut), one small thin drawer sheet, one large thin sheet (~1.5 mm), one thick wall sheet (later), plus the replacement offcut. Counts are calculated from the current grain layouts and local cut checkmarks; a partially cut material plan is conservatively counted in full. The original furniture sheet is historical consumption and replacements do not count as another full sheet. No geometry or material inventory changes accompany this UI update.
+The Cutting plans tab groups the numbered full-sheet material plans separately from the replacement scrap and historical oven/fridge drawings. Current plan: one thick furniture sheet (already cut), four small thin sheets (one vertical and three horizontal grain), one thick wall sheet (later), plus the replacement offcut. The 12 × 8 thin sheet is reserved. Counts are calculated from the current grain layouts and local cut checkmarks; a partially cut material plan is conservatively counted in full. The original furniture sheet is historical consumption and replacements do not count as another full sheet. Furniture geometry is unchanged; the small-stock inventory and thin-sheet assignments are updated.
 
 ### UI preference
 
 Less is more: keep cutting drawings, material, grain checks and actionable progress visible. Collapse reference notes, detailed workflow, stock and optional settings by default; avoid redundant warnings and repeated labels. Preserve underlying information and progress. The cutting workspace uses compact plan selectors and keeps the board near the top.
+
+### Paint guide and small-stock layout (version 8)
+
+Every stable piece key has suggested paint/finish faces in `finishes.paintFaces`, including historical appliances and wall blanks. Tap a piece or read its Pieces row. Dry-fit, keep glue/contact and slide surfaces bare; only the marble countertop finish is confirmed. All 45 active thin pieces fit four 148 × 98 mm working sheets with 1 mm gaps; the fixed `thinSheetPlan` specifies rows and required grain per physical sheet. Repeat the same drawer-wall X marks on three rows. Preserve offcuts and reserve the 12 × 8 sheet. Version 8 resets thin drawing checklists only (including migration from version 6); stable cut/progress checkmarks remain. Recheck old pencil marks. No appliance or thick-board geometry changes.

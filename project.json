@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "title": "MB Miniature",
   "scale": 19,
   "material": {
@@ -10,7 +10,7 @@
     ],
     "gap": 1,
     "margin": 0,
-    "dimensions": "Six large sheets measure about 17 mm stacked (~2.8 mm each); plan at 3 mm. Assumed to be the existing 12 × 12 in stock; confirm face size before marking. Ten small sheets measure about 15 mm stacked (~1.5 mm each). The separate 12 × 8 in thin sheet appears to match the small sheets in thickness (~1.5 mm); one previously recorded, not part of the six/ten stacks. All new cut marks use whole mm and 1 mm waste gaps. Dry-fit to actual stock; historical appliance cuts unchanged.",
+    "dimensions": "Six large sheets measure about 17 mm stacked (~2.8 mm each); plan at 3 mm. Assumed to be the existing 12 × 12 in stock; confirm face size before marking. Earlier ten-sheet sample measured about 15 mm stacked (~1.5 mm each); user now reports at least 20 small sheets, in both grain directions. The separate 12 × 8 in thin sheet appears to match the small sheets in thickness (~1.5 mm); one previously recorded, reserved for future projects. All new cut marks use whole mm and 1 mm waste gaps. Dry-fit to actual stock; historical appliance cuts unchanged.",
     "thinBalsa": {
       "thickness": 1.5,
       "availability": "One previously recorded 12 × 8 in sheet; user reports it appears the same thickness as the small sheets, so plan at ~1.5 mm. Quantity and usable area not remeasured.",
@@ -26,9 +26,9 @@
       "smallSizeProvisional": true,
       "exactThicknessVerified": false,
       "smallThickness": 1.5,
-      "smallAvailability": "10 small sheets, ~15 mm total stack thickness; plan at 1.5 mm per sheet",
+      "smallAvailability": "At least 20 small 4 × 6 in sheets, available in both horizontal and vertical grain; per-direction counts not verified. Thickness estimated ~1.5 mm.",
       "smallThicknessProvisional": true,
-      "smallCount": 10
+      "smallCount": 20
     },
     "markingIncrement": 1,
     "thicknessProvisional": true,
@@ -109,7 +109,7 @@
           44,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "L7",
@@ -118,7 +118,7 @@
           44,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ]
       ]
     },
@@ -265,7 +265,7 @@
           44,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "B7",
@@ -274,7 +274,7 @@
           44,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "B8",
@@ -283,7 +283,7 @@
           44,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "B9",
@@ -292,7 +292,7 @@
           44,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "B10",
@@ -377,7 +377,7 @@
           44,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "S7",
@@ -386,7 +386,7 @@
           44,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ]
       ]
     },
@@ -453,7 +453,7 @@
           14,
           1.5,
           "Align after drawers slide. Use a 1 mm spacer for gaps; center by eye.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "DX1-B",
@@ -507,7 +507,7 @@
           14,
           1.5,
           "Align after drawers slide. Use a 1 mm spacer for gaps; center by eye.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "DX2-B",
@@ -561,7 +561,7 @@
           14,
           1.5,
           "Align after drawers slide. Use a 1 mm spacer for gaps; center by eye.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "DX3-B",
@@ -615,7 +615,7 @@
           27,
           1.5,
           "Fit between actual cabinet sides; sand if tight. Mark underside at 16 and 30 mm.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "D10",
@@ -624,7 +624,7 @@
           27,
           1.5,
           "Fit between actual cabinet sides; sand if tight. Mark underside at 16 and 30 mm.",
-          "thinLarge"
+          "thinSmall"
         ]
       ],
       "drawer": {
@@ -799,7 +799,7 @@
           29,
           1.5,
           "Fit between cabinet sides; sand gently if tight.",
-          "thinLarge"
+          "thinSmall"
         ]
       ]
     },
@@ -822,7 +822,7 @@
           13,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "W2",
@@ -831,7 +831,7 @@
           13,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "WB1",
@@ -840,7 +840,7 @@
           9,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "WB2",
@@ -849,7 +849,7 @@
           9,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "WB3",
@@ -858,7 +858,7 @@
           9,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "WB4",
@@ -867,7 +867,7 @@
           9,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ]
       ]
     },
@@ -997,7 +997,7 @@
           16,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "ES2",
@@ -1006,7 +1006,7 @@
           16,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "ES3",
@@ -1015,7 +1015,7 @@
           16,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "EB1",
@@ -1024,7 +1024,7 @@
           5,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "EB2",
@@ -1033,7 +1033,7 @@
           5,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ]
       ]
     },
@@ -1055,7 +1055,7 @@
           34,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "TL1",
@@ -1100,7 +1100,7 @@
           5,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "TA2",
@@ -1109,7 +1109,7 @@
           5,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "TA3",
@@ -1118,7 +1118,7 @@
           5,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ],
         [
           "TA4",
@@ -1127,7 +1127,7 @@
           5,
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
-          "thinLarge"
+          "thinSmall"
         ]
       ]
     }
@@ -1171,7 +1171,8 @@
     "Kitchen countertops (left counter, back counter, sink, drawer counter and open shelf counter): grey/white marble finish. Exact veining and physical application method are not yet specified. Existing countertop cut dimensions and thickness remain unchanged; oven cooktop, shelves and patio table are excluded.",
     "Garden bed completed before December 6 update. Exclude G1–G5 from new cutting layouts; retain previous draft dimensions and grain records for reference only. Patio table and outdoor standing shelves still need building. Thin-sheet layouts may have moved; check any existing pencil marks before continuing.",
     "All 35 thick furniture pieces reported cut with sheet grain vertical; some chipped and cutting took roughly 50 passes. Straight layout assumed based on prior marking discussion. Inspect eight slender legs/uprights first: if cross-grain, remake lengthwise on scrap, especially if chipped. Other panels: inspect edges, cracks and dry fit before deciding whether to remake. For remaining cuts use a fresh blade, supported straightedge, light passes and score cross-grain cuts first; consider a fine razor saw for resistant thick cross-grain cuts. No blanket recutting required.",
-    "All eight cross-grain patio legs TL1–TL4 and shelf uprights E1–E4 chipped badly and need remaking. X-Acto craft knife used. Use vertical grain along the full length; cut supported cross-grain ends before separating the 3 mm strips. Dedicated replacement layout uses a 15 × 96 mm usable offcut; original furniture layout and other cut records stay unchanged."
+    "All eight cross-grain patio legs TL1–TL4 and shelf uprights E1–E4 chipped badly and need remaking. X-Acto craft knife used. Use vertical grain along the full length; cut supported cross-grain ends before separating the 3 mm strips. Dedicated replacement layout uses a 15 × 96 mm usable offcut; original furniture layout and other cut records stay unchanged.",
+    "Version 8: use four small thin sheets (one vertical grain, three horizontal grain), reserve the 12 × 8 in sheet uncut. Group same-height pieces into rows, repeat drawer box wall ruler marks across three rows; use whole mm and 1 mm gaps. Prior thin pencil marks must be checked against new plan. Paint-face guidance is suggested based on assembled visibility; keep glue and sliding areas bare."
   ],
   "wallParts": [
     [
@@ -1766,7 +1767,118 @@
       "vein": "#9b9da1",
       "edge": "#e6e5e4",
       "application": "Finish only; physical application method and added thickness not yet specified."
-    }
+    },
+    "paintFaces": {
+      "L:L1": "Inside face; exposed outer strips/edges only. Wall-facing back can stay bare.",
+      "L:L2": "Both faces where visible; front edge. Leave joint strips bare.",
+      "L:L3": "Both faces where visible; front edge. Leave joint strips bare.",
+      "L:L4": "Marble: top and visible perimeter edges; underside only where exposed.",
+      "L:L5": "Inside/top face and exposed front edge; underside can stay bare.",
+      "B:B1": "Inside face; exposed outer strips/edges only. Wall-facing back can stay bare.",
+      "B:B2": "Both faces where visible; front edge. Leave joint strips bare.",
+      "B:B3": "Both faces where visible; front edge. Leave joint strips bare.",
+      "B:B4": "Marble: top and visible perimeter edges; underside only where exposed.",
+      "B:B5": "Inside/top face and exposed front edge; underside can stay bare.",
+      "S:S1": "Inside face; exposed outer strips/edges only. Wall-facing back can stay bare.",
+      "S:S2": "Both faces where visible; front edge. Leave joint strips bare.",
+      "S:S3": "Both faces where visible; front edge. Leave joint strips bare.",
+      "S:S4": "Marble: top and visible perimeter edges; underside only where exposed.",
+      "S:S5": "Inside/top face and exposed front edge; underside can stay bare.",
+      "D:D1": "Inside face; exposed outer strips/edges only. Wall-facing back can stay bare.",
+      "D:D2": "Both faces where visible; front edge. Leave joint strips bare.",
+      "D:D3": "Both faces where visible; front edge. Leave joint strips bare.",
+      "D:D4": "Marble: top and visible perimeter edges; underside only where exposed.",
+      "D:D5": "Inside/top face and exposed front edge; underside can stay bare.",
+      "R:R1": "Inside face; exposed outer strips/edges only. Wall-facing back can stay bare.",
+      "R:R2": "Both faces where visible; front edge. Leave joint strips bare.",
+      "R:R3": "Both faces where visible; front edge. Leave joint strips bare.",
+      "R:R4": "Marble: top and visible perimeter edges; underside only where exposed.",
+      "R:R5": "Inside/top face and exposed front edge; underside can stay bare.",
+      "L:L6": "Outside/front face and exposed edges; inside only if visible.",
+      "L:L7": "Both faces and all exposed edges.",
+      "B:B6": "Both faces and all exposed edges.",
+      "B:B7": "Both faces and all exposed edges.",
+      "B:B8": "Both faces and all exposed edges.",
+      "B:B9": "Outside/front face and exposed edges; inside only if visible.",
+      "B:B10": "Both faces and exposed front edge.",
+      "B:B11": "Both faces and exposed front edge.",
+      "S:S6": "Both faces and all exposed edges.",
+      "S:S7": "Both faces and all exposed edges.",
+      "D:D6": "Outside/front face and all exposed edges; leave back glue area bare.",
+      "D:D7": "Outside/front face and all exposed edges; leave back glue area bare.",
+      "D:D8": "Outside/front face and all exposed edges; leave back glue area bare.",
+      "D:D9": "Exposed front edge only; keep drawer sliding surfaces bare.",
+      "D:D10": "Exposed front edge only; keep drawer sliding surfaces bare.",
+      "D:DX1-B": "Inside/top face if desired; keep underside and sliding edges bare.",
+      "D:DX1-L": "Inside face and top edge if desired; leave outer sliding faces bare.",
+      "D:DX1-R": "Inside face and top edge if desired; leave outer sliding faces bare.",
+      "D:DX1-F": "Inside face and top edge; leave decorative-front glue area bare.",
+      "D:DX1-K": "Inside face and top edge; keep sliding/contact surfaces bare.",
+      "D:DX2-B": "Inside/top face if desired; keep underside and sliding edges bare.",
+      "D:DX2-L": "Inside face and top edge if desired; leave outer sliding faces bare.",
+      "D:DX2-R": "Inside face and top edge if desired; leave outer sliding faces bare.",
+      "D:DX2-F": "Inside face and top edge; leave decorative-front glue area bare.",
+      "D:DX2-K": "Inside face and top edge; keep sliding/contact surfaces bare.",
+      "D:DX3-B": "Inside/top face if desired; keep underside and sliding edges bare.",
+      "D:DX3-L": "Inside face and top edge if desired; leave outer sliding faces bare.",
+      "D:DX3-R": "Inside face and top edge if desired; leave outer sliding faces bare.",
+      "D:DX3-F": "Inside face and top edge; leave decorative-front glue area bare.",
+      "D:DX3-K": "Inside face and top edge; keep sliding/contact surfaces bare.",
+      "R:R6": "Both faces and exposed front edge.",
+      "O:A": "Inside face; exterior only if visible.",
+      "O:B": "Both faces where visible and exposed front edges.",
+      "O:C": "Both faces where visible and exposed front edges.",
+      "O:D": "Top face and visible edges; underside only where exposed.",
+      "O:E": "Inside/top face and exposed front edge.",
+      "O:F": "Both faces and exposed edges.",
+      "O:G": "Both faces, outer edges and inside window-cut edges; mask glazing and hinge glue areas.",
+      "O:H": "Front face and exposed edges; back if visible.",
+      "O:I": "Front face and exposed edges; back if visible.",
+      "F:A": "Inside face; exterior only if visible.",
+      "F:B": "Both faces where visible and exposed front edges.",
+      "F:C": "Both faces where visible and exposed front edges.",
+      "F:D": "Both faces and exposed edges; mask hinge and magnet glue areas.",
+      "F:E": "Both faces and exposed edges; mask hinge and magnet glue areas.",
+      "F:F": "Outside/top and inside/bottom faces; exposed edges.",
+      "F:G": "Inside/top face and exposed front edge; underside only if visible.",
+      "F:H": "Both faces and exposed front edges.",
+      "F:I": "Both faces and exposed front edges.",
+      "F:J": "Both faces and exposed front edges.",
+      "F:K": "Both faces and exposed front edges.",
+      "W:W1": "Both faces and front/end edges; leave wall-contact edge bare.",
+      "W:W2": "Both faces and front/end edges; leave wall-contact edge bare.",
+      "W:WB1": "Both visible faces and exposed edge after trimming; bare wall/shelf glue edges.",
+      "W:WB2": "Both visible faces and exposed edge after trimming; bare wall/shelf glue edges.",
+      "W:WB3": "Both visible faces and exposed edge after trimming; bare wall/shelf glue edges.",
+      "W:WB4": "Both visible faces and exposed edge after trimming; bare wall/shelf glue edges.",
+      "E:E1": "All four long faces and exposed ends; mask shelf-contact areas.",
+      "E:E2": "All four long faces and exposed ends; mask shelf-contact areas.",
+      "E:E3": "All four long faces and exposed ends; mask shelf-contact areas.",
+      "E:E4": "All four long faces and exposed ends; mask shelf-contact areas.",
+      "E:ES1": "Both faces and exposed edges; leave notch glue surfaces bare.",
+      "E:ES2": "Both faces and exposed edges; leave notch glue surfaces bare.",
+      "E:ES3": "Both faces and exposed edges; leave notch glue surfaces bare.",
+      "E:EB1": "Both faces and exposed edges; bare end glue areas.",
+      "E:EB2": "Both faces and exposed edges; bare end glue areas.",
+      "T:T1": "Both faces and exposed edges; leave leg/apron contact areas bare.",
+      "T:TL1": "All four long faces and exposed bottom end; bare top glue end.",
+      "T:TL2": "All four long faces and exposed bottom end; bare top glue end.",
+      "T:TL3": "All four long faces and exposed bottom end; bare top glue end.",
+      "T:TL4": "All four long faces and exposed bottom end; bare top glue end.",
+      "T:TA1": "Both faces and exposed bottom edge; bare top and end glue edges.",
+      "T:TA2": "Both faces and exposed bottom edge; bare top and end glue edges.",
+      "T:TA3": "Both faces and exposed bottom edge; bare top and end glue edges.",
+      "T:TA4": "Both faces and exposed bottom edge; bare top and end glue edges.",
+      "G:G1": "Already built; exposed surfaces only if refinishing.",
+      "G:G2": "Already built; outer face and top edge if refinishing.",
+      "G:G3": "Already built; outer face and top edge if refinishing.",
+      "G:G4": "Already built; outer face and top edge if refinishing.",
+      "G:G5": "Already built; outer face and top edge if refinishing.",
+      "M:M1": "Both broad faces (garden and kitchen), exposed edges and opening reveals.",
+      "M:M2": "Kitchen-facing face, exposed front/top edges and opening reveals; exterior if visible.",
+      "M:M3": "Kitchen-facing face, exposed front/top edges and opening reveals; exterior if visible."
+    },
+    "paintNote": "Suggested visible-surface finish; final colors not chosen except marble counters. Dry-fit first. Keep wood-glue contact areas and moving/sliding surfaces bare; touch up after assembly. Faces refer to the assembled piece, not cutting-board orientation."
   },
   "cutReports": {
     "structure": {
@@ -1842,5 +1954,108 @@
         "note": "Minimum usable rectangular scrap, with 1 mm waste gaps. Grain must run along the 96 mm direction."
       }
     }
-  }
+  },
+  "thinSheetPlan": [
+    {
+      "name": "Cabinet doors",
+      "grain": "y",
+      "rows": [
+        [
+          "L:L6",
+          "B:B9",
+          "B:B6",
+          "B:B7",
+          "B:B8"
+        ],
+        [
+          "S:S6",
+          "S:S7",
+          "L:L7"
+        ]
+      ]
+    },
+    {
+      "name": "Drawer boxes & fronts",
+      "grain": "x",
+      "rows": [
+        [
+          "D:DX1-B",
+          "D:DX2-B",
+          "D:DX3-B"
+        ],
+        [
+          "D:D6",
+          "D:D7",
+          "D:D8"
+        ],
+        [
+          "D:DX1-F",
+          "D:DX1-K",
+          "D:DX1-L",
+          "D:DX1-R"
+        ],
+        [
+          "D:DX2-F",
+          "D:DX2-K",
+          "D:DX2-L",
+          "D:DX2-R"
+        ],
+        [
+          "D:DX3-F",
+          "D:DX3-K",
+          "D:DX3-L",
+          "D:DX3-R"
+        ]
+      ]
+    },
+    {
+      "name": "Tabletop & cabinet shelves",
+      "grain": "x",
+      "rows": [
+        [
+          "T:T1"
+        ],
+        [
+          "R:R6"
+        ],
+        [
+          "D:D9",
+          "D:D10"
+        ]
+      ]
+    },
+    {
+      "name": "Wall & outdoor shelving / aprons",
+      "grain": "x",
+      "rows": [
+        [
+          "E:ES1",
+          "E:ES2"
+        ],
+        [
+          "E:ES3"
+        ],
+        [
+          "W:W1",
+          "W:W2"
+        ],
+        [
+          "W:WB1",
+          "W:WB2",
+          "W:WB3",
+          "W:WB4"
+        ],
+        [
+          "E:EB1",
+          "E:EB2",
+          "T:TA1"
+        ],
+        [
+          "T:TA2",
+          "T:TA3",
+          "T:TA4"
+        ]
+      ]
+    }
+  ]
 }
