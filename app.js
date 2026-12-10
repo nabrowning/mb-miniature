@@ -231,13 +231,13 @@ function guideIndex(id){const n=p.buildGuide?.guides[id]?.length||0;return Math.
 function hingeState(id){const doors=p.hinges?.doors[id]||[],door=doors.find(d=>d.part===saved.hingeDoor[id])||doors[0];return {doors,door,n:door?Math.max(0,Math.min(3,Number(saved.hingeSteps[id+':'+door.part])||0)):0}}
 function hingeDrawing(door,n){
  const fixed=door.side==='bottom'?'Fixed lower sill':'Fixed inner side',dlabel=door.side==='bottom'?'Door inside':'Back of door';
- const base='<rect x="22" y="35" width="123" height="132" rx="2" fill="#d6e1d2" stroke="#738d78"/><rect x="153" y="35" width="123" height="132" rx="2" fill="#ead7b4" stroke="#aa8c64"/><path d="M149 31V172" stroke="#8b7760" stroke-dasharray="3 3" fill="none"/>';
+ const base='<rect x="22" y="35" width="123" height="132" rx="2" fill="#d6e1d2" stroke="#738d78"/><g class="'+(n===0?'hinge-align':'')+'"><rect x="153" y="35" width="123" height="132" rx="2" fill="#ead7b4" stroke="#aa8c64"/></g><path d="M149 31V172" stroke="#8b7760" stroke-dasharray="3 3" fill="none"/>';
  let art='';
  const text=(x,y,s,size=10)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" fill="#30483a">'+esc(s)+'</text>';
  if(n<3){
   const tabs=[63,132].map(y=>{
    if(n===0)return '<rect x="124" y="'+(y-7)+'" width="50" height="14" rx="2" fill="none" stroke="#467d9f" stroke-width="1.3" stroke-dasharray="4 3"/>';
-   const glue='<rect x="124" y="'+(y-7)+'" width="20" height="14" rx="1" fill="#eab466"/>'+(n===2?'<rect x="154" y="'+(y-7)+'" width="20" height="14" rx="1" fill="#eab466"/>':'');
+   const glue='<rect x="124" y="'+(y-7)+'" width="20" height="14" rx="1" fill="#eab466"/>'+(n===2?'<rect class="hinge-glue-enter" x="154" y="'+(y-7)+'" width="20" height="14" rx="1" fill="#eab466"/>':'');
    return glue+'<g class="'+(n===1?'hinge-tab-enter':'')+'"><rect x="124" y="'+(y-5)+'" width="50" height="10" rx="1" fill="#7fa8c5" stroke="#426b8b" stroke-width=".7"/><path d="M145 '+(y-5)+'v10 M153 '+(y-5)+'v10" stroke="#fff" stroke-dasharray="2 2" opacity=".9"/></g>'+(n===1?'<rect x="154" y="'+(y-5)+'" width="20" height="10" fill="#fff" opacity=".30"/>':'');
   }).join('');
   art=text(84,22,fixed)+text(214,22,dlabel)+base+tabs+text(149,184,'Gap / flexible bridge (no glue)',10)+(n===0?text(149,102,'~1 mm starting gap',9):text(149,102,n===1?'Only fixed end glued':'Both ends glued',10));
@@ -249,7 +249,7 @@ function hingeDrawing(door,n){
    '<rect x="27" y="110" width="109" height="13" fill="#d6e1d2" stroke="#738d78"/>'+
    '<rect x="115" y="105" width="21" height="5" fill="#7fa8c5"/>'+
    '<rect x="149" y="110" width="104" height="9" fill="none" stroke="#b3a185" stroke-dasharray="3 3"/>'+
-   '<path d="M149 101V-3" opacity="0"/>'+
+   
    '<g transform="rotate(-90 142 110)" opacity=".3"><rect x="149" y="110" width="104" height="9" fill="#ead7b4" stroke="#aa8c64" stroke-dasharray="3 3"/></g>'+
    '<g class="hinge-swing"><rect x="149" y="110" width="104" height="9" rx="1" fill="#ead7b4" stroke="#aa8c64"/><path d="M142 108Q146 105 149 105H169" stroke="#4a83ac" stroke-width="4" fill="none" stroke-linecap="round"/></g>'+
    '<path d="M136 107Q139 105 142 108" stroke="#4a83ac" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="142" cy="110" r="3" fill="#426b8b"/>'+
@@ -260,8 +260,8 @@ function hingeDrawing(door,n){
 }
 function hingeGuide(id,open=false){
  const {doors,door,n}=hingeState(id);if(!door)return '';
- const step=p.hinges.steps[n],part=by(id).parts.find(v=>v[0]===door.part);
- return '<details class="hinge-guide" id="hingeGuide" '+(open?'open':'')+'><summary>Ribbon hinge installation · '+doors.length+' '+(doors.length===1?'door':'doors')+'</summary><div class="hinge-content"><label>Door <select id="hingeDoor">'+doors.map(d=>'<option value="'+esc(d.part)+'" '+(d.part===door.part?'selected':'')+'>'+esc(d.part+' · '+by(id).parts.find(v=>v[0]===d.part)[1]+' · '+d.side+' hinge')+'</option>').join('')+'</select></label><p><strong>'+esc(door.side==='bottom'?'Bottom hinge':door.side+' hinge (viewed from front)')+'</strong> · 2 fabric tabs, about '+door.tab[0]+' × '+door.tab[1]+' mm each (across joint × along hinge).</p><p class="'+(door.blocked?'notice compact-notice':'cut-hint')+'">'+esc(door.mount)+'</p><div class="assembly-header"><strong>Hinge step '+(n+1)+' / 4 · '+esc(step.title)+'</strong></div>'+hingeDrawing(door,n)+'<div class="assembly-controls"><button data-hinge-step="-1" '+(n===0?'disabled':'')+'>← Previous</button><button data-hinge-replay>↻ Replay</button><button class="active" data-hinge-step="1" '+(n===3?'disabled':'')+'>Next →</button></div><p>'+esc(step.text)+'</p>'+(door.side==='bottom'?'<small>Flat close-up is turned sideways for visibility. The real hinge runs horizontally along the bottom.</small>':'')+'<details class="cut-fold"><summary>Ribbon, glue & gap</summary><p>'+esc(p.hinges.material)+'</p><p>'+esc(p.hinges.adhesive)+'</p><p>'+esc(p.hinges.gap)+'</p></details></div></details>';
+ const step=p.hinges.steps[n];
+ return '<details class="hinge-guide" id="hingeGuide" '+(open?'open':'')+'><summary>Ribbon hinge installation · '+doors.length+' '+(doors.length===1?'door':'doors')+'</summary><div class="hinge-content"><label>Door <select id="hingeDoor">'+doors.map(d=>'<option value="'+esc(d.part)+'" '+(d.part===door.part?'selected':'')+'>'+esc(d.part+' · '+by(id).parts.find(v=>v[0]===d.part)[1]+' · '+d.side+' hinge')+'</option>').join('')+'</select></label><p><strong>'+esc(door.side==='bottom'?'Bottom hinge':door.side+' hinge (viewed from front)')+'</strong> · 2 fabric tabs, about '+door.tab[0]+' × '+door.tab[1]+' mm each (across joint × along hinge).</p><p class="'+(door.blocked?'notice compact-notice':'cut-hint')+'">'+esc(door.mount)+'</p><div class="assembly-header"><strong>Hinge step '+(n+1)+' / 4 · '+esc(step.title)+'</strong></div>'+hingeDrawing(door,n)+'<div class="assembly-controls"><button data-hinge-step="-1" '+(n===0?'disabled':'')+'>← Previous</button><button data-hinge-replay>↻ Replay</button><button class="active" data-hinge-step="1" '+(n===3?'disabled':'')+'>Next →</button></div><p>'+esc(step.text)+'</p>'+(door.side==='bottom'?'<small>Flat close-up is turned sideways for visibility. The real hinge runs horizontally along the bottom.</small>':door.side==='right'?'<small>Close-up shows the joint from the inside; mirror the placement on the right edge of the door.</small>':'')+'<details class="cut-fold"><summary>Ribbon, glue & gap</summary><p>'+esc(p.hinges.material)+'</p><p>'+esc(p.hinges.adhesive)+'</p><p>'+esc(p.hinges.gap)+'</p></details></div></details>';
 }
 function refreshHinge(){const g=$('hingeGuide');if(g)g.outerHTML=hingeGuide(sceneSelection,true)}
 function assemblyGuide(id){
