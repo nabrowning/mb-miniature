@@ -180,13 +180,14 @@ function assemblyShapes(id,view='main'){
  function drawers(n,local){const k='DX'+n+'-',x=local?0:(W-get(k+'B')[2])/2,y=local?0:3,z=local?0:u.drawer.boxBaseZ[n-1],w=get(k+'B')[2],d=get(k+'B')[3],bt=th(k+'B'),m=local?[0,0,22]:[0,34,0];
   add(k+'B',x,y,z,'xy',m);add(k+'L',x,y,z+bt,'yz',local?[-18,0,0]:m);add(k+'R',x+w-bt,y,z+bt,'yz',local?[18,0,0]:m);add(k+'K',x+bt,y,z+bt,'xz',local?[0,-18,0]:m);add(k+'F',x+bt,y+d-bt,z+bt,'xz',local?[0,18,0]:m);
  }
+ if(view==='ovenDoor'){add('G',0,0,0,'xz',[0,18,0],'door');return sh}
  if(view.startsWith('drawer')){drawers(Number(view.slice(6)),true);return sh}
  if(['R','L','S','B','D'].includes(id)){
   add(id+'5',t,t,0,'xy',[0,0,-15]);add(id+'2',0,t,0,'yz',[-22,0,0]);add(id+'3',W-t,t,0,'yz',[22,0,0]);add(id+'1',0,0,0,'xz',[0,-25,0]);add(id+'4',0,0,45,'xy',[0,0,25]);
   if(id==='R')add('R6',t,t,22,'xy',[0,26,0]);
   if(id==='L'){add('L6',.25,D-thin,.5,'xz',[0,25,0]);add('L7',W-16.25,D-thin,.5,'xz',[0,25,0])}
   if(id==='S'){add('S6',.25,D-thin,.5,'xz',[0,25,0]);add('S7',W-22.25,D-thin,.5,'xz',[0,25,0])}
-  if(id==='B'){add('B11',W-32-1-t,t,3,'yz',[0,25,0]);add('B10',t,t,22,'xy',[0,25,0]);for(let n=6;n<=8;n++)add('B'+n,.25+(n-6)*25.5,D-thin,.5,'xz',[0,28,0]);add('B9',W-32.25,D-thin,.5,'xz',[0,28,0])}
+  if(id==='B'){add('B11',W-32-1,t,3,'yz',[0,25,0]);add('B10',t,t,22,'xy',[0,25,0]);for(let n=6;n<=8;n++)add('B'+n,.25+(n-6)*25.5,D-thin,.5,'xz',[0,28,0]);add('B9',W-32.25,D-thin,.5,'xz',[0,28,0])}
   if(id==='D'){add('D9',t,t,16,'xy',[0,28,0]);add('D10',t,t,30,'xy',[0,28,0]);for(let n=1;n<=3;n++){drawers(n,false);add('D'+(5+n),.5,D,1+(n-1)*15,'xz',[0,26,0])}}
  }else if(id==='F'){
   const w=get('A')[2],d=get('B')[2],h=get('A')[3];
