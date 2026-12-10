@@ -83,3 +83,7 @@ The Full miniature view numbers the ten unfinished furniture units in the sugges
 ### Working ribbon hinges
 
 The suggested working hinge is two flexible woven fabric ribbon tabs per door, bonded to bare wood on the fixed inner landing and door back. Paper is for removable spacers/mockups only. Glue the fixed end first, then the door end, leaving the gap bridge flexible; test on scrap and dry-fit before bonding. The four-step close-up (with animated tab placement and swing, replay and per-door local step saving) opens automatically during door-hanging steps and is available throughout each hinged unit's guide. Door directions are front-view left/right, except oven G is bottom-hinged. Back counter B7/B8 require a confirmed fixed jamb at their proposed shared seam; no new wood cut or dimensions have been approved. The oven needs a fixed sill and open-door support. Tab sizes and gap are starting suggestions only; adjust to physical fit. No cutting geometry, saved cut records, or layout version changed.
+
+### Visible assembly piece IDs
+
+All animated assembly steps show a high-contrast ID label for each new piece, with a leader following its movement. Labels sit in separated side gutters, not on tiny wood surfaces. The current ID list appears above the animation. Use Show assembled IDs too to label earlier pieces as well; the setting is saved locally. Hinge close-ups label the actual door ID and the fixed panel ID only when known. No dimensions, layout version, or existing progress changed.
