@@ -2057,5 +2057,591 @@
         ]
       ]
     }
-  ]
+  ],
+  "buildGuide": {
+    "order": [
+      "F",
+      "O",
+      "R",
+      "L",
+      "S",
+      "B",
+      "D",
+      "T",
+      "E",
+      "W"
+    ],
+    "rationale": "Finish the already-started appliances first to confirm their actual fit. Start with the simple open cabinet before the more complex cabinets; build the free-standing garden furniture before mounting wall shelves. Dry-fit every unit before gluing it into the room. Wall blanks/openings are a separate deferred prerequisite for mounting shelves.",
+    "guides": {
+      "F": [
+        {
+          "title": "Check the existing fridge",
+          "parts": [
+            "A",
+            "B",
+            "C",
+            "F",
+            "G",
+            "H"
+          ],
+          "text": "Reference only: your fridge is partly assembled. Inspect the existing shell and freezer divider; do not pull glued pieces apart. Check actual clearances before adding anything.",
+          "scene": "main"
+        },
+        {
+          "title": "Check remaining shelves",
+          "parts": [
+            "I",
+            "J",
+            "K"
+          ],
+          "text": "Optional shelf arrangement, shown for reference. Only install shelves that fit and are still needed; do not duplicate the divider or shelves already glued.",
+          "scene": "main"
+        },
+        {
+          "title": "Hang the fridge and freezer doors",
+          "parts": [
+            "D",
+            "E"
+          ],
+          "text": "Dry-fit the doors with a small gap. Attach ribbon hinges on the planned back-wall/left hinge side, keeping the swing clear. Add matching magnets only after checking polarity and closing alignment.",
+          "scene": "main"
+        }
+      ],
+      "O": [
+        {
+          "title": "Bottom and sides",
+          "parts": [
+            "E",
+            "B",
+            "C"
+          ],
+          "text": "Dry-fit the previously cut bottom between the side panels. Check the actual sizes, then glue square.",
+          "scene": "main"
+        },
+        {
+          "title": "Back panel",
+          "parts": [
+            "A"
+          ],
+          "text": "Attach the back across the rear. Check that the shell sits flat.",
+          "scene": "main"
+        },
+        {
+          "title": "Internal divider",
+          "parts": [
+            "F"
+          ],
+          "text": "Dry-fit the divider at the desired compartment height. Glue it level and let the joints set.",
+          "scene": "main"
+        },
+        {
+          "title": "Cooktop and controls",
+          "parts": [
+            "D",
+            "I"
+          ],
+          "text": "Fit the cooktop and control panel to the existing shell. Confirm clearances and finish exposed surfaces.",
+          "scene": "main"
+        },
+        {
+          "title": "Prepare the glazed door",
+          "parts": [
+            "G"
+          ],
+          "text": "Measure the actual door. Cut a central opening only after checking fit; retain approximately 5 mm side/bottom rails and 6 mm top rail. Glue clear PET/acetate behind with about 2 mm overlap. The opening and glazing are schematic.",
+          "scene": "ovenDoor"
+        },
+        {
+          "title": "Hang the door and fit lower front",
+          "parts": [
+            "G",
+            "H"
+          ],
+          "text": "Attach the prepared oven door with a hinge after the glazing glue dries. Fit the lower front and check the door swing before final mounting.",
+          "scene": "main"
+        }
+      ],
+      "R": [
+        {
+          "title": "Start with the bottom",
+          "parts": [
+            "R5"
+          ],
+          "text": "Lay the bottom flat on a protected, level surface. Dry-fit the sides and back; inspect the cut edges before gluing.",
+          "scene": "main"
+        },
+        {
+          "title": "Attach both sides",
+          "parts": [
+            "R2",
+            "R3"
+          ],
+          "text": "Glue the bottom between the side panels, keeping their bottom edges flush. Use your corner clamps to keep both sides at 90°.",
+          "scene": "main"
+        },
+        {
+          "title": "Attach the back",
+          "parts": [
+            "R1"
+          ],
+          "text": "Glue the full-width back across the rear edges. Check that the cabinet is square and let the joints set.",
+          "scene": "main"
+        },
+        {
+          "title": "Install the open shelf",
+          "parts": [
+            "R6"
+          ],
+          "text": "Fit the shelf between the sides at your chosen height (the model shows about 22 mm). Glue level; finish both visible faces.",
+          "scene": "main"
+        },
+        {
+          "title": "Fit the countertop",
+          "parts": [
+            "R4"
+          ],
+          "text": "Dry-fit the top, then attach it flush to the carcass. Finish the top and exposed edges in grey/white marble; keep the glue area bare.",
+          "scene": "main"
+        }
+      ],
+      "L": [
+        {
+          "title": "Start with the bottom",
+          "parts": [
+            "L5"
+          ],
+          "text": "Lay the bottom flat on a protected, level surface. Dry-fit the sides and back; inspect the cut edges before gluing.",
+          "scene": "main"
+        },
+        {
+          "title": "Attach both sides",
+          "parts": [
+            "L2",
+            "L3"
+          ],
+          "text": "Glue the bottom between the side panels, keeping their bottom edges flush. Use your corner clamps to keep both sides at 90°.",
+          "scene": "main"
+        },
+        {
+          "title": "Attach the back",
+          "parts": [
+            "L1"
+          ],
+          "text": "Glue the full-width back across the rear edges. Check that the cabinet is square and let the joints set.",
+          "scene": "main"
+        },
+        {
+          "title": "Fit the countertop",
+          "parts": [
+            "L4"
+          ],
+          "text": "Dry-fit the top, then attach it flush to the carcass. Finish the top and exposed edges in grey/white marble; keep the glue area bare.",
+          "scene": "main"
+        },
+        {
+          "title": "Fit the fixed corner panel",
+          "parts": [
+            "L6"
+          ],
+          "text": "Dry-fit the fixed panel on the corner side. Glue only after checking adjacent oven and cabinet clearance.",
+          "scene": "main"
+        },
+        {
+          "title": "Hang the opening door",
+          "parts": [
+            "L7"
+          ],
+          "text": "Dry-fit the door with an even gap. Attach its hinge on the planned side and check the swing.",
+          "scene": "main"
+        }
+      ],
+      "S": [
+        {
+          "title": "Start with the bottom",
+          "parts": [
+            "S5"
+          ],
+          "text": "Lay the bottom flat on a protected, level surface. Dry-fit the sides and back; inspect the cut edges before gluing.",
+          "scene": "main"
+        },
+        {
+          "title": "Attach both sides",
+          "parts": [
+            "S2",
+            "S3"
+          ],
+          "text": "Glue the bottom between the side panels, keeping their bottom edges flush. Use your corner clamps to keep both sides at 90°.",
+          "scene": "main"
+        },
+        {
+          "title": "Attach the back",
+          "parts": [
+            "S1"
+          ],
+          "text": "Glue the full-width back across the rear edges. Check that the cabinet is square and let the joints set.",
+          "scene": "main"
+        },
+        {
+          "title": "Prepare the sink opening",
+          "parts": [],
+          "text": "The actual basin opening and faucet dimensions are not finalized. Measure the basin before cutting the top; if an opening is needed, do this before permanently gluing the countertop. Do not cut from this schematic.",
+          "scene": "main"
+        },
+        {
+          "title": "Fit the countertop",
+          "parts": [
+            "S4"
+          ],
+          "text": "Dry-fit the top, then attach it flush to the carcass. Finish the top and exposed edges in grey/white marble; keep the glue area bare.",
+          "scene": "main"
+        },
+        {
+          "title": "Hang both doors",
+          "parts": [
+            "S6",
+            "S7"
+          ],
+          "text": "Dry-fit both doors, leave an even center gap, then attach hinges and test their swing.",
+          "scene": "main"
+        }
+      ],
+      "B": [
+        {
+          "title": "Start with the bottom",
+          "parts": [
+            "B5"
+          ],
+          "text": "Lay the bottom flat on a protected, level surface. Dry-fit the sides and back; inspect the cut edges before gluing.",
+          "scene": "main"
+        },
+        {
+          "title": "Attach both sides",
+          "parts": [
+            "B2",
+            "B3"
+          ],
+          "text": "Glue the bottom between the side panels, keeping their bottom edges flush. Use your corner clamps to keep both sides at 90°.",
+          "scene": "main"
+        },
+        {
+          "title": "Attach the back",
+          "parts": [
+            "B1"
+          ],
+          "text": "Glue the full-width back across the rear edges. Check that the cabinet is square and let the joints set.",
+          "scene": "main"
+        },
+        {
+          "title": "Fit the internal divider",
+          "parts": [
+            "B11"
+          ],
+          "text": "Dry-fit the divider against the actual bottom and future countertop. Sand to fit; don't force the joint.",
+          "scene": "main"
+        },
+        {
+          "title": "Fit the internal shelf",
+          "parts": [
+            "B10"
+          ],
+          "text": "Fit the shelf in the working section against the divider. Glue level and allow it to set.",
+          "scene": "main"
+        },
+        {
+          "title": "Fit the countertop",
+          "parts": [
+            "B4"
+          ],
+          "text": "Dry-fit the top, then attach it flush to the carcass. Finish the top and exposed edges in grey/white marble; keep the glue area bare.",
+          "scene": "main"
+        },
+        {
+          "title": "Fit the fixed corner panel",
+          "parts": [
+            "B9"
+          ],
+          "text": "Dry-fit the fixed corner panel against the adjacent counter before gluing.",
+          "scene": "main"
+        },
+        {
+          "title": "Hang the three opening doors",
+          "parts": [
+            "B6",
+            "B7",
+            "B8"
+          ],
+          "text": "Align the three doors with even gaps; test each hinge swing against adjacent pieces.",
+          "scene": "main"
+        }
+      ],
+      "D": [
+        {
+          "title": "Start with the bottom",
+          "parts": [
+            "D5"
+          ],
+          "text": "Lay the bottom flat on a protected, level surface. Dry-fit the sides and back; inspect the cut edges before gluing.",
+          "scene": "main"
+        },
+        {
+          "title": "Attach both sides",
+          "parts": [
+            "D2",
+            "D3"
+          ],
+          "text": "Glue the bottom between the side panels, keeping their bottom edges flush. Use your corner clamps to keep both sides at 90°.",
+          "scene": "main"
+        },
+        {
+          "title": "Attach the back",
+          "parts": [
+            "D1"
+          ],
+          "text": "Glue the full-width back across the rear edges. Check that the cabinet is square and let the joints set.",
+          "scene": "main"
+        },
+        {
+          "title": "Mark and fit drawer slide surfaces",
+          "parts": [
+            "D9",
+            "D10"
+          ],
+          "text": "Mark divider undersides at 16 and 30 mm above the cabinet base. Dry-fit both panels and check the vertical clearances with a test drawer before gluing.",
+          "scene": "main"
+        },
+        {
+          "title": "Drawer 1: bottom",
+          "parts": [
+            "DX1-B"
+          ],
+          "text": "Dry-fit this first 31 × 26 mm bottom inside the cabinet. Sand evenly until it slides without binding.",
+          "scene": "drawer1"
+        },
+        {
+          "title": "Drawer 1: side walls",
+          "parts": [
+            "DX1-L",
+            "DX1-R"
+          ],
+          "text": "Glue the two side walls ON TOP of the bottom. Keep them straight; leave the outside sliding faces bare.",
+          "scene": "drawer1"
+        },
+        {
+          "title": "Drawer 1: front and back",
+          "parts": [
+            "DX1-F",
+            "DX1-K"
+          ],
+          "text": "Dry-fit both ends BETWEEN the side walls. Sand the ends if needed, glue, square the box and let it dry.",
+          "scene": "drawer1"
+        },
+        {
+          "title": "Fit the countertop",
+          "parts": [
+            "D4"
+          ],
+          "text": "Test the completed first drawer in all three openings before permanently gluing the divider panels. Once the spacing is right, glue the dividers level and attach the countertop. Finish its top and exposed edges in grey/white marble.",
+          "scene": "main"
+        },
+        {
+          "title": "Drawer 2: bottom",
+          "parts": [
+            "DX2-B"
+          ],
+          "text": "Use the fitted first drawer as your template.",
+          "scene": "drawer2"
+        },
+        {
+          "title": "Drawer 2: side walls",
+          "parts": [
+            "DX2-L",
+            "DX2-R"
+          ],
+          "text": "Glue the two side walls ON TOP of the bottom. Keep them straight; leave the outside sliding faces bare.",
+          "scene": "drawer2"
+        },
+        {
+          "title": "Drawer 2: front and back",
+          "parts": [
+            "DX2-F",
+            "DX2-K"
+          ],
+          "text": "Dry-fit both ends BETWEEN the side walls. Sand the ends if needed, glue, square the box and let it dry.",
+          "scene": "drawer2"
+        },
+        {
+          "title": "Drawer 3: bottom",
+          "parts": [
+            "DX3-B"
+          ],
+          "text": "Use the fitted first drawer as your template.",
+          "scene": "drawer3"
+        },
+        {
+          "title": "Drawer 3: side walls",
+          "parts": [
+            "DX3-L",
+            "DX3-R"
+          ],
+          "text": "Glue the two side walls ON TOP of the bottom. Keep them straight; leave the outside sliding faces bare.",
+          "scene": "drawer3"
+        },
+        {
+          "title": "Drawer 3: front and back",
+          "parts": [
+            "DX3-F",
+            "DX3-K"
+          ],
+          "text": "Dry-fit both ends BETWEEN the side walls. Sand the ends if needed, glue, square the box and let it dry.",
+          "scene": "drawer3"
+        },
+        {
+          "title": "Slide in the three boxes",
+          "parts": [
+            "DX1-B",
+            "DX1-L",
+            "DX1-R",
+            "DX1-F",
+            "DX1-K",
+            "DX2-B",
+            "DX2-L",
+            "DX2-R",
+            "DX2-F",
+            "DX2-K",
+            "DX3-B",
+            "DX3-L",
+            "DX3-R",
+            "DX3-F",
+            "DX3-K"
+          ],
+          "text": "Test each box in its own opening. Sand tight spots, leave sliding surfaces bare, and never glue drawers to the cabinet.",
+          "scene": "main"
+        },
+        {
+          "title": "Attach decorative fronts",
+          "parts": [
+            "D6",
+            "D7",
+            "D8"
+          ],
+          "text": "Center each front on its own drawer with even gaps using a 1 mm spacer. Glue to the drawer box only, not to the cabinet. Add handles after drying.",
+          "scene": "main"
+        }
+      ],
+      "T": [
+        {
+          "title": "Prepare four matching legs",
+          "parts": [
+            "TL1",
+            "TL2",
+            "TL3",
+            "TL4"
+          ],
+          "text": "Use the remake scrap layout: grain along the 37 mm length. Sand all four together until the table stands level.",
+          "scene": "main"
+        },
+        {
+          "title": "Connect the long aprons",
+          "parts": [
+            "TA1",
+            "TA2"
+          ],
+          "text": "Dry-fit long aprons between the two pairs of legs. Use a square; glue and let the two side frames set.",
+          "scene": "main"
+        },
+        {
+          "title": "Connect the short aprons",
+          "parts": [
+            "TA3",
+            "TA4"
+          ],
+          "text": "Join the two frames using the short aprons. Check the diagonals and keep the base square.",
+          "scene": "main"
+        },
+        {
+          "title": "Attach the tabletop",
+          "parts": [
+            "T1"
+          ],
+          "text": "Dry-fit the top centered over the base. Glue the contact areas, keep the table flat and let it dry.",
+          "scene": "main"
+        }
+      ],
+      "E": [
+        {
+          "title": "Prepare four uprights",
+          "parts": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "text": "Remake the 58 mm uprights with grain along their length. Sand them as a matched set; dry-fit at the four corners.",
+          "scene": "main"
+        },
+        {
+          "title": "Fit the bottom shelf",
+          "parts": [
+            "ES1"
+          ],
+          "text": "Notch the four 3 × 3 mm corners only after checking actual uprights. Dry-fit the bottom shelf between the posts; square and glue.",
+          "scene": "main"
+        },
+        {
+          "title": "Fit the middle shelf",
+          "parts": [
+            "ES2"
+          ],
+          "text": "Use a temporary spacer to keep it level. Dry-fit the corner notches, then glue.",
+          "scene": "main"
+        },
+        {
+          "title": "Fit the top shelf",
+          "parts": [
+            "ES3"
+          ],
+          "text": "Repeat the notch and level checks. Fit near the top of the uprights.",
+          "scene": "main"
+        },
+        {
+          "title": "Brace the back",
+          "parts": [
+            "EB1",
+            "EB2"
+          ],
+          "text": "Dry-fit the rear upper and lower braces between the posts. Glue them to stiffen the frame; check that all four feet sit flat.",
+          "scene": "main"
+        }
+      ],
+      "W": [
+        {
+          "title": "Prepare shelf supports",
+          "parts": [
+            "WB1",
+            "WB2",
+            "WB3",
+            "WB4"
+          ],
+          "text": "Trim the 9 × 9 mm blanks into triangular brackets, two per shelf. Verify the actual wall and shelf depth before cutting.",
+          "scene": "main"
+        },
+        {
+          "title": "Attach the lower shelf",
+          "parts": [
+            "W1"
+          ],
+          "text": "Glue two brackets beneath the lower shelf, keeping their wall-contact edges aligned. Let the assembly dry.",
+          "scene": "main"
+        },
+        {
+          "title": "Attach the upper shelf",
+          "parts": [
+            "W2"
+          ],
+          "text": "Repeat for the upper shelf. Mount both only after the back wall and its window opening are confirmed, finished and installed.",
+          "scene": "main"
+        }
+      ]
+    }
+  }
 }
