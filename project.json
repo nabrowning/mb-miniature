@@ -1172,7 +1172,8 @@
     "Garden bed completed before December 6 update. Exclude G1–G5 from new cutting layouts; retain previous draft dimensions and grain records for reference only. Patio table and outdoor standing shelves still need building. Thin-sheet layouts may have moved; check any existing pencil marks before continuing.",
     "All 35 thick furniture pieces reported cut with sheet grain vertical; some chipped and cutting took roughly 50 passes. Straight layout assumed based on prior marking discussion. Inspect eight slender legs/uprights first: if cross-grain, remake lengthwise on scrap, especially if chipped. Other panels: inspect edges, cracks and dry fit before deciding whether to remake. For remaining cuts use a fresh blade, supported straightedge, light passes and score cross-grain cuts first; consider a fine razor saw for resistant thick cross-grain cuts. No blanket recutting required.",
     "All eight cross-grain patio legs TL1–TL4 and shelf uprights E1–E4 chipped badly and need remaking. X-Acto craft knife used. Use vertical grain along the full length; cut supported cross-grain ends before separating the 3 mm strips. Dedicated replacement layout uses a 15 × 96 mm usable offcut; original furniture layout and other cut records stay unchanged.",
-    "Version 8: use four small thin sheets (one vertical grain, three horizontal grain), reserve the 12 × 8 in sheet uncut. Group same-height pieces into rows, repeat drawer box wall ruler marks across three rows; use whole mm and 1 mm gaps. Prior thin pencil marks must be checked against new plan. Paint-face guidance is suggested based on assembled visibility; keep glue and sliding areas bare."
+    "Version 8: use four small thin sheets (one vertical grain, three horizontal grain), reserve the 12 × 8 in sheet uncut. Group same-height pieces into rows, repeat drawer box wall ruler marks across three rows; use whole mm and 1 mm gaps. Prior thin pencil marks must be checked against new plan. Paint-face guidance is suggested based on assembled visibility; keep glue and sliding areas bare.",
+    "Working doors use two thin fabric ribbon tabs per door, not paper. Suggested tab sizes are starting points only; dry-fit to the real wood. Keep glue off the flex bridge. Oven G is bottom-hinged and needs a fixed lower landing/support; fridge D/E hinge at the back-wall end. B7/B8 proposed center hinge positions need a fixed jamb not yet confirmed or cut; do not hinge to another moving door. No new cuts are authorized."
   ],
   "wallParts": [
     [
@@ -1771,17 +1772,17 @@
     "paintFaces": {
       "L:L1": "Inside face; exposed outer strips/edges only. Wall-facing back can stay bare.",
       "L:L2": "Both faces where visible; front edge. Leave joint strips bare.",
-      "L:L3": "Both faces where visible; front edge. Leave joint strips bare.",
+      "L:L3": "Both faces where visible; front edge. Leave joint strips bare. Leave hinge landing bare where fitted.",
       "L:L4": "Marble: top and visible perimeter edges; underside only where exposed.",
       "L:L5": "Inside/top face and exposed front edge; underside can stay bare.",
       "B:B1": "Inside face; exposed outer strips/edges only. Wall-facing back can stay bare.",
-      "B:B2": "Both faces where visible; front edge. Leave joint strips bare.",
-      "B:B3": "Both faces where visible; front edge. Leave joint strips bare.",
+      "B:B2": "Both faces where visible; front edge. Leave joint strips bare. Leave hinge landing bare where fitted. Leave hinge landing bare where fitted.",
+      "B:B3": "Both faces where visible; front edge. Leave joint strips bare. Leave hinge landing bare where fitted.",
       "B:B4": "Marble: top and visible perimeter edges; underside only where exposed.",
       "B:B5": "Inside/top face and exposed front edge; underside can stay bare.",
       "S:S1": "Inside face; exposed outer strips/edges only. Wall-facing back can stay bare.",
-      "S:S2": "Both faces where visible; front edge. Leave joint strips bare.",
-      "S:S3": "Both faces where visible; front edge. Leave joint strips bare.",
+      "S:S2": "Both faces where visible; front edge. Leave joint strips bare. Leave hinge landing bare where fitted.",
+      "S:S3": "Both faces where visible; front edge. Leave joint strips bare. Leave hinge landing bare where fitted.",
       "S:S4": "Marble: top and visible perimeter edges; underside only where exposed.",
       "S:S5": "Inside/top face and exposed front edge; underside can stay bare.",
       "D:D1": "Inside face; exposed outer strips/edges only. Wall-facing back can stay bare.",
@@ -1795,15 +1796,15 @@
       "R:R4": "Marble: top and visible perimeter edges; underside only where exposed.",
       "R:R5": "Inside/top face and exposed front edge; underside can stay bare.",
       "L:L6": "Outside/front face and exposed edges; inside only if visible.",
-      "L:L7": "Both faces and all exposed edges.",
-      "B:B6": "Both faces and all exposed edges.",
-      "B:B7": "Both faces and all exposed edges.",
-      "B:B8": "Both faces and all exposed edges.",
+      "L:L7": "Both faces and all exposed edges. Leave both ribbon landing areas bare.",
+      "B:B6": "Both faces and all exposed edges. Leave both ribbon landing areas bare.",
+      "B:B7": "Both faces and all exposed edges. Leave both ribbon landing areas bare.",
+      "B:B8": "Both faces and all exposed edges. Leave both ribbon landing areas bare.",
       "B:B9": "Outside/front face and exposed edges; inside only if visible.",
       "B:B10": "Both faces and exposed front edge.",
       "B:B11": "Both faces and exposed front edge.",
-      "S:S6": "Both faces and all exposed edges.",
-      "S:S7": "Both faces and all exposed edges.",
+      "S:S6": "Both faces and all exposed edges. Leave both ribbon landing areas bare.",
+      "S:S7": "Both faces and all exposed edges. Leave both ribbon landing areas bare.",
       "D:D6": "Outside/front face and all exposed edges; leave back glue area bare.",
       "D:D7": "Outside/front face and all exposed edges; leave back glue area bare.",
       "D:D8": "Outside/front face and all exposed edges; leave back glue area bare.",
@@ -1830,15 +1831,15 @@
       "O:C": "Both faces where visible and exposed front edges.",
       "O:D": "Top face and visible edges; underside only where exposed.",
       "O:E": "Inside/top face and exposed front edge.",
-      "O:F": "Both faces and exposed edges.",
-      "O:G": "Both faces, outer edges and inside window-cut edges; mask glazing and hinge glue areas.",
+      "O:F": "Both faces and exposed edges. Keep any actual fixed ribbon landing bare.",
+      "O:G": "Both faces, outer edges and inside window-cut edges; mask glazing and hinge glue areas. Leave both ribbon landing areas bare.",
       "O:H": "Front face and exposed edges; back if visible.",
       "O:I": "Front face and exposed edges; back if visible.",
       "F:A": "Inside face; exterior only if visible.",
-      "F:B": "Both faces where visible and exposed front edges.",
+      "F:B": "Both faces where visible and exposed front edges. Keep any actual fixed ribbon landing bare.",
       "F:C": "Both faces where visible and exposed front edges.",
-      "F:D": "Both faces and exposed edges; mask hinge and magnet glue areas.",
-      "F:E": "Both faces and exposed edges; mask hinge and magnet glue areas.",
+      "F:D": "Both faces and exposed edges; mask hinge and magnet glue areas. Leave both ribbon landing areas bare.",
+      "F:E": "Both faces and exposed edges; mask hinge and magnet glue areas. Leave both ribbon landing areas bare.",
       "F:F": "Outside/top and inside/bottom faces; exposed edges.",
       "F:G": "Inside/top face and exposed front edge; underside only if visible.",
       "F:H": "Both faces and exposed front edges.",
@@ -2103,7 +2104,7 @@
             "D",
             "E"
           ],
-          "text": "Dry-fit the doors with a small gap. Attach ribbon hinges on the planned back-wall/left hinge side, keeping the swing clear. Add matching magnets only after checking polarity and closing alignment.",
+          "text": "Dry-fit the doors with a small gap. Attach ribbon hinges on the planned back-wall/left hinge side, keeping the swing clear. Add matching magnets only after checking polarity and closing alignment. Open the ribbon hinge close-up below for the actual attachment sequence.",
           "scene": "main"
         }
       ],
@@ -2157,7 +2158,7 @@
             "G",
             "H"
           ],
-          "text": "Attach the prepared oven door with a hinge after the glazing glue dries. Fit the lower front and check the door swing before final mounting.",
+          "text": "Attach the prepared oven door with a hinge after the glazing glue dries. Fit the lower front and check the door swing before final mounting. Open the ribbon hinge close-up below for the actual attachment sequence.",
           "scene": "main"
         }
       ],
@@ -2251,7 +2252,7 @@
           "parts": [
             "L7"
           ],
-          "text": "Dry-fit the door with an even gap. Attach its hinge on the planned side and check the swing.",
+          "text": "Dry-fit the door with an even gap. Attach its hinge on the planned side and check the swing. Open the ribbon hinge close-up below for the actual attachment sequence.",
           "scene": "main"
         }
       ],
@@ -2301,7 +2302,7 @@
             "S6",
             "S7"
           ],
-          "text": "Dry-fit both doors, leave an even center gap, then attach hinges and test their swing.",
+          "text": "Dry-fit both doors, leave an even center gap, then attach hinges and test their swing. Open the ribbon hinge close-up below for the actual attachment sequence.",
           "scene": "main"
         }
       ],
@@ -2370,7 +2371,7 @@
             "B7",
             "B8"
           ],
-          "text": "Align the three doors with even gaps; test each hinge swing against adjacent pieces.",
+          "text": "Align the three doors with even gaps; test each hinge swing against adjacent pieces. Open the ribbon hinge close-up below for the actual attachment sequence.",
           "scene": "main"
         }
       ],
@@ -2643,5 +2644,123 @@
         }
       ]
     }
+  },
+  "hinges": {
+    "material": "Thin, flexible, tightly woven fabric ribbon (cotton or polyester); non-stretch, not wired. Paper is for gap spacers or a mockup, not the permanent working hinge.",
+    "adhesive": "Use a thin coat of tacky PVA/craft glue on bare wood and test the actual ribbon on scrap first. Let it cure completely according to its label; do not soak or glue the flexible bridge.",
+    "gap": "Start with about 1 mm of clearance, then dry-fit and adjust to actual overlay, thickness and swing. Use removable paper/card spacers; ribbon must fold freely without being taut.",
+    "doors": {
+      "F": [
+        {
+          "part": "D",
+          "side": "left",
+          "mount": "Inner face of fridge side at the back-wall end; verify swing into kitchen.",
+          "tab": [
+            12,
+            6
+          ]
+        },
+        {
+          "part": "E",
+          "side": "left",
+          "mount": "Same back-wall hinge side as the fridge door; verify clearance.",
+          "tab": [
+            10,
+            5
+          ]
+        }
+      ],
+      "O": [
+        {
+          "part": "G",
+          "side": "bottom",
+          "mount": "Fixed lower oven sill/rail (not a moving drawer); verify a solid landing and that the glazing stays clear. Add a small stop/support if needed to prevent the ribbon carrying the open door's weight.",
+          "tab": [
+            10,
+            5
+          ]
+        }
+      ],
+      "L": [
+        {
+          "part": "L7",
+          "side": "right",
+          "mount": "Inner face of fixed right side at front edge; verify corner clearance.",
+          "tab": [
+            9,
+            4
+          ]
+        }
+      ],
+      "S": [
+        {
+          "part": "S6",
+          "side": "left",
+          "mount": "Inner face of fixed left side at front edge.",
+          "tab": [
+            9,
+            4
+          ]
+        },
+        {
+          "part": "S7",
+          "side": "right",
+          "mount": "Inner face of fixed right side at front edge.",
+          "tab": [
+            9,
+            4
+          ]
+        }
+      ],
+      "B": [
+        {
+          "part": "B6",
+          "side": "left",
+          "mount": "Inner face of fixed left side at front edge.",
+          "tab": [
+            9,
+            4
+          ]
+        },
+        {
+          "part": "B7",
+          "side": "right",
+          "mount": "Proposed center hinge seam requires a fixed jamb anchored to the cabinet. The current cut list has no confirmed jamb here. Dry-fit and plan support before installing. Animation is a reference only until the fixed support is verified; do not glue these hinges yet.",
+          "tab": [
+            9,
+            4
+          ],
+          "blocked": true
+        },
+        {
+          "part": "B8",
+          "side": "left",
+          "mount": "Proposed center hinge seam requires a fixed jamb anchored to the cabinet. The current cut list has no confirmed jamb here. Dry-fit and plan support before installing. Animation is a reference only until the fixed support is verified; do not glue these hinges yet.",
+          "tab": [
+            9,
+            4
+          ],
+          "blocked": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "Dry-fit with the door open",
+        "text": "Open the door to roughly 90° (oven: lower it). Hold the door's inside face and the fixed mounting surface approximately coplanar. Support both pieces. Check the closed position with a removable spacer before gluing."
+      },
+      {
+        "title": "Glue the cabinet end of the ribbon",
+        "text": "Cut two strips. Spread a thin film of glue only on the fixed-side landing; press one end of each strip there. Keep the free end and the flexible bridge over the gap dry. Let the first ends set. Place the two tabs near opposite ends of the hinge edge, leaving room for the corners and any shelves."
+      },
+      {
+        "title": "Glue the door ends",
+        "text": "Recheck the alignment and gap. Glue the other ends to bare wood on the back of the door, with both pieces still supported and open. Remove the spacer once glue cannot creep into the gap. Let everything cure before moving."
+      },
+      {
+        "title": "Test the swing",
+        "text": "Close and open gently. The loose ribbon bridge folds at the inside corner; nothing should bind, pull or rub. If it does, stop and adjust the gap. For the oven, support the lowered door; for the fridge, test magnet alignment and polarity after the hinges cure."
+      }
+    ]
   }
 }
