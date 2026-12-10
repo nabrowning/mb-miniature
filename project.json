@@ -1831,12 +1831,12 @@
       "O:C": "Both faces where visible and exposed front edges.",
       "O:D": "Top face and visible edges; underside only where exposed.",
       "O:E": "Inside/top face and exposed front edge.",
-      "O:F": "Both faces and exposed edges.",
+      "O:F": "Both faces and exposed edges. Keep any actual fixed ribbon landing bare.",
       "O:G": "Both faces, outer edges and inside window-cut edges; mask glazing and hinge glue areas. Leave both ribbon landing areas bare.",
       "O:H": "Front face and exposed edges; back if visible.",
       "O:I": "Front face and exposed edges; back if visible.",
       "F:A": "Inside face; exterior only if visible.",
-      "F:B": "Both faces where visible and exposed front edges.",
+      "F:B": "Both faces where visible and exposed front edges. Keep any actual fixed ribbon landing bare.",
       "F:C": "Both faces where visible and exposed front edges.",
       "F:D": "Both faces and exposed edges; mask hinge and magnet glue areas. Leave both ribbon landing areas bare.",
       "F:E": "Both faces and exposed edges; mask hinge and magnet glue areas. Leave both ribbon landing areas bare.",
@@ -2725,7 +2725,7 @@
         {
           "part": "B7",
           "side": "right",
-          "mount": "Proposed center hinge seam requires a fixed jamb anchored to the cabinet. The current cut list has no confirmed jamb here. Dry-fit and plan support before installing.",
+          "mount": "Proposed center hinge seam requires a fixed jamb anchored to the cabinet. The current cut list has no confirmed jamb here. Dry-fit and plan support before installing. Animation is a reference only until the fixed support is verified; do not glue these hinges yet.",
           "tab": [
             9,
             4
@@ -2735,7 +2735,7 @@
         {
           "part": "B8",
           "side": "left",
-          "mount": "Proposed center hinge seam requires a fixed jamb anchored to the cabinet. The current cut list has no confirmed jamb here. Dry-fit and plan support before installing.",
+          "mount": "Proposed center hinge seam requires a fixed jamb anchored to the cabinet. The current cut list has no confirmed jamb here. Dry-fit and plan support before installing. Animation is a reference only until the fixed support is verified; do not glue these hinges yet.",
           "tab": [
             9,
             4
@@ -2751,7 +2751,7 @@
       },
       {
         "title": "Glue the cabinet end of the ribbon",
-        "text": "Cut two strips. Spread a thin film of glue only on the fixed-side landing; press one end of each strip there. Keep the free end and the flexible bridge over the gap dry. Let the first ends set."
+        "text": "Cut two strips. Spread a thin film of glue only on the fixed-side landing; press one end of each strip there. Keep the free end and the flexible bridge over the gap dry. Let the first ends set. Place the two tabs near opposite ends of the hinge edge, leaving room for the corners and any shelves."
       },
       {
         "title": "Glue the door ends",
