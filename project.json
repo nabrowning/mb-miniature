@@ -2149,11 +2149,12 @@
             "G"
           ],
           "text": "Measure the actual door. Cut a central opening only after checking fit; retain approximately 5 mm side/bottom rails and 6 mm top rail. Glue clear PET/acetate behind with about 2 mm overlap. The opening and glazing are schematic.",
-          "scene": "main"
+          "scene": "ovenDoor"
         },
         {
           "title": "Hang the door and fit lower front",
           "parts": [
+            "G",
             "H"
           ],
           "text": "Attach the prepared oven door with a hinge after the glazing glue dries. Fit the lower front and check the door swing before final mounting.",
@@ -2409,14 +2410,6 @@
           "scene": "main"
         },
         {
-          "title": "Fit the countertop",
-          "parts": [
-            "D4"
-          ],
-          "text": "Dry-fit the top, then attach it flush to the carcass. Finish the top and exposed edges in grey/white marble; keep the glue area bare.",
-          "scene": "main"
-        },
-        {
           "title": "Drawer 1: bottom",
           "parts": [
             "DX1-B"
@@ -2441,6 +2434,14 @@
           ],
           "text": "Dry-fit both ends BETWEEN the side walls. Sand the ends if needed, glue, square the box and let it dry.",
           "scene": "drawer1"
+        },
+        {
+          "title": "Fit the countertop",
+          "parts": [
+            "D4"
+          ],
+          "text": "Test the completed first drawer in all three openings before permanently gluing the divider panels. Once the spacing is right, glue the dividers level and attach the countertop. Finish its top and exposed edges in grey/white marble.",
+          "scene": "main"
         },
         {
           "title": "Drawer 2: bottom",
