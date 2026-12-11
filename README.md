@@ -91,3 +91,7 @@ All animated assembly steps show a high-contrast ID label for each new piece, wi
 ### Version 9 — oven/range and wall bracket replacements
 
 The original oven carcass A–F, H and I sizes are unchanged; old door blank G remains historical. F is the fixed lower cavity divider, I mounts at the rear of the cooktop. Small horizontal-grain sheet 5 holds G1–G4 (separate frame rails), K1–K9 (34 × 25 mm open grate), K10–K11 (side supports) and WB5–WB8 (9 × 9 triangular bracket replacements). G5 is separate 34 × 30 mm clear PET/acetate, not wood. Cut bracket diagonals before releasing the blanks. Dry-fit all new parts to actual oven/shelves before cutting. The first four small sheet coordinates, saved cut IDs, and version-8 drawing checklists are retained; oven and shelf assembly step positions restart to show the updated guides.
+
+### Hardware and magnetic catches
+
+Full miniature and assembly use shared piece geometry. Hardware is separate from wood: five rear oven knobs, four decorative burners, two oven pulls, two fridge handles, six cabinet door knobs and three drawer knobs. Fabric bonding tape is cold-glued, subject to scrap flex/adhesion test. Nine magnet pairs are planned for hinged doors; see the door-specific catches and animated glue/polarity steps. No magnets on drawers or fixed panels. B7/B8 remain blocked pending a fixed hinge jamb. Actual magnet dimensions and catch fit must be checked; no new wood cuts or layout changes.

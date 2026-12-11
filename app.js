@@ -65,24 +65,29 @@ if(mode!=='none'){owner='M:M2';box(200,-3,0,win.start,3,135,'#e7decd');box(200+w
 owner='birdWindow';for(const y of [o.bird.start,o.bird.start+o.bird.width-2])shared(y,o.bird.sill,2,o.bird.height,'#b99c74');for(const z of [o.bird.sill,o.bird.sill+o.bird.height-2])shared(o.bird.start,z,o.bird.width,2,'#b99c74');shared(o.bird.start+24,o.bird.sill+6,12,o.bird.height-12,'#54b4ce');
 owner='gardenDoor';for(const y of [o.door.start,o.door.start+o.door.width-2])shared(y,0,2,o.door.height,'#ba9e76');shared(o.door.start,o.door.height-2,o.door.width,2,'#ba9e76');if(doors)box(200-o.door.width,o.door.start,0,o.door.width,2,o.door.height,'#a5bca5');}
 for(const u of units()){const {x,y,w,d,h,id}=u,c=color(u);owner=id;if(id==='P'){box(x+w*.45,y+d*.45,0,w*.1,d*.1,h*.65,'#987752');for(const [a,b,z,k] of [[.15,.2,.55,.7],[.05,.1,.7,.8],[.25,.25,.8,.6]])box(x+w*a,y+d*b,h*z,w*k,d*k,h*.2,'#88aa70')}
-else if(id==='W'){for(const z of [u.z||72,(u.z||72)+28])box(x,y,z,w,d,h,'#c5a27b')}
-else if(id==='T'||id==='E'){for(const a of [0,w-3])for(const b of [0,d-p.material.thickness])box(x+a,y+b,0,3,p.material.thickness,id==='T'?37:h,'#ba9870');for(const z of id==='T'?[37]:[0,(h-p.material.thinBalsa.thickness)/2,h-p.material.thinBalsa.thickness])box(x,y,z,w,d,p.material.thinBalsa.thickness,'#d0b28c')}
 else if(id==='G'){box(x,y,0,w,d,h,'#b8976d');box(x+3,y+3,h,w-6,d-6,.5,'#796448');for(let a=8;a<w-4;a+=14)for(let b=8;b<d-4;b+=15)box(x+a,y+b,h,5,5,7,'#83a36b')}
-else if(id==='F'){box(x+w-3,y,0,3,d,h,c);for(const a of [0,d-3])box(x,y+a,0,w,3,h,c);for(const z of [0,h-3,h*.69,h*.34])box(x,y,z,w,d,3,c);if(doors){box(x-d,y,0,d,3,h*.69,'#bad3c4');box(x-d,y,h*.7,d,3,h*.3,'#bad3c4')}else{front(u,0,0,d,h*.69,'#c6dbce');front(u,0,h*.7,d,h*.3,'#c6dbce');front(u,d-5,h*.47,2,11,'#859e8c')}}
-else if(id==='O'){box(x,y,0,w,d,3,c);box(x,y,3,3,d,h-6,c);box(x+w-3,y,3,3,d,h-6,c);box(x,y,3,w,3,h-6,c);box(x,y,h-3,w,d,3,c);box(x,y,h,w,3,8,c);box(x+3,y+3,12,w-6,d-6,3,c);const rw=w-6,rd=d-7,rx=x+3,ry=y+3;for(const a of [0,rw-3])box(rx+a,ry,23.5,3,rd,1.5,'#8f9da0');for(const b of [0,rd-3])box(rx,ry+b,25,rw,3,1.5,'#9eafb4');for(const a of [0,rw-3,5,10.5,16,21.5,27])box(rx+a,ry+3,25,a===0||a===rw-3?3:2,rd-6,1.5,'#9eafb4');for(const a of [.2,.8])for(const b of [.25,.75])box(x+a*w-4,y+b*d-4,h,8,8,1,'#59666c');if(doors){box(x,y+d,12,w,5,1.5,'#6f7d82');box(x,y+d+32,12,w,5,1.5,'#6f7d82');for(const a of [0,w-5])box(x+a,y+d+5,12,5,27,1.5,'#6f7d82');box(x+5,y+d+5,12.1,w-10,27,.3,'#b8d8df')}else{for(const a of [0,w-5])front(u,a,12,5,36,'#6f7d82');front(u,5,12,w-10,5,'#6f7d82');front(u,5,42,w-10,6,'#6f7d82')}front(u,0,0,w,12,c)}
 else {
- const open=id==='R',W=fw(u),D=fd(u),t=p.material.thinBalsa.thickness,ct=p.material.thickness,depth=open?29:27;
- // Local coordinate system: a runs along the cabinet front, b runs inward.
- function local(a,b,z,ww,dd,hh,cc,top=cc){if(u.face==='front')box(x+a,y+d-b-dd,z,ww,dd,hh,cc,top);else if(u.face==='left')box(x+b,y+a,z,dd,ww,hh,cc,top);else box(x+w-b-dd,y+d-a-ww,z,dd,ww,hh,cc,top)}
- const setback=open?0:t;
- local(0,D-ct,0,W,ct,45,c);local(0,setback,0,ct,depth,45,c);local(W-ct,setback,0,ct,depth,45,c);local(ct,setback,0,W-2*ct,depth,ct,c);local(0,0,45,W,D,ct,hasMarble(u)?counterFinish.edge:'#c4a17a',hasMarble(u)?'url(#marble-scene)':'#c4a17a');
- function panel(a,ww,hinge,fixed=false){const z=.5,hh=h-4;if(doors&&!fixed){const pivot=hinge==='right'?a+ww-t:a;local(pivot,-ww,z,t,ww,hh,'#c5d6c4');local(pivot,-ww+2,z+hh-9,t+.5,1.5,5,'#819388')}else{local(a,0,z,ww,t,hh,'#c5d6c4');if(!fixed)local(hinge==='right'?a+2:a+ww-4,-.7,z+hh-9,1.5,.7,5,'#819388')}}
- if(open)local(ct,0,22,W-2*ct,depth,t,'#c4cdb5');
- else if(id==='D'){const bw=W-2*ct-1,bd=26,bt=p.material.thinBalsa.smallThickness,bh=9+bt,fwid=W-1,dividers=[16,30],bases=[ct,16+t,30+t];for(const z of dividers)local(ct,t,z,W-2*ct,depth,t,'#d7c1a0');for(let i=0;i<3;i++){const z=bases[i],fZ=1+15*i,extension=doors?Math.min(13,bd/2+i*2):0,b=t-extension,a=(W-bw)/2;local(a,b,z,bw,bd,bt,'#dbc6a3');local(a,b,z+bt,bt,bd,bh-bt,'#d7bb96');local(a+bw-bt,b,z+bt,bt,bd,bh-bt,'#d7bb96');local(a+bt,b,z+bt,bw-2*bt,bt,bh-bt,'#d7bb96');local(a+bt,b+bd-bt,z+bt,bw-2*bt,bt,bh-bt,'#d7bb96');local(.5,-extension,fZ,fwid,t,14,'#c5d6c4');local(W*.33,-extension-.7,fZ+8,W*.34,.7,1.2,'#819388')}}
- else if(id==='L'){panel(.25,32,'left',true);panel(W-16-.25,16,'right')}
- else if(id==='B'){const fixed=32,dw=(W-fixed-2)/3;local(W-fixed-1,t,ct,ct,depth,45-ct,c);local(ct,t,22,W-fixed-1-ct,depth-1,ct,'#c5cdb7');for(let i=0;i<3;i++)panel(.25+i*(dw+.5),dw,i===1?'right':'left');panel(W-fixed-.25,fixed,'right',true)}
- else if(id==='S'){const dw=(W-1)/2;panel(.25,dw,'left');panel(W-dw-.25,dw,'right')}
- if(id==='S'){box(x+6,y+6,h,w-12,d-12,.5,'#a8c4cd');box(x+3,y+d/2,h,2,2,11,'#8c9fa3')}
+ const sh=assemblyShapes(id),W=fw(u),D=fd(u),zOffset=id==='W'?(u.z||72)-9:0;
+ const hinges=p.hinges?.doors[id]||[],lookup=new Map(sh.map(q=>[q.key,q]));
+ function mapped(v,q){
+  let [a,b,z]=v;const target=q.target||q.key;
+  if(doors){
+   const joint=hinges.find(k=>k.part===target||(id==='O'&&k.part==='G4'&&/^G[1-5]$/.test(target)));
+   if(joint&&!joint.blocked){
+    const leaf=lookup.get(joint.part);
+    if(joint.side==='bottom'){const py=leaf.y,pz=leaf.z,dy=b-py,dz=z-pz;b=py+dz;z=pz-dy}
+    else{const right=joint.side==='right',px=leaf.x+(right?leaf.size[0]:0),py=leaf.y,dx=a-px,dy=b-py,s=right?-1:1;a=px-s*dy;b=py+s*dx}
+   }
+   if(id==='D'&&(/^(DX[1-3]-|D[6-8]$)/.test(target)))b+=u.drawer.extension;
+  }
+  if(u.face==='front')return [x+a,y+b,z+zOffset];
+  if(u.face==='left')return [x+D-b,y+a,z+zOffset];
+  return [x+b,y+W-a,z+zOffset];
+ }
+ for(const q of sh){const isTop=hasMarble(u)&&q.key===id+'4';let base=q.hardware?(q.shape==='knob'?(id==='O'?'#414a50':'#a68a50'):q.shape==='burner'?'#414a50':'#899ba1'):q.shape==='glass'?'#badbe2':id==='O'?(q.key.startsWith('K')?'#9eafb4':q.key.startsWith('G')?'#6f7d82':c):['T','E','W'].includes(id)?'#c5a27b':(hinges.some(v=>v.part===q.key)||/^(D[6-8]|L6|B9)$/.test(q.key))?'#c5d6c4':c;
+  shapeGeometry(q,(v,i)=>poly(v.map(pt=>mapped(pt,q)),isTop&&i===2?'url(#marble-scene)':shade(base,[.86,.96,1][i])));
+ }
+ if(id==='S'){const v=[[6,6,48.1],[W-6,6,48.1],[W-6,D-6,48.1],[6,D-6,48.1]];poly(v.map(pt=>mapped(pt,{key:'sink'})),'#a8c4cd');box(x+3,y+d/2,48,2,2,11,'#8c9fa3')}
 }
 if(labels||buildNumber(id))tags.push({at:project([x+w/2,y+d/2,id==='W'?(u.z||72)+34:h+5]),t:labels?u.name:'',id,n:buildNumber(id)})}
 const origin=project([0,0,45+p.material.thickness]),px=project([1,0,45+p.material.thickness]),py=project([0,1,45+p.material.thickness]);
@@ -91,9 +96,9 @@ function elevation(){const group=wall==='back'?['L','O','B']:wall==='left'?['S']
 function cab(u,x){let w=fw(u),h=u.h,y=H-h,b=rect(x,y,w,h,color(u));if(u.id==='W'){return rect(x,H-55,w,u.h,'#c6a37a')+rect(x,H-25,w,u.h,'#c6a37a')}
 if(u.id==='P')return rect(x+w*.45,H-h*.6,w*.1,h*.6,'#96734e')+circ(x+w/2,H-h*.7,w*.48,'#87a96d');
 if(u.id==='T'||u.id==='E'){b='';for(const a of [0,w-3])b+=rect(x+a,y,3,h,'#b99b76');for(const z of u.id==='T'?[0]:[0,h/2,h-3])b+=rect(x,y+z,w,3,'#d1b28c');return b}
-if(u.id==='O'){b+=rect(x,y-9,w,9,'#aab5bb');for(const a of [.18,.4,.6,.82])b+=circ(x+w*a,y-4.5,1.4,'#56636a');b+=rect(x+3,y+1,w-6,h-13,'#65767a')+line(x+4,y+h-25,x+w-4,y+h-25,'#a4b7be',1.5);if(!doors)b+=rect(x,y,w,6,'#6f7d82')+rect(x,y+6,5,h-18,'#6f7d82')+rect(x+w-5,y+6,5,h-18,'#6f7d82')+rect(x,y+h-17,w,5,'#6f7d82');b+=rect(x,y+h-12,w,12,'#aab5bb');return b}
+if(u.id==='O'){b+=rect(x,y-9,w,9,'#aab5bb');for(const k of p.hardware.O.filter(v=>v.kind==='knob'))b+=circ(x+k.x,y-4.5,k.w/2,'#56636a');b+=rect(x+3,y+1,w-6,h-13,'#65767a')+line(x+4,y+h-25,x+w-4,y+h-25,'#a4b7be',1.5);if(!doors)b+=rect(x,y,w,6,'#6f7d82')+rect(x,y+6,5,h-18,'#6f7d82')+rect(x+w-5,y+6,5,h-18,'#6f7d82')+rect(x,y+h-17,w,5,'#6f7d82');b+=rect(x,y+h-12,w,12,'#aab5bb')+line(x+w/2-6,y+h-6,x+w/2+6,y+h-6,'#697b80',1.3);if(!doors)b+=line(x+w/2-12.5,y+3,x+w/2+12.5,y+3,'#697b80',1.3);return b}
 if(u.id==='F'){b+=rect(x+1,y+1,w-2,h*.3-1,'#c3dbcc')+rect(x+1,y+h*.3+1,w-2,h*.7-2,doors?'#eee8d8':'#c3dbcc');b+=line(x+w-5,y+8,x+w-5,y+19)+line(x+w-5,y+h*.3+8,x+w-5,y+h*.3+20);return b}
-b+=rect(x,y,w,3,hasMarble(u)?'url(#marble-elev)':'#c4a17a');if(u.id==='R'){b+=rect(x+3,y+4,w-6,h-7,'#7d9280')+rect(x+3,y+h/2,w-6,3,finish)}else{const panels=u.id==='L'?[[.25,32,true],[w-16.25,16,false]]:u.id==='B'?[[.25,25,false],[25.75,25,false],[51.25,25,false],[w-32.25,32,true]]:u.id==='S'?[[.25,(w-1)/2,false],[w-(w-1)/2-.25,(w-1)/2,false]]:[];if(u.id==='D'){for(let i=0;i<3;i++){const yy=y+3+i*14.6;b+=rect(x+.5,yy,w-1,14,doors?'#dac6a5':'#c5d6c4')+line(x+w*.35,yy+7,x+w*.65,yy+7)}}else for(const [a,pw,fixed] of panels){b+=rect(x+a,y+3,pw,h-4,doors&&!fixed?'#7d9280':'#c5d6c4');if(doors&&!fixed)b+=rect(x+a,y+3,1.8,h-4,'#c5d6c4');else if(!fixed)b+=line(x+a+pw*.8,y+8,x+a+pw*.8,y+14);if(doors&&u.id==='B'&&!fixed)b+=line(x+a+2,y+h/2,x+a+pw-2,y+h/2,'#c5cdb7',1.8)}}if(u.id==='S')b+=line(x+w/2,y,x+w/2,y-12,'#889da4',2);return b}
+b+=rect(x,y,w,3,hasMarble(u)?'url(#marble-elev)':'#c4a17a');if(u.id==='R'){b+=rect(x+3,y+4,w-6,h-7,'#7d9280')+rect(x+3,y+h/2,w-6,3,finish)}else{const panels=u.id==='L'?[[.25,32,true],[w-16.25,16,false]]:u.id==='B'?[[.25,25,false],[25.75,25,false],[51.25,25,false],[w-32.25,32,true]]:u.id==='S'?[[.25,(w-1)/2,false],[w-(w-1)/2-.25,(w-1)/2,false]]:[];if(u.id==='D'){for(let i=0;i<3;i++){const yy=y+3+i*14.6;b+=rect(x+.5,yy,w-1,14,doors?'#dac6a5':'#c5d6c4')+circ(x+w/2,yy+7,1,'#a68a50')}}else for(const [index,[a,pw,fixed]] of panels.entries()){b+=rect(x+a,y+3,pw,h-4,doors&&!fixed?'#7d9280':'#c5d6c4');if(doors&&!fixed)b+=rect(x+a,y+3,1.8,h-4,'#c5d6c4');else if(!fixed){const part=u.id==='L'?'L7':u.id==='S'?'S'+(6+index):'B'+(6+index),k=p.hardware[u.id]?.find(v=>v.target===part);if(k)b+=circ(x+a+k.x,y+10,k.w/2,'#a68a50')}if(doors&&u.id==='B'&&!fixed)b+=line(x+a+2,y+h/2,x+a+pw-2,y+h/2,'#c5cdb7',1.8)}}if(u.id==='S')b+=line(x+w/2,y,x+w/2,y-12,'#889da4',2);return b}
 if(wall==='back'){s+=rect(win.start,H-win.sill-win.height,win.width,win.height,'#d3e7ea');s+=line(win.start+win.width/2,H-win.sill-win.height,win.start+win.width/2,H-win.sill,'#ad8d67',2);for(const z of [72,100])s+=rect(by('W').x-200,H-z,by('W').w,by('W').h,'#c5a17b')}
 if(wall==='left'){s+=rect(150-o.door.start-o.door.width,H-o.door.height,o.door.width,o.door.height,'#a8c2ae')+rect(150-o.bird.start-o.bird.width,H-o.bird.sill-o.bird.height,o.bird.width,o.bird.height,'#d1e6eb')+circ(150-o.bird.start-o.bird.width/2,H-o.bird.sill-o.bird.height/2,9,'#54b3cb')}
 let gardenX=0;for(const id of group){const u=by(id);let x=wall==='back'?u.x-200:wall==='right'?u.y:wall==='left'?150-u.y-u.d:wall==='garden'?gardenX:0;s+=cab(u,x)+txt(x+fw(u)/2,H+8,u.name,4.8)+txt(x+fw(u)/2,H+15,fw(u)+' mm',4.5);gardenX+=fw(u)}return svg('-8 -8 '+(W+16)+' '+(H+30),marblePattern('marble-elev')+s)}
@@ -177,7 +182,7 @@ function assemblyShapes(id,view='main'){
   sh.push({key:k,x,y,z,size,move,shape});
  }
  const W=fw(u),D=fd(u),t=3,thin=p.material.thinBalsa.thickness;
- function drawers(n,local){const k='DX'+n+'-',x=local?0:(W-get(k+'B')[2])/2,y=local?0:3,z=local?0:u.drawer.boxBaseZ[n-1],w=get(k+'B')[2],d=get(k+'B')[3],bt=th(k+'B'),m=local?[0,0,22]:[0,34,0];
+ function drawers(n,local){const k='DX'+n+'-',x=local?0:(W-get(k+'B')[2])/2,y=local?0:D-2-26,z=local?0:u.drawer.boxBaseZ[n-1],w=get(k+'B')[2],d=get(k+'B')[3],bt=th(k+'B'),m=local?[0,0,22]:[0,34,0];
   add(k+'B',x,y,z,'xy',m);add(k+'L',x,y,z+bt,'yz',local?[-18,0,0]:m);add(k+'R',x+w-bt,y,z+bt,'yz',local?[18,0,0]:m);add(k+'K',x+bt,y,z+bt,'xz',local?[0,-18,0]:m);add(k+'F',x+bt,y+d-bt,z+bt,'xz',local?[0,18,0]:m);
  }
  function ovenFrame(x,y,z,move){add('G1',x,y,z,'zx',move);add('G2',x+35,y,z,'zx',move);add('G3',x+5,y,z+31,'xz',move);add('G4',x+5,y,z,'xz',move);add('G5',x+3,y-.3,z+3,'xz',move,'glass')}
@@ -191,7 +196,7 @@ function assemblyShapes(id,view='main'){
   if(id==='L'){add('L6',.25,D-thin,.5,'xz',[0,25,0]);add('L7',W-16.25,D-thin,.5,'xz',[0,25,0])}
   if(id==='S'){add('S6',.25,D-thin,.5,'xz',[0,25,0]);add('S7',W-22.25,D-thin,.5,'xz',[0,25,0])}
   if(id==='B'){add('B11',W-32-1,t,3,'yz',[0,25,0]);add('B10',t,t,22,'xy',[0,25,0]);for(let n=6;n<=8;n++)add('B'+n,.25+(n-6)*25.5,D-thin,.5,'xz',[0,28,0]);add('B9',W-32.25,D-thin,.5,'xz',[0,28,0])}
-  if(id==='D'){add('D9',t,t,16,'xy',[0,28,0]);add('D10',t,t,30,'xy',[0,28,0]);for(let n=1;n<=3;n++){drawers(n,false);add('D'+(5+n),.5,D,1+(n-1)*15,'xz',[0,26,0])}}
+  if(id==='D'){add('D9',t,t,16,'xy',[0,28,0]);add('D10',t,t,30,'xy',[0,28,0]);for(let n=1;n<=3;n++){drawers(n,false);add('D'+(5+n),.5,D-2,1+(n-1)*15,'xz',[0,26,0])}}
  }else if(id==='F'){
   const w=get('A')[2],d=get('B')[2],h=get('A')[3];
   add('A',0,0,0,'xz',[0,-25,0]);add('B',0,3,0,'yz',[-20,0,0]);add('C',w-3,3,0,'yz',[20,0,0]);add('G',3,3,0,'xy',[0,0,-15]);add('F',3,3,h-3,'xy',[0,0,25]);add('H',3,3,62,'xy',[0,25,0]);add('I',3,3,40,'xy',[0,25,0]);add('J',3,3,21,'xy',[0,25,0]);add('K',3,3,79,'xy',[0,25,0]);add('D',.5,d+3,.5,'xz',[0,30,0]);add('E',.5,d+3,63,'xz',[0,30,0]);
@@ -208,7 +213,27 @@ function assemblyShapes(id,view='main'){
   for(let n=1;n<=3;n++)add('ES'+n,0,0,[0,(h-thin)/2,h-thin][n-1],'xy',[0,0,18],'notch');add('EB1',3,0,h-9,'xz',[0,-20,0]);add('EB2',3,0,5,'xz',[0,-20,0]);
  }else if(id==='W'){
   const w=get('W1')[2];for(let n=5;n<=8;n++)add('WB'+n,n%2?5:w-5-th('WB'+n),0,n<=6?0:28,'yz',[0,0,-16],'bracket');add('W1',0,0,9,'xy',[0,0,20]);add('W2',0,0,37,'xy',[0,0,20]);
- }return sh;
+ }
+ for(const item of p.hardware?.[id]||[]){
+ const q=sh.find(q=>q.key===item.target);if(!q)continue;
+ const [w,dd,h]=q.size,top=item.kind==='burner';
+ const size=top?[item.w,item.h,.5]:[item.w,item.kind==='knob'?1.8:2.5,item.h];
+ sh.push({key:item.id,target:item.target,x:q.x+item.x-size[0]/2,y:top?q.y+item.z-size[1]/2:q.y+dd,z:top?q.z+h:q.z+item.z-size[2]/2,size,move:top?[0,0,12]:[0,15,0],shape:item.kind,hardware:true});
+ }
+ return sh;
+}
+function shapeGeometry(q,emit){
+ const {x,y,z,size:[w,d,h]}=q;
+ function bx(a,b,c,W,D,H){if(Math.min(W,D,H)<=0)return;const A=[a,b,c],B=[a+W,b,c],C=[a+W,b+D,c],E=[a,b+D,c],F=[a,b,c+H],G=[a+W,b,c+H],I=[a+W,b+D,c+H],J=[a,b+D,c+H];emit([A,B,G,F],0);emit([B,C,I,G],0);emit([C,E,J,I],1);emit([E,A,F,J],1);emit([F,G,I,J],2);emit([E,C,B,A],0)}
+ if(q.shape==='notch'){bx(x+3,y,z,w-6,d,h);bx(x,y+3,z,3,d-6,h);bx(x+w-3,y+3,z,3,d-6,h)}
+ else if(q.shape==='bracket'){const a=[x,y,z],b=[x,y,z+h],c=[x,y+d,z+h],A=[x+w,y,z],B=[x+w,y,z+h],C=[x+w,y+d,z+h];emit([a,b,c],0);emit([A,C,B],0);emit([a,A,B,b],1);emit([b,B,C,c],2);emit([c,C,A,a],1)}
+ else if(q.shape==='knob'||q.shape==='burner'){
+ const horizontal=q.shape==='burner',n=12,ring=(far)=>Array.from({length:n},(_,i)=>{const t=i*2*Math.PI/n;return horizontal?[x+w/2+w/2*Math.cos(t),y+d/2+d/2*Math.sin(t),z+(far?h:0)]:[x+w/2+w/2*Math.cos(t),y+(far?d:0),z+h/2+h/2*Math.sin(t)]});
+ const a=ring(false),b=ring(true);if(horizontal){emit([...a].reverse(),0);emit(b,2);for(let i=0;i<n;i++){let j=(i+1)%n;emit([a[i],a[j],b[j],b[i]],1)}}else{emit(a,0);emit([...b].reverse(),2);for(let i=0;i<n;i++){let j=(i+1)%n;emit([a[j],a[i],b[i],b[j]],1)}}
+ }
+ else if(q.shape==='handleH'){const r=1;bx(x,y,z+(h-r)/2,r,d,r);bx(x+w-r,y,z+(h-r)/2,r,d,r);bx(x,y+d-r,z+(h-r)/2,w,r,r)}
+ else if(q.shape==='handleV'){const r=1;bx(x+(w-r)/2,y,z,r,d,r);bx(x+(w-r)/2,y,z+h-r,r,d,r);bx(x+(w-r)/2,y+d-r,z,r,r,h)}
+ else bx(x,y,z,w,d,h);
 }
 function assemblyDrawing(id,steps,index){
  const step=steps[index],current=new Set(step.parts),visible=new Set(steps.slice(0,index+1).filter(s=>s.scene===step.scene).flatMap(s=>s.parts)),sh=assemblyShapes(id,step.scene);
@@ -217,13 +242,7 @@ function assemblyDrawing(id,steps,index){
  let faces=[];
  function poly(v,c,q){const pts=v.map(project),normal=(pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]);if(normal<=0)return;faces.push({q:pts,c,key:q.key,moving:current.has(q.key),move:project(q.move),d:pts.reduce((n,a)=>n+a[2],0)/pts.length})}
  const colors=q=>current.has(q.key)?['#c68a43','#dfad66','#f0cd94']:['#779581','#a1b9a4','#c1d1b8'];
- function cuboid(q,x,y,z,w,d,h,glass=false){if(Math.min(w,d,h)<=0)return;const a=[x,y,z],b=[x+w,y,z],e=[x+w,y+d,z],f=[x,y+d,z],A=[x,y,z+h],B=[x+w,y,z+h],E=[x+w,y+d,z+h],F=[x,y+d,z+h],c=glass?['#b8d8df','#b8d8df','#cce7eb']:colors(q);poly([a,b,B,A],c[0],q);poly([b,e,E,B],c[0],q);poly([e,f,F,E],c[1],q);poly([f,a,A,F],c[1],q);poly([A,B,E,F],c[2],q)}
- for(const q of sh.filter(q=>visible.has(q.key))){const {x,y,z,size:[w,d,h]}=q;
-  if(q.shape==='notch'){cuboid(q,x+3,y,z,w-6,d,h);cuboid(q,x,y+3,z,3,d-6,h);cuboid(q,x+w-3,y+3,z,3,d-6,h)}
-  else if(q.shape==='door'){cuboid(q,x,y,z,5,d,h);cuboid(q,x+w-5,y,z,5,d,h);cuboid(q,x+5,y,z,w-10,d,5);cuboid(q,x+5,y,z+h-6,w-10,d,6);cuboid(q,x+5,y-.4,z+5,w-10,.4,h-11,true)}
-  else if(q.shape==='bracket'){const a=[x,y,z],b=[x,y,z+h],c=[x,y+d,z+h],A=[x+w,y,z],B=[x+w,y,z+h],C=[x+w,y+d,z+h],co=colors(q);poly([a,b,c],co[0],q);poly([A,C,B],co[0],q);poly([a,A,B,b],co[1],q);poly([b,B,C,c],co[2],q);poly([c,C,A,a],co[1],q)}
-  else cuboid(q,x,y,z,w,d,h,q.shape==='glass');
- }
+ for(const q of sh.filter(q=>visible.has(q.key)))shapeGeometry(q,(v,i)=>poly(v,q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb'][i]:q.hardware&&!current.has(q.key)?['#54616a','#718087','#a0aeb3'][i]:colors(q)[i],q));
  const bound=sh.flatMap(q=>{const pts=[];for(const a of [0,q.size[0]])for(const b of [0,q.size[1]])for(const c of [0,q.size[2]]){pts.push(project([q.x+a,q.y+b,q.z+c]));pts.push(project([q.x+a+q.move[0],q.y+b+q.move[1],q.z+c+q.move[2]]))}return pts});
  const xs=bound.map(v=>v[0]),ys=bound.map(v=>v[1]),x0=Math.min(...xs)-6,y0=Math.min(...ys)-6,w=Math.max(...xs)-x0+6,h=Math.max(...ys)-y0+6;
  const orderedFaces=depthOrder(faces);
@@ -264,7 +283,7 @@ function guideIndex(id){const n=p.buildGuide?.guides[id]?.length||0;return Math.
 // Close-ups use a flat open joint and an edge-on swing view, not a new cut plan.
 function hingeState(id){const doors=p.hinges?.doors[id]||[],door=doors.find(d=>d.part===saved.hingeDoor[id])||doors[0];return {doors,door,n:door?Math.max(0,Math.min(3,Number(saved.hingeSteps[id+':'+door.part])||0)):0}}
 function hingeDrawing(id,door,n){
- const fixedId=({'O:G4':'F','L:L7':'L3','S:S6':'S2','S:S7':'S3','B:B6':'B2'})[id+':'+door.part],fixed=(door.side==='bottom'?'Fixed lower sill':'Fixed inner side')+(fixedId?' · '+fixedId:''),dlabel=(door.side==='bottom'?'Door inside':'Back of door')+' · '+door.part;
+ const fixedId=({'F:D':'B','F:E':'B','O:G4':'F','L:L7':'L3','S:S6':'S2','S:S7':'S3','B:B6':'B2'})[id+':'+door.part],fixed=(door.side==='bottom'?'Fixed lower sill':'Fixed inner side')+(fixedId?' · '+fixedId:''),dlabel=(door.side==='bottom'?'Door inside':'Back of door')+' · '+door.part;
  const base='<rect x="22" y="35" width="123" height="132" rx="2" fill="#d6e1d2" stroke="#738d78"/><g class="'+(n===0?'hinge-align':'')+'"><rect x="153" y="35" width="123" height="132" rx="2" fill="#ead7b4" stroke="#aa8c64"/></g><path d="M149 31V172" stroke="#8b7760" stroke-dasharray="3 3" fill="none"/>';
  let art='';
  const text=(x,y,s,size=10)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" fill="#30483a">'+esc(s)+'</text>';
@@ -275,7 +294,7 @@ function hingeDrawing(id,door,n){
    return glue+'<g class="'+(n===1?'hinge-tab-enter':'')+'"><rect x="124" y="'+(y-5)+'" width="50" height="10" rx="1" fill="#7fa8c5" stroke="#426b8b" stroke-width=".7"/><path d="M145 '+(y-5)+'v10 M153 '+(y-5)+'v10" stroke="#fff" stroke-dasharray="2 2" opacity=".9"/></g>'+(n===1?'<rect x="154" y="'+(y-5)+'" width="20" height="10" fill="#fff" opacity=".30"/>':'');
   }).join('');
   art=text(84,22,fixed)+text(214,22,dlabel)+base+tabs+text(149,184,'Gap / flexible bridge (no glue)',10)+(n===0?text(149,102,'~1 mm starting gap',9):text(149,102,n===1?'Only fixed end glued':'Both ends glued',10));
-  if(n>0)art+='<rect x="37" y="196" width="11" height="8" fill="#7fa8c5"/>'+text(89,204,'Fabric ribbon',9)+'<rect x="160" y="196" width="11" height="8" fill="#eab466"/>'+text(216,204,'Glue landing',9);
+  if(n>0)art+='<rect x="37" y="196" width="11" height="8" fill="#7fa8c5"/>'+text(89,204,'Fabric tape',9)+'<rect x="160" y="196" width="11" height="8" fill="#eab466"/>'+text(216,204,'Glue landing',9);
  }else{
   // Open: both inner faces coplanar. Closed: door swings toward interior,
   // with hinge axis at the inner front corner. The door leaf stays attached.
@@ -288,20 +307,31 @@ function hingeDrawing(id,door,n){
    '<g class="hinge-swing"><rect x="149" y="110" width="104" height="9" rx="1" fill="#ead7b4" stroke="#aa8c64"/><path d="M142 108Q146 105 149 105H169" stroke="#4a83ac" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="190" y="90" width="34" height="17" rx="4" fill="#fff0ce" stroke="#986025"/><text x="207" y="102" font-size="12" font-weight="750" fill="#4b2a09" text-anchor="middle">'+esc(door.part)+'</text></g>'+
    '<path d="M136 107Q139 105 142 108" stroke="#4a83ac" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="142" cy="110" r="3" fill="#426b8b"/>'+
    '<path d="M213 99 A72 72 0 0 0 151 38" fill="none" stroke="#a27643" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M151 38l8 -2 -4 8z" fill="#a27643"/>'+
-   text(82,139,fixed)+text(206,139,'OPEN')+text(166,32,'CLOSED')+text(150,171,'Ribbon bends at the joint',11)+text(150,188,'No glue on the flexible bridge',10);
+   text(82,139,fixed)+text(206,139,'OPEN')+text(166,32,'CLOSED')+text(150,171,'Tape bends at the joint',11)+text(150,188,'No glue on the flexible bridge',10);
  }
  return '<svg class="hinge-drawing" viewBox="0 0 300 216" role="img" aria-label="'+esc(p.hinges.steps[n].title+'; '+door.side+' hinge schematic')+'">'+art+'</svg>';
 }
 function hingeGuide(id,open=false){
  const {doors,door,n}=hingeState(id);if(!door)return '';
  const step=p.hinges.steps[n];
- return '<details class="hinge-guide" id="hingeGuide" '+(open?'open':'')+'><summary>Ribbon hinge installation · '+doors.length+' '+(doors.length===1?'door':'doors')+'</summary><div class="hinge-content"><label>Door <select id="hingeDoor">'+doors.map(d=>'<option value="'+esc(d.part)+'" '+(d.part===door.part?'selected':'')+'>'+esc(d.part+' · '+by(id).parts.find(v=>v[0]===d.part)[1]+' · '+d.side+' hinge')+'</option>').join('')+'</select></label><p><strong>'+esc(door.side==='bottom'?'Bottom hinge':door.side+' hinge (viewed from front)')+'</strong> · 2 fabric tabs, about '+door.tab[0]+' × '+door.tab[1]+' mm each (across joint × along hinge).</p><p class="'+(door.blocked?'notice compact-notice':'cut-hint')+'">'+esc(door.mount)+'</p><div class="assembly-header"><strong>Hinge step '+(n+1)+' / 4 · '+esc(step.title)+'</strong></div>'+hingeDrawing(id,door,n)+'<div class="assembly-controls"><button data-hinge-step="-1" '+(n===0?'disabled':'')+'>← Previous</button><button data-hinge-replay>↻ Replay</button><button class="active" data-hinge-step="1" '+(n===3?'disabled':'')+'>Next →</button></div><p>'+esc(step.text)+'</p>'+(door.side==='bottom'?'<small>Flat close-up is turned sideways for visibility. The real hinge runs horizontally along the bottom.</small>':door.side==='right'?'<small>Close-up shows the joint from the inside; mirror the placement on the right edge of the door.</small>':'')+'<details class="cut-fold"><summary>Ribbon, glue & gap</summary><p>'+esc(p.hinges.material)+'</p><p>'+esc(p.hinges.adhesive)+'</p><p>'+esc(p.hinges.gap)+'</p></details></div></details>';
+ return '<details class="hinge-guide" id="hingeGuide" '+(open?'open':'')+'><summary>Fabric-tape hinge installation · '+doors.length+' '+(doors.length===1?'door':'doors')+'</summary><div class="hinge-content"><label>Door <select id="hingeDoor">'+doors.map(d=>'<option value="'+esc(d.part)+'" '+(d.part===door.part?'selected':'')+'>'+esc(d.part+' · '+by(id).parts.find(v=>v[0]===d.part)[1]+' · '+d.side+' hinge')+'</option>').join('')+'</select></label><p><strong>'+esc(door.side==='bottom'?'Bottom hinge':door.side+' hinge (viewed from front)')+'</strong> · 2 fabric tabs, about '+door.tab[0]+' × '+door.tab[1]+' mm each (across joint × along hinge).</p><p class="'+(door.blocked?'notice compact-notice':'cut-hint')+'">'+esc(door.mount)+'</p><div class="assembly-header"><strong>Hinge step '+(n+1)+' / 4 · '+esc(step.title)+'</strong></div>'+hingeDrawing(id,door,n)+'<div class="assembly-controls"><button data-hinge-step="-1" '+(n===0?'disabled':'')+'>← Previous</button><button data-hinge-replay>↻ Replay</button><button class="active" data-hinge-step="1" '+(n===3?'disabled':'')+'>Next →</button></div><p>'+esc(step.text)+'</p>'+(door.side==='bottom'?'<small>Flat close-up is turned sideways for visibility. The real hinge runs horizontally along the bottom.</small>':door.side==='right'?'<small>Close-up shows the joint from the inside; mirror the placement on the right edge of the door.</small>':'')+'<details class="cut-fold"><summary>Tape, glue & gap</summary><p>'+esc(p.hinges.material)+'</p><p>'+esc(p.hinges.adhesive)+'</p><p>'+esc(p.hinges.gap)+'</p><p><a href="'+esc(p.hinges.source)+'" target="_blank" rel="noopener">Your fabric bonding tape</a></p></details></div></details>';
 }
 function refreshHinge(){const g=$('hingeGuide');if(g)g.outerHTML=hingeGuide(sceneSelection,true)}
+function magnetGuide(id,open=false){
+ const pairs=p.magnets?.doors[id]||[];if(!pairs.length)return '';
+ const txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-size="10" text-anchor="middle" fill="#34483d">'+esc(t)+'</text>';
+ function diagram(n){
+ const plate=(x,y)=>'<rect x="'+x+'" y="'+y+'" width="20" height="14" rx="3" fill="#84949d" stroke="#34483d"/>';
+ const motion=n===1?'<g>'+plate(112,67)+'<animateTransform attributeName="transform" type="translate" from="45 0" to="0 0" dur="1.3s" fill="freeze"/></g>':n===2?'<g>'+plate(168,67)+'<animateTransform attributeName="transform" type="translate" from="-35 0" to="0 0" dur="1.3s" fill="freeze"/></g>':plate(168,67);
+ const close=n===3?'<animateTransform attributeName="transform" type="translate" from="0 0" to="-36 0" dur="1.4s" fill="freeze"/>':'';
+ return '<svg viewBox="0 0 300 115" role="img" aria-label="'+esc(p.magnets.steps[n])+'">'+txt(70,16,'Fixed catch')+txt(230,16,'Door inside')+'<rect x="22" y="29" width="90" height="67" fill="#d6e1d2" stroke="#738d78"/>'+(n===0?'<rect x="112" y="67" width="20" height="14" rx="3" fill="none" stroke="#54616a" stroke-dasharray="3 2"/>':n===1?motion:plate(112,67))+'<g><rect x="188" y="29" width="90" height="67" fill="#ead7b4" stroke="#aa8c64"/>'+(n===0?'<rect x="168" y="67" width="20" height="14" rx="3" fill="none" stroke="#54616a" stroke-dasharray="3 2"/>':n===1?'':n===2?motion:plate(168,67))+close+'</g>'+txt(150,109,n===0?'Test fit first':n===1?'Glue fixed magnet':n===2?'Mark polarity and glue door magnet':'Test attraction gently')+'</svg>';
+ }
+ return '<details class="hinge-guide" '+(open?'open':'')+'><summary>Magnetic catches · '+pairs.length+' pair'+(pairs.length>1?'s':'')+'</summary><div class="hinge-content"><p>'+esc(p.magnets.note)+'</p>'+pairs.map(v=>'<p class="'+(v.blocked?'notice':'cut-hint')+'"><strong>'+esc(v.part)+'</strong> — '+esc(v.landing)+'</p>').join('')+p.magnets.steps.map((s,i)=>'<details class="cut-fold" '+(i===0?'open':'')+'><summary>'+['1 · Dry-fit','2 · Glue fixed magnet','3 · Match polarity and glue door magnet','4 · Test closure'][i]+'</summary>'+diagram(i)+'<p>'+esc(s)+'</p></details>').join('')+'</div></details>';
+}
 function assemblyGuide(id){
  const steps=p.buildGuide?.guides[id];if(!steps)return '';
- const n=guideIndex(id),step=steps[n],u=by(id),map=new Map(u.parts.map(v=>[v[0],v]));
- return '<div class="assembly-guide" id="assemblyGuide"><div class="assembly-header"><strong>Build '+buildNumber(id)+' · Step '+(n+1)+' of '+steps.length+'</strong><small>New pieces in amber</small></div><progress value="'+(n+1)+'" max="'+steps.length+'" aria-label="Assembly step"></progress><h3>'+esc(step.title)+'</h3><div class="assembly-id-options"><strong>'+(step.parts.length?'Pieces this step: '+esc(step.parts.join(' · ')):'No new wood pieces in this step')+'</strong><label><input type="checkbox" id="assemblyAllIds" '+(saved.assemblyAllIds?'checked':'')+'> Show assembled IDs too</label></div>'+assemblyDrawing(id,steps,n)+'<div class="assembly-controls"><button data-assembly-step="-1" '+(n===0?'disabled':'')+'>← Previous</button><button data-assembly-replay>↻ Replay</button><button class="active" data-assembly-step="1" '+(n===steps.length-1?'disabled':'')+'>Next →</button></div><p>'+esc(step.text)+'</p>'+(step.parts.length?'<div class="assembly-pieces">'+step.parts.map(k=>{const v=map.get(k);return '<span><b>'+esc(k)+'</b> '+esc(v[1])+' <small>'+v[2]+' × '+v[3]+' mm</small></span>'}).join('')+'</div>':'')+'<small>Assembly diagram is schematic. Dry-fit before gluing.</small>' + hingeGuide(id,/Hang/.test(step.title)) + '<div class="assembly-controls"><button data-assembly-complete>'+ (saved.done[id]?'Mark not built':'Mark furniture built ✓')+'</button>'+(saved.done[id]&&nextBuild()?'<button data-start-build>Go to next build →</button>':'')+'</div></div>';
+ const n=guideIndex(id),step=steps[n],u=by(id),map=new Map([...u.parts,...(p.hardware?.[id]||[]).map(v=>[v.id,v.name,v.w,v.h])].map(v=>[v[0],v]));
+ return '<div class="assembly-guide" id="assemblyGuide"><div class="assembly-header"><strong>Build '+buildNumber(id)+' · Step '+(n+1)+' of '+steps.length+'</strong><small>New pieces in amber</small></div><progress value="'+(n+1)+'" max="'+steps.length+'" aria-label="Assembly step"></progress><h3>'+esc(step.title)+'</h3><div class="assembly-id-options"><strong>'+(step.parts.length?'Pieces this step: '+esc(step.parts.join(' · ')):'No new wood pieces in this step')+'</strong><label><input type="checkbox" id="assemblyAllIds" '+(saved.assemblyAllIds?'checked':'')+'> Show assembled IDs too</label></div>'+assemblyDrawing(id,steps,n)+'<div class="assembly-controls"><button data-assembly-step="-1" '+(n===0?'disabled':'')+'>← Previous</button><button data-assembly-replay>↻ Replay</button><button class="active" data-assembly-step="1" '+(n===steps.length-1?'disabled':'')+'>Next →</button></div><p>'+esc(step.text)+'</p>'+(step.parts.length?'<div class="assembly-pieces">'+step.parts.map(k=>{const v=map.get(k);return '<span><b>'+esc(k)+'</b> '+esc(v[1])+' <small>'+v[2]+' × '+v[3]+' mm</small></span>'}).join('')+'</div>':'')+'<small>Assembly diagram is schematic. Dry-fit before gluing.</small>' + hingeGuide(id,/Hang/.test(step.title)) + magnetGuide(id,!!step.magnets) + '<div class="assembly-controls"><button data-assembly-complete>'+ (saved.done[id]?'Mark not built':'Mark furniture built ✓')+'</button>'+(saved.done[id]&&nextBuild()?'<button data-start-build>Go to next build →</button>':'')+'</div></div>';
 }
 function refreshAssembly(){const g=$('assemblyGuide');if(g)g.outerHTML=assemblyGuide(sceneSelection)}
 function objectDetails(){

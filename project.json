@@ -1387,7 +1387,8 @@
     "All eight cross-grain patio legs TL1–TL4 and shelf uprights E1–E4 chipped badly and need remaking. X-Acto craft knife used. Use vertical grain along the full length; cut supported cross-grain ends before separating the 3 mm strips. Dedicated replacement layout uses a 15 × 96 mm usable offcut; original furniture layout and other cut records stay unchanged.",
     "Version 8: use four small thin sheets (one vertical grain, three horizontal grain), reserve the 12 × 8 in sheet uncut. Group same-height pieces into rows, repeat drawer box wall ruler marks across three rows; use whole mm and 1 mm gaps. Prior thin pencil marks must be checked against new plan. Paint-face guidance is suggested based on assembled visibility; keep glue and sliding areas bare.",
     "Working doors use two thin fabric ribbon tabs per door, not paper. Suggested tab sizes are starting points only; dry-fit to the real wood. Keep glue off the flex bridge. Oven G4 is bottom-hinged and needs a fixed lower landing/support; fridge D/E hinge at the back-wall end. B7/B8 proposed center hinge positions need a fixed jamb not yet confirmed or cut; do not hinge to another moving door. Rear controls, grate and separate door-frame cuts are now planned; confirm physical fit first.",
-    "Version 9: small sheet 5 adds replacement brackets, oven grate, supports and door rails without moving any of the four earlier sheets. WB1–WB4 and old G are historical; use the new IDs. Cut diagonals before releasing bracket blanks. Glazing G5 is plastic, not wood."
+    "Version 9: small sheet 5 adds replacement brackets, oven grate, supports and door rails without moving any of the four earlier sheets. WB1–WB4 and old G are historical; use the new IDs. Cut diagonals before releasing bracket blanks. Glazing G5 is plastic, not wood.",
+    "Hardware/model alignment: ten unfinished furniture models use canonical cut-piece geometry. Hardware is separate from wood cuts. Nine magnet pairs planned; actual size, strength and fixed catch fit remain unverified. B7/B8 require fixed hinge jamb. Glued fabric bonding tape requires scrap flex test."
   ],
   "wallParts": [
     [
@@ -2481,8 +2482,24 @@
             "D",
             "E"
           ],
-          "text": "Dry-fit the doors with a small gap. Attach ribbon hinges on the planned back-wall/left hinge side, keeping the swing clear. Add matching magnets only after checking polarity and closing alignment. Open the ribbon hinge close-up below for the actual attachment sequence.",
+          "text": "Dry-fit the doors with a small gap. Attach fabric-tape hinges on the planned back-wall/left hinge side, keeping the swing clear. Add matching magnets only after checking polarity and closing alignment. Open the fabric-tape hinge close-up below for the actual attachment sequence.",
           "scene": "main"
+        },
+        {
+          "title": "Install fridge and freezer handles",
+          "parts": [
+            "FH1",
+            "FH2"
+          ],
+          "text": "Glue vertical wire handles to the free RIGHT edges, opposite the left/back-wall hinges, 4 mm in from the right edge. Fridge: 11 mm long near top. Freezer: 8 mm long near bottom.",
+          "scene": "main"
+        },
+        {
+          "title": "Install magnetic door catches",
+          "parts": [],
+          "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
+          "scene": "main",
+          "magnets": true
         }
       ],
       "O": [
@@ -2570,6 +2587,22 @@
           "scene": "main"
         },
         {
+          "title": "Add burners and five rear knobs",
+          "parts": [
+            "OB1",
+            "OB2",
+            "OB3",
+            "OB4",
+            "ON1",
+            "ON2",
+            "ON3",
+            "ON4",
+            "ON5"
+          ],
+          "text": "Four decorative 8 mm burners on D. On the FRONT face of rear panel I, mark five centers 5, 13, 21, 29 and 37 mm from the left edge, 4.5 mm above its bottom. Glue five 2–3 mm beads: left two for left burners, middle for oven temperature, right two for right burners.",
+          "scene": "main"
+        },
+        {
           "title": "Assemble the new door frame",
           "parts": [
             "G1",
@@ -2585,7 +2618,7 @@
           "parts": [
             "G5"
           ],
-          "text": "Cut 34 × 30 mm clear PET/acetate from plastic (not balsa); dry-fit behind the frame with about 2 mm overlap. Keep lower rail ends clear for fabric tabs, and use a plastic-compatible glue tested on scrap.",
+          "text": "Cut 34 × 30 mm clear PET/acetate from plastic (not balsa); dry-fit behind the frame with about 2 mm overlap. Keep lower rail ends clear for fabric-tape tabs, and use a plastic-compatible glue tested on scrap.",
           "scene": "ovenDoor"
         },
         {
@@ -2605,8 +2638,24 @@
             "G4",
             "G5"
           ],
-          "text": "Use two fabric tabs between the fixed F landing and the back of bottom rail G4, not H. Check the gap and swing; add an open-door support. Do not load the thin glazing or the hinges.",
+          "text": "Use two fabric-tape tabs between the fixed F landing and the back of bottom rail G4, not H. Check the gap and swing; add an open-door support. Do not load the thin glazing or the hinges.",
           "scene": "main"
+        },
+        {
+          "title": "Install both oven pulls",
+          "parts": [
+            "OH1",
+            "OH2"
+          ],
+          "text": "Glue a 25 mm horizontal wire bar centered on G3, not plastic. Leave about 2 mm finger clearance. Center a 12 mm decorative pull on fixed H.",
+          "scene": "main"
+        },
+        {
+          "title": "Install magnetic door catches",
+          "parts": [],
+          "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
+          "scene": "main",
+          "magnets": true
         }
       ],
       "R": [
@@ -2699,8 +2748,23 @@
           "parts": [
             "L7"
           ],
-          "text": "Dry-fit the door with an even gap. Attach its hinge on the planned side and check the swing. Open the ribbon hinge close-up below for the actual attachment sequence.",
+          "text": "Dry-fit the door with an even gap. Attach its hinge on the planned side and check the swing. Open the fabric-tape hinge close-up below for the actual attachment sequence.",
           "scene": "main"
+        },
+        {
+          "title": "Glue the opening-door knobs",
+          "parts": [
+            "NL7"
+          ],
+          "text": "One 2 mm bead per opening door: center 4 mm inward from the free edge opposite the hinge, 7 mm below the top. Glue to finished door, not fixed panels.",
+          "scene": "main"
+        },
+        {
+          "title": "Install magnetic door catches",
+          "parts": [],
+          "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
+          "scene": "main",
+          "magnets": true
         }
       ],
       "S": [
@@ -2749,8 +2813,24 @@
             "S6",
             "S7"
           ],
-          "text": "Dry-fit both doors, leave an even center gap, then attach hinges and test their swing. Open the ribbon hinge close-up below for the actual attachment sequence.",
+          "text": "Dry-fit both doors, leave an even center gap, then attach hinges and test their swing. Open the fabric-tape hinge close-up below for the actual attachment sequence.",
           "scene": "main"
+        },
+        {
+          "title": "Glue the opening-door knobs",
+          "parts": [
+            "NS6",
+            "NS7"
+          ],
+          "text": "One 2 mm bead per opening door: center 4 mm inward from the free edge opposite the hinge, 7 mm below the top. Glue to finished door, not fixed panels.",
+          "scene": "main"
+        },
+        {
+          "title": "Install magnetic door catches",
+          "parts": [],
+          "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
+          "scene": "main",
+          "magnets": true
         }
       ],
       "B": [
@@ -2818,8 +2898,25 @@
             "B7",
             "B8"
           ],
-          "text": "Align the three doors with even gaps; test each hinge swing against adjacent pieces. Open the ribbon hinge close-up below for the actual attachment sequence.",
+          "text": "Dry-fit all three opening doors. B6 hinges to B2. B7 and B8 need a verified fixed center jamb; do not glue their hinges to each other. Use the tape close-up.",
           "scene": "main"
+        },
+        {
+          "title": "Glue the opening-door knobs",
+          "parts": [
+            "NB6",
+            "NB7",
+            "NB8"
+          ],
+          "text": "One 2 mm bead per opening door: center 4 mm inward from the free edge opposite the hinge, 7 mm below the top. Glue to finished door, not fixed panels.",
+          "scene": "main"
+        },
+        {
+          "title": "Install magnetic door catches",
+          "parts": [],
+          "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
+          "scene": "main",
+          "magnets": true
         }
       ],
       "D": [
@@ -2974,6 +3071,16 @@
           ],
           "text": "Center each front on its own drawer with even gaps using a 1 mm spacer. Glue to the drawer box only, not to the cabinet. Add handles after drying.",
           "scene": "main"
+        },
+        {
+          "title": "Glue the three drawer knobs",
+          "parts": [
+            "ND6",
+            "ND7",
+            "ND8"
+          ],
+          "text": "Center one 2 mm bead on each 37 × 14 front: 18.5 mm across and 7 mm up. Glue after fronts set; test drawer slides. No magnets.",
+          "scene": "main"
         }
       ],
       "T": [
@@ -3093,28 +3200,30 @@
     }
   },
   "hinges": {
-    "material": "Thin, flexible, tightly woven fabric ribbon (cotton or polyester); non-stretch, not wired. Paper is for gap spacers or a mockup, not the permanent working hinge.",
-    "adhesive": "Use a thin coat of tacky PVA/craft glue on bare wood and test the actual ribbon on scrap first. Let it cure completely according to its label; do not soak or glue the flexible bridge.",
+    "material": "Your heat-activated fabric bonding tape, used as glued tabs, NOT heat activated. The linked search does not establish tape construction. Some fusible webs are not durable fabric; bend a scrap repeatedly. If it tears, frays apart, gets sticky or stiff, use thin woven cotton/polyester strips instead. Paper is only a spacer.",
+    "adhesive": "Use glue compatible with the actual tape and bare wood; test tacky PVA/craft glue on scrap first. Let cure fully, flex and tug gently. No iron or heat; do not soak or glue the flexible bridge.",
     "gap": "Start with about 1 mm of clearance, then dry-fit and adjust to actual overlay, thickness and swing. Use removable paper/card spacers; ribbon must fold freely without being taut.",
     "doors": {
       "F": [
         {
           "part": "D",
           "side": "left",
-          "mount": "Inner face of fridge side at the back-wall end; verify swing into kitchen.",
+          "mount": "Fixed side B at the back-wall end (left when looking at the fridge front). Test landing and swing.",
           "tab": [
             12,
             6
-          ]
+          ],
+          "material": "glued fabric bonding tape"
         },
         {
           "part": "E",
           "side": "left",
-          "mount": "Same back-wall hinge side as the fridge door; verify clearance.",
+          "mount": "Fixed side B at the back-wall end (left when looking at the fridge front). Test landing and swing.",
           "tab": [
             10,
             5
-          ]
+          ],
+          "material": "glued fabric bonding tape"
         }
       ],
       "O": [
@@ -3125,7 +3234,8 @@
           "tab": [
             10,
             5
-          ]
+          ],
+          "material": "glued fabric bonding tape"
         }
       ],
       "L": [
@@ -3136,7 +3246,8 @@
           "tab": [
             9,
             4
-          ]
+          ],
+          "material": "glued fabric bonding tape"
         }
       ],
       "S": [
@@ -3147,7 +3258,8 @@
           "tab": [
             9,
             4
-          ]
+          ],
+          "material": "glued fabric bonding tape"
         },
         {
           "part": "S7",
@@ -3156,7 +3268,8 @@
           "tab": [
             9,
             4
-          ]
+          ],
+          "material": "glued fabric bonding tape"
         }
       ],
       "B": [
@@ -3167,7 +3280,8 @@
           "tab": [
             9,
             4
-          ]
+          ],
+          "material": "glued fabric bonding tape"
         },
         {
           "part": "B7",
@@ -3177,7 +3291,8 @@
             9,
             4
           ],
-          "blocked": true
+          "blocked": true,
+          "material": "glued fabric bonding tape"
         },
         {
           "part": "B8",
@@ -3187,7 +3302,8 @@
             9,
             4
           ],
-          "blocked": true
+          "blocked": true,
+          "material": "glued fabric bonding tape"
         }
       ]
     },
@@ -3197,8 +3313,8 @@
         "text": "Open the door to roughly 90° (oven: lower it). Hold the door's inside face and the fixed mounting surface approximately coplanar. Support both pieces. Check the closed position with a removable spacer before gluing."
       },
       {
-        "title": "Glue the cabinet end of the ribbon",
-        "text": "Cut two strips. Spread a thin film of glue only on the fixed-side landing; press one end of each strip there. Keep the free end and the flexible bridge over the gap dry. Let the first ends set. Place the two tabs near opposite ends of the hinge edge, leaving room for the corners and any shelves."
+        "title": "Glue the fixed end of the fabric tape",
+        "text": "Cut two tabs of the listed size. Apply a thin film of tested glue to the fixed landing only, press one end of each tab there and let it set. Leave the bridge and free end dry and flexible. Place tabs near opposite ends of the hinge edge, clear of corners and shelves."
       },
       {
         "title": "Glue the door ends",
@@ -3208,6 +3324,317 @@
         "title": "Test the swing",
         "text": "Close and open gently. The loose ribbon bridge folds at the inside corner; nothing should bind, pull or rub. If it does, stop and adjust the gap. For the oven, support the lowered door; for the fridge, test magnet alignment and polarity after the hinges cure."
       }
+    ],
+    "source": "https://www.amazon.com/heat-activated-fabric-bonding-tape/s?k=heat+activated+fabric+bonding+tape"
+  },
+  "hardware": {
+    "O": [
+      {
+        "id": "ON1",
+        "target": "I",
+        "name": "Left front burner knob",
+        "kind": "knob",
+        "w": 2.5,
+        "h": 2.5,
+        "x": 5,
+        "z": 4.5
+      },
+      {
+        "id": "ON2",
+        "target": "I",
+        "name": "Left rear burner knob",
+        "kind": "knob",
+        "w": 2.5,
+        "h": 2.5,
+        "x": 13,
+        "z": 4.5
+      },
+      {
+        "id": "ON3",
+        "target": "I",
+        "name": "Oven temperature knob",
+        "kind": "knob",
+        "w": 2.5,
+        "h": 2.5,
+        "x": 21,
+        "z": 4.5
+      },
+      {
+        "id": "ON4",
+        "target": "I",
+        "name": "Right rear burner knob",
+        "kind": "knob",
+        "w": 2.5,
+        "h": 2.5,
+        "x": 29,
+        "z": 4.5
+      },
+      {
+        "id": "ON5",
+        "target": "I",
+        "name": "Right front burner knob",
+        "kind": "knob",
+        "w": 2.5,
+        "h": 2.5,
+        "x": 37,
+        "z": 4.5
+      },
+      {
+        "id": "OH1",
+        "target": "G3",
+        "name": "Oven door bar handle",
+        "kind": "handleH",
+        "w": 25,
+        "h": 2,
+        "x": 15,
+        "z": 3
+      },
+      {
+        "id": "OH2",
+        "target": "H",
+        "name": "Decorative lower panel pull",
+        "kind": "handleH",
+        "w": 12,
+        "h": 2,
+        "x": 20,
+        "z": 6
+      },
+      {
+        "id": "OB1",
+        "target": "D",
+        "name": "Decorative burner 1",
+        "kind": "burner",
+        "w": 8,
+        "h": 8,
+        "x": 9,
+        "z": 7
+      },
+      {
+        "id": "OB2",
+        "target": "D",
+        "name": "Decorative burner 2",
+        "kind": "burner",
+        "w": 8,
+        "h": 8,
+        "x": 26,
+        "z": 7
+      },
+      {
+        "id": "OB3",
+        "target": "D",
+        "name": "Decorative burner 3",
+        "kind": "burner",
+        "w": 8,
+        "h": 8,
+        "x": 9,
+        "z": 20
+      },
+      {
+        "id": "OB4",
+        "target": "D",
+        "name": "Decorative burner 4",
+        "kind": "burner",
+        "w": 8,
+        "h": 8,
+        "x": 26,
+        "z": 20
+      }
+    ],
+    "F": [
+      {
+        "id": "FH1",
+        "target": "D",
+        "name": "Fridge vertical handle",
+        "kind": "handleV",
+        "w": 2,
+        "h": 11,
+        "x": 36,
+        "z": 53
+      },
+      {
+        "id": "FH2",
+        "target": "E",
+        "name": "Freezer vertical handle",
+        "kind": "handleV",
+        "w": 2,
+        "h": 8,
+        "x": 36,
+        "z": 8
+      }
+    ],
+    "L": [
+      {
+        "id": "NL7",
+        "target": "L7",
+        "name": "Door knob",
+        "kind": "knob",
+        "w": 2,
+        "h": 2,
+        "x": 4,
+        "z": 37
+      }
+    ],
+    "B": [
+      {
+        "id": "NB6",
+        "target": "B6",
+        "name": "Door knob",
+        "kind": "knob",
+        "w": 2,
+        "h": 2,
+        "x": 21,
+        "z": 37
+      },
+      {
+        "id": "NB7",
+        "target": "B7",
+        "name": "Door knob",
+        "kind": "knob",
+        "w": 2,
+        "h": 2,
+        "x": 4,
+        "z": 37
+      },
+      {
+        "id": "NB8",
+        "target": "B8",
+        "name": "Door knob",
+        "kind": "knob",
+        "w": 2,
+        "h": 2,
+        "x": 21,
+        "z": 37
+      }
+    ],
+    "S": [
+      {
+        "id": "NS6",
+        "target": "S6",
+        "name": "Door knob",
+        "kind": "knob",
+        "w": 2,
+        "h": 2,
+        "x": 18,
+        "z": 37
+      },
+      {
+        "id": "NS7",
+        "target": "S7",
+        "name": "Door knob",
+        "kind": "knob",
+        "w": 2,
+        "h": 2,
+        "x": 4,
+        "z": 37
+      }
+    ],
+    "D": [
+      {
+        "id": "ND6",
+        "target": "D6",
+        "name": "Drawer knob",
+        "kind": "knob",
+        "w": 2,
+        "h": 2,
+        "x": 18.5,
+        "z": 7
+      },
+      {
+        "id": "ND7",
+        "target": "D7",
+        "name": "Drawer knob",
+        "kind": "knob",
+        "w": 2,
+        "h": 2,
+        "x": 18.5,
+        "z": 7
+      },
+      {
+        "id": "ND8",
+        "target": "D8",
+        "name": "Drawer knob",
+        "kind": "knob",
+        "w": 2,
+        "h": 2,
+        "x": 18.5,
+        "z": 7
+      }
     ]
+  },
+  "hardwareNote": "Non-wood hardware: beads for knobs, bent wire for pulls, thin discs/paint for burners. Starting sizes; test on scrap. Fixed panels L6 and B9 and open furniture have no knobs. H is fixed decorative lower oven front.",
+  "magnets": {
+    "note": "One small, weak-enough magnet pair per hinged door (18 magnets total). Actual magnet size unknown: start with a pair from your stock, preferably thin enough to surface-mount without changing the door gap. Do not cut recesses in thin balsa. Use a tiny scrap-wood catch if there is no fixed landing; measure after dry-fit, not from an assumed dimension. Keep magnets away from children and pets.",
+    "steps": [
+      "Dry-fit the closed door and identify a fixed landing opposite the hinge. Temporarily tape the magnets in place and verify the door shuts flush and opens without tearing the fabric.",
+      "Mark the two attracting faces before separating the pair. Glue the fixed-side magnet first using a tiny amount of glue rated for metal and wood; keep the contact face clean. Let cure fully.",
+      "Place the second magnet on the cured first magnet so it attracts. Mark its matching position and orientation on the door. Remove it and glue its back to the marked spot on the inside of the door; do not glue the magnets together. Let cure with the door open.",
+      "Close gently and test several times. If the pull is too strong, use weaker magnets or a thin nonmagnetic spacer. Verify the magnets cannot detach."
+    ],
+    "doors": {
+      "F": [
+        {
+          "part": "D",
+          "landing": "Fixed C side at the free right edge, near the top of the lower door.",
+          "side": "left",
+          "blocked": false
+        },
+        {
+          "part": "E",
+          "landing": "Fixed C side at the free right edge, near the bottom of the freezer door.",
+          "side": "left",
+          "blocked": false
+        }
+      ],
+      "O": [
+        {
+          "part": "G4",
+          "landing": "Inside upper rail G3, opposite the bottom hinge G4. Match to a fixed catch beneath cooktop D; dry-fit a scrap landing if necessary. Never glue onto plastic G5.",
+          "side": "bottom",
+          "blocked": false
+        }
+      ],
+      "L": [
+        {
+          "part": "L7",
+          "landing": "Inside free left edge of L7; match to a fixed catch behind L6, if supported.",
+          "side": "right",
+          "blocked": false
+        }
+      ],
+      "S": [
+        {
+          "part": "S6",
+          "landing": "Inside free right edge of S6; use a fixed top catch near center, not the other moving door.",
+          "side": "left",
+          "blocked": false
+        },
+        {
+          "part": "S7",
+          "landing": "Inside free left edge of S7; use a separate fixed top catch near center.",
+          "side": "right",
+          "blocked": false
+        }
+      ],
+      "B": [
+        {
+          "part": "B6",
+          "landing": "Inside free right edge of B6; fixed top catch opposite B2.",
+          "side": "left",
+          "blocked": false
+        },
+        {
+          "part": "B7",
+          "landing": "Inside free left edge of B7; fixed top catch. Wait until the hinge jamb is verified.",
+          "side": "right",
+          "blocked": true
+        },
+        {
+          "part": "B8",
+          "landing": "Inside free right edge of B8; fixed top catch. Wait until the hinge jamb is verified.",
+          "side": "left",
+          "blocked": true
+        }
+      ]
+    }
   }
 }
