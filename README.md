@@ -139,3 +139,7 @@ The Cutting plans link and Distress & sort tab show the canonical `finishes.dist
 ### Complete exposure sorting
 
 Distress & sort now uses `finishes.faceSorting`, an exhaustive partition of all unit and wall cutout IDs: both broad faces (or four long faces of square sticks) vs one or neither, with one and zero separated within pile 2. Includes existing, superseded and plastic cutouts exactly once; replacement originals share an ID, and reusable jigs are listed separately, outside model counts. Exposure includes ordinary accessible interiors, not dismantling or narrow hidden gaps. Geometry, local cut/sort records and layout version are unchanged. Check actual neighbors and fit; visibility does not authorize distressing slide, glue or special-finish surfaces.
+
+### Explicit distress actions
+
+Distress & sort defaults to Needs distressing, with separate filters for check-fit, optional appliance paint wear, deferred walls, skip, and all pieces. `finishes.distressActions` assigns exactly one action and physical surface instruction per model cutout; `finishes.faceSorting` remains the independent exposure partition. Every card shows the action first. Keep fixed blind-corner fronts conditional; exposed sink/open-shelf outer sides are suggested distress targets. No geometry, layout or existing checklist records changed.

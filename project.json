@@ -2216,6 +2216,523 @@
       "W:WB7": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare.",
       "W:WB8": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare."
     },
+    "distressActions": {
+      "definition": "Suggested rustic wood distressing, not a paint schedule. Distress now = exposed wood worth marking. Check fit = only if still exposed in final placement. Optional = painted appliance wear, not carved marks. Later = deferred walls. Skip = no façade distress needed.",
+      "pieces": {
+        "L:L6": {
+          "action": "check",
+          "note": "Dry-fit against the sink first. Distress only the visible front strip; leave hidden front and rear attachment patches smooth."
+        },
+        "L:L7": {
+          "action": "distress",
+          "note": "Distress outward/front broad face and exposed edges. Inner face is visible when open but distressing it is optional. Keep inner hinge/magnet and glue patches smooth."
+        },
+        "B:B6": {
+          "action": "distress",
+          "note": "Distress outward/front broad face and exposed edges. Inner face is visible when open but distressing it is optional. Keep inner hinge/magnet and glue patches smooth."
+        },
+        "B:B7": {
+          "action": "distress",
+          "note": "Distress outward/front broad face and exposed edges. Inner face is visible when open but distressing it is optional. Keep inner hinge/magnet and glue patches smooth. Fixed hinge jamb remains unconfirmed."
+        },
+        "B:B8": {
+          "action": "distress",
+          "note": "Distress outward/front broad face and exposed edges. Inner face is visible when open but distressing it is optional. Keep inner hinge/magnet and glue patches smooth. Fixed hinge jamb remains unconfirmed."
+        },
+        "B:B9": {
+          "action": "check",
+          "note": "Dry-fit against the drawer counter first. Distress only any visible front strip/edge. Skip if the entire panel is hidden."
+        },
+        "S:S6": {
+          "action": "distress",
+          "note": "Distress outward/front broad face and exposed edges. Inner face is visible when open but distressing it is optional. Keep inner hinge/magnet and glue patches smooth."
+        },
+        "S:S7": {
+          "action": "distress",
+          "note": "Distress outward/front broad face and exposed edges. Inner face is visible when open but distressing it is optional. Keep inner hinge/magnet and glue patches smooth."
+        },
+        "D:D6": {
+          "action": "distress",
+          "note": "Broad outward/front face and exposed edges. Leave the entire rear attachment face smooth."
+        },
+        "D:D7": {
+          "action": "distress",
+          "note": "Broad outward/front face and exposed edges. Leave the entire rear attachment face smooth."
+        },
+        "D:D8": {
+          "action": "distress",
+          "note": "Broad outward/front face and exposed edges. Leave the entire rear attachment face smooth."
+        },
+        "R:R1": {
+          "action": "distress",
+          "note": "Distress the visible inside face behind the open shelf; leave the wall-facing back and joint strips smooth."
+        },
+        "R:R5": {
+          "action": "distress",
+          "note": "Distress the visible upper face and front edge only; leave underside/contact edges smooth."
+        },
+        "R:R6": {
+          "action": "distress",
+          "note": "Distress the upper face, visible underside and front edge; keep shelf contacts bare."
+        },
+        "W:W1": {
+          "action": "distress",
+          "note": "Top, visible underside and front edge; leave rear wall edge and bracket contact patches smooth."
+        },
+        "W:W2": {
+          "action": "distress",
+          "note": "Top, visible underside and front edge; leave rear wall edge and bracket contact patches smooth."
+        },
+        "W:WB5": {
+          "action": "distress",
+          "note": "Visible triangular side faces and diagonal edge after trimming; leave both square contact edges smooth."
+        },
+        "W:WB6": {
+          "action": "distress",
+          "note": "Visible triangular side faces and diagonal edge after trimming; leave both square contact edges smooth."
+        },
+        "W:WB7": {
+          "action": "distress",
+          "note": "Visible triangular side faces and diagonal edge after trimming; leave both square contact edges smooth."
+        },
+        "W:WB8": {
+          "action": "distress",
+          "note": "Visible triangular side faces and diagonal edge after trimming; leave both square contact edges smooth."
+        },
+        "T:T1": {
+          "action": "distress",
+          "note": "Tabletop upper face and visible perimeter; underside glue patches smooth."
+        },
+        "T:TA1": {
+          "action": "distress",
+          "note": "Outer broad face and bottom edge; top and end glue edges smooth."
+        },
+        "T:TA2": {
+          "action": "distress",
+          "note": "Outer broad face and bottom edge; top and end glue edges smooth."
+        },
+        "T:TA3": {
+          "action": "distress",
+          "note": "Outer broad face and bottom edge; top and end glue edges smooth."
+        },
+        "T:TA4": {
+          "action": "distress",
+          "note": "Outer broad face and bottom edge; top and end glue edges smooth."
+        },
+        "T:TL1": {
+          "action": "distress",
+          "note": "Light surface marks only on exposed long faces of sound replacement legs; leave apron contacts and top ends smooth."
+        },
+        "T:TL2": {
+          "action": "distress",
+          "note": "Light surface marks only on exposed long faces of sound replacement legs; leave apron contacts and top ends smooth."
+        },
+        "T:TL3": {
+          "action": "distress",
+          "note": "Light surface marks only on exposed long faces of sound replacement legs; leave apron contacts and top ends smooth."
+        },
+        "T:TL4": {
+          "action": "distress",
+          "note": "Light surface marks only on exposed long faces of sound replacement legs; leave apron contacts and top ends smooth."
+        },
+        "E:ES1": {
+          "action": "distress",
+          "note": "Distress the top face and exposed edges; bottom is screened by the floor. Keep corner notches/contact patches bare."
+        },
+        "E:ES2": {
+          "action": "distress",
+          "note": "Upward broad face, visible underside and front edge; keep notches/contact patches smooth."
+        },
+        "E:ES3": {
+          "action": "distress",
+          "note": "Upward broad face, visible underside and front edge; keep notches/contact patches smooth."
+        },
+        "E:EB1": {
+          "action": "distress",
+          "note": "Visible broad faces; leave end glue areas smooth."
+        },
+        "E:EB2": {
+          "action": "distress",
+          "note": "Visible broad faces; leave end glue areas smooth."
+        },
+        "E:E1": {
+          "action": "distress",
+          "note": "Light marks only on exposed long faces of sound replacement uprights; keep shelf contact patches smooth."
+        },
+        "E:E2": {
+          "action": "distress",
+          "note": "Light marks only on exposed long faces of sound replacement uprights; keep shelf contact patches smooth."
+        },
+        "E:E3": {
+          "action": "distress",
+          "note": "Light marks only on exposed long faces of sound replacement uprights; keep shelf contact patches smooth."
+        },
+        "E:E4": {
+          "action": "distress",
+          "note": "Light marks only on exposed long faces of sound replacement uprights; keep shelf contact patches smooth."
+        },
+        "L:L2": {
+          "action": "check",
+          "note": "Dry-fit in final position. Distress only any exposed exterior strip or front edge, not hidden faces, hinge/slide areas or joints."
+        },
+        "L:L3": {
+          "action": "check",
+          "note": "Dry-fit in final position. Distress only any exposed exterior strip or front edge, not hidden faces, hinge/slide areas or joints."
+        },
+        "B:B2": {
+          "action": "check",
+          "note": "Dry-fit in final position. Distress only any exposed exterior strip or front edge, not hidden faces, hinge/slide areas or joints."
+        },
+        "B:B3": {
+          "action": "check",
+          "note": "Dry-fit in final position. Distress only any exposed exterior strip or front edge, not hidden faces, hinge/slide areas or joints."
+        },
+        "S:S2": {
+          "action": "distress",
+          "note": "Distress the exposed outer broad face and front edge; keep the interior smooth unless you also want an aged interior. Dry-fit to confirm the exposed side."
+        },
+        "S:S3": {
+          "action": "check",
+          "note": "Dry-fit in final position. Distress only any exposed exterior strip or front edge, not hidden faces, hinge/slide areas or joints."
+        },
+        "D:D2": {
+          "action": "check",
+          "note": "Dry-fit in final position. Distress only any exposed exterior strip or front edge, not hidden faces, hinge/slide areas or joints."
+        },
+        "D:D3": {
+          "action": "check",
+          "note": "Dry-fit in final position. Distress only any exposed exterior strip or front edge, not hidden faces, hinge/slide areas or joints."
+        },
+        "R:R2": {
+          "action": "check",
+          "note": "Dry-fit in final position. Distress only any exposed exterior strip or front edge, not hidden faces, hinge/slide areas or joints."
+        },
+        "R:R3": {
+          "action": "distress",
+          "note": "Distress the exposed outer broad face and front edge; keep the interior smooth unless you also want an aged interior. Dry-fit to confirm the exposed side."
+        },
+        "F:D": {
+          "action": "optional",
+          "note": "Fridge/freezer outer door face and visible edges only. Leave inner hinge/magnet areas smooth."
+        },
+        "F:E": {
+          "action": "optional",
+          "note": "Fridge/freezer outer door face and visible edges only. Leave inner hinge/magnet areas smooth."
+        },
+        "F:B": {
+          "action": "optional",
+          "note": "Optional subtle painted wear on visible upper exterior and exposed strips; no carved wood marks. Touch up assembled surfaces in place."
+        },
+        "F:C": {
+          "action": "optional",
+          "note": "Optional subtle painted wear on visible upper exterior and exposed strips; no carved wood marks. Touch up assembled surfaces in place."
+        },
+        "F:F": {
+          "action": "optional",
+          "note": "Only visible exterior sides/top after placement; already assembled surfaces can be touched up in place."
+        },
+        "O:H": {
+          "action": "optional",
+          "note": "Visible front face; keep rear glue and hardware areas smooth. H also serves as a temporary gauge before installation."
+        },
+        "O:I": {
+          "action": "optional",
+          "note": "Visible front face; keep rear glue and hardware areas smooth. H also serves as a temporary gauge before installation."
+        },
+        "O:G1": {
+          "action": "optional",
+          "note": "Front face of each door frame rail; leave rail ends, rear glazing overlap and hinge landing smooth."
+        },
+        "O:G2": {
+          "action": "optional",
+          "note": "Front face of each door frame rail; leave rail ends, rear glazing overlap and hinge landing smooth."
+        },
+        "O:G3": {
+          "action": "optional",
+          "note": "Front face of each door frame rail; leave rail ends, rear glazing overlap and hinge landing smooth."
+        },
+        "O:G4": {
+          "action": "optional",
+          "note": "Front face of each door frame rail; leave rail ends, rear glazing overlap and hinge landing smooth."
+        },
+        "O:B": {
+          "action": "optional",
+          "note": "Only exposed side/cooktop finish; do not carve marks or affect hardware/contacts."
+        },
+        "O:C": {
+          "action": "optional",
+          "note": "Only exposed side/cooktop finish; do not carve marks or affect hardware/contacts."
+        },
+        "O:D": {
+          "action": "optional",
+          "note": "Only exposed side/cooktop finish; do not carve marks or affect hardware/contacts."
+        },
+        "M:M1": {
+          "action": "later",
+          "note": "Both room-facing broad faces where visible; leave mounting strips/opening contacts smooth."
+        },
+        "M:M2": {
+          "action": "later",
+          "note": "Kitchen-facing broad face; outer face only if displayed. Leave wall joints and opening/trim contacts smooth."
+        },
+        "M:M3": {
+          "action": "later",
+          "note": "Kitchen-facing broad face; outer face only if displayed. Leave wall joints and opening/trim contacts smooth."
+        },
+        "L:L1": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "L:L4": {
+          "action": "skip",
+          "note": "Marble countertop; do not add wood distress marks."
+        },
+        "L:L5": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "B:B1": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "B:B4": {
+          "action": "skip",
+          "note": "Marble countertop; do not add wood distress marks."
+        },
+        "B:B5": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "S:S1": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "S:S4": {
+          "action": "skip",
+          "note": "Marble countertop; do not add wood distress marks."
+        },
+        "S:S5": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:D1": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:D4": {
+          "action": "skip",
+          "note": "Marble countertop; do not add wood distress marks."
+        },
+        "D:D5": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "R:R4": {
+          "action": "skip",
+          "note": "Marble countertop; do not add wood distress marks."
+        },
+        "B:B10": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "B:B11": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX1-B": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX1-L": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX1-R": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX1-F": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX1-K": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX2-B": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX2-L": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX2-R": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX2-F": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX2-K": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX3-B": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX3-L": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX3-R": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX3-F": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:DX3-K": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "D:D9": {
+          "action": "skip",
+          "note": "Hidden, unused, or edge-only; no distressing needed."
+        },
+        "D:D10": {
+          "action": "skip",
+          "note": "Hidden, unused, or edge-only; no distressing needed."
+        },
+        "F:A": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "F:H": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "F:I": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "F:J": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "F:K": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "F:G": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "O:A": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "O:E": {
+          "action": "skip",
+          "note": "Hidden, unused, or edge-only; no distressing needed."
+        },
+        "O:F": {
+          "action": "skip",
+          "note": "No façade distress needed; leave smooth or use normal finish as appropriate."
+        },
+        "O:G": {
+          "action": "skip",
+          "note": "Hidden, unused, or edge-only; no distressing needed."
+        },
+        "O:G5": {
+          "action": "skip",
+          "note": "Clear plastic; do not distress or paint."
+        },
+        "O:K1": {
+          "action": "skip",
+          "note": "Oven rack/support; use silver/grey finish, not wood distressing."
+        },
+        "O:K2": {
+          "action": "skip",
+          "note": "Oven rack/support; use silver/grey finish, not wood distressing."
+        },
+        "O:K3": {
+          "action": "skip",
+          "note": "Oven rack/support; use silver/grey finish, not wood distressing."
+        },
+        "O:K4": {
+          "action": "skip",
+          "note": "Oven rack/support; use silver/grey finish, not wood distressing."
+        },
+        "O:K5": {
+          "action": "skip",
+          "note": "Oven rack/support; use silver/grey finish, not wood distressing."
+        },
+        "O:K6": {
+          "action": "skip",
+          "note": "Oven rack/support; use silver/grey finish, not wood distressing."
+        },
+        "O:K7": {
+          "action": "skip",
+          "note": "Oven rack/support; use silver/grey finish, not wood distressing."
+        },
+        "O:K8": {
+          "action": "skip",
+          "note": "Oven rack/support; use silver/grey finish, not wood distressing."
+        },
+        "O:K9": {
+          "action": "skip",
+          "note": "Oven rack/support; use silver/grey finish, not wood distressing."
+        },
+        "O:K10": {
+          "action": "skip",
+          "note": "Oven rack/support; use silver/grey finish, not wood distressing."
+        },
+        "O:K11": {
+          "action": "skip",
+          "note": "Oven rack/support; use silver/grey finish, not wood distressing."
+        },
+        "W:WB1": {
+          "action": "skip",
+          "note": "Hidden, unused, or edge-only; no distressing needed."
+        },
+        "W:WB2": {
+          "action": "skip",
+          "note": "Hidden, unused, or edge-only; no distressing needed."
+        },
+        "W:WB3": {
+          "action": "skip",
+          "note": "Hidden, unused, or edge-only; no distressing needed."
+        },
+        "W:WB4": {
+          "action": "skip",
+          "note": "Hidden, unused, or edge-only; no distressing needed."
+        },
+        "G:G1": {
+          "action": "skip",
+          "note": "Already built; leave alone or refinish visible surfaces in place."
+        },
+        "G:G2": {
+          "action": "skip",
+          "note": "Already built; leave alone or refinish visible surfaces in place."
+        },
+        "G:G3": {
+          "action": "skip",
+          "note": "Already built; leave alone or refinish visible surfaces in place."
+        },
+        "G:G4": {
+          "action": "skip",
+          "note": "Already built; leave alone or refinish visible surfaces in place."
+        },
+        "G:G5": {
+          "action": "skip",
+          "note": "Already built; leave alone or refinish visible surfaces in place."
+        }
+      }
+    },
     "faceSorting": {
       "definition": "Count the broad faces visible in the assembled model, including reachable interiors when doors/drawers open, but not disassembled views, narrow gaps between furniture, or hidden glue interfaces. Square legs/uprights have four long faces and belong in the both-sides pile. Exterior placement and actual fit may change visibility. A visible face is not automatically safe to distress.",
       "pieces": {
