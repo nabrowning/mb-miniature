@@ -135,3 +135,7 @@ Angled part dimension keys, matching joint lengths, and an always-visible all-la
 ### Distress & sort
 
 The Cutting plans link and Distress & sort tab show the canonical `finishes.distress` checklist, grouped by cabinet façades, exposed shelves/garden wood, conditional side panels, optional appliance paint wear, and deferred walls. Stable unit-qualified IDs, dimensions and outward-face guidance come from project data; sort checks save independently in local progress. Dry-fit before distressing, protect glue/hinge/magnet/slide/glazing contacts, and avoid deep marks on thin wood. Marble, hidden structure, plastic, internal rack, jigs, already-built garden items and superseded parts are excluded. No cut geometry, layout version or existing saved records changed.
+
+### Complete exposure sorting
+
+Distress & sort now uses `finishes.faceSorting`, an exhaustive partition of all unit and wall cutout IDs: both broad faces (or four long faces of square sticks) vs one or neither, with one and zero separated within pile 2. Includes existing, superseded and plastic cutouts exactly once; replacement originals share an ID, and reusable jigs are listed separately, outside model counts. Exposure includes ordinary accessible interiors, not dismantling or narrow hidden gaps. Geometry, local cut/sort records and layout version are unchanged. Check actual neighbors and fit; visibility does not authorize distressing slide, glue or special-finish surfaces.

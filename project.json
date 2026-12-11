@@ -2216,6 +2216,523 @@
       "W:WB7": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare.",
       "W:WB8": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare."
     },
+    "faceSorting": {
+      "definition": "Count the broad faces visible in the assembled model, including reachable interiors when doors/drawers open, but not disassembled views, narrow gaps between furniture, or hidden glue interfaces. Square legs/uprights have four long faces and belong in the both-sides pile. Exterior placement and actual fit may change visibility. A visible face is not automatically safe to distress.",
+      "pieces": {
+        "L:L1": {
+          "faces": 1,
+          "note": "Inside broad face; wall-facing back hidden."
+        },
+        "L:L4": {
+          "faces": 2,
+          "note": "Top and exposed underside inside cabinet; marble on top/visible perimeter only. Leave contacts bare."
+        },
+        "L:L5": {
+          "faces": 1,
+          "note": "Upper inside face; floor-facing underside hidden. Keep slide/contact areas smooth."
+        },
+        "B:B1": {
+          "faces": 1,
+          "note": "Inside broad face; wall-facing back hidden."
+        },
+        "B:B4": {
+          "faces": 2,
+          "note": "Top and exposed underside inside cabinet; marble on top/visible perimeter only. Leave contacts bare."
+        },
+        "B:B5": {
+          "faces": 1,
+          "note": "Upper inside face; floor-facing underside hidden. Keep slide/contact areas smooth."
+        },
+        "S:S1": {
+          "faces": 1,
+          "note": "Inside broad face; wall-facing back hidden."
+        },
+        "S:S4": {
+          "faces": 2,
+          "note": "Top and exposed underside inside cabinet; marble on top/visible perimeter only. Leave contacts bare."
+        },
+        "S:S5": {
+          "faces": 1,
+          "note": "Upper inside face; floor-facing underside hidden. Keep slide/contact areas smooth."
+        },
+        "D:D1": {
+          "faces": 1,
+          "note": "Cabinet-facing broad face; normally screened by drawers. Wall-facing back hidden."
+        },
+        "D:D4": {
+          "faces": 1,
+          "note": "Marble top; underside largely screened by top drawer. Do not carve marble or distress sliding/contact areas."
+        },
+        "D:D5": {
+          "faces": 1,
+          "note": "Upper inside face; floor-facing underside hidden. Keep slide/contact areas smooth."
+        },
+        "R:R1": {
+          "faces": 1,
+          "note": "Inside broad face; wall-facing back hidden."
+        },
+        "R:R4": {
+          "faces": 2,
+          "note": "Top and exposed underside inside cabinet; marble on top/visible perimeter only. Leave contacts bare."
+        },
+        "R:R5": {
+          "faces": 1,
+          "note": "Upper inside face; floor-facing underside hidden. Keep slide/contact areas smooth."
+        },
+        "L:L2": {
+          "faces": 1,
+          "note": "Inside broad face; outer sides against wall/oven, except narrow exposed strips. Check actual placement."
+        },
+        "L:L3": {
+          "faces": 1,
+          "note": "Inside broad face; outer sides against wall/oven, except narrow exposed strips. Check actual placement."
+        },
+        "L:L6": {
+          "faces": 1,
+          "note": "Fixed panel: back accessible from cabinet if visible; front largely blocked by sink in current layout. Dry-fit before marking."
+        },
+        "L:L7": {
+          "faces": 2,
+          "note": "Outer and inner door faces; keep hinge/magnet patches smooth."
+        },
+        "B:B2": {
+          "faces": 1,
+          "note": "Inside broad face; outer sides next to oven/wall. Check actual placement."
+        },
+        "B:B3": {
+          "faces": 1,
+          "note": "Inside broad face; outer sides next to oven/wall. Check actual placement."
+        },
+        "B:B6": {
+          "faces": 2,
+          "note": "Outer and inner door faces; B7/B8 jamb unconfirmed. Leave hinge/catch patches bare."
+        },
+        "B:B7": {
+          "faces": 2,
+          "note": "Outer and inner door faces; B7/B8 jamb unconfirmed. Leave hinge/catch patches bare."
+        },
+        "B:B8": {
+          "faces": 2,
+          "note": "Outer and inner door faces; B7/B8 jamb unconfirmed. Leave hinge/catch patches bare."
+        },
+        "B:B9": {
+          "faces": 0,
+          "note": "Fixed blind-corner panel: drawer counter obscures front; B11 encloses rear corner. Check exposed strips after dry-fit."
+        },
+        "B:B10": {
+          "faces": 2,
+          "note": "Upper and lower shelf faces; leave ends/contact areas bare."
+        },
+        "B:B11": {
+          "faces": 1,
+          "note": "Working-cabinet-facing broad face; blind-corner face normally hidden."
+        },
+        "S:S2": {
+          "faces": 2,
+          "note": "Inside and garden-door-end exterior side; check actual layout. Keep contacts smooth."
+        },
+        "S:S3": {
+          "faces": 1,
+          "note": "Inside broad face; outside adjacent to left counter."
+        },
+        "S:S6": {
+          "faces": 2,
+          "note": "Both door faces; leave hinge/catch areas smooth."
+        },
+        "S:S7": {
+          "faces": 2,
+          "note": "Both door faces; leave hinge/catch areas smooth."
+        },
+        "D:D2": {
+          "faces": 1,
+          "note": "Inside facing the drawers; neighboring units conceal exterior. Keep interior slide/contact areas smooth."
+        },
+        "D:D3": {
+          "faces": 1,
+          "note": "Inside facing the drawers; neighboring units conceal exterior. Keep interior slide/contact areas smooth."
+        },
+        "D:D6": {
+          "faces": 1,
+          "note": "Decorative outer front; rear largely bonded to inner drawer front. Do not distress glue patch."
+        },
+        "D:D7": {
+          "faces": 1,
+          "note": "Decorative outer front; rear largely bonded to inner drawer front. Do not distress glue patch."
+        },
+        "D:D8": {
+          "faces": 1,
+          "note": "Decorative outer front; rear largely bonded to inner drawer front. Do not distress glue patch."
+        },
+        "D:DX1-B": {
+          "faces": 1,
+          "note": "Top inside drawer; underside screened by slide/base. Keep underside smooth."
+        },
+        "D:DX1-L": {
+          "faces": 2,
+          "note": "Inner face and outer face visible when drawer extends; outer sliding faces must remain smooth."
+        },
+        "D:DX1-R": {
+          "faces": 2,
+          "note": "Inner face and outer face visible when drawer extends; outer sliding faces must remain smooth."
+        },
+        "D:DX1-F": {
+          "faces": 1,
+          "note": "Inside drawer face; outside is bonded to decorative front."
+        },
+        "D:DX1-K": {
+          "faces": 1,
+          "note": "Inside drawer face; outer rear face normally stays in cabinet."
+        },
+        "D:DX2-B": {
+          "faces": 1,
+          "note": "Top inside drawer; underside screened by slide/base. Keep underside smooth."
+        },
+        "D:DX2-L": {
+          "faces": 2,
+          "note": "Inner face and outer face visible when drawer extends; outer sliding faces must remain smooth."
+        },
+        "D:DX2-R": {
+          "faces": 2,
+          "note": "Inner face and outer face visible when drawer extends; outer sliding faces must remain smooth."
+        },
+        "D:DX2-F": {
+          "faces": 1,
+          "note": "Inside drawer face; outside is bonded to decorative front."
+        },
+        "D:DX2-K": {
+          "faces": 1,
+          "note": "Inside drawer face; outer rear face normally stays in cabinet."
+        },
+        "D:DX3-B": {
+          "faces": 1,
+          "note": "Top inside drawer; underside screened by slide/base. Keep underside smooth."
+        },
+        "D:DX3-L": {
+          "faces": 2,
+          "note": "Inner face and outer face visible when drawer extends; outer sliding faces must remain smooth."
+        },
+        "D:DX3-R": {
+          "faces": 2,
+          "note": "Inner face and outer face visible when drawer extends; outer sliding faces must remain smooth."
+        },
+        "D:DX3-F": {
+          "faces": 1,
+          "note": "Inside drawer face; outside is bonded to decorative front."
+        },
+        "D:DX3-K": {
+          "faces": 1,
+          "note": "Inside drawer face; outer rear face normally stays in cabinet."
+        },
+        "D:D9": {
+          "faces": 0,
+          "note": "Only front edge normally seen; broad faces are screened by drawers and/or act as slide surfaces. Do not distress them."
+        },
+        "D:D10": {
+          "faces": 0,
+          "note": "Only front edge normally seen; broad faces are screened by drawers and/or act as slide surfaces. Do not distress them."
+        },
+        "R:R2": {
+          "faces": 1,
+          "note": "Inside broad face; exterior next to fridge."
+        },
+        "R:R3": {
+          "faces": 2,
+          "note": "Inside and exterior facing open front of miniature."
+        },
+        "R:R6": {
+          "faces": 2,
+          "note": "Upper and lower shelf faces, and front edge."
+        },
+        "F:A": {
+          "faces": 1,
+          "note": "Inside broad face; wall-facing back hidden. Already partly assembled."
+        },
+        "F:B": {
+          "faces": 2,
+          "note": "Interior broad face plus exposed upper exterior above the neighboring counters. Lower outside face partly screened; touch up assembled fridge in place."
+        },
+        "F:C": {
+          "faces": 2,
+          "note": "Interior broad face plus exposed upper exterior above the neighboring counters. Lower outside face partly screened; touch up assembled fridge in place."
+        },
+        "F:D": {
+          "faces": 2,
+          "note": "Exterior and interior door faces; painted wear only, preserve hinge/magnet contacts."
+        },
+        "F:E": {
+          "faces": 2,
+          "note": "Exterior and interior door faces; painted wear only, preserve hinge/magnet contacts."
+        },
+        "F:F": {
+          "faces": 2,
+          "note": "Upper/lower faces visible outside or inside when doors open. Keep contacts smooth."
+        },
+        "F:H": {
+          "faces": 2,
+          "note": "Upper/lower faces visible outside or inside when doors open. Keep contacts smooth."
+        },
+        "F:I": {
+          "faces": 2,
+          "note": "Upper/lower faces visible outside or inside when doors open. Keep contacts smooth."
+        },
+        "F:J": {
+          "faces": 2,
+          "note": "Upper/lower faces visible outside or inside when doors open. Keep contacts smooth."
+        },
+        "F:K": {
+          "faces": 2,
+          "note": "Upper/lower faces visible outside or inside when doors open. Keep contacts smooth."
+        },
+        "F:G": {
+          "faces": 1,
+          "note": "Upper interior face; floor-facing underside hidden."
+        },
+        "O:A": {
+          "faces": 1,
+          "note": "Inner oven face; neighboring cabinets/wall hide exterior. Painted finish only."
+        },
+        "O:B": {
+          "faces": 1,
+          "note": "Inner oven face; neighboring cabinets/wall hide exterior. Painted finish only."
+        },
+        "O:C": {
+          "faces": 1,
+          "note": "Inner oven face; neighboring cabinets/wall hide exterior. Painted finish only."
+        },
+        "O:D": {
+          "faces": 2,
+          "note": "Cooktop above and ceiling of oven cavity below; appliance finish only."
+        },
+        "O:E": {
+          "faces": 0,
+          "note": "Lower compartment hidden behind fixed drawer front, underside against floor. Edge-only if a gap is visible."
+        },
+        "O:F": {
+          "faces": 1,
+          "note": "Upper oven-floor face visible with oven door open; underside behind fixed lower drawer front. Preserve hinge/contact landing."
+        },
+        "O:G": {
+          "faces": 0,
+          "note": "Superseded original door blank; do not use."
+        },
+        "O:H": {
+          "faces": 1,
+          "note": "Front face of fixed drawer front; rear faces lower compartment, not normally visible. Gauge before final installation."
+        },
+        "O:I": {
+          "faces": 1,
+          "note": "Front control face; rear against kitchen back wall in current layout. Painted wear only."
+        },
+        "O:G1": {
+          "faces": 2,
+          "note": "Front and visible rear of opening frame; rear glazing overlap, rail ends and hinge landing stay smooth."
+        },
+        "O:G2": {
+          "faces": 2,
+          "note": "Front and visible rear of opening frame; rear glazing overlap, rail ends and hinge landing stay smooth."
+        },
+        "O:G3": {
+          "faces": 2,
+          "note": "Front and visible rear of opening frame; rear glazing overlap, rail ends and hinge landing stay smooth."
+        },
+        "O:G4": {
+          "faces": 2,
+          "note": "Front and visible rear of opening frame; rear glazing overlap, rail ends and hinge landing stay smooth."
+        },
+        "O:G5": {
+          "faces": 2,
+          "note": "Both transparent faces; plastic, never distress or paint."
+        },
+        "O:K1": {
+          "faces": 2,
+          "note": "Upper and lower rack faces; silver/grey finish only, no carved distress."
+        },
+        "O:K2": {
+          "faces": 2,
+          "note": "Upper and lower rack faces; silver/grey finish only, no carved distress."
+        },
+        "O:K3": {
+          "faces": 2,
+          "note": "Upper and lower rack faces; silver/grey finish only, no carved distress."
+        },
+        "O:K4": {
+          "faces": 2,
+          "note": "Upper and lower rack faces; silver/grey finish only, no carved distress."
+        },
+        "O:K5": {
+          "faces": 2,
+          "note": "Upper and lower rack faces; silver/grey finish only, no carved distress."
+        },
+        "O:K6": {
+          "faces": 2,
+          "note": "Upper and lower rack faces; silver/grey finish only, no carved distress."
+        },
+        "O:K7": {
+          "faces": 2,
+          "note": "Upper and lower rack faces; silver/grey finish only, no carved distress."
+        },
+        "O:K8": {
+          "faces": 2,
+          "note": "Upper and lower rack faces; silver/grey finish only, no carved distress."
+        },
+        "O:K9": {
+          "faces": 2,
+          "note": "Upper and lower rack faces; silver/grey finish only, no carved distress."
+        },
+        "O:K10": {
+          "faces": 2,
+          "note": "Visible upper and lower areas of internal rack support; leave wall/rack contact patches bare. Silver/grey finish only."
+        },
+        "O:K11": {
+          "faces": 2,
+          "note": "Visible upper and lower areas of internal rack support; leave wall/rack contact patches bare. Silver/grey finish only."
+        },
+        "W:W1": {
+          "faces": 2,
+          "note": "Upper and lower shelf faces; rear edge and bracket patches stay bare."
+        },
+        "W:W2": {
+          "faces": 2,
+          "note": "Upper and lower shelf faces; rear edge and bracket patches stay bare."
+        },
+        "W:WB1": {
+          "faces": 0,
+          "note": "Superseded bracket blanks; do not use."
+        },
+        "W:WB2": {
+          "faces": 0,
+          "note": "Superseded bracket blanks; do not use."
+        },
+        "W:WB3": {
+          "faces": 0,
+          "note": "Superseded bracket blanks; do not use."
+        },
+        "W:WB4": {
+          "faces": 0,
+          "note": "Superseded bracket blanks; do not use."
+        },
+        "W:WB5": {
+          "faces": 2,
+          "note": "Both triangular faces and diagonal edge; leave two mounting edges bare."
+        },
+        "W:WB6": {
+          "faces": 2,
+          "note": "Both triangular faces and diagonal edge; leave two mounting edges bare."
+        },
+        "W:WB7": {
+          "faces": 2,
+          "note": "Both triangular faces and diagonal edge; leave two mounting edges bare."
+        },
+        "W:WB8": {
+          "faces": 2,
+          "note": "Both triangular faces and diagonal edge; leave two mounting edges bare."
+        },
+        "E:E1": {
+          "faces": 2,
+          "note": "All four long faces of square upright exposed. Use sound replacement stock; no deep marks."
+        },
+        "E:E2": {
+          "faces": 2,
+          "note": "All four long faces of square upright exposed. Use sound replacement stock; no deep marks."
+        },
+        "E:E3": {
+          "faces": 2,
+          "note": "All four long faces of square upright exposed. Use sound replacement stock; no deep marks."
+        },
+        "E:E4": {
+          "faces": 2,
+          "note": "All four long faces of square upright exposed. Use sound replacement stock; no deep marks."
+        },
+        "E:ES1": {
+          "faces": 1,
+          "note": "Upper shelf face; bottom shelf rests at floor level, underside hidden."
+        },
+        "E:ES2": {
+          "faces": 2,
+          "note": "Top and underside visible; keep notches/contact areas smooth."
+        },
+        "E:ES3": {
+          "faces": 2,
+          "note": "Top and underside visible; keep notches/contact areas smooth."
+        },
+        "E:EB1": {
+          "faces": 2,
+          "note": "Both broad brace faces if back accessible; check placement. End glue areas bare."
+        },
+        "E:EB2": {
+          "faces": 2,
+          "note": "Both broad brace faces if back accessible; check placement. End glue areas bare."
+        },
+        "T:T1": {
+          "faces": 2,
+          "note": "Top and underside visible; leg/apron patches smooth."
+        },
+        "T:TL1": {
+          "faces": 2,
+          "note": "All four long faces exposed; use sound replacements. Keep apron contacts and top ends smooth."
+        },
+        "T:TL2": {
+          "faces": 2,
+          "note": "All four long faces exposed; use sound replacements. Keep apron contacts and top ends smooth."
+        },
+        "T:TL3": {
+          "faces": 2,
+          "note": "All four long faces exposed; use sound replacements. Keep apron contacts and top ends smooth."
+        },
+        "T:TL4": {
+          "faces": 2,
+          "note": "All four long faces exposed; use sound replacements. Keep apron contacts and top ends smooth."
+        },
+        "T:TA1": {
+          "faces": 2,
+          "note": "Both broad apron faces; keep top/end glue edges smooth."
+        },
+        "T:TA2": {
+          "faces": 2,
+          "note": "Both broad apron faces; keep top/end glue edges smooth."
+        },
+        "T:TA3": {
+          "faces": 2,
+          "note": "Both broad apron faces; keep top/end glue edges smooth."
+        },
+        "T:TA4": {
+          "faces": 2,
+          "note": "Both broad apron faces; keep top/end glue edges smooth."
+        },
+        "G:G1": {
+          "faces": 0,
+          "note": "Already built: bottom against floor, top covered by soil."
+        },
+        "G:G2": {
+          "faces": 1,
+          "note": "Already built: exterior visible, inner broad face largely covered by soil. Refinish in place."
+        },
+        "G:G3": {
+          "faces": 1,
+          "note": "Already built: exterior visible, inner broad face largely covered by soil. Refinish in place."
+        },
+        "G:G4": {
+          "faces": 1,
+          "note": "Already built: exterior visible, inner broad face largely covered by soil. Refinish in place."
+        },
+        "G:G5": {
+          "faces": 1,
+          "note": "Already built: exterior visible, inner broad face largely covered by soil. Refinish in place."
+        },
+        "M:M1": {
+          "faces": 2,
+          "note": "Both kitchen- and garden-facing broad faces; openings deferred."
+        },
+        "M:M2": {
+          "faces": 1,
+          "note": "Kitchen-facing face only in normal display; outside if you choose to display the rear/side. Openings deferred."
+        },
+        "M:M3": {
+          "faces": 1,
+          "note": "Kitchen-facing face only in normal display; outside if you choose to display the rear/side. Openings deferred."
+        }
+      }
+    },
     "distress": {
       "note": "Dry-fit and pencil-label the outward face before distressing. Keep all glue, hinge, magnet, glazing and sliding surfaces flat, clean and bare. Light marks only on thin balsa; avoid deep cuts or chipped pieces. Marble countertops, hidden carcass backs, drawer boxes/slides, plastic, oven grate, superseded blanks and temporary jigs are not in the distress pile. Existing garden bed/tree are excluded; refinish in place if desired.",
       "groups": [
