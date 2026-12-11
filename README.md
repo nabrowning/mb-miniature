@@ -115,3 +115,7 @@ The assembly player now includes blue removable jig geometry in the primary anim
 ### Visual-first assembly player
 
 One action at a time in the primary Next/Back/Replay player: temporary guides, actual glue faces, seating, hold/cure and removal, with door-specific hinge and catch phases and final installation. Written instructions and detailed glue maps remain collapsed. Oven supports sit on F; borrow DX1-L/R or J09, with nominal runner/rack height raised 0.5 mm. Drawer dividers are separate actions with the same fitted drawer used as a test. No permanent wood cuts or board positions changed. Partial contact without a confirmed landing is shown as a dry-fit check, not a fabricated glue area.
+
+### Angled 3D and physical audit
+
+Primary glue closeups use actual cut geometry and an angle exposing the relevant face. Hardware locators use actual cabinet geometry; small hinge and magnet joints are explicitly schematic until physical fit is confirmed. Corrected fixed panel alignment, grate gaps and interfering spacer, glue group matching, and separate cure gates. Historical appliance backs are 41 mm vs 40 mm bays; verify actual fit, B7/B8 jambs, magnetic catches, tape, sink and walls. No permanent cut sizes or layouts changed.

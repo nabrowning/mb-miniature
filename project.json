@@ -1392,7 +1392,8 @@
     "Low-measurement assembly: use real cut parts as gauges, flush edges, identical removable spacers and reusable story strips. B10 locates B11; drawer 1 is built before permanent slide surfaces. Spacer dimensions are nominal, not new cuts; verify actual thickness and fit. No cutting geometry changed.",
     "Added placement animations and locators for all ten unfinished units, door-specific hinge/magnet location diagrams and reusable scrap jig kit. Borrow later furniture parts where suitable; keep them unglued. No furniture cutting coordinates changed.",
     "Glue plans and primary assembly jig geometry added. UHU All Purpose suitable for bare wood; test exact variant/material, use thin contact film and gentle support. Red maps identify contact edge or partial area; blue guides never glued. Nominal spacers adjusted on dry fit.",
-    "Visual-first player: manual micro-actions within each assembly step, glue-face animation in the player, temporary guides installed before gluing and removed after cure, hardware/hinge/magnet phases and final placement. Oven runner supports now sit on F; borrow DX1-L/R (9 mm) or J09, rack raised nominal 0.5 mm. D9 and D10 are separate steps. Furniture wood cut coordinates unchanged."
+    "Visual-first player: manual micro-actions within each assembly step, glue-face animation in the player, temporary guides installed before gluing and removed after cure, hardware/hinge/magnet phases and final placement. Oven runner supports now sit on F; borrow DX1-L/R (9 mm) or J09, rack raised nominal 0.5 mm. D9 and D10 are separate steps. Furniture wood cut coordinates unchanged.",
+    "Audit: fixed panels contact carcass, equal grate gaps, spacer placement and glue grouping corrected; hardware cure gates and angled 3D closeups. Historical appliance widths and B7/B8 support still require real fit; no permanent wood cuts changed."
   ],
   "wallParts": [
     [
@@ -2470,7 +2471,9 @@
           "text": "Reference only: your fridge is partly assembled. Inspect the existing shell and freezer divider; do not pull glued pieces apart. Check actual clearances before adding anything.",
           "scene": "main",
           "glue": [],
-          "glueInstruction": "No glue in this step."
+          "glueInstruction": "No glue in this step.",
+          "referenceOnly": true,
+          "visualNote": "Inspect existing shell; do not dismantle."
         },
         {
           "title": "Check remaining shelves",
@@ -2482,7 +2485,9 @@
           "text": "Keep existing glued shelves. For any remaining shelf, use the fitted shell and two matching scrap spacers at the desired height; transfer one mark from the same base to both sides. Do not dismantle the fridge or assume an unverified shelf is needed.",
           "scene": "main",
           "glue": [],
-          "glueInstruction": "Reference only. If a shelf is actually needed, coat only the fitted side contact edges, never existing installed shelves. Use matched removable supports."
+          "glueInstruction": "Reference only. If a shelf is actually needed, coat only the fitted side contact edges, never existing installed shelves. Use matched removable supports.",
+          "referenceOnly": true,
+          "visualNote": "Only fit missing shelves; dry-fit first."
         },
         {
           "title": "Hang the fridge and freezer doors",
@@ -2541,7 +2546,7 @@
           "parts": [],
           "scene": "main",
           "installation": true,
-          "text": "Set the back against the right wall, doors toward the kitchen. Use the two neighboring counters and J01 gap shims as stops; if they are not built, dry-fit their bottoms D5/R5 to locate the run.",
+          "text": "Set back against right wall, doors inward. Dry-fit neighboring tops D4/R4 to establish bays. Historical back is 41 mm wide: verify real gaps.",
           "glue": [],
           "glueInstruction": "Dry-fit in miniature; no glue between neighboring units or to moving parts. Fix only after verifying actual installation."
         }
@@ -2622,7 +2627,8 @@
               "face": "y-",
               "where": "Rear edge if it meets A"
             }
-          ]
+          ],
+          "visualNote": "Use H as height gauge; check door fit"
         },
         {
           "title": "Fit the rack supports",
@@ -2703,16 +2709,18 @@
             "K8",
             "K9"
           ],
-          "text": "Dry-fit five bars, evenly spaced using the borrowed 3 mm gauge between adjacent bars. Glue only bar ends; keep gauge clear of glue and return it to the table pile.",
+          "text": "Use TL1's 3 mm width to mark a scrap card gauge J3R (3 × 15 mm). TL1 itself is too long to fit in the frame. Move J3R between each bar as you glue. Six equal 3 mm gaps, including the ends. Glue bar ends only.",
           "scene": "ovenRack",
           "setup": {
-            "tool": "One 3 mm-wide removable scrap spacer",
+            "tool": "J3R, marked using TL1",
             "glue": "Glue bar ends only; remove the spacer after each bar.",
-            "check": "Five bars are parallel; the open spaces remain clear."
+            "check": "Six equal 3 mm spaces; bars parallel."
           },
           "aids": {
-            "ids": [],
-            "borrow": "Borrow TL1 (3 mm thickness/width), a future patio leg, if already cut and straight. It may overhang the frame; use its straight edge as a removable 3 mm gap gauge. Otherwise use a 3 mm scrap or card strip."
+            "ids": [
+              "J3R"
+            ],
+            "borrow": "Borrow TL1 to mark 3 mm width on scrap, not inside the rack."
           },
           "glue": [
             {
@@ -2952,18 +2960,12 @@
           "parts": [
             "H"
           ],
-          "text": "Set H against the cabinet front, bottom edge flush with the cabinet base. Temporarily fit the finished door above it with a shim.",
+          "text": "Set H on the flat base, bottom flush. Dry-fit the framed door above it; sand to establish actual clearance if needed. Do not put a spacer under H or glue to the door.",
           "scene": "main",
           "setup": {
-            "tool": "Flat base + door gap shim",
+            "tool": "Flat base and actual framed door",
             "glue": "Glue H to stationary contacts only, not the hinge or moving door.",
             "check": "H stays fixed and the door can lower without rubbing."
-          },
-          "aids": {
-            "ids": [
-              "J01"
-            ],
-            "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
           },
           "glue": [
             {
@@ -2982,7 +2984,7 @@
             "G4",
             "G5"
           ],
-          "text": "Dry-fit the door closed against H and cooktop; mark the lower hinge landing on F and G4. Support the open door on scrap, level with the fixed landing.",
+          "text": "Dry-fit the door closed against H and cooktop; mark the lower hinge landing on F and G4. Support the open door on scrap, level with the fixed landing. Check clearance above H; sand to fit if required.",
           "scene": "main",
           "setup": {
             "tool": "Removable gap shim + scrap support for lowered door",
@@ -3254,7 +3256,7 @@
           "parts": [
             "L6"
           ],
-          "text": "Place L6 and L7 together on the cabinet front, L6 left and L7 right. Align bottom edges against a straightedge; use a thin shim between them. Check actual fit against the corner.",
+          "text": "Place L6 and L7 together on the cabinet front, L6 left and L7 right. Align bottom edges against a straightedge; use a thin shim between them. Check actual fit against the corner. Nominal door seams are 0.5 mm. Use thin card fitting your actual gap; do not force a 1 mm shim.",
           "scene": "main",
           "setup": {
             "tool": "L6 + L7 + gap shim",
@@ -3273,14 +3275,15 @@
               "face": "y-",
               "where": "Only confirmed fixed contact strips on back of L6; keep L7 seam dry"
             }
-          ]
+          ],
+          "visualNote": "Dry-fit fixed contact strips; keep neighboring door free"
         },
         {
           "title": "Hang the opening door",
           "parts": [
             "L7"
           ],
-          "text": "Dry-fit L7 CLOSED first with shims and a straightedge across their edges. Mark the hinge-side landing from the fitted doors; support each door open with scrap at the same height as the fixed landing. ",
+          "text": "Dry-fit L7 CLOSED first with shims and a straightedge across their edges. Mark the hinge-side landing from the fitted doors; support each door open with scrap at the same height as the fixed landing.  Nominal door seams are 0.5 mm. Use thin card fitting your actual gap; do not force a 1 mm shim.",
           "scene": "main",
           "setup": {
             "tool": "Flat board + removable gap shims + fabric-tape tabs",
@@ -3403,7 +3406,9 @@
             "check": "Opening must fit the real basin, not the schematic."
           },
           "glue": [],
-          "glueInstruction": "No glue in this step."
+          "glueInstruction": "No glue in this step.",
+          "visualNote": "Trace actual basin on S4; opening not confirmed",
+          "fitCheck": true
         },
         {
           "title": "Fit the countertop",
@@ -3431,7 +3436,7 @@
             "S6",
             "S7"
           ],
-          "text": "Dry-fit S6 and S7 CLOSED first with shims and a straightedge across their edges. Mark the hinge-side landing from the fitted doors; support each door open with scrap at the same height as the fixed landing. ",
+          "text": "Dry-fit S6 and S7 CLOSED first with shims and a straightedge across their edges. Mark the hinge-side landing from the fitted doors; support each door open with scrap at the same height as the fixed landing.  Nominal door seams are 0.5 mm. Use thin card fitting your actual gap; do not force a 1 mm shim.",
           "scene": "main",
           "setup": {
             "tool": "Flat board + removable gap shims + fabric-tape tabs",
@@ -3641,7 +3646,7 @@
           "parts": [
             "B9"
           ],
-          "text": "Lay B6, B7, B8 and B9 side by side across the cabinet front with thin shims. B9 is the rightmost fixed panel next to the corner. Align all bottom edges against a straightedge and check the actual span before bonding.",
+          "text": "Lay B6, B7, B8 and B9 side by side across the cabinet front with thin shims. B9 is the rightmost fixed panel next to the corner. Align all bottom edges against a straightedge and check the actual span before bonding. Nominal door seams are 0.5 mm. Use thin card fitting your actual gap; do not force a 1 mm shim.",
           "scene": "main",
           "setup": {
             "tool": "All four front panels + one reusable gap shim",
@@ -3660,7 +3665,8 @@
               "face": "y-",
               "where": "Only confirmed fixed contact strips on back of B9; keep B8 seam dry"
             }
-          ]
+          ],
+          "visualNote": "Dry-fit fixed contact strips; keep neighboring door free"
         },
         {
           "title": "Hang the three opening doors",
@@ -3669,7 +3675,7 @@
             "B7",
             "B8"
           ],
-          "text": "Dry-fit B6, B7 and B8 CLOSED first with shims and a straightedge across their edges. Mark the hinge-side landing from the fitted doors; support each door open with scrap at the same height as the fixed landing. B6 can hinge to B2; B7/B8 are blocked until a fixed center jamb is confirmed.",
+          "text": "Dry-fit B6, B7 and B8 CLOSED first with shims and a straightedge across their edges. Mark the hinge-side landing from the fitted doors; support each door open with scrap at the same height as the fixed landing. B6 can hinge to B2; B7/B8 are blocked until a fixed center jamb is confirmed. Nominal door seams are 0.5 mm. Use thin card fitting your actual gap; do not force a 1 mm shim.",
           "scene": "main",
           "setup": {
             "tool": "Flat board + removable gap shims + fabric-tape tabs",
@@ -4242,7 +4248,8 @@
           "text": "Use the remake scrap layout: grain along the 37 mm length. Sand all four together until the table stands level.",
           "scene": "main",
           "glue": [],
-          "glueInstruction": "No glue in this step."
+          "glueInstruction": "No glue in this step.",
+          "visualNote": "Grain along legs · sand as a matched set"
         },
         {
           "title": "Connect the long aprons",
@@ -4405,7 +4412,8 @@
           "text": "Remake the 58 mm uprights with grain along their length. Sand them as a matched set; dry-fit at the four corners.",
           "scene": "main",
           "glue": [],
-          "glueInstruction": "No glue in this step."
+          "glueInstruction": "No glue in this step.",
+          "visualNote": "Grain along posts · sand as a matched set"
         },
         {
           "title": "Fit the bottom shelf",
@@ -4531,7 +4539,8 @@
           "text": "On small sheet 5, mark the diagonal on each 9 × 9 blank and cut it BEFORE releasing the pieces from the larger stock. Use two triangles per shelf; keep extra triangles as spares.",
           "scene": "main",
           "glue": [],
-          "glueInstruction": "No glue in this step."
+          "glueInstruction": "No glue in this step.",
+          "visualNote": "Cut diagonals while blanks remain supported"
         },
         {
           "title": "Attach the lower shelf",
@@ -4628,7 +4637,7 @@
     },
     "bench": "Use a flat protected surface, L-ruler/corner clamps, removable paper/card gap shims and scrap wood. Cut a matching pair of spacer blocks at once where needed. Label each gauge with its reference edge; never glue a temporary spacer. Dry-fit the real pieces first; if they don't seat, stop and sand/test rather than forcing a nominal measurement.",
     "revision": 3,
-    "designRule": "Mandatory: minimize independent measurements, eyeballing and unsupported positioning. Prefer existing pieces as gauges, flush reference edges, flat assembly, removable matched spacers and reusable templates. Measure once from a named reference edge only when unavoidable. Every positioning-sensitive step identifies actual piece IDs, alignment, glue contacts, temporary guides, removal timing and fit checks; show non-obvious setups in animations. Preserve already-cut parts, dry-fit first and explicitly flag unresolved fit. When building in the recommended order, explicitly search later unbuilt parts for suitable temporary gauges before specifying a dedicated jig; identify IDs, orientation, return/remove instructions and a fallback. Never borrow from an already assembled unit or force an unsuitable piece. In every joining step, show the actual temporary aid in position in the primary animation and identify which piece and surface receives adhesive. Use a distinct glue color and label hidden or partial contact areas in close-up. No generic full-face coating for partial contacts. Mark no-glue steps and protect jigs/hinge bridges/sliding surfaces. The primary player is the build instruction: show one visual action at a time (position temporary aid, apply glue to actual contact face, seat parts, hold/cure, remove aid), with short in-player prompts and IDs. Include hinge, magnet, hardware and installation actions in the same Next/Back/Replay flow. Written instructions and glue maps are collapsed reference only. Do not auto-advance across a cure step.",
+    "designRule": "Mandatory: minimize independent measurements, eyeballing and unsupported positioning. Prefer existing pieces as gauges, flush reference edges, flat assembly, removable matched spacers and reusable templates. Measure once from a named reference edge only when unavoidable. Every positioning-sensitive step identifies actual piece IDs, alignment, glue contacts, temporary guides, removal timing and fit checks; show non-obvious setups in animations. Preserve already-cut parts, dry-fit first and explicitly flag unresolved fit. When building in the recommended order, explicitly search later unbuilt parts for suitable temporary gauges before specifying a dedicated jig; identify IDs, orientation, return/remove instructions and a fallback. Never borrow from an already assembled unit or force an unsuitable piece. In every joining step, show the actual temporary aid in position in the primary animation and identify which piece and surface receives adhesive. Use a distinct glue color and label hidden or partial contact areas in close-up. No generic full-face coating for partial contacts. Mark no-glue steps and protect jigs/hinge bridges/sliding surfaces. The primary player is the build instruction: show one visual action at a time (position temporary aid, apply glue to actual contact face, seat parts, hold/cure, remove aid), with short in-player prompts and IDs. Include hinge, magnet, hardware and installation actions in the same Next/Back/Replay flow. Written instructions and glue maps are collapsed reference only. Do not auto-advance across a cure step. Primary visual actions must use angled 3D geometry with visible piece IDs and orientation; flat diagrams only in optional reference. Audit physical contact, jig intersections and cure sequencing as well as rendering.",
     "installation": {
       "F": {
         "neighbors": [
@@ -4636,8 +4645,8 @@
           "R"
         ],
         "location": "Right wall, between the drawer counter and open shelf counter.",
-        "align": "Set the back against the right wall, doors toward the kitchen. Use the two neighboring counters and J01 gap shims as stops; if they are not built, dry-fit their bottoms D5/R5 to locate the run.",
-        "check": "Leave the fridge removable. Check both doors clear the counters."
+        "align": "Set back against right wall, doors inward. Dry-fit neighboring tops D4/R4 to establish bays. Historical back is 41 mm wide: verify real gaps.",
+        "check": "Leave the fridge removable. Check both doors clear the counters. Historical back width 41 mm vs 40 mm planned bay: dry-fit actual appliance and neighbors; do not force 1 mm gaps."
       },
       "O": {
         "neighbors": [
@@ -4646,7 +4655,7 @@
         ],
         "location": "Back wall, between left and back counters.",
         "align": "Put the rear against the back wall. Dry-fit L4 and B4 if their cabinets are not built; use J01 at both sides. Controls face the open front.",
-        "check": "Leave oven removable; check door swing and countertop height."
+        "check": "Leave oven removable; check door swing and countertop height. Historical back width 41 mm vs 40 mm planned bay: dry-fit actual appliance and neighbors; do not force 1 mm gaps."
       },
       "R": {
         "neighbors": [
@@ -4787,6 +4796,14 @@
           12,
           2,
           "Stand on D9, shim both equally to fit. Reuse adjusted J13 if available."
+        ],
+        [
+          "J3R",
+          "Grate gap gauge",
+          3,
+          15,
+          1,
+          "Card or scrap; never glue. Use TL1 width to mark."
         ]
       ]
     },
@@ -4823,12 +4840,28 @@
           "https://library.modelaviation.com/article/gluing"
         ]
       ]
+    },
+    "audit": {
+      "date": "2026-12-10",
+      "confirmed": [
+        "Fixed panel backs contact nominal carcass.",
+        "Rack gaps equal 3 mm; J3R fits inside rack.",
+        "Shim intersections removed; actual thin gap required.",
+        "Glue grouping compares contact regions; separate cure gates for fixed hardware.",
+        "Angled actual-piece glue views and 3D hardware locators/section closeups."
+      ],
+      "unresolved": [
+        "Actual historical 41 mm appliance widths vs 40 mm bays.",
+        "B7/B8 fixed jambs, magnetic landing fit, actual tape and magnet dimensions.",
+        "Sink opening and wall openings deferred.",
+        "Physical fit and adhesive tests still required."
+      ]
     }
   },
   "hinges": {
     "material": "Your heat-activated fabric bonding tape, used as glued tabs, NOT heat activated. The linked search does not establish tape construction. Some fusible webs are not durable fabric; bend a scrap repeatedly. If it tears, frays apart, gets sticky or stiff, use thin woven cotton/polyester strips instead. Paper is only a spacer.",
     "adhesive": "Use glue compatible with the actual tape and bare wood; test tacky PVA/craft glue on scrap first. Let cure fully, flex and tug gently. No iron or heat; do not soak or glue the flexible bridge.",
-    "gap": "Start with about 1 mm of clearance, then dry-fit and adjust to actual overlay, thickness and swing. Use removable paper/card spacers; ribbon must fold freely without being taut.",
+    "gap": "Use a removable thin card gap fitting the actual door. Cabinet seams nominal 0.5 mm; do not force a 1 mm shim or require fractional cuts.",
     "doors": {
       "F": [
         {
