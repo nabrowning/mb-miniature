@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let p;try{const r=await fetch('./project.json',{cache:'no-cache'});if(!r.ok)throw Error(r.status);p=await r.json()}catch(e){$('panel').textContent='Could not load project: '+e.message;throw e}
 let saved={};try{saved=JSON.parse(localStorage.getItem('mb-miniature-v1')||'{}')}catch{}
-saved.edits??={};saved.cut??={};saved.done??={};saved.assemblySteps??={};saved.hingeSteps??={};saved.hingeDoor??={};saved.visualPhase??={};
+saved.edits??={};saved.cut??={};saved.done??={};saved.assemblySteps??={};saved.hingeSteps??={};saved.hingeDoor??={};saved.visualPhase??={};if(saved.glueContextRevision!==1){saved.visualPhase={};saved.glueContextRevision=1;}
 // Changed cut coordinates invalidate drawing checklists, not historical cut/progress records.
 if(saved.layoutVersion!==p.version){if(p.version===9&&saved.layoutVersion===8){saved.assemblySteps.O=0;saved.assemblySteps.W=0;}else if([6,7].includes(saved.layoutVersion)&&[7,8].includes(p.version)){saved.protocol??={};for(const k of Object.keys(saved.protocol))if(k.startsWith('thinSmall:')||k.startsWith('thinLarge:'))delete saved.protocol[k]}else saved.protocol={};saved.layoutVersion=p.version;try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}}
 if(saved.buildGuideRevision!==p.buildGuide.revision){if(saved.buildGuideRevision===2&&p.buildGuide.revision===3){if(saved.assemblySteps.D>6)saved.assemblySteps.D++;}else if(saved.assemblySteps.D>2)saved.assemblySteps.D=3;saved.buildGuideRevision=p.buildGuide.revision;try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}}
@@ -433,7 +433,7 @@ function visualFrames(id,index){
  const add=(kind,title,sub='',extra={})=>frames.push({kind,title,sub,...extra});
  if(step.installation){
   if(id==='F'||id==='O')add('fit','Dry-fit actual appliance','41 mm historical width · 40 mm planned bay');
-  if(id==='W'&&step.glue?.length){add('install','Find the wall position','Wait until wall/window are ready');for(const f of step.glue.slice(0,1))add('glue','Glue rear bracket edges','Repeat for WB5–WB8',{items:step.glue,face:f.face});add('install','Seat both shelves','Hold level until cured');add('install','Hold level · let cure','Advance only when secure',{still:true});}
+  if(id==='W'&&step.glue?.length){add('install','Find the wall position','Wait until wall/window are ready');for(const f of step.glue){add('contact','Dry-fit '+f.piece+' to wall','Verify wall surface first',{items:[f],face:f.face});add('glue','Glue '+f.piece+' rear edge','Only wall contact',{items:[f],face:f.face});}add('install','Seat both shelves','Hold level until cured');add('install','Hold level · let cure','Advance only when secure',{still:true});}
   else add('install','Slide into position','Dry-fit · keep neighboring units separate');
   return frames;
  }
@@ -450,10 +450,13 @@ function visualFrames(id,index){
  if(step.fitCheck){add('fit',step.title,step.visualNote);return frames}
  if(step.glue?.length)add('fit','Dry-fit before glue',step.visualNote||'Check actual contact and orientation');
  const groups=new Map();
- for(const f of step.glue||[]){const q=sh.find(s=>s.key===f.piece);if(!q)continue;const category=f.where.match(/U-shaped|footprint|contact strips|overlap|feet|notch|tiny dot|flat back|if it touches|if it meets/i)?.[0]||'full';const key=[f.face,q.size.join('x'),category,JSON.stringify(glueRegions(id,step,q,f,sh))].join(':');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(f)}
- for(const items of groups.values()){const f=items[0];add('glue','Apply glue · '+items.map(v=>v.piece).join(' / '),glueFaceNames[f.face]||f.face,{items,face:f.face})}
+ for(const f of step.glue||[]){const q=sh.find(s=>s.key===f.piece);if(!q)continue;const ctx=glueContext(id,step,q,f,sh),ids=ctx.mates.map(v=>v.key).join(' / ');if(!ctx.mates.length||(!ctx.regions.length&&!ctx.notches)){add('contact','Stop · '+q.key,'No confirmed contact; dry-fit actual pieces',{items:[f],face:f.face});continue}
+ groups.set(f.piece+':'+f.face,[f]);
+ add('contact','Dry-fit · '+q.key+' with '+ids,'Find the matching edges before glue',{items:[f],face:f.face});
+ add('glue','Apply glue · '+q.key,'Only where '+ids+' touches',{items:[f],face:f.face});
+ }
  const hasGlue=groups.size>0;
- if(step.parts.length)add('place',hasGlue?'Seat pieces together':step.title,hasGlue?'Press gently · keep square':(step.visualNote||'No glue in this step'));
+ if(step.parts.length)add('place',hasGlue?'Seat pieces together':step.title,hasGlue?'Match the dry-fit contacts · press gently':(step.glue?.length?'Do not glue until physical contact is confirmed':step.visualNote||'No glue in this step'));
  else add('check',step.title,'Check the actual fit');
  if(hasGlue)add('cure','Hold in place · let cure','Follow your glue label; advance only when secure');
  if(jigs.length)add('remove','Remove the blue guides','Return borrowed pieces · reuse spacers');
@@ -496,15 +499,15 @@ function glueRegions(id,step,q,f,sh){
  return {regions,conditional:!regions.length||/if it|verify|confirmed|fixed contact/i.test(msg)};
 }
 
-function isoView(objects,{angle=-35,tilt=34,patches=[],marks=[],title='',footer='',selected=[],animateTool=false,moves={}}={}){
+function isoView(objects,{angle=-35,tilt=34,patches=[],marks=[],title='',footer='',selected=[],animateTool=false,moves={},links=[]}={}){
  const A=angle*Math.PI/180,T=tilt*Math.PI/180,C=Math.cos(A),S=Math.sin(A),ct=Math.cos(T),st=Math.sin(T);
  const proj=([x,y,z])=>{const a=x*C-y*S,b=x*S+y*C;return [a,b*st-z*ct,b*ct+z*st]};
- const faces=[],pts=[];for(const q of objects){shapeGeometry(q,(v,i)=>{const points=v.map(proj);pts.push(...points);const n=(points[1][0]-points[0][0])*(points[2][1]-points[0][1])-(points[1][1]-points[0][1])*(points[2][0]-points[0][0]);if(n<=0)return;const palette=q.palette||(q.temporary?['#6997b2','#91bad0','#bdd8e8']:q.hardware?['#778791','#a1b1b9','#c0cdd2']:q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb']:selected.includes(q.key)?['#c68a43','#dfad66','#f0cd94']:['#779581','#a1b9a4','#c1d1b8']);faces.push({q:points,key:q.key,c:palette[i],d:points.reduce((a,v)=>a+v[2],0)/points.length});});}
+ const faces=[],pts=[];for(const q of objects){shapeGeometry(q,(v,i)=>{const points=v.map(proj);pts.push(...points);const n=(points[1][0]-points[0][0])*(points[2][1]-points[0][1])-(points[1][1]-points[0][1])*(points[2][0]-points[0][0]);if(n<=0)return;const palette=q.palette||(q.temporary?['#6997b2','#91bad0','#bdd8e8']:q.hardware?['#778791','#a1b1b9','#c0cdd2']:q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb']:selected.includes(q.key)?['#c68a43','#dfad66','#f0cd94']:['#779581','#a1b9a4','#c1d1b8']);faces.push({q:points,key:q.key,ghost:!!q.ghost,c:palette[i],d:points.reduce((a,v)=>a+v[2],0)/points.length});});}
  const all=pts.concat(patches.flatMap(p=>p.v.map(proj)),marks.map(m=>proj(m.p))),minX=Math.min(...all.map(v=>v[0])),maxX=Math.max(...all.map(v=>v[0])),minY=Math.min(...all.map(v=>v[1])),maxY=Math.max(...all.map(v=>v[1])),scale=Math.min(244/Math.max(1,maxX-minX),160/Math.max(1,maxY-minY)),ox=180-(minX+maxX)/2*scale,oy=116-(minY+maxY)/2*scale;
  const XY=v=>[ox+v[0]*scale,oy+v[1]*scale],P=v=>XY(proj(v)),str=vs=>vs.map(v=>v.join(',')).join(' '),text=(x,y,t,size=12,color='#30483a')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="'+color+'">'+esc(t)+'</text>';
  let art='';
- for(const f of depthOrder(faces)){const m=moves[f.key]?proj(moves[f.key]):null;art+='<polygon data-visual-part="'+esc(f.key)+'" points="'+str(f.q.map(XY))+'" fill="'+f.c+'" stroke="#596c5a" stroke-width=".7">'+(m?'<animateTransform attributeName="transform" type="translate" values="'+(m[0]*scale)+' '+(m[1]*scale)+';0 0" dur="1.5s" fill="freeze"/>':'')+'</polygon>'}
- for(const patch of patches){art+='<polygon data-glue-face="'+esc(patch.key||'contact')+'" points="'+str(patch.v.map(P))+'" fill="#c43c34" fill-opacity=".85" stroke="#c43c34" stroke-width=".9"/>'}
+ for(const f of depthOrder(faces)){const m=moves[f.key]?proj(moves[f.key]):null;art+='<polygon data-visual-part="'+esc(f.key)+'" points="'+str(f.q.map(XY))+'" fill="'+f.c+'" stroke="#596c5a" stroke-width=".7" '+(f.ghost?'opacity=".26" stroke-dasharray="3 2"':'')+'>'+(m?'<animateTransform attributeName="transform" type="translate" values="'+(m[0]*scale)+' '+(m[1]*scale)+';0 0" dur="1.5s" fill="freeze"/>':'')+'</polygon>'}
+ for(const link of links){const a=P(link.from),b=P(link.to);art+='<path d="M'+a.join(' ')+' L'+b.join(' ')+'" stroke="#8b6f4e" stroke-dasharray="3 2" stroke-width="1.2" fill="none"/>';}for(const patch of patches){art+='<polygon data-glue-face="'+esc(patch.key||'contact')+'" points="'+str(patch.v.map(P))+'" fill="#c43c34" fill-opacity=".85" stroke="#c43c34" stroke-width=".9"/>'}
  if(animateTool&&patches.length){const q=patches[0].v.map(P),a=q[0],b=q[1],c=q[2],e=q[3],start=[(a[0]+e[0])/2,(a[1]+e[1])/2],end=[(b[0]+c[0])/2,(b[1]+c[1])/2];art+='<g transform="translate('+start.join(' ')+')"><path d="M0 0l29 -29" stroke="#b18a51" stroke-width="4" stroke-linecap="round"/><circle r="2.8" fill="#c43c34"/><animateTransform attributeName="transform" type="translate" values="'+start.join(' ')+';'+end.join(' ')+'" dur="1.6s" fill="freeze"/></g>';}
  for(const m of marks){const [x,y]=P(m.p);art+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+(m.color||'#477fa5')+'" stroke="white" stroke-width="1.3"/>';}
  const labs=objects.filter(q=>selected.includes(q.key)||q.showLabel).map(q=>({q,p:P([q.x+q.size[0]/2,q.y+q.size[1]/2,q.z+q.size[2]/2])})).sort((a,b)=>a.p[0]-b.p[0]);
@@ -513,16 +516,55 @@ function isoView(objects,{angle=-35,tilt=34,patches=[],marks=[],title='',footer=
 }
 function facePatch(q,face,r){const [a,b,c,dir]=faceAxes[face],o=coords(q),[l,lo,w,h]=r,plane=dir===1?q.size[c]+.025:-.025;return [[l,lo],[l+w,lo],[l+w,lo+h],[l,lo+h]].map(([u,v])=>{const p=o.slice();p[a]+=u;p[b]+=v;p[c]+=plane;return p});}
 const glueCamera={'x-':[-65,30],'x+':[65,30],'y-':[145,30],'y+':[-30,30],'z-':[-35,-55],'z+':[-35,55],'notches':[-35,55]};
-function visualGlue(id,step,frame){
- const sh=assemblyShapes(id,step.scene),f=frame.items[0],q=sh.find(v=>v.key===f.piece);if(!q)return '';
- const [angle,tilt]=glueCamera[f.face]||[-35,34],patches=[];
- const names={'x-':'LEFT EDGE','x+':'RIGHT EDGE','y-':'REAR FACE','y+':'FRONT FACE','z-':'UNDERSIDE','z+':'TOP FACE','notches':'NOTCH WALLS'};
- let result;
- if(f.face==='notches'){const {x,y,z,size:[w,dd,h]}=q;for(const [xx,yy,sx,sy] of [[x,y,1,1],[x+w,y,-1,1],[x,y+dd,1,-1],[x+w,y+dd,-1,-1]]){const a=xx+3*sx,b=yy+3*sy;patches.push({key:q.key,v:[[a,yy,z],[a,b,z],[a,b,z+h],[a,yy,z+h]]},{key:q.key,v:[[xx,b,z],[a,b,z],[a,b,z+h],[xx,b,z+h]]});}result={regions:patches,conditional:false};}
- else{result=glueRegions(id,step,q,f,sh);for(const r of result.regions)patches.push({key:q.key,v:facePatch(q,f.face,r)});}
- const name=by(id).parts.find(v=>v[0]===q.key)?.[1]||p.hardware?.[id]?.find(v=>v.id===q.key)?.name||q.key;
- return isoView([q],{angle,tilt,patches,selected:[q.key],title:q.key+' · '+names[f.face],footer:patches.length?(result.conditional?'Dry-fit: coat red contact only':'Thin glue film on red only'):'No confirmed contact · stop and dry-fit',animateTool:true})+'<div class="visual-key">'+esc(name+(frame.items.length>1?' · repeat '+frame.items.map(v=>v.piece).join(' / '):''))+'</div>';
+
+function glueContext(id,step,q,f,sh){
+ const steps=p.buildGuide.guides[id],i=steps.indexOf(step),allowed=new Set(steps.slice(0,i+1).filter(s=>s.scene===step.scene).flatMap(s=>s.parts));
+ const candidates=sh.filter(v=>allowed.has(v.key)&&v.key!==q.key&&!v.temporary&&!v.hardware);
+ const direct=(p.hardware?.[id]||[]).find(h=>h.id===q.key);
+ if(direct){const mate=sh.find(v=>v.key===direct.target);return {mates:mate&&allowed.has(mate.key)?[mate]:[],regions:mate&&allowed.has(mate.key)?glueRegions(id,step,q,f,sh).regions:[],conditional:!mate||!allowed.has(mate.key)}}
+ if(step.installation&&id==='W'){const wall={key:'M2 wall',x:0,y:-3,z:0,size:[49,3,47],shape:'box'};return {mates:[wall],regions:[[0,0,q.size[0],q.size[2]]],conditional:true}}
+ if(f.face==='notches'){const mates=candidates.filter(v=>/^E[1-4]$/.test(v.key));return {mates,regions:[],notches:true,conditional:mates.length!==4}}
+ const axes=faceAxes[f.face];if(!axes)return {mates:[],regions:[],conditional:true};
+ const [a,b,c,dir]=axes,o=coords(q),size=q.size,plane=o[c]+(dir===1?size[c]:0),mates=[],regions=[],conditional=/if it|verify|confirmed|fixed contact/i.test(f.where);
+ for(const v of candidates){
+  if(q.key==='G5'&&!/^G[1-4]$/.test(v.key))continue;
+  if(id==='O'&&q.key==='H'&&/^G[1-5]$/.test(v.key))continue;
+  if((id==='L'&&q.key==='L6'||id==='B'&&q.key==='B9')&&/^(L7|B[678])$/.test(v.key))continue;
+  if(id==='D'&&/^D[6-8]$/.test(q.key)&&v.key!=='DX'+(Number(q.key.slice(1))-5)+'-F')continue;
+  const r=coords(v),s=v.size,other=dir===1?r[c]:r[c]+s[c];
+  if(Math.abs(plane-other)>.11)continue;
+  const l=Math.max(o[a],r[a]),rr=Math.min(o[a]+size[a],r[a]+s[a]),lo=Math.max(o[b],r[b]),hi=Math.min(o[b]+size[b],r[b]+s[b]);
+  if(rr-l>.05&&hi-lo>.05){mates.push(v);regions.push([l-o[a],lo-o[b],rr-l,hi-lo]);}
+ }
+ return {mates,regions,conditional:conditional||!regions.length};
 }
+function contextPatches(q,f,ctx){
+ if(ctx.notches){
+  const {x,y,z,size:[w,dd,h]}=q,patches=[];
+  for(const [xx,yy,sx,sy] of [[x,y,1,1],[x+w,y,-1,1],[x,y+dd,1,-1],[x+w,y+dd,-1,-1]]){const a=xx+3*sx,b=yy+3*sy;
+   patches.push({key:q.key,v:[[a,yy,z],[a,b,z],[a,b,z+h],[a,yy,z+h]]},{key:q.key,v:[[xx,b,z],[a,b,z],[a,b,z+h],[xx,b,z+h]]});
+  }return patches;
+ }
+ return ctx.regions.map(r=>({key:q.key,v:facePatch(q,f.face,r)}));
+}
+function glueContextView(id,step,frame){
+ const sh=assemblyShapes(id,step.scene),f=frame.items[0],q=sh.find(v=>v.key===f.piece);if(!q)return '';
+ const ctx=glueContext(id,step,q,f,sh),[angle,tilt]=glueCamera[f.face]||[-35,34],patches=contextPatches(q,f,ctx),axes=faceAxes[f.face];
+ const name=by(id).parts.find(v=>v[0]===q.key)?.[1]||p.hardware?.[id]?.find(v=>v.id===q.key)?.name||q.key;
+ const ids=ctx.mates.map(v=>v.key).join(' / '),stage=frame.kind;
+ // Use an exploded view of the receiving surface. Ghosted mates pull away along the actual face normal.
+ // Label the destination and the ghost parts rather than inventing a measured strip.
+ const delta=[0,0,0];if(axes)delta[axes[2]]=axes[3]*Math.max(7,Math.min(16,Math.max(...q.size)*.24));
+ const objects=[q,...ctx.mates.map(v=>({...v,showLabel:true,ghost:true,x:v.x+delta[0],y:v.y+delta[1],z:v.z+delta[2]}))];
+ const marks=ctx.regions.map(r=>{const v=facePatch(q,f.face,r);return v.reduce((a,b)=>a.map((n,i)=>n+b[i]/4),[0,0,0])});
+ const links=ctx.regions.map((r,i)=>({from:marks[i],to:marks[i].map((v,j)=>v+delta[j]),key:ctx.mates[i]?.key||''}));
+ const stop=!ctx.mates.length||(!patches.length&&!ctx.notches);
+ if(stop)return isoView([q],{angle,tilt,selected:[q.key],title:q.key+' · '+name,footer:'STOP · no confirmed mating surface'})+'<div class="visual-key">Dry-fit actual parts before gluing. No red area is authorized.</div>';
+ if(stage==='contact')return isoView([q,...ctx.mates.map(v=>({...v,showLabel:true,ghost:true}))],{angle,tilt,patches,selected:[q.key],title:q.key+' touches '+ids,footer:'Dry-fit · red is the contact footprint',links:[]});
+ if(stage==='join')return isoView([q,...ctx.mates.map(v=>({...v,showLabel:true}))],{angle,tilt,selected:[q.key],title:q.key+' joins '+ids,footer:'Match the same edges · press gently',moves:Object.fromEntries(ctx.mates.map(v=>[v.key,delta]))});
+ return isoView(objects,{angle,tilt,patches,selected:[q.key],links,title:q.key+' · '+name,footer:ctx.conditional?'Dry-fit first · red contacts only':'Thin film on red only',animateTool:true})+'<div class="visual-key"><span class="key-red"></span> Glue '+esc(q.key)+' <span class="key-green"></span> Meets '+esc(ids)+'</div>';
+}
+function visualGlue(id,step,frame){return glueContextView(id,step,frame)}
 function doorModel(id,door,kind){
  const sh=assemblyShapes(id),keys=id==='O'?['G1','G2','G3','G4','G5']:[door.part],leaf=sh.filter(q=>keys.includes(q.key)),x=Math.min(...leaf.map(q=>q.x)),z=Math.min(...leaf.map(q=>q.z)),r=Math.max(...leaf.map(q=>q.x+q.size[0])),t=Math.max(...leaf.map(q=>q.z+q.size[2])),y=Math.min(...leaf.map(q=>q.y));
  const fixed=({'F:D':'B','F:E':'B','O:G4':'F','L:L7':'L3','S:S6':'S2','S:S7':'S3','B:B6':'B2'})[id+':'+door.part],bottom=door.side==='bottom',left=door.side==='left';
@@ -555,7 +597,7 @@ function visualMagnet(id,door,n,still=false){
 function visualBody(id,steps,i,frame){
  const s=steps[i];
  if(frame.kind==='install')return installationDrawing(id);
- if(frame.kind==='glue')return visualGlue(id,s,frame);
+ if(frame.kind==='glue'||frame.kind==='contact'||frame.kind==='join')return glueContextView(id,s,frame);
  if(frame.kind==='locator')return visualDoorLocator(id,frame.door,frame.hardware);
  if(frame.kind==='blocked')return '<div class="notice">Fixed jamb not confirmed. Leave this door loose.</div>'+visualDoorLocator(id,frame.door,'hinge');
  if(frame.kind==='hinge')return visualHinge(id,frame.door,frame.n,frame.still);

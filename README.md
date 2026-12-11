@@ -119,3 +119,7 @@ One action at a time in the primary Next/Back/Replay player: temporary guides, a
 ### Angled 3D and physical audit
 
 Primary glue closeups use actual cut geometry and an angle exposing the relevant face. Hardware locators use actual cabinet geometry; small hinge and magnet joints are explicitly schematic until physical fit is confirmed. Corrected fixed panel alignment, grate gaps and interfering spacer, glue group matching, and separate cure gates. Historical appliance backs are 41 mm vs 40 mm bays; verify actual fit, B7/B8 jambs, magnetic catches, tape, sink and walls. No permanent cut sizes or layouts changed.
+
+### Contextual glue mode
+
+Glue actions now derive contact from the current assembly operation and earlier steps in the same scene. A dry-fit view shows the mating parts and their footprint, followed by an exploded angled view with ghosted labeled mates and red contact surfaces. Oven back A only receives the B/C/E U-shaped footprint, not future divider F or cooktop D. Missing contact is a visible stop. Existing cut geometry and build step records remain unchanged; visual sub-action positions reset for the revised sequence.

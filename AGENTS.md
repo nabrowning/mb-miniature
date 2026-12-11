@@ -24,3 +24,5 @@ All joining steps must have a clear glue plan: exact receiving piece ID, face/ed
 Visual-first assembly is mandatory: one primary player with short action prompts, IDs, actual spacer placement, red glue-contact animation, seating, cure gate and removal. Include each door's hinge and magnet operations and final installation in the same navigation. Never hide essential action in a wall of text; collapse written reference. Keep cure time user-controlled. If a physical landing is unconfirmed, visibly stop rather than fabricate contact.
 
 All primary assembly actions must show angled 3D pieces with recognizable IDs and glue faces. Flat orthographic views may remain optional references. Test physical contact, jig intersections, and curing sequence; mark schematic hardware and unresolved fit explicitly.
+
+Contextual glue mode is mandatory: show labeled actual mating pieces in the same orientation, ghosted dry-fit footprint and exploded glue view with matching contact links. Only use parts installed earlier or in the current operation; future parts cannot create a red contact region. Do not guess missing contact. Finish by seating the parts in the same player.
