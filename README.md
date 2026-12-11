@@ -111,3 +111,7 @@ Each of the ten furniture guides ends with a locator and a slide-in animation in
 ### Glue and in-animation jigs
 
 The assembly player now includes blue removable jig geometry in the primary animation for shelf supports, divider locator, door gap, table edge and bracket gauges, with explicit red orthographic glue-face maps and per-piece contact instructions. Partial/hidden contacts are labeled rather than coating an entire face; hinge/magnet steps use their dedicated guides. The Balsa glue guide records UHU All Purpose and wood-glue manufacturer sources, light application, dry fit, clamping and cure guidance. Actual jig thickness, magnet/tape and appliance fit remain physical checks. No furniture cut lists or layouts changed.
+
+### Visual-first assembly player
+
+One action at a time in the primary Next/Back/Replay player: temporary guides, actual glue faces, seating, hold/cure and removal, with door-specific hinge and catch phases and final installation. Written instructions and detailed glue maps remain collapsed. Oven supports sit on F; borrow DX1-L/R or J09, with nominal runner/rack height raised 0.5 mm. Drawer dividers are separate actions with the same fitted drawer used as a test. No permanent wood cuts or board positions changed. Partial contact without a confirmed landing is shown as a dry-fit check, not a fabricated glue area.

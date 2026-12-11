@@ -1391,7 +1391,8 @@
     "Hardware/model alignment: ten unfinished furniture models use canonical cut-piece geometry. Hardware is separate from wood cuts. Nine magnet pairs planned; actual size, strength and fixed catch fit remain unverified. B7/B8 require fixed hinge jamb. Glued fabric bonding tape requires scrap flex test.",
     "Low-measurement assembly: use real cut parts as gauges, flush edges, identical removable spacers and reusable story strips. B10 locates B11; drawer 1 is built before permanent slide surfaces. Spacer dimensions are nominal, not new cuts; verify actual thickness and fit. No cutting geometry changed.",
     "Added placement animations and locators for all ten unfinished units, door-specific hinge/magnet location diagrams and reusable scrap jig kit. Borrow later furniture parts where suitable; keep them unglued. No furniture cutting coordinates changed.",
-    "Glue plans and primary assembly jig geometry added. UHU All Purpose suitable for bare wood; test exact variant/material, use thin contact film and gentle support. Red maps identify contact edge or partial area; blue guides never glued. Nominal spacers adjusted on dry fit."
+    "Glue plans and primary assembly jig geometry added. UHU All Purpose suitable for bare wood; test exact variant/material, use thin contact film and gentle support. Red maps identify contact edge or partial area; blue guides never glued. Nominal spacers adjusted on dry fit.",
+    "Visual-first player: manual micro-actions within each assembly step, glue-face animation in the player, temporary guides installed before gluing and removed after cure, hardware/hinge/magnet phases and final placement. Oven runner supports now sit on F; borrow DX1-L/R (9 mm) or J09, rack raised nominal 0.5 mm. D9 and D10 are separate steps. Furniture wood cut coordinates unchanged."
   ],
   "wallParts": [
     [
@@ -2629,18 +2630,18 @@
             "K10",
             "K11"
           ],
-          "text": "Stand J20-A and J20-B on the TOP of E, directly under K10/K11. Add matching thin card shims only if needed to reach the same runner underside (nominal about 20.5 mm above E). The animation shows the nominal setup. Test the actual rack, then put a tiny thin line of glue on each runner's outside long edge and press it against its side wall. Do not glue the bottom of either runner or the blue supports. Remove supports when the glue is cured.",
+          "text": "Stand the unbuilt drawer sides DX1-L and DX1-R on their 26 mm long edges ON TOP of F, one against each side wall. Their 9 mm height sets the runner undersides. Dry-fit first; if a borrowed part is unavailable or unstable, use the J09 pair from scrap. Protect the gauges from glue. Glue each runner's outside long edge only, then remove the gauges after cure and return them to the drawer pile.",
           "scene": "main",
           "setup": {
-            "tool": "One story strip + two identical temporary blocks",
-            "glue": "Glue the runners to the side walls only; keep blocks removable.",
-            "check": "Grate slides in and clears both side walls, back and door."
+            "tool": "DX1-L and DX1-R, or J09-A/B",
+            "glue": "K10/K11 outside long edges only. No glue on F or gauges.",
+            "check": "Both runner tops are level; the rack slides freely."
           },
           "aids": {
             "ids": [
-              "J20"
+              "J09"
             ],
-            "borrow": "If S6/S7 are already cut, use their matching 22 mm widths only to compare heights, not as load-bearing spacers. J20 with matching thin card shims is the safer support."
+            "borrow": "Borrow D:DX1-L and D:DX1-R, 26 × 9 mm. Stand on the long edge, 9 mm tall; J09 is the fallback only."
           },
           "glue": [
             {
@@ -3875,18 +3876,16 @@
           ]
         },
         {
-          "title": "Mark and fit drawer slide surfaces",
+          "title": "Fit lower drawer divider",
           "parts": [
-            "D9",
-            "D10"
+            "D9"
           ],
-          "text": "First build and test drawer 1. Support D9 on the pair of J13 blocks standing on D5. For D10, after D9 cures, reuse the same supports only if the actual drawer still fits; nominal gap above D9 is about 12.5 mm, so use two matched card/scrap blocks adjusted to fit if J13 is too tall. Dry-fit all three openings before gluing either divider permanently. Never glue the supports.",
+          "text": "Stand the J13 pair on top of D5. Set D9 on them. Test drawer 1 beneath D9 before glue; keep the supports dry and remove after cure.",
           "scene": "main",
           "setup": {
-            "tool": "One story strip + matched removable blocks",
-            "glue": "Glue divider edges only after the test drawer slides in all openings. Remove the blocks after cure.",
-            "check": "Both dividers are level; each opening fits the test drawer.",
-            "diagram": "drawer"
+            "tool": "J13-A/B and completed drawer 1",
+            "glue": "D9 side edges and rear only if it touches D1.",
+            "check": "Drawer 1 slides underneath."
           },
           "aids": {
             "ids": [
@@ -3909,7 +3908,28 @@
               "piece": "D9",
               "face": "y-",
               "where": "Rear edge if it touches D1"
-            },
+            }
+          ]
+        },
+        {
+          "title": "Fit upper drawer divider",
+          "parts": [
+            "D10"
+          ],
+          "text": "After D9 cures, set the matched upper supports on TOP of D9. Nominal gap 12.5 mm; use matched 12 mm scrap/card blocks plus thin equal shims to fit, not an independent ruler reading. Test drawer 1 in the middle and top openings before glue. Remove supports after cure.",
+          "scene": "main",
+          "setup": {
+            "tool": "J12-A/B or adjusted J13 pair",
+            "glue": "D10 side edges and rear only if it touches D1.",
+            "check": "Test drawer slides in both openings."
+          },
+          "aids": {
+            "ids": [
+              "J12"
+            ],
+            "borrow": "Use the same test drawer to verify both openings. Reuse matched J13 only if sanded to fit; otherwise use J12 plus equal card shims."
+          },
+          "glue": [
             {
               "piece": "D10",
               "face": "x-",
@@ -4607,8 +4627,8 @@
       ]
     },
     "bench": "Use a flat protected surface, L-ruler/corner clamps, removable paper/card gap shims and scrap wood. Cut a matching pair of spacer blocks at once where needed. Label each gauge with its reference edge; never glue a temporary spacer. Dry-fit the real pieces first; if they don't seat, stop and sand/test rather than forcing a nominal measurement.",
-    "revision": 2,
-    "designRule": "Mandatory: minimize independent measurements, eyeballing and unsupported positioning. Prefer existing pieces as gauges, flush reference edges, flat assembly, removable matched spacers and reusable templates. Measure once from a named reference edge only when unavoidable. Every positioning-sensitive step identifies actual piece IDs, alignment, glue contacts, temporary guides, removal timing and fit checks; show non-obvious setups in animations. Preserve already-cut parts, dry-fit first and explicitly flag unresolved fit. When building in the recommended order, explicitly search later unbuilt parts for suitable temporary gauges before specifying a dedicated jig; identify IDs, orientation, return/remove instructions and a fallback. Never borrow from an already assembled unit or force an unsuitable piece. In every joining step, show the actual temporary aid in position in the primary animation and identify which piece and surface receives adhesive. Use a distinct glue color and label hidden or partial contact areas in close-up. No generic full-face coating for partial contacts. Mark no-glue steps and protect jigs/hinge bridges/sliding surfaces.",
+    "revision": 3,
+    "designRule": "Mandatory: minimize independent measurements, eyeballing and unsupported positioning. Prefer existing pieces as gauges, flush reference edges, flat assembly, removable matched spacers and reusable templates. Measure once from a named reference edge only when unavoidable. Every positioning-sensitive step identifies actual piece IDs, alignment, glue contacts, temporary guides, removal timing and fit checks; show non-obvious setups in animations. Preserve already-cut parts, dry-fit first and explicitly flag unresolved fit. When building in the recommended order, explicitly search later unbuilt parts for suitable temporary gauges before specifying a dedicated jig; identify IDs, orientation, return/remove instructions and a fallback. Never borrow from an already assembled unit or force an unsuitable piece. In every joining step, show the actual temporary aid in position in the primary animation and identify which piece and surface receives adhesive. Use a distinct glue color and label hidden or partial contact areas in close-up. No generic full-face coating for partial contacts. Mark no-glue steps and protect jigs/hinge bridges/sliding surfaces. The primary player is the build instruction: show one visual action at a time (position temporary aid, apply glue to actual contact face, seat parts, hold/cure, remove aid), with short in-player prompts and IDs. Include hinge, magnet, hardware and installation actions in the same Next/Back/Replay flow. Written instructions and glue maps are collapsed reference only. Do not auto-advance across a cure step.",
     "installation": {
       "F": {
         "neighbors": [
@@ -4702,7 +4722,7 @@
       }
     },
     "jigs": {
-      "note": "Borrow unbuilt parts first if they are safe, available and geometrically suitable. Never glue borrowed pieces. Use clean removable paper or a thin protective film at glue joints. Dedicated jigs are scrap/card only; do not cut a new furniture sheet. All dimensions are nominal whole-mm marks; actual wood thickness and fitted clearances govern.",
+      "note": "Borrow unbuilt parts first if they are safe, available and geometrically suitable. Never glue borrowed pieces. Use clean removable paper or a thin protective film at glue joints. Dedicated jigs are scrap/card only; do not cut a new furniture sheet. All dimensions are nominal whole-mm marks; actual wood thickness and fitted clearances govern. Oven: the 9 mm temporary supports sit on F, not E.",
       "parts": [
         [
           "J01",
@@ -4745,12 +4765,12 @@
           "Reuse in R and B; stand on 10 mm end."
         ],
         [
-          "J20",
-          "Oven runner supports",
+          "J09",
+          "Oven runner supports (fallback)",
           10,
-          20,
+          9,
           2,
-          "Stand on 10 mm end; shim/test to match actual runner top."
+          "Stand on 10 mm edge atop divider F. Borrow DX1-L/R first."
         ],
         [
           "J27",
@@ -4759,6 +4779,14 @@
           27,
           2,
           "Reuse for wall shelf separation with adjustment."
+        ],
+        [
+          "J12",
+          "Upper drawer divider supports",
+          10,
+          12,
+          2,
+          "Stand on D9, shim both equally to fit. Reuse adjusted J13 if available."
         ]
       ]
     },

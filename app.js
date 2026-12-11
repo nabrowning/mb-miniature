@@ -2,10 +2,10 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let p;try{const r=await fetch('./project.json',{cache:'no-cache'});if(!r.ok)throw Error(r.status);p=await r.json()}catch(e){$('panel').textContent='Could not load project: '+e.message;throw e}
 let saved={};try{saved=JSON.parse(localStorage.getItem('mb-miniature-v1')||'{}')}catch{}
-saved.edits??={};saved.cut??={};saved.done??={};saved.assemblySteps??={};saved.hingeSteps??={};saved.hingeDoor??={};
+saved.edits??={};saved.cut??={};saved.done??={};saved.assemblySteps??={};saved.hingeSteps??={};saved.hingeDoor??={};saved.visualPhase??={};
 // Changed cut coordinates invalidate drawing checklists, not historical cut/progress records.
 if(saved.layoutVersion!==p.version){if(p.version===9&&saved.layoutVersion===8){saved.assemblySteps.O=0;saved.assemblySteps.W=0;}else if([6,7].includes(saved.layoutVersion)&&[7,8].includes(p.version)){saved.protocol??={};for(const k of Object.keys(saved.protocol))if(k.startsWith('thinSmall:')||k.startsWith('thinLarge:'))delete saved.protocol[k]}else saved.protocol={};saved.layoutVersion=p.version;try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}}
-if(saved.buildGuideRevision!==p.buildGuide.revision){if(saved.assemblySteps.D>2)saved.assemblySteps.D=3;saved.buildGuideRevision=p.buildGuide.revision;try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}}
+if(saved.buildGuideRevision!==p.buildGuide.revision){if(saved.buildGuideRevision===2&&p.buildGuide.revision===3){if(saved.assemblySteps.D>6)saved.assemblySteps.D++;}else if(saved.assemblySteps.D>2)saved.assemblySteps.D=3;saved.buildGuideRevision=p.buildGuide.revision;try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}}
 const save=()=>{try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}};
 const units=()=>p.units.map(u=>({...u,...saved.edits[u.id]})),by=id=>units().find(u=>u.id===id);
 let page='full',wall='back',board='structure',sheet=0,row='all',unit='all',angle=-25,tilt=32,zoom=1,mode='cutaway',labels=true,doors=false,finish='#a8bfaa';
@@ -207,7 +207,7 @@ function assemblyShapes(id,view='main'){
   add('A',0,0,0,'xz',[0,-25,0]);add('B',0,3,0,'yz',[-20,0,0]);add('C',w-3,3,0,'yz',[20,0,0]);add('G',3,3,0,'xy',[0,0,-15]);add('F',3,3,h-3,'xy',[0,0,25]);add('H',3,3,62,'xy',[0,25,0]);add('I',3,3,40,'xy',[0,25,0]);add('J',3,3,21,'xy',[0,25,0]);add('K',3,3,79,'xy',[0,25,0]);add('D',.5,d+3,.5,'xz',[0,30,0]);add('E',.5,d+3,63,'xz',[0,30,0]);
  }else if(id==='O'){
   const w=get('A')[2],d=get('B')[2];
-  add('E',3,3,0,'xy',[0,0,-15]);add('B',0,3,0,'yz',[-20,0,0]);add('C',w-3,3,0,'yz',[20,0,0]);add('A',0,0,0,'xz',[0,-25,0]);add('F',3,3,12,'xy',[0,25,0]);add('D',3,3,46,'xy',[0,0,24]);add('I',0,0,49,'xz',[0,-25,0]);add('K10',3,4,23.5,'yx',[-15,0,0]);add('K11',w-6,4,23.5,'yx',[15,0,0]);ovenRack(3.5,4,25,[0,25,0]);ovenFrame(.5,d+3,12,[0,27,0]);add('H',.5,d+3,0,'xz',[0,27,0]);
+  add('E',3,3,0,'xy',[0,0,-15]);add('B',0,3,0,'yz',[-20,0,0]);add('C',w-3,3,0,'yz',[20,0,0]);add('A',0,0,0,'xz',[0,-25,0]);add('F',3,3,12,'xy',[0,25,0]);add('D',3,3,46,'xy',[0,0,24]);add('I',0,0,49,'xz',[0,-25,0]);add('K10',3,4,24,'yx',[15,8,5]);add('K11',w-6,4,24,'yx',[-15,8,5]);ovenRack(3.5,4,25.5,[0,25,0]);ovenFrame(.5,d+3,12,[0,27,0]);add('H',.5,d+3,0,'xz',[0,27,0]);
  }else if(id==='T'){
   const w=get('T1')[2],d=get('T1')[3],h=get('TL1')[3],xs=[2,w-5],ys=[2,d-5];
   for(let n=0;n<4;n++)add('TL'+(n+1),xs[n%2],ys[Math.floor(n/2)],0,'xz',[n%2?16:-16,Math.floor(n/2)?12:-12,0]);
@@ -244,10 +244,10 @@ function assemblyJigs(id,step,sh){
  const find=k=>sh.find(v=>v.key===k),out=[];
  function add(key,x,y,z,size,move=[0,0,10]){out.push({key,x,y,z,size,move,shape:'box',temporary:true})}
  function support(key,q,z,h,x=q.x+1,y=q.y+2){add(key,x,y,z,[Math.min(3,q.size[0]),Math.min(10,q.size[1]-2),h])}
- if(id==='O'&&step.parts.includes('K10')){for(const [i,k] of ['K10','K11'].entries()){const q=find(k);support('J20-'+(i?'B':'A'),q,3,q.z-3,q.x,q.y+6)}}
+ if(id==='O'&&step.parts.includes('K10')){const z=find('F').z+find('F').size[2];for(const [i,k] of ['K10','K11'].entries()){const q=find(k);add(i?'DX1-R':'DX1-L',q.x+(i?1.5:0),3.5,z,[1.5,26,q.z-z],[0,18,0])}}
  if((id==='B'&&step.parts.includes('B10'))||(id==='R'&&step.parts.includes('R6'))){const q=find(id==='B'?'B10':'R6');add('J19-A',q.x+2,q.y+5,3,[3,10,q.z-3]);add('J19-B',q.x+q.size[0]-5,q.y+5,3,[3,10,q.z-3])}
  if(id==='B'&&step.parts.includes('B11')){const q=find('B10');add('B10 gauge',q.x,q.y,3,q.size,[0,18,0])}
- if(id==='D'&&step.parts.includes('D9')){const q=find('D9');add('J13-A',q.x+2,q.y+4,3,[3,10,13]);add('J13-B',q.x+q.size[0]-5,q.y+4,3,[3,10,13]);}
+ if(id==='D'&&step.parts.some(k=>k==='D9'||k==='D10')){const upper=step.parts.includes('D10'),q=find(upper?'D10':'D9'),z=upper?find('D9').z+find('D9').size[2]:3,k=upper?'J12':'J13';add(k+'-A',q.x+2,q.y+4,z,[3,10,q.z-z],[0,18,0]);add(k+'-B',q.x+q.size[0]-5,q.y+4,z,[3,10,q.z-z],[0,18,0]);}
  if(id==='E'&&step.parts.includes('ES2')){const q=find('ES2'),base=find('ES1').size[2];add('J27-A',q.x+4,q.y+3,base,[3,10,q.z-base]);add('J27-B',q.x+q.size[0]-7,q.y+3,base,[3,10,q.z-base]);}
  if(id==='W'&&step.parts.some(k=>/^W[12]$/.test(k))){const q=find(step.parts[0]),z=q.z;add('J03',q.x,q.y,z-1.5,[5,Math.min(10,q.size[1]),1.5],[0,8,0])}
  if(id==='T'&&step.aids?.ids.includes('J02')){const q=find('T1');add('J02-A',q.x,q.y,q.z-1.5,[2,15,1.5],[0,-12,0]);add('J02-B',q.x+q.size[0]-2,q.y,q.z-1.5,[2,15,1.5],[0,-12,0])}
@@ -255,7 +255,7 @@ function assemblyJigs(id,step,sh){
  const q=sh.find(v=>step.parts.includes(v.key)&&!v.hardware&&v.size[2]>8);
  if(q){if(id==='O')add('J01',q.x+3,q.y,q.z-1,[15,1.5,1],[0,12,0]);else add('J01',q.x-1,q.y,q.z+4,[1,1.5,15],[0,12,0])}
  }
- if(id==='O'&&step.scene==='ovenRack'&&step.parts.includes('K5')){const q=find('K5');add('TL1 gauge',q.x+q.size[0],q.y,q.z,[3,37,3],[0,12,0])}
+ if(id==='O'&&step.scene==='ovenRack'&&step.parts.includes('K5')){const q=find('K5');add('TL1 gauge',q.x+q.size[0],q.y-9,q.z,[3,37,3],[0,12,0])}
  return out;
 }
 const glueFaceNames={'x-':'left end / edge','x+':'right end / edge','y-':'rear end / edge','y+':'front face / edge','z-':'underside','z+':'top face / edge','notches':'corner notch contacts'};
@@ -285,23 +285,23 @@ function glueGuide(id,step){
  return '<div class="cut-detail"><strong>Before assembly: apply glue to these pieces</strong><p>Red marks show the receiving edge/face. A red dot on a face means a partial contact: follow the exact text, not the whole face. Dashed means hidden opposite face. Use a toothpick and a thin film.</p>'+[...groups].map(([k,v])=>card(k,v)).join('')+'</div>';
 }
 function gluePracticeGuide(){const g=p.buildGuide.gluePractice;return '<details class="cut-fold"><summary>How to glue balsa cleanly · UHU and wood glue</summary><p>'+esc(g.note)+'</p><ol>'+g.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><p>References: '+g.sources.map(([name,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(name)+'</a>').join(' · ')+'</p></details>';}
-function assemblyDrawing(id,steps,index){
- const step=steps[index],current=new Set(step.parts),visible=new Set(steps.slice(0,index+1).filter(s=>s.scene===step.scene).flatMap(s=>s.parts)),sh=assemblyShapes(id,step.scene);const jigs=assemblyJigs(id,step,sh);for(const j of jigs){sh.push(j);visible.add(j.key);current.add(j.key)}
+function assemblyDrawing(id,steps,index,phase='place'){
+ const step=steps[index],current=new Set(step.parts),visible=new Set(steps.slice(0,index+1).filter(s=>s.scene===step.scene).flatMap(s=>s.parts)),sh=assemblyShapes(id,step.scene);const jigs=assemblyJigs(id,step,sh);const tempIds=new Set(jigs.map(j=>j.key));for(const j of jigs){sh.push(j);visible.add(j.key);current.add(j.key)}const motion=new Set();if(phase==='setup'){for(const k of step.parts)visible.delete(k);for(const j of jigs)motion.add(j.key)}else if(phase==='place'){for(const k of step.parts)motion.add(k)}else if(phase==='remove'){for(const j of jigs)motion.add(j.key)}else if(phase==='finished'){for(const j of jigs)visible.delete(j.key)}
  const A=-32*Math.PI/180,T=34*Math.PI/180,C=Math.cos(A),S=Math.sin(A),ct=Math.cos(T),st=Math.sin(T);
  const project=([x,y,z])=>{const a=x*C-y*S,b=x*S+y*C;return [a,b*st-z*ct,b*ct+z*st]};
  let faces=[];
- function poly(v,c,q){const pts=v.map(project),normal=(pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]);if(normal<=0)return;faces.push({q:pts,c,key:q.key,moving:current.has(q.key),move:project(q.move),d:pts.reduce((n,a)=>n+a[2],0)/pts.length})}
+ function poly(v,c,q){const pts=v.map(project),normal=(pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]);if(normal<=0)return;faces.push({q:pts,c,key:q.key,moving:motion.has(q.key),temporary:!!q.temporary,move:project(q.move),d:pts.reduce((n,a)=>n+a[2],0)/pts.length})}
  const colors=q=>q.temporary?['#6997b2','#91bad0','#bdd8e8']:current.has(q.key)?['#c68a43','#dfad66','#f0cd94']:['#779581','#a1b9a4','#c1d1b8'];
  for(const q of sh.filter(q=>visible.has(q.key)))shapeGeometry(q,(v,i)=>poly(v,q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb'][i]:q.hardware&&!current.has(q.key)?['#54616a','#718087','#a0aeb3'][i]:colors(q)[i],q));
  const bound=sh.flatMap(q=>{const pts=[];for(const a of [0,q.size[0]])for(const b of [0,q.size[1]])for(const c of [0,q.size[2]]){pts.push(project([q.x+a,q.y+b,q.z+c]));pts.push(project([q.x+a+q.move[0],q.y+b+q.move[1],q.z+c+q.move[2]]))}return pts});
  const xs=bound.map(v=>v[0]),ys=bound.map(v=>v[1]),x0=Math.min(...xs)-6,y0=Math.min(...ys)-6,w=Math.max(...xs)-x0+6,h=Math.max(...ys)-y0+6;
  const orderedFaces=depthOrder(faces);
- const art=orderedFaces.map(f=>'<polygon data-assembly-piece="'+esc(f.key)+'" class="'+(f.moving?'assembly-moving':'')+'" '+(f.moving?'style="--dx:'+f.move[0]+'px;--dy:'+f.move[1]+'px"':'')+' points="'+f.q.map(v=>v.slice(0,2).join(',')).join(' ')+'" fill="'+f.c+'" stroke="#526b58" stroke-width="'+(f.split?0:.35)+'"><title>'+esc(f.key)+'</title></polygon>').join('');
+ const art=orderedFaces.map(f=>'<polygon data-assembly-piece="'+esc(f.key)+'" class="'+(f.moving?(phase==='remove'?'assembly-removing':'assembly-moving'):'')+'" '+(f.moving?'style="--dx:'+f.move[0]+'px;--dy:'+f.move[1]+'px"':'')+' points="'+f.q.map(v=>v.slice(0,2).join(',')).join(' ')+'" fill="'+f.c+'" stroke="#526b58" stroke-width="'+(f.split?0:.35)+'"><title>'+esc(f.key)+'</title></polygon>').join('');
  // Keep labels in two clear gutters rather than shrinking text onto narrow parts.
  // Leaders follow the same motion as the pieces and stay above all model faces.
  const labelKeys=saved.assemblyAllIds?visible:current;
  const canvasW=360,modelW=232,scale=Math.min(modelW/w,250/h),modelH=h*scale;
- const items=sh.filter(q=>labelKeys.has(q.key));
+ const items=sh.filter(q=>labelKeys.has(q.key)&&visible.has(q.key));
  const canvasH=Math.max(225,modelH+16,Math.ceil(items.length/2)*22+24);
  const ox=(canvasW-w*scale)/2-x0*scale,oy=(canvasH-h*scale)/2-y0*scale;
  const pointIn=(x,y,poly)=>{let inside=false;for(let k=0,j=poly.length-1;k<poly.length;j=k++){const a=poly[k],b=poly[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside};
@@ -312,7 +312,7 @@ function assemblyDrawing(id,steps,index){
   // Prefer the center of a face that is not covered by another final-position face.
   const exposed=candidates.find(({f,j})=>{const [x,y]=centroid(f.q);return !orderedFaces.slice(j+1).some(g=>g.key!==q.key&&pointIn(x,y,g.q))});
   const chosen=exposed||candidates[0],pt=chosen?centroid(chosen.f.q):project([q.x+q.size[0]/2,q.y+q.size[1]/2,q.z+q.size[2]/2]);
-  const move=project(q.move);return {key:q.key,x:ox+pt[0]*scale,y:oy+pt[1]*scale,dx:move[0]*scale,dy:move[1]*scale,active:current.has(q.key)};
+  const move=project(q.move);return {key:q.key,x:ox+pt[0]*scale,y:oy+pt[1]*scale,dx:move[0]*scale,dy:move[1]*scale,active:current.has(q.key),moving:motion.has(q.key)};
  }).sort((a,b)=>a.x-b.x||a.y-b.y);
  const split=anchors.length===1?(anchors[0].x<canvasW/2?1:0):Math.ceil(anchors.length/2);
  const reduceMotion=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -323,8 +323,8 @@ function assemblyDrawing(id,steps,index){
   return sorted.map((a,j)=>{
    const y=ys[j],x=side?canvasW-32:32,boxW=Math.max(34,a.key.length*8.1+12),edge=x+(side?-1:1)*boxW/2;
    const temp=jigs.some(j=>j.key===a.key),stroke=temp?'#416e89':a.active?'#986025':'#65786a',fill=temp?'#d7edf7':a.active?'#fff0ce':'#f4f7f3',ink=temp?'#244d67':a.active?'#4b2a09':'#334e3d';
-   const anim=(attribute,from,to)=>a.active&&!reduceMotion?'<animate attributeName="'+attribute+'" values="'+from+';'+from+';'+to+'" keyTimes="0;.12;1" calcMode="spline" keySplines="0 0 1 1;.25 .7 .25 1" dur="1.5s" fill="freeze"/>':'';
-   return '<g data-assembly-label="'+esc(a.key)+'" class="assembly-label" pointer-events="none"><line x1="'+edge+'" y1="'+y+'" x2="'+a.x+'" y2="'+a.y+'" stroke="#fffdf6" stroke-width="3.4">'+anim('x2',a.x+a.dx,a.x)+anim('y2',a.y+a.dy,a.y)+'</line><line x1="'+edge+'" y1="'+y+'" x2="'+a.x+'" y2="'+a.y+'" stroke="'+stroke+'" stroke-width="1.4">'+anim('x2',a.x+a.dx,a.x)+anim('y2',a.y+a.dy,a.y)+'</line><circle cx="'+a.x+'" cy="'+a.y+'" r="2.4" fill="'+stroke+'">'+anim('cx',a.x+a.dx,a.x)+anim('cy',a.y+a.dy,a.y)+'</circle><rect x="'+(x-boxW/2)+'" y="'+(y-9)+'" width="'+boxW+'" height="18" rx="5" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".9"/><text x="'+x+'" y="'+(y+4.6)+'" text-anchor="middle" font-size="13" font-weight="750" fill="'+ink+'">'+esc(a.key)+'</text></g>';
+   const anim=(attribute,from,to)=>a.moving&&phase!=='remove'&&!reduceMotion?'<animate attributeName="'+attribute+'" values="'+from+';'+from+';'+to+'" keyTimes="0;.12;1" calcMode="spline" keySplines="0 0 1 1;.25 .7 .25 1" dur="1.5s" fill="freeze"/>':'';
+   return '<g data-assembly-label="'+esc(a.key)+'" class="assembly-label'+(temp&&phase==='remove'?' jig-label-removing':'')+'" pointer-events="none"><line x1="'+edge+'" y1="'+y+'" x2="'+a.x+'" y2="'+a.y+'" stroke="#fffdf6" stroke-width="3.4">'+anim('x2',a.x+a.dx,a.x)+anim('y2',a.y+a.dy,a.y)+'</line><line x1="'+edge+'" y1="'+y+'" x2="'+a.x+'" y2="'+a.y+'" stroke="'+stroke+'" stroke-width="1.4">'+anim('x2',a.x+a.dx,a.x)+anim('y2',a.y+a.dy,a.y)+'</line><circle cx="'+a.x+'" cy="'+a.y+'" r="2.4" fill="'+stroke+'">'+anim('cx',a.x+a.dx,a.x)+anim('cy',a.y+a.dy,a.y)+'</circle><rect x="'+(x-boxW/2)+'" y="'+(y-9)+'" width="'+boxW+'" height="18" rx="5" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".9"/><text x="'+x+'" y="'+(y+4.6)+'" text-anchor="middle" font-size="13" font-weight="750" fill="'+ink+'">'+esc(a.key)+'</text></g>';
   }).join('');
  }).join('');
  return '<svg class="assembly-drawing" viewBox="0 0 '+canvasW+' '+canvasH+'" role="img" aria-label="'+esc(step.title+' — piece IDs label the moving parts')+'"><g transform="translate('+ox+' '+oy+') scale('+scale+')">'+art+'</g>'+labels+'</svg>';
@@ -426,10 +426,128 @@ function doorLocator(id,door,kind){
  for(const [x,z] of coords)a+='<circle cx="'+X(x)+'" cy="'+Y(z)+'" r="5" fill="'+(kind==='hinge'?'#477fa5':'#756e98')+'" stroke="white" stroke-width="1.3"/>';
  return '<svg viewBox="0 0 300 '+(H*s+54)+'" role="img" aria-label="'+esc(u.name+' '+door.part+' '+kind+' position')+'">'+text(150,11,u.name+' · FRONT VIEW')+a+text(150,H*s+35,kind==='hinge'?'Blue = tape tabs on inside':'Purple = magnet pair behind door')+text(150,H*s+48,'Amber = selected door',9)+'</svg>';
 }
+
+function visualFrames(id,index){
+ const step=p.buildGuide.guides[id][index],sh=assemblyShapes(id,step.scene),jigs=assemblyJigs(id,step,sh),frames=[];
+ const add=(kind,title,sub='',extra={})=>frames.push({kind,title,sub,...extra});
+ if(step.installation){
+  if(id==='W'&&step.glue?.length){add('install','Find the wall position','Wait until wall/window are ready');for(const f of step.glue.slice(0,1))add('glue','Glue rear bracket edges','Repeat for WB5–WB8',{items:step.glue,face:f.face});add('install','Seat both shelves','Hold level until cured');}
+  else add('install','Slide into position','Dry-fit · keep neighboring units separate');
+  return frames;
+ }
+ if(/Hang/.test(step.title)){
+  for(const door of p.hinges.doors[id]||[]){add('locator','Find hinge · '+door.part,door.side==='bottom'?'Bottom edge':door.side+' edge',{door,hardware:'hinge'});if(door.blocked){add('blocked','Stop · fixed support missing',door.part+' — do not glue',{door});continue}add('hinge','Dry-fit '+door.part,'J01 gap · support the open door',{door,n:0});add('hinge','Glue fixed ends','Thin film · leave bridge dry',{door,n:1});add('hinge','Glue door ends','Keep gap dry',{door,n:2});add('hinge','Wait for glue to cure','Keep door supported',{door,n:2,still:true});add('hinge','Test the swing','Open and close gently',{door,n:3});}
+  return frames;
+ }
+ if(step.magnets){
+  for(const door of p.magnets.doors[id]||[]){add('locator','Find catch · '+door.part,'Inside · opposite hinge',{door,hardware:'magnet'});if(door.blocked){add('blocked','Stop · fixed support missing',door.part+' — do not glue',{door});continue}add('magnet','Dry-fit magnet pair','Check fixed landing and gap',{door,n:0});add('magnet','Glue fixed magnet','Back only · let cure',{door,n:1});add('magnet','Match polarity / mark door','Magnets attract · no glue yet',{door,n:2});add('magnet','Glue door magnet','Glue its back · keep door open',{door,n:3});add('magnet','Let cure before closing','Do not glue magnets together',{door,n:3,still:true});add('magnet','Test closing gently','Remove if pull is too strong',{door,n:4});}
+  return frames;
+ }
+ if(jigs.length)add('setup','Position temporary guides','Blue · never glue');
+ const groups=new Map();
+ for(const f of step.glue||[]){const q=sh.find(s=>s.key===f.piece);if(!q)continue;const category=f.where.match(/U-shaped|footprint|contact strips|overlap|feet|notch|tiny dot|flat back|if it touches|if it meets/i)?.[0]||'full';const key=[f.face,q.size.join('x'),category].join(':');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(f)}
+ for(const items of groups.values()){const f=items[0];add('glue','Apply glue · '+items.map(v=>v.piece).join(' / '),glueFaceNames[f.face]||f.face,{items,face:f.face})}
+ const hasGlue=groups.size>0;
+ if(step.parts.length)add('place',hasGlue?'Seat pieces together':step.title,hasGlue?'Press gently · keep square':'No glue in this step');
+ else add('check',step.title,'Check the actual fit');
+ if(hasGlue)add('cure','Hold in place · let cure','Follow your glue label; advance only when secure');
+ if(jigs.length)add('remove','Remove the blue guides','Return borrowed pieces · reuse spacers');
+ return frames;
+}
+function visualIndex(id,stepIndex){
+ const f=visualFrames(id,stepIndex),n=saved.visualPhase[id];
+ return n?.step===stepIndex?Math.max(0,Math.min(f.length-1,Number(n.phase)||0)):0;
+}
+function advanceVisual(id,delta){
+ const i=guideIndex(id),n=visualIndex(id,i),f=visualFrames(id,i);let next=i,phase=n+delta;
+ if(phase<0&&i>0){next=i-1;phase=visualFrames(id,next).length-1}
+ else if(phase>=f.length&&i<p.buildGuide.guides[id].length-1){next=i+1;phase=0}
+ else phase=Math.max(0,Math.min(f.length-1,phase));
+ saved.assemblySteps[id]=next;saved.visualPhase[id]={step:next,phase};save();refreshAssembly();
+}
+const faceAxes={'x-':[1,2,0,-1],'x+':[1,2,0,1],'y-':[0,2,1,-1],'y+':[0,2,1,1],'z-':[0,1,2,-1],'z+':[0,1,2,1]};
+const coords=q=>[q.x,q.y,q.z];
+function glueRegions(id,step,q,f,sh){
+ const face=f.face,axes=faceAxes[face];if(!axes)return {regions:[],conditional:true};
+ const [a,b,c,dir]=axes,size=q.size,full=[0,0,size[a],size[b]],msg=f.where;
+ const contact=/U-shaped|footprint|contact strips|overlap|feet|notch|if it touches|if it meets|where it meets|verify actual fit/i.test(msg);
+ if(/feet/.test(msg))return {regions:q.shape==='handleV'?[[Math.max(0,(size[a]-1)/2),0,1,1],[Math.max(0,(size[a]-1)/2),size[b]-1,1,1]]:[[0,Math.max(0,(size[b]-1)/2),1,1],[size[a]-1,Math.max(0,(size[b]-1)/2),1,1]]};
+ if(q.shape==='knob')return {regions:[[size[a]*.35,size[b]*.35,size[a]*.3,size[b]*.3]],dot:true};
+ if(q.shape==='burner')return {regions:[[size[a]*.2,size[b]*.2,size[a]*.6,size[b]*.6]],dot:true};
+ if(!contact)return {regions:[full]};
+ const origin=coords(q),plane=origin[c]+(dir===1?size[c]:0),regions=[];
+ for(const v of sh){
+  if(v.key===q.key||v.hardware||v.temporary)continue;
+  if(q.key==='G5'&&!/^G[1-4]$/.test(v.key))continue;
+  if(/^[LB]([69])$/.test(q.key)&&/fixed contact strips/i.test(msg)&&/^(L7|B[678])$/.test(v.key))continue;
+  if(id==='O'&&q.key==='H'&&/^G[1-5]$/.test(v.key))continue;
+  if(id==='D'&&/^D[6-8]$/.test(q.key)&&v.key!=='DX'+(Number(q.key.slice(1))-5)+'-F')continue;
+  const o=coords(v),s=v.size,other=dir===1?o[c]:o[c]+s[c];
+  if(Math.abs(plane-other)>.11)continue;
+  const l=Math.max(origin[a],o[a]),r=Math.min(origin[a]+size[a],o[a]+s[a]),lo=Math.max(origin[b],o[b]),hi=Math.min(origin[b]+size[b],o[b]+s[b]);
+  if(r-l>.05&&hi-lo>.05)regions.push([l-origin[a],lo-origin[b],r-l,hi-lo]);
+ }
+ // A partial area with no confirmed physical contact must never be colored as a full face.
+ return {regions,conditional:!regions.length||/if it|verify|confirmed|fixed contact/i.test(msg)};
+}
+function visualGlue(id,step,frame){
+ const sh=assemblyShapes(id,step.scene),f=frame.items[0],q=sh.find(v=>v.key===f.piece),axes=faceAxes[f.face],ink='#30483a',red='#c43c34';
+ const text=(x,y,t,size=12)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="'+ink+'">'+esc(t)+'</text>';
+ const motion=(x,y,X,Y)=>'<g transform="translate('+x+' '+y+')"><path d="M0 0l29 -29" stroke="#b18a51" stroke-width="4" stroke-linecap="round"/><circle r="2.5" fill="'+red+'"/><animateTransform attributeName="transform" type="translate" values="'+x+' '+y+';'+X+' '+Y+'" dur="1.6s" fill="freeze"/></g>';
+ if(!q)return '';
+ if(f.face==='notches'){
+  const w=q.size[0],dd=q.size[1],s=Math.min(230/w,125/dd),W=w*s,D=dd*s,x=(360-W)/2,y=35,n=3*s;
+  const corners=[[x,y,1,1],[x+W,y,-1,1],[x,y+D,1,-1],[x+W,y+D,-1,-1]];
+  let a='<path d="M'+(x+n)+' '+y+' H'+(x+W-n)+' v'+n+' h'+n+' V'+(y+D-n)+' h-'+n+' v'+n+' H'+(x+n)+' v-'+n+' h-'+n+' V'+(y+n)+' h'+n+' Z" fill="#e6bc82" stroke="#92744e"/>';
+  for(const [cx,cy,sx,sy] of corners)a+='<path d="M'+(cx+n*sx)+' '+cy+' v'+(n*sy)+' h'+(-n*sx)+'" fill="none" stroke="'+red+'" stroke-width="4" stroke-linecap="round"/>';
+  return '<svg class="visual-svg" viewBox="0 0 360 207" role="img" aria-label="Glue only inside corner notch walls">'+text(180,17,q.key+' · TOP VIEW')+a+motion(x+n,y+n,x,y+n)+text(180,185,'Red: inside notch walls only')+text(180,199,'Keep shelf faces clean',10)+'</svg>';
+ }
+ const [a,b]=axes,sc=Math.min(230/q.size[a],110/q.size[b]),w=q.size[a]*sc,h=q.size[b]*sc,x=(360-w)/2,y=85-h/2;
+ const result=glueRegions(id,step,q,f,sh);
+ let art='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="1" fill="#edcf9d" stroke="#92744e"/>';
+ for(const [l,lo,ww,hh] of result.regions){const rx=x+l*sc,ry=y+(q.size[b]-lo-hh)*sc,rw=ww*sc,rh=hh*sc;if(result.dot){art+='<ellipse cx="'+(rx+rw/2)+'" cy="'+(ry+rh/2)+'" rx="'+Math.max(2,rw/2)+'" ry="'+Math.max(2,rh/2)+'" fill="'+red+'"/>';continue}art+='<rect x="'+rx+'" y="'+ry+'" width="'+Math.max(.6,rw)+'" height="'+Math.max(.6,rh)+'" fill="'+red+'" fill-opacity=".75" stroke="'+red+'" stroke-width=".8"/>'}
+ if(result.regions.length){const r=result.regions[0],x1=x+(r[0]+r[2]*.15)*sc,x2=x+(r[0]+r[2]*.85)*sc,y1=y+(q.size[b]-r[1]-r[3]*.5)*sc;art+=motion(x1,y1,x2,y1);}
+ const faceLabel={'x-':'LEFT EDGE','x+':'RIGHT EDGE','y-':'REAR FACE / EDGE','y+':'FRONT FACE / EDGE','z-':'UNDERSIDE','z+':'TOP FACE / EDGE'}[f.face];
+ const prompt=result.regions.length?(result.conditional?'Red only where the dry-fit touches':'Thin film on red only'):'Dry-fit first · mark actual contact';
+ return '<svg class="visual-svg" viewBox="0 0 360 188" role="img" aria-label="'+esc(f.piece+' '+faceLabel+' '+f.where)+'">'+text(180,16,faceLabel,13)+art+text(180,157,prompt,12)+text(180,176,result.regions.length?'Keep all unmarked wood dry':'No glue until contact is confirmed',10)+'</svg>';
+}
+function visualMagnet(id,door,n,still=false){
+ const text=(x,y,t,size=11)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="#34483d">'+esc(t)+'</text>';
+ const fixed=({F:'C',O:'D catch',L:'L6 catch',S:'S4 catch',B:'B4 catch'})[id]||'fixed catch',leaf=id==='O'?'G3':door.part;
+ const red='#c43c34',m=(x,y,fill='#84949d')=>'<rect x="'+x+'" y="'+y+'" width="18" height="16" rx="3" fill="'+fill+'" stroke="#435560"/>';
+ const anim=(from,to)=>still?'':'<animateTransform attributeName="transform" type="translate" values="'+from+';'+to+'" dur="1.4s" fill="freeze"/>';
+ let a='<rect x="25" y="37" width="85" height="100" fill="#b9cdb7" stroke="#738d78"/>'+text(67,28,fixed)+text(67,152,'Stationary wood')+'<g><rect x="250" y="37" width="85" height="100" fill="#edcf9d" stroke="#aa8c64"/>'+text(293,28,leaf)+text(293,152,'Door inside');
+ if(n===3||n===4)a+='<rect x="247" y="79" width="3" height="16" fill="'+red+'"/>'+m(229,79,'#a7b8c1');
+ if(n===4)a+=anim('0 0','-101 0');a+='</g>';
+ if(n===0){a+='<rect x="110" y="79" width="18" height="16" fill="none" stroke="#84949d" stroke-dasharray="4 2"/><rect x="232" y="79" width="18" height="16" fill="none" stroke="#84949d" stroke-dasharray="4 2"/>';}
+ else{if(n===1)a+='<rect x="110" y="79" width="3" height="16" fill="'+red+'"/><g>'+m(110,79)+anim('34 0','0 0')+'</g>';else a+=m(110,79);
+ if(n===2)a+='<g>'+m(128,79,'#a7b8c1')+anim('80 0','0 0')+'</g><path d="M148 87H245" stroke="#756e98" stroke-dasharray="4 3"/>'+text(190,70,'Transfer mark',10);}
+ const prompt=['Test fit · no glue','Red = back of fixed magnet','Match attracting faces; mark door','Red = back of door magnet','Test only after cure'][n];
+ return '<svg class="visual-svg" viewBox="0 0 360 180" role="img" aria-label="'+esc(door.part+' '+prompt)+'">'+a+text(180,173,prompt)+'</svg>';
+}
+function visualHinge(id,door,n,still=false){
+ // Existing close-up is a joint section, not a literal view of the cabinet. Use locator to establish real orientation.
+ let art=hingeDrawing(id,door,n).replaceAll('#eab466','#c43c34').replace('Glue landing','Glue ends');
+ if(still)art=art.replaceAll('hinge-tab-enter','').replaceAll('hinge-glue-enter','');
+ return art;
+}
+function visualBody(id,steps,i,frame){
+ const s=steps[i];
+ if(frame.kind==='install')return installationDrawing(id);
+ if(frame.kind==='glue')return visualGlue(id,s,frame);
+ if(frame.kind==='locator')return doorLocator(id,frame.door,frame.hardware);
+ if(frame.kind==='blocked')return '<div class="notice">Fixed jamb not confirmed. Leave this door loose.</div>'+doorLocator(id,frame.door,'hinge');
+ if(frame.kind==='hinge')return visualHinge(id,frame.door,frame.n,frame.still);
+ if(frame.kind==='magnet')return visualMagnet(id,frame.door,frame.n,frame.still);
+ if(frame.kind==='check')return '<svg class="visual-svg" viewBox="0 0 360 110" role="img" aria-label="Dry fit before cutting"><path d="M155 48l16 16 35 -36" fill="none" stroke="#608567" stroke-width="5" stroke-linecap="round"/><text x="180" y="93" text-anchor="middle" fill="#30483a" font-size="13">Check against actual parts</text></svg>';
+ return assemblyDrawing(id,steps,i,frame.kind);
+}
 function assemblyGuide(id){
  const steps=p.buildGuide?.guides[id];if(!steps)return '';
- const n=guideIndex(id),step=steps[n],u=by(id),map=new Map([...u.parts,...(p.hardware?.[id]||[]).map(v=>[v.id,v.name,v.w,v.h])].map(v=>[v[0],v]));
- return '<div class="assembly-guide" id="assemblyGuide"><div class="assembly-header"><strong>Build '+buildNumber(id)+' · Step '+(n+1)+' of '+steps.length+'</strong><small>Amber = new · Blue = temporary (no glue)</small></div><progress value="'+(n+1)+'" max="'+steps.length+'" aria-label="Assembly step"></progress><h3>'+esc(step.title)+'</h3><div class="assembly-id-options"><strong>'+(step.parts.length?'Pieces this step: '+esc(step.parts.join(' · ')):'No new wood pieces in this step')+'</strong><label><input type="checkbox" id="assemblyAllIds" '+(saved.assemblyAllIds?'checked':'')+'> Show assembled IDs too</label></div>'+(step.installation?installationDrawing(id):assemblyDrawing(id,steps,n))+'<div class="assembly-controls"><button data-assembly-step="-1" '+(n===0?'disabled':'')+'>← Previous</button><button data-assembly-replay>↻ Replay</button><button class="active" data-assembly-step="1" '+(n===steps.length-1?'disabled':'')+'>Next →</button></div><p>'+esc(step.text)+'</p>'+glueGuide(id,step)+setupGuide(step)+aidGuide(step)+gluePracticeGuide()+(step.parts.length?'<div class="assembly-pieces">'+step.parts.map(k=>{const v=map.get(k);return '<span><b>'+esc(k)+'</b> '+esc(v[1])+' <small>'+v[2]+' × '+v[3]+' mm</small></span>'}).join('')+'</div>':'')+'<small>Assembly diagram is schematic. Dry-fit before gluing.</small><details class="cut-fold"><summary>Reusable bench setup</summary><p>'+esc(p.buildGuide.bench)+'</p></details>' + hingeGuide(id,/Hang/.test(step.title)) + magnetGuide(id,!!step.magnets) + '<div class="assembly-controls"><button data-assembly-complete>'+ (saved.done[id]?'Mark not built':'Mark furniture built ✓')+'</button>'+(saved.done[id]&&nextBuild()?'<button data-start-build>Go to next build →</button>':'')+'</div></div>';
+ const i=guideIndex(id),step=steps[i],frames=visualFrames(id,i),n=visualIndex(id,i),f=frames[n],last=i===steps.length-1&&n===frames.length-1;
+ const map=new Map([...by(id).parts,...(p.hardware?.[id]||[]).map(v=>[v.id,v.name,v.w,v.h])].map(v=>[v[0],v]));
+ const shortPieces=step.parts.map(k=>{const v=map.get(k);return '<span><b>'+esc(k)+'</b> '+v[2]+' × '+v[3]+' mm</span>'}).join('');
+ return '<div class="assembly-guide" id="assemblyGuide"><div class="assembly-header"><strong>Build '+buildNumber(id)+' · '+(i+1)+' / '+steps.length+'</strong><small>Action '+(n+1)+' / '+frames.length+'</small></div><progress value="'+(i+n/frames.length)+'" max="'+steps.length+'"></progress><h3>'+esc(step.title)+'</h3><div class="visual-player" data-phase="'+esc(f.kind)+'"><div class="visual-prompt"><strong>'+esc(f.title)+'</strong><small>'+esc(f.sub)+'</small></div>'+visualBody(id,steps,i,f)+(f.kind==='glue'?'<div class="visual-key"><span class="key-red"></span> Glue only red</div>':f.kind==='setup'||f.kind==='remove'||f.kind==='place'||f.kind==='cure'?'<div class="visual-key"><span class="key-blue"></span> Temporary <span class="key-amber"></span> New <span class="key-green"></span> Built</div>':'')+'</div><div class="assembly-controls"><button data-visual-step="-1" '+(i===0&&n===0?'disabled':'')+'>← Back</button><button data-assembly-replay>↻ Replay</button><button class="active" data-visual-step="1" '+(last?'disabled':'')+'>'+((f.kind==='cure'||f.still)?'Cured · Next →':'Next →')+'</button></div><div class="visual-dots">'+frames.map((v,k)=>'<button data-visual-jump="'+k+'" aria-label="'+esc(v.title)+'" title="'+esc(v.title)+'" class="'+(k===n?'active':'')+'">'+(k+1)+'</button>').join('')+'</div><details class="cut-fold"><summary>Written reference, sizes &amp; glue details</summary><p>'+esc(step.text)+'</p>'+glueGuide(id,step)+setupGuide(step)+aidGuide(step)+gluePracticeGuide()+'<div class="assembly-pieces">'+shortPieces+'</div><label><input type="checkbox" id="assemblyAllIds" '+(saved.assemblyAllIds?'checked':'')+'> Show assembled IDs too</label><details class="cut-fold"><summary>Reusable bench setup</summary><p>'+esc(p.buildGuide.bench)+'</p></details>'+hingeGuide(id,false)+magnetGuide(id,false)+'</details><div class="assembly-controls"><button data-assembly-complete '+(!last&&!saved.done[id]?'disabled':'')+'>'+(saved.done[id]?'Mark not built':'Mark furniture built ✓')+'</button>'+(saved.done[id]&&nextBuild()?'<button data-start-build>Go to next build →</button>':'')+'</div></div>';
 }
 function refreshAssembly(){const g=$('assemblyGuide');if(g)g.outerHTML=assemblyGuide(sceneSelection)}
 function objectDetails(){
@@ -570,7 +688,7 @@ function applyCutZoom(){const a=$('cutBoard'),vp=$('cutViewport');if(!a||!vp)ret
 window.addEventListener('resize',()=>{if(page==='cut'&&cutFit)applyCutZoom()});
 function redraw(){if(page==='full')$('drawing').innerHTML=scene()}
 $('nav').addEventListener('click',e=>{let b=e.target.closest('[data-key]');if(b){page=b.dataset.value;render()}});
-$('panel').addEventListener('click',e=>{const hs=e.target.closest('[data-hinge-step]');if(hs){const {door,n}=hingeState(sceneSelection);if(door){saved.hingeSteps[sceneSelection+':'+door.part]=Math.max(0,Math.min(3,n+Number(hs.dataset.hingeStep)));save();refreshHinge()}return}if(e.target.closest('[data-hinge-replay]')){refreshHinge();return}if(e.target.closest('[data-start-build]')){const id=nextBuild();if(id)selectScene(id);return}const st=e.target.closest('[data-assembly-step]');if(st){saved.assemblySteps[sceneSelection]=Math.max(0,Math.min(p.buildGuide.guides[sceneSelection].length-1,guideIndex(sceneSelection)+Number(st.dataset.assemblyStep)));save();refreshAssembly();return}if(e.target.closest('[data-assembly-replay]')){refreshAssembly();return}if(e.target.closest('[data-assembly-complete]')){saved.done[sceneSelection]=!saved.done[sceneSelection];save();render();$('assemblyGuide')?.scrollIntoView?.({block:'nearest'});return}const ob=e.target.closest('[data-object-board]');if(ob){board=ob.dataset.objectBoard;sheet=Number(ob.dataset.objectSheet);unit=ob.dataset.objectFilter;row='all';selectedPart='';cutFit=true;page='cut';render();$('cutViewport')?.scrollIntoView?.({block:'nearest'});return}if(e.target.closest('[data-object-back]')){page='full';render();$('objectDetails')?.scrollIntoView?.({block:'nearest'});return}if(e.target.closest('[data-scene-clear]')){selectScene('');return}let b=e.target.closest('[data-key]');if(b){const k=b.dataset.key,v=b.dataset.value;if(k==='mode')mode=v;if(k==='wall')wall=v;if(k==='board'){board=v;sheet=0;row=unit='all';selectedPart='';if(b.hasAttribute('data-gocut')){page='cut';unit='D'}}if(k==='sheet'){sheet=Number(v);row='all';selectedPart=''}if(k==='grainAxis'){if(v==='unknown'&&saved.grainLayout[board]==='aligned')saved.grainLayout[board]='straight';saved.grainAxis[board]=v;sheet=0;row='all';selectedPart='';save()}if(k==='grainLayout'){if(v==='aligned'&&!['x','y'].includes(saved.grainAxis[board])){alert('Choose the actual sheet grain direction first.');return}saved.grainLayout[board]=v;sheet=0;row='all';selectedPart='';save()}if(k==='cutFit')cutFit=true;if(k==='cutZoom'){cutFit=false;cutZoom=Number(v)}if(k==='cutStep'){cutFit=false;cutZoom=Math.min(14,Math.max(.5,cutZoom*(Number(v)>0?1.4:1/1.4)))}if(k==='cutLabel')cutLabel=v;if(k==='row')row=v;if(k==='unit')unit=v;render()}const piece=e.target.closest('[data-part]');if(piece&&!e.target.matches('input')){const vp=$('cutViewport'),sx=vp?.scrollLeft||0,sy=vp?.scrollTop||0;selectedPart=piece.dataset.part;render();if($('cutViewport')){$('cutViewport').scrollLeft=sx;$('cutViewport').scrollTop=sy}}if(e.target.hasAttribute('data-resetprotocol')){delete saved.protocol[board+':'+sheet+(board!=='thinSmall'&&saved.grainLayout[board]==='aligned'?':grain-'+saved.grainAxis[board]:'')];save();render()}if(e.target.hasAttribute('data-resetview')){angle=-25;tilt=32;zoom=1;render()}if(e.target.hasAttribute('data-resetedits')&&confirm('Reset local furniture edits?')){saved.edits={};save();render()}if(e.target.hasAttribute('data-export')){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(saved,null,2)],{type:'application/json'}));a.download='mb-miniature-backup.json';a.click();URL.revokeObjectURL(a.href)}});
+$('panel').addEventListener('click',e=>{const vs=e.target.closest('[data-visual-step]');if(vs){advanceVisual(sceneSelection,Number(vs.dataset.visualStep));return}const vj=e.target.closest('[data-visual-jump]');if(vj){saved.visualPhase[sceneSelection]={step:guideIndex(sceneSelection),phase:Number(vj.dataset.visualJump)};save();refreshAssembly();return}const hs=e.target.closest('[data-hinge-step]');if(hs){const {door,n}=hingeState(sceneSelection);if(door){saved.hingeSteps[sceneSelection+':'+door.part]=Math.max(0,Math.min(3,n+Number(hs.dataset.hingeStep)));save();refreshHinge()}return}if(e.target.closest('[data-hinge-replay]')){refreshHinge();return}if(e.target.closest('[data-start-build]')){const id=nextBuild();if(id)selectScene(id);return}const st=e.target.closest('[data-assembly-step]');if(st){saved.assemblySteps[sceneSelection]=Math.max(0,Math.min(p.buildGuide.guides[sceneSelection].length-1,guideIndex(sceneSelection)+Number(st.dataset.assemblyStep)));save();refreshAssembly();return}if(e.target.closest('[data-assembly-replay]')){refreshAssembly();return}if(e.target.closest('[data-assembly-complete]')){saved.done[sceneSelection]=!saved.done[sceneSelection];save();render();$('assemblyGuide')?.scrollIntoView?.({block:'nearest'});return}const ob=e.target.closest('[data-object-board]');if(ob){board=ob.dataset.objectBoard;sheet=Number(ob.dataset.objectSheet);unit=ob.dataset.objectFilter;row='all';selectedPart='';cutFit=true;page='cut';render();$('cutViewport')?.scrollIntoView?.({block:'nearest'});return}if(e.target.closest('[data-object-back]')){page='full';render();$('objectDetails')?.scrollIntoView?.({block:'nearest'});return}if(e.target.closest('[data-scene-clear]')){selectScene('');return}let b=e.target.closest('[data-key]');if(b){const k=b.dataset.key,v=b.dataset.value;if(k==='mode')mode=v;if(k==='wall')wall=v;if(k==='board'){board=v;sheet=0;row=unit='all';selectedPart='';if(b.hasAttribute('data-gocut')){page='cut';unit='D'}}if(k==='sheet'){sheet=Number(v);row='all';selectedPart=''}if(k==='grainAxis'){if(v==='unknown'&&saved.grainLayout[board]==='aligned')saved.grainLayout[board]='straight';saved.grainAxis[board]=v;sheet=0;row='all';selectedPart='';save()}if(k==='grainLayout'){if(v==='aligned'&&!['x','y'].includes(saved.grainAxis[board])){alert('Choose the actual sheet grain direction first.');return}saved.grainLayout[board]=v;sheet=0;row='all';selectedPart='';save()}if(k==='cutFit')cutFit=true;if(k==='cutZoom'){cutFit=false;cutZoom=Number(v)}if(k==='cutStep'){cutFit=false;cutZoom=Math.min(14,Math.max(.5,cutZoom*(Number(v)>0?1.4:1/1.4)))}if(k==='cutLabel')cutLabel=v;if(k==='row')row=v;if(k==='unit')unit=v;render()}const piece=e.target.closest('[data-part]');if(piece&&!e.target.matches('input')){const vp=$('cutViewport'),sx=vp?.scrollLeft||0,sy=vp?.scrollTop||0;selectedPart=piece.dataset.part;render();if($('cutViewport')){$('cutViewport').scrollLeft=sx;$('cutViewport').scrollTop=sy}}if(e.target.hasAttribute('data-resetprotocol')){delete saved.protocol[board+':'+sheet+(board!=='thinSmall'&&saved.grainLayout[board]==='aligned'?':grain-'+saved.grainAxis[board]:'')];save();render()}if(e.target.hasAttribute('data-resetview')){angle=-25;tilt=32;zoom=1;render()}if(e.target.hasAttribute('data-resetedits')&&confirm('Reset local furniture edits?')){saved.edits={};save();render()}if(e.target.hasAttribute('data-export')){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(saved,null,2)],{type:'application/json'}));a.download='mb-miniature-backup.json';a.click();URL.revokeObjectURL(a.href)}});
 $('panel').addEventListener('input',e=>{const t=e.target;if(t.id==='cutZoom'){cutFit=false;cutZoom=+t.value;applyCutZoom()}if(t.id==='angle'){angle=+t.value;redraw()}if(t.id==='tilt'){tilt=+t.value;redraw()}if(t.id==='zoom'){zoom=+t.value;redraw()}if(t.id==='finish'){finish=t.value;redraw()}});
 $('panel').addEventListener('change',e=>{let t=e.target;if(t.id==='assemblyAllIds'){saved.assemblyAllIds=t.checked;save();refreshAssembly();return}if(t.id==='hingeDoor'){saved.hingeDoor[sceneSelection]=t.value;save();refreshHinge();return}if(t.id==='scenePicker'){selectScene(t.value);return}if(t.id==='showGrain'){showGrain=t.checked;render()}if(t.id==='cutGuides'){cutGuides=t.checked;render()}if(t.dataset.protocol!==undefined){const pk=board+':'+sheet+(board!=='thinSmall'&&saved.grainLayout[board]==='aligned'?':grain-'+saved.grainAxis[board]:'');saved.protocol[pk]??={};saved.protocol[pk][t.dataset.protocol]=t.checked;save();const summary=t.closest('details')?.querySelector('summary strong');if(summary)summary.textContent='Drawing protocol · '+Object.values(saved.protocol[pk]).filter(Boolean).length+'/11 complete'}if(t.id==='labels'){labels=t.checked;render()}if(t.id==='doors'){doors=t.checked;render()}if(t.dataset.cut){if(reworkKeys.has(t.dataset.cut))saved.rework[t.dataset.cut]=t.checked;else saved.cut[t.dataset.cut]=t.checked;save();render()}if(t.dataset.done){saved.done[t.dataset.done]=t.checked;save()}if(t.dataset.edit){const [id,k]=t.dataset.edit.split(':');if(t.value!==''&&t.checkValidity()){saved.edits[id]??={};saved.edits[id][k]=+t.value;save();render()}}});
 $('panel').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('svg [data-part]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
