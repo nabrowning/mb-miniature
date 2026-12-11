@@ -2216,6 +2216,301 @@
       "W:WB7": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare.",
       "W:WB8": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare."
     },
+    "distress": {
+      "note": "Dry-fit and pencil-label the outward face before distressing. Keep all glue, hinge, magnet, glazing and sliding surfaces flat, clean and bare. Light marks only on thin balsa; avoid deep cuts or chipped pieces. Marble countertops, hidden carcass backs, drawer boxes/slides, plastic, oven grate, superseded blanks and temporary jigs are not in the distress pile. Existing garden bed/tree are excluded; refinish in place if desired.",
+      "groups": [
+        {
+          "title": "Cabinet façades — separate first",
+          "description": "These are the decorative wooden fronts, not the drawer boxes or carcass backs.",
+          "entries": [
+            {
+              "key": "L:L6",
+              "face": "Broad outward/front face; exposed edges only. Keep rear attachment/hinge areas smooth."
+            },
+            {
+              "key": "L:L7",
+              "face": "Broad outward/front face; exposed edges only. Keep rear attachment/hinge areas smooth."
+            },
+            {
+              "key": "B:B6",
+              "face": "Broad outward/front face; exposed edges only. Keep rear attachment/hinge areas smooth. B7/B8 hinge jamb still unresolved."
+            },
+            {
+              "key": "B:B7",
+              "face": "Broad outward/front face; exposed edges only. Keep rear attachment/hinge areas smooth. B7/B8 hinge jamb still unresolved."
+            },
+            {
+              "key": "B:B8",
+              "face": "Broad outward/front face; exposed edges only. Keep rear attachment/hinge areas smooth. B7/B8 hinge jamb still unresolved."
+            },
+            {
+              "key": "B:B9",
+              "face": "Broad outward/front face; exposed edges only. Keep rear attachment/hinge areas smooth. B7/B8 hinge jamb still unresolved."
+            },
+            {
+              "key": "S:S6",
+              "face": "Broad outward/front face; exposed edges only. Keep rear hinge/magnet landings smooth."
+            },
+            {
+              "key": "S:S7",
+              "face": "Broad outward/front face; exposed edges only. Keep rear hinge/magnet landings smooth."
+            },
+            {
+              "key": "D:D6",
+              "face": "Broad outward/front face and exposed edges. Leave the entire rear attachment face smooth."
+            },
+            {
+              "key": "D:D7",
+              "face": "Broad outward/front face and exposed edges. Leave the entire rear attachment face smooth."
+            },
+            {
+              "key": "D:D8",
+              "face": "Broad outward/front face and exposed edges. Leave the entire rear attachment face smooth."
+            }
+          ]
+        },
+        {
+          "title": "Open shelving & garden wood — separate next",
+          "description": "Visible wood, not closed cabinet façades. Keep all contact patches smooth; use very light marks on slender parts.",
+          "entries": [
+            {
+              "key": "R:R1",
+              "face": "Inside face visible behind open shelf; leave back and joint strips smooth."
+            },
+            {
+              "key": "R:R5",
+              "face": "Upward broad face and front edge; keep underside/contact edges smooth."
+            },
+            {
+              "key": "R:R6",
+              "face": "Upward broad face and front edge; keep underside/contact edges smooth."
+            },
+            {
+              "key": "W:W1",
+              "face": "Top, visible underside and front edge; leave rear wall edge and bracket contact patches smooth."
+            },
+            {
+              "key": "W:W2",
+              "face": "Top, visible underside and front edge; leave rear wall edge and bracket contact patches smooth."
+            },
+            {
+              "key": "W:WB5",
+              "face": "Visible triangular side faces and diagonal edge after trimming; leave both square contact edges smooth."
+            },
+            {
+              "key": "W:WB6",
+              "face": "Visible triangular side faces and diagonal edge after trimming; leave both square contact edges smooth."
+            },
+            {
+              "key": "W:WB7",
+              "face": "Visible triangular side faces and diagonal edge after trimming; leave both square contact edges smooth."
+            },
+            {
+              "key": "W:WB8",
+              "face": "Visible triangular side faces and diagonal edge after trimming; leave both square contact edges smooth."
+            },
+            {
+              "key": "T:T1",
+              "face": "Tabletop upper face and visible perimeter; underside glue patches smooth."
+            },
+            {
+              "key": "T:TA1",
+              "face": "Outer broad face and bottom edge; top and end glue edges smooth."
+            },
+            {
+              "key": "T:TA2",
+              "face": "Outer broad face and bottom edge; top and end glue edges smooth."
+            },
+            {
+              "key": "T:TA3",
+              "face": "Outer broad face and bottom edge; top and end glue edges smooth."
+            },
+            {
+              "key": "T:TA4",
+              "face": "Outer broad face and bottom edge; top and end glue edges smooth."
+            },
+            {
+              "key": "T:TL1",
+              "face": "Light surface marks only on exposed long faces of sound replacement legs; leave apron contacts and top ends smooth."
+            },
+            {
+              "key": "T:TL2",
+              "face": "Light surface marks only on exposed long faces of sound replacement legs; leave apron contacts and top ends smooth."
+            },
+            {
+              "key": "T:TL3",
+              "face": "Light surface marks only on exposed long faces of sound replacement legs; leave apron contacts and top ends smooth."
+            },
+            {
+              "key": "T:TL4",
+              "face": "Light surface marks only on exposed long faces of sound replacement legs; leave apron contacts and top ends smooth."
+            },
+            {
+              "key": "E:ES1",
+              "face": "Upward broad face, visible underside and front edge; keep notches/contact patches smooth."
+            },
+            {
+              "key": "E:ES2",
+              "face": "Upward broad face, visible underside and front edge; keep notches/contact patches smooth."
+            },
+            {
+              "key": "E:ES3",
+              "face": "Upward broad face, visible underside and front edge; keep notches/contact patches smooth."
+            },
+            {
+              "key": "E:EB1",
+              "face": "Visible broad faces; leave end glue areas smooth."
+            },
+            {
+              "key": "E:EB2",
+              "face": "Visible broad faces; leave end glue areas smooth."
+            },
+            {
+              "key": "E:E1",
+              "face": "Light marks only on exposed long faces of sound replacement uprights; keep shelf contact patches smooth."
+            },
+            {
+              "key": "E:E2",
+              "face": "Light marks only on exposed long faces of sound replacement uprights; keep shelf contact patches smooth."
+            },
+            {
+              "key": "E:E3",
+              "face": "Light marks only on exposed long faces of sound replacement uprights; keep shelf contact patches smooth."
+            },
+            {
+              "key": "E:E4",
+              "face": "Light marks only on exposed long faces of sound replacement uprights; keep shelf contact patches smooth."
+            }
+          ]
+        },
+        {
+          "title": "Cabinet sides — only if exposed after dry-fit",
+          "description": "Adjacent units conceal most side panels. Hold the furniture in its final position before marking any outside face. Do not distress hidden side faces or joint strips.",
+          "entries": [
+            {
+              "key": "L:L2",
+              "face": "Only exposed outer broad face or visible front edge; protect the hinge, shelf and carcass contacts."
+            },
+            {
+              "key": "L:L3",
+              "face": "Only exposed outer broad face or visible front edge; protect the hinge, shelf and carcass contacts."
+            },
+            {
+              "key": "B:B2",
+              "face": "Only exposed outer broad face or visible front edge; protect the hinge, shelf and carcass contacts."
+            },
+            {
+              "key": "B:B3",
+              "face": "Only exposed outer broad face or visible front edge; protect the hinge, shelf and carcass contacts."
+            },
+            {
+              "key": "S:S2",
+              "face": "Only exposed outer broad face or visible front edge; protect the hinge, shelf and carcass contacts."
+            },
+            {
+              "key": "S:S3",
+              "face": "Only exposed outer broad face or visible front edge; protect the hinge, shelf and carcass contacts."
+            },
+            {
+              "key": "D:D2",
+              "face": "Only exposed outer broad face or visible front edge; protect the hinge, shelf and carcass contacts."
+            },
+            {
+              "key": "D:D3",
+              "face": "Only exposed outer broad face or visible front edge; protect the hinge, shelf and carcass contacts."
+            },
+            {
+              "key": "R:R2",
+              "face": "Only exposed outer broad face or visible front edge; protect the hinge, shelf and carcass contacts."
+            },
+            {
+              "key": "R:R3",
+              "face": "Only exposed outer broad face or visible front edge; protect the hinge, shelf and carcass contacts."
+            }
+          ]
+        },
+        {
+          "title": "Appliance façades — optional painted wear",
+          "description": "Keep these separate from rustic wood; use subtle surface paint wear rather than carved wood grain. The fridge is partly assembled; do not dismantle it.",
+          "entries": [
+            {
+              "key": "F:D",
+              "face": "Fridge/freezer outer door face and visible edges only. Leave inner hinge/magnet areas smooth."
+            },
+            {
+              "key": "F:E",
+              "face": "Fridge/freezer outer door face and visible edges only. Leave inner hinge/magnet areas smooth."
+            },
+            {
+              "key": "F:B",
+              "face": "Only visible exterior sides/top after placement; already assembled surfaces can be touched up in place."
+            },
+            {
+              "key": "F:C",
+              "face": "Only visible exterior sides/top after placement; already assembled surfaces can be touched up in place."
+            },
+            {
+              "key": "F:F",
+              "face": "Only visible exterior sides/top after placement; already assembled surfaces can be touched up in place."
+            },
+            {
+              "key": "O:H",
+              "face": "Visible front face; keep rear glue and hardware areas smooth. H also serves as a temporary gauge before installation."
+            },
+            {
+              "key": "O:I",
+              "face": "Visible front face; keep rear glue and hardware areas smooth. H also serves as a temporary gauge before installation."
+            },
+            {
+              "key": "O:G1",
+              "face": "Front face of each door frame rail; leave rail ends, rear glazing overlap and hinge landing smooth."
+            },
+            {
+              "key": "O:G2",
+              "face": "Front face of each door frame rail; leave rail ends, rear glazing overlap and hinge landing smooth."
+            },
+            {
+              "key": "O:G3",
+              "face": "Front face of each door frame rail; leave rail ends, rear glazing overlap and hinge landing smooth."
+            },
+            {
+              "key": "O:G4",
+              "face": "Front face of each door frame rail; leave rail ends, rear glazing overlap and hinge landing smooth."
+            },
+            {
+              "key": "O:B",
+              "face": "Only exposed side/cooktop finish; do not carve marks or affect hardware/contacts."
+            },
+            {
+              "key": "O:C",
+              "face": "Only exposed side/cooktop finish; do not carve marks or affect hardware/contacts."
+            },
+            {
+              "key": "O:D",
+              "face": "Only exposed side/cooktop finish; do not carve marks or affect hardware/contacts."
+            }
+          ]
+        },
+        {
+          "title": "Walls — later, not furniture sorting",
+          "description": "Wall openings and actual finish are deferred; dry-fit first.",
+          "entries": [
+            {
+              "key": "M:M1",
+              "face": "Both room-facing broad faces where visible; leave mounting strips/opening contacts smooth."
+            },
+            {
+              "key": "M:M2",
+              "face": "Kitchen-facing broad face; outer face only if displayed. Leave wall joints and opening/trim contacts smooth."
+            },
+            {
+              "key": "M:M3",
+              "face": "Kitchen-facing broad face; outer face only if displayed. Leave wall joints and opening/trim contacts smooth."
+            }
+          ]
+        }
+      ]
+    },
     "paintNote": "Suggested visible-surface finish; final colors not chosen except marble counters. Dry-fit first. Keep wood-glue contact areas and moving/sliding surfaces bare; touch up after assembly. Faces refer to the assembled piece, not cutting-board orientation."
   },
   "cutReports": {

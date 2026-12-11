@@ -131,3 +131,7 @@ Every assembly guide has a visual collection checklist generated from active cut
 ### Dimensioned contextual assembly
 
 Angled part dimension keys, matching joint lengths, and an always-visible all-label toggle. H and borrowed DX1-L/R support/locate F; remove after cure. Back panels glue via exposed rear edges rather than measuring strips. No permanent cuts or layout changes; measurements nominal, dry-fit real wood.
+
+### Distress & sort
+
+The Cutting plans link and Distress & sort tab show the canonical `finishes.distress` checklist, grouped by cabinet façades, exposed shelves/garden wood, conditional side panels, optional appliance paint wear, and deferred walls. Stable unit-qualified IDs, dimensions and outward-face guidance come from project data; sort checks save independently in local progress. Dry-fit before distressing, protect glue/hinge/magnet/slide/glazing contacts, and avoid deep marks on thin wood. Marble, hidden structure, plastic, internal rack, jigs, already-built garden items and superseded parts are excluded. No cut geometry, layout version or existing saved records changed.
