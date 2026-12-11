@@ -1394,7 +1394,8 @@
     "Glue plans and primary assembly jig geometry added. UHU All Purpose suitable for bare wood; test exact variant/material, use thin contact film and gentle support. Red maps identify contact edge or partial area; blue guides never glued. Nominal spacers adjusted on dry fit.",
     "Visual-first player: manual micro-actions within each assembly step, glue-face animation in the player, temporary guides installed before gluing and removed after cure, hardware/hinge/magnet phases and final placement. Oven runner supports now sit on F; borrow DX1-L/R (9 mm) or J09, rack raised nominal 0.5 mm. D9 and D10 are separate steps. Furniture wood cut coordinates unchanged.",
     "Audit: fixed panels contact carcass, equal grate gaps, spacer placement and glue grouping corrected; hardware cure gates and angled 3D closeups. Historical appliance widths and B7/B8 support still require real fit; no permanent wood cuts changed.",
-    "Contextual glue mode: current-step contacts only, ghosted mating pieces, contact links and separate dry-fit/glue actions. Oven A contacts B/C/E only; F and D are later operations, not part of back-panel glue. Cut geometry unchanged."
+    "Contextual glue mode: current-step contacts only, ghosted mating pieces, contact links and separate dry-fit/glue actions. Oven A contacts B/C/E only; F and D are later operations, not part of back-panel glue. Cut geometry unchanged.",
+    "H gauge and two borrowed 9 mm supports visibly locate F; dimensioned contextual joints and all-label toggle restored. Back panels glue via exposed rear edges. Permanent cuts unchanged."
   ],
   "wallParts": [
     [
@@ -2585,32 +2586,43 @@
           "parts": [
             "A"
           ],
-          "text": "Place A against the rear edges of the shell. Align the bottom and side edges by touch.",
+          "text": "Dry-fit A against B, C, E. Remove the back temporarily. Coat only the exposed rear edges of the three existing pieces, then seat the back flush with bottom and sides. No measuring strips.",
           "scene": "main",
           "setup": {
             "tool": "Flat surface + corner clamps",
-            "glue": "Glue A to the rear contacts.",
+            "glue": "Coat rear edges of B, C, E only.",
             "check": "The cooktop D fits; shell is square."
           },
           "glue": [
             {
-              "piece": "A",
-              "face": "y+",
-              "where": "U-shaped contact with the rear of B, C and E"
+              "piece": "B",
+              "face": "y-",
+              "where": "Exposed rear edge touching A"
+            },
+            {
+              "piece": "C",
+              "face": "y-",
+              "where": "Exposed rear edge touching A"
+            },
+            {
+              "piece": "E",
+              "face": "y-",
+              "where": "Exposed rear edge touching A"
             }
-          ]
+          ],
+          "visualNote": "Glue exposed rear edges · seat A"
         },
         {
           "title": "Fixed lower divider",
           "parts": [
             "F"
           ],
-          "text": "Hold H against the front of the shell with its bottom flush. Mark its top edge on a removable story strip. Use that mark to dry-fit F with its underside at the same nominal 12 mm level; check the new door lower rail and hinge gap before fixing.",
+          "text": "Stand H (40 × 12 mm) against oven front, bottom flush with base. Its top sets F's underside. Stand DX1-L/R (26 × 9 mm) on long edges on E; 3 + 9 = 12 mm nominal. Use J09 if unavailable. Dry-fit F on supports. Glue F side/rear edges only; keep H and supports dry. Remove after cure and reuse supports for runners.",
           "scene": "main",
           "setup": {
-            "tool": "H as a physical height gauge + actual door rails",
-            "glue": "Glue F only when H, the door and fixed hinge landing all fit. Do not glue H yet.",
-            "check": "F is level and leaves a solid hinge landing. Stop if the real door or cooktop conflicts."
+            "tool": "H + DX1-L/R or J09",
+            "glue": "F side/rear edges only; never glue blue guides.",
+            "check": "H top and F underside level."
           },
           "glue": [
             {
@@ -2629,7 +2641,13 @@
               "where": "Rear edge if it meets A"
             }
           ],
-          "visualNote": "Use H as height gauge; check door fit"
+          "visualNote": "Top of H = underside of F",
+          "aids": {
+            "ids": [
+              "J09"
+            ],
+            "borrow": "Borrow DX1-L/R from later drawer unit; use H from this oven. Return all three."
+          }
         },
         {
           "title": "Fit the rack supports",
@@ -3088,20 +3106,31 @@
           "parts": [
             "R1"
           ],
-          "text": "Set R1 across the rear ends of the bottom and sides. Rest all bottom edges on the same flat surface; match the left and right outer edges.",
+          "text": "Dry-fit R1 against R2, R3, R5. Remove the back temporarily. Coat only the exposed rear edges of the three existing pieces, then seat the back flush with bottom and sides. No measuring strips.",
           "scene": "main",
           "setup": {
             "tool": "Flat surface + L-ruler",
-            "glue": "Glue the rear contact edges. Clamp square.",
+            "glue": "Coat rear edges of R2, R3, R5 only.",
             "check": "Top opening is square and the countertop dry-fits."
           },
           "glue": [
             {
-              "piece": "R1",
-              "face": "y+",
-              "where": "Only the U-shaped contact with both side rear edges and bottom rear edge"
+              "piece": "R2",
+              "face": "y-",
+              "where": "Exposed rear edge touching R1"
+            },
+            {
+              "piece": "R3",
+              "face": "y-",
+              "where": "Exposed rear edge touching R1"
+            },
+            {
+              "piece": "R5",
+              "face": "y-",
+              "where": "Exposed rear edge touching R1"
             }
-          ]
+          ],
+          "visualNote": "Glue exposed rear edges · seat R1"
         },
         {
           "title": "Install the open shelf",
@@ -3217,20 +3246,31 @@
           "parts": [
             "L1"
           ],
-          "text": "Set L1 across the rear ends of the bottom and sides. Rest all bottom edges on the same flat surface; match the left and right outer edges.",
+          "text": "Dry-fit L1 against L2, L3, L5. Remove the back temporarily. Coat only the exposed rear edges of the three existing pieces, then seat the back flush with bottom and sides. No measuring strips.",
           "scene": "main",
           "setup": {
             "tool": "Flat surface + L-ruler",
-            "glue": "Glue the rear contact edges. Clamp square.",
+            "glue": "Coat rear edges of L2, L3, L5 only.",
             "check": "Top opening is square and the countertop dry-fits."
           },
           "glue": [
             {
-              "piece": "L1",
-              "face": "y+",
-              "where": "Only the U-shaped contact with both side rear edges and bottom rear edge"
+              "piece": "L2",
+              "face": "y-",
+              "where": "Exposed rear edge touching L1"
+            },
+            {
+              "piece": "L3",
+              "face": "y-",
+              "where": "Exposed rear edge touching L1"
+            },
+            {
+              "piece": "L5",
+              "face": "y-",
+              "where": "Exposed rear edge touching L1"
             }
-          ]
+          ],
+          "visualNote": "Glue exposed rear edges · seat L1"
         },
         {
           "title": "Fit the countertop",
@@ -3381,20 +3421,31 @@
           "parts": [
             "S1"
           ],
-          "text": "Set S1 across the rear ends of the bottom and sides. Rest all bottom edges on the same flat surface; match the left and right outer edges.",
+          "text": "Dry-fit S1 against S2, S3, S5. Remove the back temporarily. Coat only the exposed rear edges of the three existing pieces, then seat the back flush with bottom and sides. No measuring strips.",
           "scene": "main",
           "setup": {
             "tool": "Flat surface + L-ruler",
-            "glue": "Glue the rear contact edges. Clamp square.",
+            "glue": "Coat rear edges of S2, S3, S5 only.",
             "check": "Top opening is square and the countertop dry-fits."
           },
           "glue": [
             {
-              "piece": "S1",
-              "face": "y+",
-              "where": "Only the U-shaped contact with both side rear edges and bottom rear edge"
+              "piece": "S2",
+              "face": "y-",
+              "where": "Exposed rear edge touching S1"
+            },
+            {
+              "piece": "S3",
+              "face": "y-",
+              "where": "Exposed rear edge touching S1"
+            },
+            {
+              "piece": "S5",
+              "face": "y-",
+              "where": "Exposed rear edge touching S1"
             }
-          ]
+          ],
+          "visualNote": "Glue exposed rear edges · seat S1"
         },
         {
           "title": "Prepare the sink opening",
@@ -3540,20 +3591,31 @@
           "parts": [
             "B1"
           ],
-          "text": "Set B1 across the rear ends of the bottom and sides. Rest all bottom edges on the same flat surface; match the left and right outer edges.",
+          "text": "Dry-fit B1 against B2, B3, B5. Remove the back temporarily. Coat only the exposed rear edges of the three existing pieces, then seat the back flush with bottom and sides. No measuring strips.",
           "scene": "main",
           "setup": {
             "tool": "Flat surface + L-ruler",
-            "glue": "Glue the rear contact edges. Clamp square.",
+            "glue": "Coat rear edges of B2, B3, B5 only.",
             "check": "Top opening is square and the countertop dry-fits."
           },
           "glue": [
             {
-              "piece": "B1",
-              "face": "y+",
-              "where": "Only the U-shaped contact with both side rear edges and bottom rear edge"
+              "piece": "B2",
+              "face": "y-",
+              "where": "Exposed rear edge touching B1"
+            },
+            {
+              "piece": "B3",
+              "face": "y-",
+              "where": "Exposed rear edge touching B1"
+            },
+            {
+              "piece": "B5",
+              "face": "y-",
+              "where": "Exposed rear edge touching B1"
             }
-          ]
+          ],
+          "visualNote": "Glue exposed rear edges · seat B1"
         },
         {
           "title": "Fit the internal divider",
@@ -3785,20 +3847,31 @@
           "parts": [
             "D1"
           ],
-          "text": "Set D1 across the rear ends of the bottom and sides. Rest all bottom edges on the same flat surface; match the left and right outer edges.",
+          "text": "Dry-fit D1 against D2, D3, D5. Remove the back temporarily. Coat only the exposed rear edges of the three existing pieces, then seat the back flush with bottom and sides. No measuring strips.",
           "scene": "main",
           "setup": {
             "tool": "Flat surface + L-ruler",
-            "glue": "Glue the rear contact edges. Clamp square.",
+            "glue": "Coat rear edges of D2, D3, D5 only.",
             "check": "Top opening is square and the countertop dry-fits."
           },
           "glue": [
             {
-              "piece": "D1",
-              "face": "y+",
-              "where": "Only the U-shaped contact with both side rear edges and bottom rear edge"
+              "piece": "D2",
+              "face": "y-",
+              "where": "Exposed rear edge touching D1"
+            },
+            {
+              "piece": "D3",
+              "face": "y-",
+              "where": "Exposed rear edge touching D1"
+            },
+            {
+              "piece": "D5",
+              "face": "y-",
+              "where": "Exposed rear edge touching D1"
             }
-          ]
+          ],
+          "visualNote": "Glue exposed rear edges · seat D1"
         },
         {
           "title": "Drawer 1: bottom",
@@ -4638,7 +4711,7 @@
     },
     "bench": "Use a flat protected surface, L-ruler/corner clamps, removable paper/card gap shims and scrap wood. Cut a matching pair of spacer blocks at once where needed. Label each gauge with its reference edge; never glue a temporary spacer. Dry-fit the real pieces first; if they don't seat, stop and sand/test rather than forcing a nominal measurement.",
     "revision": 3,
-    "designRule": "Mandatory: minimize independent measurements, eyeballing and unsupported positioning. Prefer existing pieces as gauges, flush reference edges, flat assembly, removable matched spacers and reusable templates. Measure once from a named reference edge only when unavoidable. Every positioning-sensitive step identifies actual piece IDs, alignment, glue contacts, temporary guides, removal timing and fit checks; show non-obvious setups in animations. Preserve already-cut parts, dry-fit first and explicitly flag unresolved fit. When building in the recommended order, explicitly search later unbuilt parts for suitable temporary gauges before specifying a dedicated jig; identify IDs, orientation, return/remove instructions and a fallback. Never borrow from an already assembled unit or force an unsuitable piece. In every joining step, show the actual temporary aid in position in the primary animation and identify which piece and surface receives adhesive. Use a distinct glue color and label hidden or partial contact areas in close-up. No generic full-face coating for partial contacts. Mark no-glue steps and protect jigs/hinge bridges/sliding surfaces. The primary player is the build instruction: show one visual action at a time (position temporary aid, apply glue to actual contact face, seat parts, hold/cure, remove aid), with short in-player prompts and IDs. Include hinge, magnet, hardware and installation actions in the same Next/Back/Replay flow. Written instructions and glue maps are collapsed reference only. Do not auto-advance across a cure step. Primary visual actions must use angled 3D geometry with visible piece IDs and orientation; flat diagrams only in optional reference. Audit physical contact, jig intersections and cure sequencing as well as rendering. Glue views must be contextual: show receiving piece and labeled mating pieces in the actual assembly orientation, ghosted dry-fit contact then exploded glue application with matching contact links; only compute contact from pieces present in the current or earlier assembly steps. Never include a future part's footprint. If no contact is confirmed, stop and dry-fit; no invented red areas. Show final seating in the same player. Each furniture guide starts with a visual gathering checklist generated from active parts, hardware and temporary guides, showing IDs, shapes, sizes, quantities, and exclusions; gathering state is independent of cutting/build progress.",
+    "designRule": "Mandatory: minimize independent measurements, eyeballing and unsupported positioning. Prefer existing pieces as gauges, flush reference edges, flat assembly, removable matched spacers and reusable templates. Measure once from a named reference edge only when unavoidable. Every positioning-sensitive step identifies actual piece IDs, alignment, glue contacts, temporary guides, removal timing and fit checks; show non-obvious setups in animations. Preserve already-cut parts, dry-fit first and explicitly flag unresolved fit. When building in the recommended order, explicitly search later unbuilt parts for suitable temporary gauges before specifying a dedicated jig; identify IDs, orientation, return/remove instructions and a fallback. Never borrow from an already assembled unit or force an unsuitable piece. In every joining step, show the actual temporary aid in position in the primary animation and identify which piece and surface receives adhesive. Use a distinct glue color and label hidden or partial contact areas in close-up. No generic full-face coating for partial contacts. Mark no-glue steps and protect jigs/hinge bridges/sliding surfaces. The primary player is the build instruction: show one visual action at a time (position temporary aid, apply glue to actual contact face, seat parts, hold/cure, remove aid), with short in-player prompts and IDs. Include hinge, magnet, hardware and installation actions in the same Next/Back/Replay flow. Written instructions and glue maps are collapsed reference only. Do not auto-advance across a cure step. Primary visual actions must use angled 3D geometry with visible piece IDs and orientation; flat diagrams only in optional reference. Audit physical contact, jig intersections and cure sequencing as well as rendering. Glue views must be contextual: show receiving piece and labeled mating pieces in the actual assembly orientation, ghosted dry-fit contact then exploded glue application with matching contact links; only compute contact from pieces present in the current or earlier assembly steps. Never include a future part's footprint. If no contact is confirmed, stop and dry-fit; no invented red areas. Show final seating in the same player. Each furniture guide starts with a visual gathering checklist generated from active parts, hardware and temporary guides, showing IDs, shapes, sizes, quantities, and exclusions; gathering state is independent of cutting/build progress. Show long and short edge lengths on angled piece visuals and matching contact lengths on both sides of confirmed joints. Keep the all-label toggle visible. Every named gauge must be shown in position and removed. Prefer coating exposed mating edges over measuring glue strips.",
     "installation": {
       "F": {
         "neighbors": [
@@ -4732,7 +4805,7 @@
       }
     },
     "jigs": {
-      "note": "Borrow unbuilt parts first if they are safe, available and geometrically suitable. Never glue borrowed pieces. Use clean removable paper or a thin protective film at glue joints. Dedicated jigs are scrap/card only; do not cut a new furniture sheet. All dimensions are nominal whole-mm marks; actual wood thickness and fitted clearances govern. Oven: the 9 mm temporary supports sit on F, not E.",
+      "note": "Borrow unbuilt parts first if they are safe, available and geometrically suitable. Never glue borrowed pieces. Use clean removable paper or a thin protective film at glue joints. Dedicated jigs are scrap/card only; do not cut a new furniture sheet. All dimensions are nominal whole-mm marks; actual wood thickness and fitted clearances govern. Oven: the same 9 mm supports sit on E under F, then on F under the runners.",
       "parts": [
         [
           "J01",
@@ -4779,7 +4852,7 @@
           "Oven runner supports (fallback)",
           10,
           9,
-          2,
+          "Stand on 10 mm edge on E under F, then reuse on F under runners. Borrow DX1-L/R first.",
           "Stand on 10 mm edge atop divider F. Borrow DX1-L/R first."
         ],
         [

@@ -127,3 +127,7 @@ Glue actions now derive contact from the current assembly operation and earlier 
 ### Gather pieces
 
 Every assembly guide has a visual collection checklist generated from active cut parts, hardware and reusable/borrowed guides. Collection checks are separate from cut and build state. Superseded blanks are excluded; unresolved catches are flagged.
+
+### Dimensioned contextual assembly
+
+Angled part dimension keys, matching joint lengths, and an always-visible all-label toggle. H and borrowed DX1-L/R support/locate F; remove after cure. Back panels glue via exposed rear edges rather than measuring strips. No permanent cuts or layout changes; measurements nominal, dry-fit real wood.
