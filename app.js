@@ -4,7 +4,7 @@ let p;try{const r=await fetch('./project.json',{cache:'no-cache'});if(!r.ok)thro
 let saved={};try{saved=JSON.parse(localStorage.getItem('mb-miniature-v1')||'{}')}catch{}
 saved.edits??={};saved.cut??={};saved.done??={};saved.assemblySteps??={};saved.hingeSteps??={};saved.hingeDoor??={};
 // Changed cut coordinates invalidate drawing checklists, not historical cut/progress records.
-if(saved.layoutVersion!==p.version){if([6,7].includes(saved.layoutVersion)&&[7,8].includes(p.version)){saved.protocol??={};for(const k of Object.keys(saved.protocol))if(k.startsWith('thinSmall:')||k.startsWith('thinLarge:'))delete saved.protocol[k]}else saved.protocol={};saved.layoutVersion=p.version;try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}}
+if(saved.layoutVersion!==p.version){if(p.version===9&&saved.layoutVersion===8){saved.assemblySteps.O=0;saved.assemblySteps.W=0;}else if([6,7].includes(saved.layoutVersion)&&[7,8].includes(p.version)){saved.protocol??={};for(const k of Object.keys(saved.protocol))if(k.startsWith('thinSmall:')||k.startsWith('thinLarge:'))delete saved.protocol[k]}else saved.protocol={};saved.layoutVersion=p.version;try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}}
 const save=()=>{try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}};
 const units=()=>p.units.map(u=>({...u,...saved.edits[u.id]})),by=id=>units().find(u=>u.id===id);
 let page='full',wall='back',board='structure',sheet=0,row='all',unit='all',angle=-25,tilt=32,zoom=1,mode='cutaway',labels=true,doors=false,finish='#a8bfaa';
@@ -69,7 +69,7 @@ else if(id==='W'){for(const z of [u.z||72,(u.z||72)+28])box(x,y,z,w,d,h,'#c5a27b
 else if(id==='T'||id==='E'){for(const a of [0,w-3])for(const b of [0,d-p.material.thickness])box(x+a,y+b,0,3,p.material.thickness,id==='T'?37:h,'#ba9870');for(const z of id==='T'?[37]:[0,(h-p.material.thinBalsa.thickness)/2,h-p.material.thinBalsa.thickness])box(x,y,z,w,d,p.material.thinBalsa.thickness,'#d0b28c')}
 else if(id==='G'){box(x,y,0,w,d,h,'#b8976d');box(x+3,y+3,h,w-6,d-6,.5,'#796448');for(let a=8;a<w-4;a+=14)for(let b=8;b<d-4;b+=15)box(x+a,y+b,h,5,5,7,'#83a36b')}
 else if(id==='F'){box(x+w-3,y,0,3,d,h,c);for(const a of [0,d-3])box(x,y+a,0,w,3,h,c);for(const z of [0,h-3,h*.69,h*.34])box(x,y,z,w,d,3,c);if(doors){box(x-d,y,0,d,3,h*.69,'#bad3c4');box(x-d,y,h*.7,d,3,h*.3,'#bad3c4')}else{front(u,0,0,d,h*.69,'#c6dbce');front(u,0,h*.7,d,h*.3,'#c6dbce');front(u,d-5,h*.47,2,11,'#859e8c')}}
-else if(id==='O'){box(x,y,0,w,d,3,c);box(x,y,3,3,d,h-6,c);box(x+w-3,y,3,3,d,h-6,c);box(x,y,3,w,3,h-6,c);box(x,y,h-3,w,d,3,c);box(x,y,h,w,3,8,c);for(const z of [15,25])box(x+3,y+3,z,w-6,d-6,.7,'#a6b3b6');for(const a of [.2,.8])for(const b of [.25,.75])box(x+a*w-4,y+b*d-4,h,8,8,1,'#59666c');for(const a of [0,w-5])front(u,a,11,5,33,'#6f7d82');front(u,5,11,w-10,5,'#6f7d82');front(u,5,38,w-10,6,'#6f7d82');front(u,0,0,w,10,c)}
+else if(id==='O'){box(x,y,0,w,d,3,c);box(x,y,3,3,d,h-6,c);box(x+w-3,y,3,3,d,h-6,c);box(x,y,3,w,3,h-6,c);box(x,y,h-3,w,d,3,c);box(x,y,h,w,3,8,c);box(x+3,y+3,12,w-6,d-6,3,c);const rw=w-6,rd=d-7,rx=x+3,ry=y+3;for(const a of [0,rw-3])box(rx+a,ry,23.5,3,rd,1.5,'#8f9da0');for(const b of [0,rd-3])box(rx,ry+b,25,rw,3,1.5,'#9eafb4');for(const a of [0,rw-3,5,10.5,16,21.5,27])box(rx+a,ry+3,25,a===0||a===rw-3?3:2,rd-6,1.5,'#9eafb4');for(const a of [.2,.8])for(const b of [.25,.75])box(x+a*w-4,y+b*d-4,h,8,8,1,'#59666c');if(doors){box(x,y+d,12,w,5,1.5,'#6f7d82');box(x,y+d+32,12,w,5,1.5,'#6f7d82');for(const a of [0,w-5])box(x+a,y+d+5,12,5,27,1.5,'#6f7d82');box(x+5,y+d+5,12.1,w-10,27,.3,'#b8d8df')}else{for(const a of [0,w-5])front(u,a,12,5,36,'#6f7d82');front(u,5,12,w-10,5,'#6f7d82');front(u,5,42,w-10,6,'#6f7d82')}front(u,0,0,w,12,c)}
 else {
  const open=id==='R',W=fw(u),D=fd(u),t=p.material.thinBalsa.thickness,ct=p.material.thickness,depth=open?29:27;
  // Local coordinate system: a runs along the cabinet front, b runs inward.
@@ -91,7 +91,7 @@ function elevation(){const group=wall==='back'?['L','O','B']:wall==='left'?['S']
 function cab(u,x){let w=fw(u),h=u.h,y=H-h,b=rect(x,y,w,h,color(u));if(u.id==='W'){return rect(x,H-55,w,u.h,'#c6a37a')+rect(x,H-25,w,u.h,'#c6a37a')}
 if(u.id==='P')return rect(x+w*.45,H-h*.6,w*.1,h*.6,'#96734e')+circ(x+w/2,H-h*.7,w*.48,'#87a96d');
 if(u.id==='T'||u.id==='E'){b='';for(const a of [0,w-3])b+=rect(x+a,y,3,h,'#b99b76');for(const z of u.id==='T'?[0]:[0,h/2,h-3])b+=rect(x,y+z,w,3,'#d1b28c');return b}
-if(u.id==='O'){b+=rect(x,y-8,w,8,'#aab5bb')+rect(x+3,y+5,w-6,h-16,'#65767a')+rect(x+8,y+11,w-16,h-28,'#3b4c53')+line(x+8,y+18,x+w-8,y+18,'#a4b7be')+line(x+8,y+26,x+w-8,y+26,'#a4b7be')+line(x+8,y+8,x+w-8,y+8,'#d8dedc',1.5);return b}
+if(u.id==='O'){b+=rect(x,y-9,w,9,'#aab5bb');for(const a of [.18,.4,.6,.82])b+=circ(x+w*a,y-4.5,1.4,'#56636a');b+=rect(x+3,y+1,w-6,h-13,'#65767a')+line(x+4,y+h-25,x+w-4,y+h-25,'#a4b7be',1.5);if(!doors)b+=rect(x,y,w,6,'#6f7d82')+rect(x,y+6,5,h-18,'#6f7d82')+rect(x+w-5,y+6,5,h-18,'#6f7d82')+rect(x,y+h-17,w,5,'#6f7d82');b+=rect(x,y+h-12,w,12,'#aab5bb');return b}
 if(u.id==='F'){b+=rect(x+1,y+1,w-2,h*.3-1,'#c3dbcc')+rect(x+1,y+h*.3+1,w-2,h*.7-2,doors?'#eee8d8':'#c3dbcc');b+=line(x+w-5,y+8,x+w-5,y+19)+line(x+w-5,y+h*.3+8,x+w-5,y+h*.3+20);return b}
 b+=rect(x,y,w,3,hasMarble(u)?'url(#marble-elev)':'#c4a17a');if(u.id==='R'){b+=rect(x+3,y+4,w-6,h-7,'#7d9280')+rect(x+3,y+h/2,w-6,3,finish)}else{const panels=u.id==='L'?[[.25,32,true],[w-16.25,16,false]]:u.id==='B'?[[.25,25,false],[25.75,25,false],[51.25,25,false],[w-32.25,32,true]]:u.id==='S'?[[.25,(w-1)/2,false],[w-(w-1)/2-.25,(w-1)/2,false]]:[];if(u.id==='D'){for(let i=0;i<3;i++){const yy=y+3+i*14.6;b+=rect(x+.5,yy,w-1,14,doors?'#dac6a5':'#c5d6c4')+line(x+w*.35,yy+7,x+w*.65,yy+7)}}else for(const [a,pw,fixed] of panels){b+=rect(x+a,y+3,pw,h-4,doors&&!fixed?'#7d9280':'#c5d6c4');if(doors&&!fixed)b+=rect(x+a,y+3,1.8,h-4,'#c5d6c4');else if(!fixed)b+=line(x+a+pw*.8,y+8,x+a+pw*.8,y+14);if(doors&&u.id==='B'&&!fixed)b+=line(x+a+2,y+h/2,x+a+pw-2,y+h/2,'#c5cdb7',1.8)}}if(u.id==='S')b+=line(x+w/2,y,x+w/2,y-12,'#889da4',2);return b}
 if(wall==='back'){s+=rect(win.start,H-win.sill-win.height,win.width,win.height,'#d3e7ea');s+=line(win.start+win.width/2,H-win.sill-win.height,win.start+win.width/2,H-win.sill,'#ad8d67',2);for(const z of [72,100])s+=rect(by('W').x-200,H-z,by('W').w,by('W').h,'#c5a17b')}
@@ -102,8 +102,8 @@ const boardTypes=[['structure','~3 mm furniture'],['rework','~3 mm — remake le
 function stock(){return board==='rework'?p.cutReports.structure.replacementStock.size:board==='thinSmall'?p.material.thinBalsa.small:board==='thinLarge'?p.material.thinBalsa.large:p.material.board}
 function parts(){
  const [bw,bh]=stock(),wallUnit={id:'M',name:'Wall blanks',x:200};
- const list=board==='walls'?[{...wallUnit,parts:p.wallParts}]:board==='fridge'?[by('F')]:board==='oven'?[by('O')]:p.units.filter(u=>!['F','O','P'].includes(u.id)&&u.status!=='existing'&&!u.partsHistorical);
- let items=list.flatMap(u=>u.parts.filter(a=>board==='fridge'||board==='oven'||(board==='rework'?reworkKeys.has(u.id+':'+a[0]):a[6]===board)).map(([id,name,w,h,t,note])=>({key:u.id+':'+id,id,name,w,h,t:t??'?',note,u})));
+ const list=board==='walls'?[{...wallUnit,parts:p.wallParts}]:board==='fridge'?[by('F')]:board==='oven'?[by('O')]:p.units.filter(u=>!['F','P'].includes(u.id)&&u.status!=='existing'&&!u.partsHistorical);
+ let items=list.flatMap(u=>u.parts.filter(a=>(board==='fridge'||board==='oven')?!a[6]:(board==='rework'?reworkKeys.has(u.id+':'+a[0]):a[6]===board)).map(([id,name,w,h,t,note])=>({key:u.id+':'+id,id,name,w,h,t:t??'?',note,u})));
  // Grain is stored in the original part coordinate system; rotate only the
  // layout rectangle, never the part dimensions in the project data.
  if(board==='thinSmall'&&p.thinSheetPlan){const lookup=new Map(items.map(a=>[a.key,a])),out=[],sheets=[];for(const [sheet,plan] of p.thinSheetPlan.entries()){let y=0;for(const [r,keys] of plan.rows.entries()){let x=0,h=0;for(const key of keys){const a=lookup.get(key);if(!a)throw Error('Unknown thin piece '+key);out.push({...a,grain:p.grain[key],originalW:a.w,originalH:a.h,x,y,r,sheet});x=rnd(x+a.w+1);h=Math.max(h,a.h)}y=rnd(y+h+1)}sheets.push({y,grain:plan.grain,name:plan.name})}const assigned=new Set(out.map(a=>a.key));return {out,sheets,unfit:items.filter(a=>!assigned.has(a.key))}}
@@ -140,7 +140,7 @@ let cutZoom=5,cutFit=true,cutLabel='names',selectedPart='',cutGuides=true,showGr
 saved.grainAxis??={};saved.grainLayout??={};
 const reportedCuts=new Set(Object.values(p.cutReports||{}).flatMap(r=>r.pieceKeys||[]));
 const reworkKeys=new Set(p.cutReports?.structure?.reworkKeys||[]);saved.rework??={};
-const isCut=a=>reworkKeys.has(a.key)?!!saved.rework[a.key]:saved.cut[a.key]??(reportedCuts.has(a.key)||['F','O'].includes(a.u.id));
+const isCut=a=>reworkKeys.has(a.key)?!!saved.rework[a.key]:saved.cut[a.key]??(reportedCuts.has(a.key)||(['F','O'].includes(a.u.id)&&!a.u.parts.find(v=>v[0]===a.id)?.[6]));
 saved.protocol??={};
 // Derive all board references from the current cutting layout, never a duplicate list.
 const sceneExtras={
@@ -173,14 +173,17 @@ function assemblyShapes(id,view='main'){
  const u=by(id),parts=new Map(u.parts.map(v=>[v[0],v])),sh=[],get=k=>parts.get(k),th=k=>get(k)[4]??3;
  function add(k,x,y,z,o='xy',move=[0,0,24],shape='box'){
   const v=get(k);if(!v)throw Error('Unknown assembly piece '+id+':'+k);
-  const [w,h,t]=[v[2],v[3],th(k)],size=o==='xz'?[w,t,h]:o==='yz'?[t,w,h]:[w,h,t];
+  const [w,h,t]=[v[2],v[3],th(k)],size=o==='xz'?[w,t,h]:o==='yz'?[t,w,h]:o==='zx'?[h,t,w]:o==='yx'?[h,w,t]:[w,h,t];
   sh.push({key:k,x,y,z,size,move,shape});
  }
  const W=fw(u),D=fd(u),t=3,thin=p.material.thinBalsa.thickness;
  function drawers(n,local){const k='DX'+n+'-',x=local?0:(W-get(k+'B')[2])/2,y=local?0:3,z=local?0:u.drawer.boxBaseZ[n-1],w=get(k+'B')[2],d=get(k+'B')[3],bt=th(k+'B'),m=local?[0,0,22]:[0,34,0];
   add(k+'B',x,y,z,'xy',m);add(k+'L',x,y,z+bt,'yz',local?[-18,0,0]:m);add(k+'R',x+w-bt,y,z+bt,'yz',local?[18,0,0]:m);add(k+'K',x+bt,y,z+bt,'xz',local?[0,-18,0]:m);add(k+'F',x+bt,y+d-bt,z+bt,'xz',local?[0,18,0]:m);
  }
- if(view==='ovenDoor'){add('G',0,0,0,'xz',[0,18,0],'door');return sh}
+ function ovenFrame(x,y,z,move){add('G1',x,y,z,'zx',move);add('G2',x+35,y,z,'zx',move);add('G3',x+5,y,z+31,'xz',move);add('G4',x+5,y,z,'xz',move);add('G5',x+3,y-.3,z+3,'xz',move,'glass')}
+  function ovenRack(x,y,z,move){add('K1',x,y+22,z,'xy',move);add('K2',x,y,z,'xy',move);add('K3',x,y+3,z,'yx',move);add('K4',x+31,y+3,z,'yx',move);for(let i=0;i<5;i++)add('K'+(i+5),x+5+i*5.5,y+3,z,'yx',move)}
+  if(view==='ovenDoor'){ovenFrame(0,0,0,[0,20,0]);return sh}
+  if(view==='ovenRack'){ovenRack(0,0,0,[0,0,16]);return sh}
  if(view.startsWith('drawer')){drawers(Number(view.slice(6)),true);return sh}
  if(['R','L','S','B','D'].includes(id)){
   add(id+'5',t,t,0,'xy',[0,0,-15]);add(id+'2',0,t,0,'yz',[-22,0,0]);add(id+'3',W-t,t,0,'yz',[22,0,0]);add(id+'1',0,0,0,'xz',[0,-25,0]);add(id+'4',0,0,45,'xy',[0,0,25]);
@@ -194,7 +197,7 @@ function assemblyShapes(id,view='main'){
   add('A',0,0,0,'xz',[0,-25,0]);add('B',0,3,0,'yz',[-20,0,0]);add('C',w-3,3,0,'yz',[20,0,0]);add('G',3,3,0,'xy',[0,0,-15]);add('F',3,3,h-3,'xy',[0,0,25]);add('H',3,3,62,'xy',[0,25,0]);add('I',3,3,40,'xy',[0,25,0]);add('J',3,3,21,'xy',[0,25,0]);add('K',3,3,79,'xy',[0,25,0]);add('D',.5,d+3,.5,'xz',[0,30,0]);add('E',.5,d+3,63,'xz',[0,30,0]);
  }else if(id==='O'){
   const w=get('A')[2],d=get('B')[2];
-  add('E',3,3,0,'xy',[0,0,-15]);add('B',0,3,0,'yz',[-20,0,0]);add('C',w-3,3,0,'yz',[20,0,0]);add('A',0,0,0,'xz',[0,-25,0]);add('F',3,3,12,'xy',[0,25,0]);add('D',3,3,46,'xy',[0,0,24]);add('I',0,d+3,49,'xz',[0,25,0]);add('G',.5,d+3,12,'xz',[0,27,0],'door');add('H',.5,d+3,0,'xz',[0,27,0]);
+  add('E',3,3,0,'xy',[0,0,-15]);add('B',0,3,0,'yz',[-20,0,0]);add('C',w-3,3,0,'yz',[20,0,0]);add('A',0,0,0,'xz',[0,-25,0]);add('F',3,3,12,'xy',[0,25,0]);add('D',3,3,46,'xy',[0,0,24]);add('I',0,0,49,'xz',[0,-25,0]);add('K10',3,4,23.5,'yx',[-15,0,0]);add('K11',w-6,4,23.5,'yx',[15,0,0]);ovenRack(3.5,4,25,[0,25,0]);ovenFrame(.5,d+3,12,[0,27,0]);add('H',.5,d+3,0,'xz',[0,27,0]);
  }else if(id==='T'){
   const w=get('T1')[2],d=get('T1')[3],h=get('TL1')[3],xs=[2,w-5],ys=[2,d-5];
   for(let n=0;n<4;n++)add('TL'+(n+1),xs[n%2],ys[Math.floor(n/2)],0,'xz',[n%2?16:-16,Math.floor(n/2)?12:-12,0]);
@@ -204,7 +207,7 @@ function assemblyShapes(id,view='main'){
   for(let n=0;n<4;n++)add('E'+(n+1),n%2?w-3:0,Math.floor(n/2)?d-3:0,0,'xz',[n%2?15:-15,Math.floor(n/2)?12:-12,0]);
   for(let n=1;n<=3;n++)add('ES'+n,0,0,[0,(h-thin)/2,h-thin][n-1],'xy',[0,0,18],'notch');add('EB1',3,0,h-9,'xz',[0,-20,0]);add('EB2',3,0,5,'xz',[0,-20,0]);
  }else if(id==='W'){
-  const w=get('W1')[2];for(let n=1;n<=4;n++)add('WB'+n,n%2?5:w-5-th('WB'+n),0,n<=2?0:28,'yz',[0,0,-16],'bracket');add('W1',0,0,9,'xy',[0,0,20]);add('W2',0,0,37,'xy',[0,0,20]);
+  const w=get('W1')[2];for(let n=5;n<=8;n++)add('WB'+n,n%2?5:w-5-th('WB'+n),0,n<=6?0:28,'yz',[0,0,-16],'bracket');add('W1',0,0,9,'xy',[0,0,20]);add('W2',0,0,37,'xy',[0,0,20]);
  }return sh;
 }
 function assemblyDrawing(id,steps,index){
@@ -219,7 +222,7 @@ function assemblyDrawing(id,steps,index){
   if(q.shape==='notch'){cuboid(q,x+3,y,z,w-6,d,h);cuboid(q,x,y+3,z,3,d-6,h);cuboid(q,x+w-3,y+3,z,3,d-6,h)}
   else if(q.shape==='door'){cuboid(q,x,y,z,5,d,h);cuboid(q,x+w-5,y,z,5,d,h);cuboid(q,x+5,y,z,w-10,d,5);cuboid(q,x+5,y,z+h-6,w-10,d,6);cuboid(q,x+5,y-.4,z+5,w-10,.4,h-11,true)}
   else if(q.shape==='bracket'){const a=[x,y,z],b=[x,y,z+h],c=[x,y+d,z+h],A=[x+w,y,z],B=[x+w,y,z+h],C=[x+w,y+d,z+h],co=colors(q);poly([a,b,c],co[0],q);poly([A,C,B],co[0],q);poly([a,A,B,b],co[1],q);poly([b,B,C,c],co[2],q);poly([c,C,A,a],co[1],q)}
-  else cuboid(q,x,y,z,w,d,h);
+  else cuboid(q,x,y,z,w,d,h,q.shape==='glass');
  }
  const bound=sh.flatMap(q=>{const pts=[];for(const a of [0,q.size[0]])for(const b of [0,q.size[1]])for(const c of [0,q.size[2]]){pts.push(project([q.x+a,q.y+b,q.z+c]));pts.push(project([q.x+a+q.move[0],q.y+b+q.move[1],q.z+c+q.move[2]]))}return pts});
  const xs=bound.map(v=>v[0]),ys=bound.map(v=>v[1]),x0=Math.min(...xs)-6,y0=Math.min(...ys)-6,w=Math.max(...xs)-x0+6,h=Math.max(...ys)-y0+6;
@@ -261,7 +264,7 @@ function guideIndex(id){const n=p.buildGuide?.guides[id]?.length||0;return Math.
 // Close-ups use a flat open joint and an edge-on swing view, not a new cut plan.
 function hingeState(id){const doors=p.hinges?.doors[id]||[],door=doors.find(d=>d.part===saved.hingeDoor[id])||doors[0];return {doors,door,n:door?Math.max(0,Math.min(3,Number(saved.hingeSteps[id+':'+door.part])||0)):0}}
 function hingeDrawing(id,door,n){
- const fixedId=({'L:L7':'L3','S:S6':'S2','S:S7':'S3','B:B6':'B2'})[id+':'+door.part],fixed=(door.side==='bottom'?'Fixed lower sill':'Fixed inner side')+(fixedId?' · '+fixedId:''),dlabel=(door.side==='bottom'?'Door inside':'Back of door')+' · '+door.part;
+ const fixedId=({'O:G4':'F','L:L7':'L3','S:S6':'S2','S:S7':'S3','B:B6':'B2'})[id+':'+door.part],fixed=(door.side==='bottom'?'Fixed lower sill':'Fixed inner side')+(fixedId?' · '+fixedId:''),dlabel=(door.side==='bottom'?'Door inside':'Back of door')+' · '+door.part;
  const base='<rect x="22" y="35" width="123" height="132" rx="2" fill="#d6e1d2" stroke="#738d78"/><g class="'+(n===0?'hinge-align':'')+'"><rect x="153" y="35" width="123" height="132" rx="2" fill="#ead7b4" stroke="#aa8c64"/></g><path d="M149 31V172" stroke="#8b7760" stroke-dasharray="3 3" fill="none"/>';
  let art='';
  const text=(x,y,s,size=10)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" fill="#30483a">'+esc(s)+'</text>';
@@ -342,7 +345,7 @@ function cutting(){
   const title=esc(a.id+' — '+a.name+(a.grainRotated?' (rotated)':'')+' · '+a.w+' × '+a.h+' mm · '+a.t+' mm thick · grain '+arrowName(a)+' · '+a.grain.reason),dims=a.w+' × '+a.h;
   const cy=a.y+a.h/2,cx=a.x+a.w/2;
   art+='<g role="button" tabindex="0" aria-label="'+title+'" data-part="'+esc(a.key)+'" opacity="'+(active?1:.22)+'" style="cursor:pointer"><title>'+title+'</title><rect x="'+a.x+'" y="'+a.y+'" width="'+a.w+'" height="'+a.h+'" fill="'+(checked?'#dce4d6':color(a.u))+'" stroke="'+(picked?'#175f43':showGrain&&mismatch(a)?(a.grain.priority==='critical'?'#ad3f28':'#9a6a25'):'#465c50')+'" stroke-width="'+(picked?.7:showGrain&&mismatch(a)?.65:unit!=='all'&&active?.7:.25)+'"/>';
-  const bracketBlank=a.u.id==='W'&&/^WB[1-4]$/.test(a.id);
+  const bracketBlank=a.u.id==='W'&&/^WB[5-8]$/.test(a.id);
   if(bracketBlank)art+='<path data-trim-cut="'+esc(a.key)+'" d="M'+a.x+' '+(a.y+a.h)+' L'+(a.x+a.w)+' '+a.y+'" stroke="#75431d" stroke-width=".42" stroke-dasharray="1.2 .7" fill="none" pointer-events="none"/>';
   // Keep labels inside the physical part; turn narrow vertical sticks to read along their length.
   if(cutLabel!=='none'){
@@ -419,14 +422,14 @@ function cutting(){
  '<div class="cut-toolbar"><button data-key="cutFit" data-value="fit" class="'+(cutFit?'active':'')+'">Fit</button><button data-key="cutStep" data-value="-1" aria-label="Zoom out">−</button><label>Zoom <input id="cutZoom" type="range" min=".5" max="14" step=".1" value="'+cutZoom+'"></label><button data-key="cutStep" data-value="1" aria-label="Zoom in">+</button><strong id="cutZoomRead">'+(cutFit?'Fit':Math.round(cutZoom/5*100)+'%')+'</strong></div>'+detail+
 
  '<div class="cut-viewport" id="cutViewport" tabindex="0" aria-label="Scrollable cutting board"><svg id="cutBoard" role="img" aria-label="Cutting board to scale" viewBox="'+[-52,start-40,vw,vh].join(' ')+'" data-vwidth="'+vw+'" data-vheight="'+vh+'" width="'+(vw*cutZoom)+'" height="'+(vh*cutZoom)+'" style="width:'+(vw*cutZoom)+'px;height:'+(vh*cutZoom)+'px;min-width:'+(vw*cutZoom)+'px;max-height:none;max-width:none">'+art+'</svg></div>'+
- (sel.some(a=>a.u.id==='W'&&/^WB[1-4]$/.test(a.id))?'<p class="cut-hint"><strong>WB1–WB4:</strong> Cut the square blanks first, then cut along the dashed diagonal to make triangular shelf brackets. Keep the extra triangles as spares.</p>':'')+'<p class="muted cut-hint">Tap any piece for its paint faces. '+esc(row==='all'?'Choose a row for its exact marks. Do not draw vertical lines across the whole sheet.':rowGuide)+'</p><h3>Marks from top (mm)</h3><div class="notches">'+marks(visible.flatMap(a=>[a.y,a.y+a.h])).join(' · ')+'</div>'+
+ (sel.some(a=>a.u.id==='W'&&/^WB[5-8]$/.test(a.id))?'<p class="cut-hint"><strong>WB5–WB8:</strong> Cut the dashed diagonals BEFORE freeing the tiny blanks from the sheet. Keep extra triangles as spares.</p>':'')+'<p class="muted cut-hint">Tap any piece for its paint faces. '+esc(row==='all'?'Choose a row for its exact marks. Do not draw vertical lines across the whole sheet.':rowGuide)+'</p><h3>Marks from top (mm)</h3><div class="notches">'+marks(visible.flatMap(a=>[a.y,a.y+a.h])).join(' · ')+'</div>'+
  '<details class="cut-fold" data-fold="marks" '+(row!=='all'?'open':'')+'><summary>Vertical ruler marks by row</summary>'+rs.filter(r=>row==='all'||r===Number(row)).map(r=>{const rr=ps.filter(a=>a.r===r);const strips=rr.filter(a=>a.rotated);const panels=rr.filter(a=>!a.rotated);const extra=strips.length?'<div class="cut-detail"><strong>R5 panel</strong> — X '+marks(panels.flatMap(a=>[a.x,a.x+a.w])).join(' · ')+'; Y '+marks(panels.flatMap(a=>[a.y,a.y+a.h])).join(' · ')+'<br><strong>Stick block</strong> — X '+marks(strips.flatMap(a=>[a.x,a.x+a.w])).join(' · ')+'; Y '+marks(strips.flatMap(a=>[a.y,a.y+a.h])).join(' · ')+'<br>Only draw these shorter horizontal lines within the stick block. Grain must run along the horizontal sticks.</div>':'';return '<div class="cut-row"><h3><button data-key="row" data-value="'+r+'">Row '+(r+1)+'</button> <small>Y '+rr[0].y+'–'+rnd(Math.max(...rr.map(a=>a.y+a.h)))+' mm</small></h3><div class="notches">'+marks(rr.flatMap(a=>[a.x,a.x+a.w])).join(' · ')+'</div><small>Vertical marks from original left edge</small>'+extra+'</div>'}).join('')+'</details>'+
  '<h3>Pieces · '+sel.filter(isCut).length+'/'+sel.length+' cut</h3><p class="muted cut-hint">'+esc(p.finishes.paintNote)+'</p><div class="scroller"><table class="cut-table"><tr><th>Cut</th><th>Piece</th><th>Size (mm)</th><th>Thickness</th><th>Grain direction</th><th>X start–end</th><th>Y start–end</th></tr>'+tableRows+'</table></div>'+settings+protocol+'<details class="cut-fold" data-fold="stock"><summary>Wood inventory & reference</summary>'+stockSummary()+'<p>Draft dimensions; dry-fit before gluing. Use whole-mm marks, 1 mm waste gaps and a sharp blade. Cut on the waste side with light passes.</p></details>'
 }
 function fit(){let issues=[];const us=units().filter(u=>u.id!=='W');for(const u of us){const min=u.id==='P'||['G','T','E'].includes(u.id)?0:200;if(u.x<min||u.x+u.w>min+200||u.y<0||u.y+u.d>150)issues.push(u.name+' extends outside its floor.')}for(let i=0;i<us.length;i++)for(let j=i+1;j<us.length;j++){let a=us[i],b=us[j];if(a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.d&&b.y<a.y+a.d)issues.push(a.name+' overlaps '+b.name)}return issues}
 function render(){ $('nav').innerHTML=buttons(tabs,'page',page);let s='';if(page==='full'){s='<h2>Rotatable miniature</h2><p class="muted">Tap a numbered object for its animated build guide and cutout pieces. Drag to rotate.</p>'+buttons([['cutaway','Cutaway'],['full','Full walls'],['none','No walls']],'mode',mode)+'<label>Rotation <input id="angle" type="range" min="-180" max="180" value="'+angle+'"></label><label>Tilt <input id="tilt" type="range" min="8" max="85" value="'+tilt+'"></label><label>Zoom <input id="zoom" type="range" min=".6" max="1.6" step=".05" value="'+zoom+'"></label><button data-resetview>Reset view</button><label><input id="labels" type="checkbox" '+(labels?'checked':'')+'> Labels</label><label><input id="doors" type="checkbox" '+(doors?'checked':'')+'> Open doors and drawers</label><label>Cabinet color <input id="finish" type="color" value="'+finish+'"></label><div id="drawing">'+scene()+'</div>'+(nextBuild()?'<button class="active" data-start-build>Start / resume #'+buildNumber(nextBuild())+' · '+esc(by(nextBuild()).name)+'</button>':'<p>All furniture marked built.</p>')+objectPicker()+objectDetails()+'<details class="cut-fold"><summary>Suggested build order</summary><p>'+esc(p.buildGuide.rationale)+'</p><ol>'+p.buildGuide.order.map(id=>'<li>'+esc(by(id).name)+(saved.done[id]?' ✓':'')+'</li>').join('')+'</ol></details>'}
 else if(page==='floor')s='<h2>Floor plan</h2><label><input id="doors" type="checkbox" '+(doors?'checked':'')+'> Show door swings</label>'+floor();
-else if(page==='elev')s='<h2>Front elevations</h2>'+buttons([['back','Back wall'],['left','Sink & bird wall'],['right','Right wall'],['garden','Garden lineup'],...units().map(u=>[u.id,u.name])],'wall',wall)+'<label><input id="doors" type="checkbox" '+(doors?'checked':'')+'> Open doors / storage preview</label>'+elevation()+(wall==='O'?'<p>Transparent oven door: cut out the center of existing piece G; retain 5 mm side and bottom rails, 6 mm top rail. Glue thin clear PET or acetate behind the frame with 2 mm overlap. Measure G first.</p>':'');
+else if(page==='elev')s='<h2>Front elevations</h2>'+buttons([['back','Back wall'],['left','Sink & bird wall'],['right','Right wall'],['garden','Garden lineup'],...units().map(u=>[u.id,u.name])],'wall',wall)+'<label><input id="doors" type="checkbox" '+(doors?'checked':'')+'> Open doors / storage preview</label>'+elevation()+(wall==='O'?'<p>Rear controls I; open grate K1–K9 on K10–K11. New door G1–G4 with plastic G5; old G is superseded. Dry-fit first.</p>':'');
 else if(page==='cut')s=cutting();
 else if(page==='drawers'){const d=by('D').drawer;const boxW=d.boxWidth,boxD=d.boxDepth,boxH=d.boxHeight,ct=p.material.thickness,t=p.material.thinBalsa.thickness,bt=d.boxThickness;let a=rect(0,0,38,48,'#b6c9b6')+rect(0,0,38,ct,'#c5a27b')+rect(ct,ct,d.openingWidth,48-2*ct,'#809784');for(const z of d.supportBottomZ)a+=rect(ct,48-z-t,d.openingWidth,t,'#e4c7a0');for(const z of d.boxBaseZ)a+=rect((38-boxW)/2,48-z-boxH,boxW,boxH,'#ddc7a2');a+=txt(19,54,'38 mm',4);let b=rect(0,0,boxW,boxD,'#ddc7a2')+rect(bt,bt,boxW-2*bt,boxD-2*bt,'#f1e3ca')+rect((boxW-37)/2,-t,37,t,'#b7cdb9')+txt(boxW/2,boxD+5,boxW+' × '+boxD+' mm box',3.5);
 s='<h2>Three functional wooden drawers</h2><p>38 × 32 × 48 mm cabinet; 3 mm planning carcass; approximately 1.5 mm overlay fronts, slide surfaces and drawer boxes, from their assigned sheets. All measurements are draft pending a physical dry fit.</p><div class="two"><div><h3>Front, without fronts</h3>'+svg('-8 -4 54 62',a)+'</div><div><h3>Drawer box — top view</h3>'+svg('-8 -7 49 42',b)+'</div></div><table><tr><th>Measurement</th><th>mm</th></tr>'+[['Inside width',d.openingWidth],['Inside depth',d.openingDepth],['Compartment height (approx.)',d.compartmentHeight],['Box exterior (approx.)',boxW+' × '+boxD+' × '+boxH],['Side clearance',d.sideClearance],['Vertical clearance',d.verticalClearance],['Overlay front',d.frontWidth+' × '+d.frontHeight],['Drawer side cut',boxD+' × '+d.sideHeight],['Inner front/back cut blank','28 × 9; sand ends to fit'],['Divider underside marks','16 and 30 from bottom']].map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')+'</table><h3>Draft assembly order</h3><p>1. Dry-fit carcass and mark divider undersides at 16 and 30 mm from the cabinet base. 2. Cut one 31 × 26 bottom, two 26 × 9 sides, and two 28 × 9 inner ends from the approximately 1.5 mm small sheets. Glue walls on top of the bottom; sand ends to fit the real side spacing. 3. Test sliding clearance; sand lightly. 4. Repeat for two more drawers using the first as a template. 5. Glue the 37 × 14 decorative fronts from the small thin stock after verifying fit, with 1 mm spacers.</p><button data-key="board" data-value="thinSmall" data-gocut>Show thin-wood cutting boards</button>'}

@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "title": "MB Miniature",
   "scale": 19,
   "material": {
@@ -165,13 +165,13 @@
         ],
         [
           "F",
-          "Divider",
+          "Fixed lower compartment divider / hinge landing",
           35,
           27
         ],
         [
           "G",
-          "Door",
+          "Original door blank (superseded)",
           40,
           37
         ],
@@ -183,13 +183,157 @@
         ],
         [
           "I",
-          "Control panel",
+          "Rear control panel",
           41,
           9
+        ],
+        [
+          "G1",
+          "Door left stile",
+          37,
+          5,
+          1.5,
+          "Draft for 40 × 37 mm door; measure actual oven and dry-fit all rails before gluing. Cut cross-grain ends while supported.",
+          "thinSmall"
+        ],
+        [
+          "G2",
+          "Door right stile",
+          37,
+          5,
+          1.5,
+          "Draft for 40 × 37 mm door; measure actual oven and dry-fit all rails before gluing. Cut cross-grain ends while supported.",
+          "thinSmall"
+        ],
+        [
+          "G3",
+          "Door top rail",
+          30,
+          6,
+          1.5,
+          "Draft for 40 × 37 mm door; measure actual oven and dry-fit all rails before gluing. Cut cross-grain ends while supported.",
+          "thinSmall"
+        ],
+        [
+          "G4",
+          "Door bottom rail",
+          30,
+          5,
+          1.5,
+          "Draft for 40 × 37 mm door; measure actual oven and dry-fit all rails before gluing. Cut cross-grain ends while supported.",
+          "thinSmall"
+        ],
+        [
+          "G5",
+          "Clear PET / acetate glazing",
+          34,
+          30,
+          0.3,
+          "Cut from clear plastic, not wood. 2 mm overlap around nominal 30 × 26 mm opening. Dry-fit; keep lower hinge ends clear.",
+          "plastic"
+        ],
+        [
+          "K1",
+          "Rack front rail",
+          34,
+          3,
+          1.5,
+          "Draft for 35 × 27 mm nominal cavity. Dry-fit before cutting; sand to clear both sides and the closed door.",
+          "thinSmall"
+        ],
+        [
+          "K2",
+          "Rack rear rail",
+          34,
+          3,
+          1.5,
+          "Draft for 35 × 27 mm nominal cavity. Dry-fit before cutting; sand to clear both sides and the closed door.",
+          "thinSmall"
+        ],
+        [
+          "K3",
+          "Rack left rail",
+          19,
+          3,
+          1.5,
+          "Draft for 35 × 27 mm nominal cavity. Dry-fit before cutting; sand to clear both sides and the closed door.",
+          "thinSmall"
+        ],
+        [
+          "K4",
+          "Rack right rail",
+          19,
+          3,
+          1.5,
+          "Draft for 35 × 27 mm nominal cavity. Dry-fit before cutting; sand to clear both sides and the closed door.",
+          "thinSmall"
+        ],
+        [
+          "K5",
+          "Rack grate bar 1",
+          19,
+          2,
+          1.5,
+          "Draft for 35 × 27 mm nominal cavity. Dry-fit before cutting; sand to clear both sides and the closed door.",
+          "thinSmall"
+        ],
+        [
+          "K6",
+          "Rack grate bar 2",
+          19,
+          2,
+          1.5,
+          "Draft for 35 × 27 mm nominal cavity. Dry-fit before cutting; sand to clear both sides and the closed door.",
+          "thinSmall"
+        ],
+        [
+          "K7",
+          "Rack grate bar 3",
+          19,
+          2,
+          1.5,
+          "Draft for 35 × 27 mm nominal cavity. Dry-fit before cutting; sand to clear both sides and the closed door.",
+          "thinSmall"
+        ],
+        [
+          "K8",
+          "Rack grate bar 4",
+          19,
+          2,
+          1.5,
+          "Draft for 35 × 27 mm nominal cavity. Dry-fit before cutting; sand to clear both sides and the closed door.",
+          "thinSmall"
+        ],
+        [
+          "K9",
+          "Rack grate bar 5",
+          19,
+          2,
+          1.5,
+          "Draft for 35 × 27 mm nominal cavity. Dry-fit before cutting; sand to clear both sides and the closed door.",
+          "thinSmall"
+        ],
+        [
+          "K10",
+          "Left rack support",
+          25,
+          3,
+          1.5,
+          "Draft for 35 × 27 mm nominal cavity. Dry-fit before cutting; sand to clear both sides and the closed door.",
+          "thinSmall"
+        ],
+        [
+          "K11",
+          "Right rack support",
+          25,
+          3,
+          1.5,
+          "Draft for 35 × 27 mm nominal cavity. Dry-fit before cutting; sand to clear both sides and the closed door.",
+          "thinSmall"
         ]
       ],
       "door": {
-        "part": "G",
+        "part": "G4",
         "type": "bottom-hinged transparent framed door",
         "border": {
           "left": 5,
@@ -199,7 +343,40 @@
         },
         "plasticOverlap": 2,
         "material": "thin clear PET or acetate, glued to rear of frame",
-        "status": "draft; measure actual cut door first"
+        "status": "draft; measure actual carcass and fit before marking; original G is superseded",
+        "frameParts": [
+          "G1",
+          "G2",
+          "G3",
+          "G4"
+        ],
+        "glazing": "G5",
+        "outer": [
+          40,
+          37
+        ],
+        "opening": [
+          30,
+          26
+        ],
+        "plastic": [
+          34,
+          30
+        ]
+      },
+      "rack": {
+        "outer": [
+          34,
+          25
+        ],
+        "bars": 5,
+        "barWidth": 2,
+        "railWidth": 3,
+        "nominalCavity": [
+          35,
+          27
+        ],
+        "status": "draft; test fit actual cavity"
       }
     },
     {
@@ -835,38 +1012,74 @@
         ],
         [
           "WB1",
-          "Shelf bracket blank (trim triangle)",
+          "Original bracket blank (superseded)",
           9,
           9,
           1.5,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "Already cut; too small to trim loose. Use WB5–WB8 instead.",
           "thinSmall"
         ],
         [
           "WB2",
-          "Shelf bracket blank (trim triangle)",
+          "Original bracket blank (superseded)",
           9,
           9,
           1.5,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "Already cut; too small to trim loose. Use WB5–WB8 instead.",
           "thinSmall"
         ],
         [
           "WB3",
-          "Shelf bracket blank (trim triangle)",
+          "Original bracket blank (superseded)",
           9,
           9,
           1.5,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "Already cut; too small to trim loose. Use WB5–WB8 instead.",
           "thinSmall"
         ],
         [
           "WB4",
-          "Shelf bracket blank (trim triangle)",
+          "Original bracket blank (superseded)",
           9,
           9,
           1.5,
-          "Use whole-mm marks; dry-fit and lightly sand if necessary.",
+          "Already cut; too small to trim loose. Use WB5–WB8 instead.",
+          "thinSmall"
+        ],
+        [
+          "WB5",
+          "Replacement triangular bracket blank",
+          9,
+          9,
+          1.5,
+          "Mark and cut the diagonal while still attached to the larger sheet, then release the triangle. Do not hold a loose 9 mm square under the blade.",
+          "thinSmall"
+        ],
+        [
+          "WB6",
+          "Replacement triangular bracket blank",
+          9,
+          9,
+          1.5,
+          "Mark and cut the diagonal while still attached to the larger sheet, then release the triangle. Do not hold a loose 9 mm square under the blade.",
+          "thinSmall"
+        ],
+        [
+          "WB7",
+          "Replacement triangular bracket blank",
+          9,
+          9,
+          1.5,
+          "Mark and cut the diagonal while still attached to the larger sheet, then release the triangle. Do not hold a loose 9 mm square under the blade.",
+          "thinSmall"
+        ],
+        [
+          "WB8",
+          "Replacement triangular bracket blank",
+          9,
+          9,
+          1.5,
+          "Mark and cut the diagonal while still attached to the larger sheet, then release the triangle. Do not hold a loose 9 mm square under the blade.",
           "thinSmall"
         ]
       ]
@@ -1163,7 +1376,7 @@
     "Bird made with shrink plastic; redo after calibration. Keep sheet orientation, measure multiple gridded squares, compute inverse affine correction, validate with another test. Deferred until glass/windows.",
     "Garden floor already has curved cobblestone area; tree and garden bed already exist; freestanding shelves and patio table still required. Positions and dimensions provisional. No personal photos in public repo.",
     "Build in baby steps, one at a time. Finalize before cutting. Drawer boxes, cabinet interior storage, wall openings and outdoor cut lists not finalized.",
-    "Oven door G is already cut. Retain its actual outer size; cut central opening with 5 mm sides/bottom and 6 mm top rail, then glue clear PET/acetate behind with 2 mm overlap. Example for 39 × 36 mm finished door: opening 29 × 25 mm, plastic 33 × 29 mm. Dry-fit rack and hinge clearance. No shrink film required for plain oven glazing.",
+    "Oven upgrade: old G is superseded by four separate frame strips and a clear PET insert. Original carcass cuts are unchanged; F stays as the fixed lower divider. I goes at the rear. New 34 × 25 mm open grate and support strips are draft pending physical fit.",
     "Back wall arrangement revised: 47 mm window at X 95–142 measured from kitchen left; two 49 mm shelves at X 148–197. Window now left of shelves; all openings remain provisional.",
     "Outdoor table and freestanding shelves have draft cut lists. The garden bed is built; its old draft parts are retained for reference only, not new cuts. Existing tree size is a placeholder. Wall blank sizes assume exterior attachment; window, door and trim cuts remain deferred until shrink film calibration. No changes to fridge or oven cut list.",
     "Grain directions are recommended axes on each original part (X along first cut dimension; Y along second). Narrow legs/uprights, drawer walls, braces and aprons require particular care: grain along their length. Large panels have preferred axes, not absolute structural requirements. Existing fridge and oven are historical cuts; no remake for grain alone. Confirm actual sheet grain visually; use grain-aligned layouts where desired, without changing furniture dimensions.",
@@ -1173,7 +1386,8 @@
     "All 35 thick furniture pieces reported cut with sheet grain vertical; some chipped and cutting took roughly 50 passes. Straight layout assumed based on prior marking discussion. Inspect eight slender legs/uprights first: if cross-grain, remake lengthwise on scrap, especially if chipped. Other panels: inspect edges, cracks and dry fit before deciding whether to remake. For remaining cuts use a fresh blade, supported straightedge, light passes and score cross-grain cuts first; consider a fine razor saw for resistant thick cross-grain cuts. No blanket recutting required.",
     "All eight cross-grain patio legs TL1–TL4 and shelf uprights E1–E4 chipped badly and need remaking. X-Acto craft knife used. Use vertical grain along the full length; cut supported cross-grain ends before separating the 3 mm strips. Dedicated replacement layout uses a 15 × 96 mm usable offcut; original furniture layout and other cut records stay unchanged.",
     "Version 8: use four small thin sheets (one vertical grain, three horizontal grain), reserve the 12 × 8 in sheet uncut. Group same-height pieces into rows, repeat drawer box wall ruler marks across three rows; use whole mm and 1 mm gaps. Prior thin pencil marks must be checked against new plan. Paint-face guidance is suggested based on assembled visibility; keep glue and sliding areas bare.",
-    "Working doors use two thin fabric ribbon tabs per door, not paper. Suggested tab sizes are starting points only; dry-fit to the real wood. Keep glue off the flex bridge. Oven G is bottom-hinged and needs a fixed lower landing/support; fridge D/E hinge at the back-wall end. B7/B8 proposed center hinge positions need a fixed jamb not yet confirmed or cut; do not hinge to another moving door. No new cuts are authorized."
+    "Working doors use two thin fabric ribbon tabs per door, not paper. Suggested tab sizes are starting points only; dry-fit to the real wood. Keep glue off the flex bridge. Oven G4 is bottom-hinged and needs a fixed lower landing/support; fridge D/E hinge at the back-wall end. B7/B8 proposed center hinge positions need a fixed jamb not yet confirmed or cut; do not hinge to another moving door. Rear controls, grate and separate door-frame cuts are now planned; confirm physical fit first.",
+    "Version 9: small sheet 5 adds replacement brackets, oven grate, supports and door rails without moving any of the four earlier sheets. WB1–WB4 and old G are historical; use the new IDs. Cut diagonals before releasing bracket blanks. Glazing G5 is plastic, not wood."
   ],
   "wallParts": [
     [
@@ -1273,7 +1487,7 @@
     "O:G": {
       "axis": "x",
       "priority": "preferred",
-      "reason": "Across the horizontal rails of the future window frame; reinforce fragile corners if needed. Already cut; no remake required."
+      "reason": "Historical cut; superseded by the new frame pieces. Keep as scrap or a sizing template."
     },
     "O:H": {
       "axis": "x",
@@ -1744,6 +1958,101 @@
       "axis": "y",
       "priority": "preferred",
       "reason": "Vertical wall grain helps resist bending over the wall height; reinforce narrow sections around openings if needed."
+    },
+    "O:G1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "O:G2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "O:G3": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "O:G4": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "O:K1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "O:K2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "O:K3": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "O:K4": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "O:K5": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "O:K6": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "O:K7": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "O:K8": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "O:K9": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "O:K10": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "O:K11": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the first (long) dimension; cut short ends before separating narrow strips."
+    },
+    "W:WB5": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Grain along one bracket leg; cut diagonal while blank is supported."
+    },
+    "W:WB6": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Grain along one bracket leg; cut diagonal while blank is supported."
+    },
+    "W:WB7": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Grain along one bracket leg; cut diagonal while blank is supported."
+    },
+    "W:WB8": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Grain along one bracket leg; cut diagonal while blank is supported."
     }
   },
   "workflow": [
@@ -1832,7 +2141,7 @@
       "O:D": "Top face and visible edges; underside only where exposed.",
       "O:E": "Inside/top face and exposed front edge.",
       "O:F": "Both faces and exposed edges. Keep any actual fixed ribbon landing bare.",
-      "O:G": "Both faces, outer edges and inside window-cut edges; mask glazing and hinge glue areas. Leave both ribbon landing areas bare.",
+      "O:G": "Historical blank only; not used in the new assembly.",
       "O:H": "Front face and exposed edges; back if visible.",
       "O:I": "Front face and exposed edges; back if visible.",
       "F:A": "Inside face; exterior only if visible.",
@@ -1848,10 +2157,10 @@
       "F:K": "Both faces and exposed front edges.",
       "W:W1": "Both faces and front/end edges; leave wall-contact edge bare.",
       "W:W2": "Both faces and front/end edges; leave wall-contact edge bare.",
-      "W:WB1": "Both visible faces and exposed edge after trimming; bare wall/shelf glue edges.",
-      "W:WB2": "Both visible faces and exposed edge after trimming; bare wall/shelf glue edges.",
-      "W:WB3": "Both visible faces and exposed edge after trimming; bare wall/shelf glue edges.",
-      "W:WB4": "Both visible faces and exposed edge after trimming; bare wall/shelf glue edges.",
+      "W:WB1": "Historical blank only; no finish needed.",
+      "W:WB2": "Historical blank only; no finish needed.",
+      "W:WB3": "Historical blank only; no finish needed.",
+      "W:WB4": "Historical blank only; no finish needed.",
       "E:E1": "All four long faces and exposed ends; mask shelf-contact areas.",
       "E:E2": "All four long faces and exposed ends; mask shelf-contact areas.",
       "E:E3": "All four long faces and exposed ends; mask shelf-contact areas.",
@@ -1877,7 +2186,27 @@
       "G:G5": "Already built; outer face and top edge if refinishing.",
       "M:M1": "Both broad faces (garden and kitchen), exposed edges and opening reveals.",
       "M:M2": "Kitchen-facing face, exposed front/top edges and opening reveals; exterior if visible.",
-      "M:M3": "Kitchen-facing face, exposed front/top edges and opening reveals; exterior if visible."
+      "M:M3": "Kitchen-facing face, exposed front/top edges and opening reveals; exterior if visible.",
+      "O:G1": "Both faces and exposed edges; keep joints, glazing overlap and hinge landing bare.",
+      "O:G2": "Both faces and exposed edges; keep joints, glazing overlap and hinge landing bare.",
+      "O:G3": "Both faces and exposed edges; keep joints, glazing overlap and hinge landing bare.",
+      "O:G4": "Both faces and exposed edges; keep joints, glazing overlap and hinge landing bare.",
+      "O:G5": "Do not paint.",
+      "O:K1": "Silver/grey exposed faces; leave glue joints bare.",
+      "O:K2": "Silver/grey exposed faces; leave glue joints bare.",
+      "O:K3": "Silver/grey exposed faces; leave glue joints bare.",
+      "O:K4": "Silver/grey exposed faces; leave glue joints bare.",
+      "O:K5": "Silver/grey exposed faces; leave glue joints bare.",
+      "O:K6": "Silver/grey exposed faces; leave glue joints bare.",
+      "O:K7": "Silver/grey exposed faces; leave glue joints bare.",
+      "O:K8": "Silver/grey exposed faces; leave glue joints bare.",
+      "O:K9": "Silver/grey exposed faces; leave glue joints bare.",
+      "O:K10": "Silver/grey exposed faces; leave glue joints bare.",
+      "O:K11": "Silver/grey exposed faces; leave glue joints bare.",
+      "W:WB5": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare.",
+      "W:WB6": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare.",
+      "W:WB7": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare.",
+      "W:WB8": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare."
     },
     "paintNote": "Suggested visible-surface finish; final colors not chosen except marble counters. Dry-fit first. Keep wood-glue contact areas and moving/sliding surfaces bare; touch up after assembly. Faces refer to the assembled piece, not cutting-board orientation."
   },
@@ -1954,6 +2283,17 @@
         "grainAxis": "y",
         "note": "Minimum usable rectangular scrap, with 1 mm waste gaps. Grain must run along the 96 mm direction."
       }
+    },
+    "wallBrackets": {
+      "date": "2026-12-10",
+      "status": "cut-superseded",
+      "pieceKeys": [
+        "W:WB1",
+        "W:WB2",
+        "W:WB3",
+        "W:WB4"
+      ],
+      "condition": "Original blanks already separated; replacement triangles to be cut while supported."
     }
   },
   "thinSheetPlan": [
@@ -2057,6 +2397,43 @@
           "T:TA4"
         ]
       ]
+    },
+    {
+      "name": "Oven rack, door & replacement brackets",
+      "grain": "x",
+      "rows": [
+        [
+          "O:G1",
+          "O:G2",
+          "O:G4"
+        ],
+        [
+          "O:G3"
+        ],
+        [
+          "O:K1",
+          "O:K2",
+          "O:K10",
+          "O:K11"
+        ],
+        [
+          "O:K3",
+          "O:K4"
+        ],
+        [
+          "O:K5",
+          "O:K6",
+          "O:K7",
+          "O:K8",
+          "O:K9"
+        ],
+        [
+          "W:WB5",
+          "W:WB6",
+          "W:WB7",
+          "W:WB8"
+        ]
+      ]
     }
   ],
   "buildGuide": {
@@ -2128,37 +2505,107 @@
           "scene": "main"
         },
         {
-          "title": "Internal divider",
+          "title": "Fixed lower divider",
           "parts": [
             "F"
           ],
-          "text": "Dry-fit the divider at the desired compartment height. Glue it level and let the joints set.",
+          "text": "Keep the already-cut F as the floor of the oven cavity and fixed hinge landing, not as the removable shelf. Dry-fit against H and the bottom edge of the new door before gluing.",
           "scene": "main"
         },
         {
-          "title": "Cooktop and controls",
+          "title": "Fit the rack supports",
+          "parts": [
+            "K10",
+            "K11"
+          ],
+          "text": "Glue the two narrow runners to the inside side walls at equal height. Start around 25 mm above the base; check the rack and door clearance.",
+          "scene": "main"
+        },
+        {
+          "title": "Assemble the grate frame",
+          "parts": [
+            "K1",
+            "K2",
+            "K3",
+            "K4"
+          ],
+          "text": "On a flat surface, join the 34 mm front/back rails with the 19 mm side rails between them. The nominal rack is 34 × 25 mm. Let the joints set.",
+          "scene": "ovenRack"
+        },
+        {
+          "title": "Add five grate bars",
+          "parts": [
+            "K5",
+            "K6",
+            "K7",
+            "K8",
+            "K9"
+          ],
+          "text": "Glue five 19 × 2 mm bars between the front and back rails. Space evenly; keep the gaps open. Paint silver/grey after the joints dry.",
+          "scene": "ovenRack"
+        },
+        {
+          "title": "Slide in the finished rack",
+          "parts": [
+            "K1",
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K6",
+            "K7",
+            "K8",
+            "K9"
+          ],
+          "text": "Test the grate on the two supports. Sand lightly if tight; it should clear the back and closed door. Leave removable if desired.",
+          "scene": "main"
+        },
+        {
+          "title": "Cooktop and rear controls",
           "parts": [
             "D",
             "I"
           ],
-          "text": "Fit the cooktop and control panel to the existing shell. Confirm clearances and finish exposed surfaces.",
+          "text": "Fit the existing cooktop D. Mount I upright at the BACK, against the rear edge of the cooktop, with the control face toward the front.",
           "scene": "main"
         },
         {
-          "title": "Prepare the glazed door",
+          "title": "Assemble the new door frame",
           "parts": [
-            "G"
+            "G1",
+            "G2",
+            "G3",
+            "G4"
           ],
-          "text": "Measure the actual door. Cut a central opening only after checking fit; retain approximately 5 mm side/bottom rails and 6 mm top rail. Glue clear PET/acetate behind with about 2 mm overlap. The opening and glazing are schematic.",
+          "text": "Lay the two 37 × 5 stiles vertically. Glue the 30 × 6 top and 30 × 5 bottom rails between them. Check square and dry-fit the nominal 40 × 37 mm frame; do not cut an opening in old G.",
           "scene": "ovenDoor"
         },
         {
-          "title": "Hang the door and fit lower front",
+          "title": "Install clear window",
           "parts": [
-            "G",
+            "G5"
+          ],
+          "text": "Cut 34 × 30 mm clear PET/acetate from plastic (not balsa); dry-fit behind the frame with about 2 mm overlap. Keep lower rail ends clear for fabric tabs, and use a plastic-compatible glue tested on scrap.",
+          "scene": "ovenDoor"
+        },
+        {
+          "title": "Fit lower front",
+          "parts": [
             "H"
           ],
-          "text": "Attach the prepared oven door with a hinge after the glazing glue dries. Fit the lower front and check the door swing before final mounting. Open the ribbon hinge close-up below for the actual attachment sequence.",
+          "text": "Dry-fit the lower front below the door. Keep it separate from the hinge landing; the fixed divider F supports the hinge.",
+          "scene": "main"
+        },
+        {
+          "title": "Hang the glazed door",
+          "parts": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5"
+          ],
+          "text": "Use two fabric tabs between the fixed F landing and the back of bottom rail G4, not H. Check the gap and swing; add an open-door support. Do not load the thin glazing or the hinges.",
           "scene": "main"
         }
       ],
@@ -2616,14 +3063,14 @@
       ],
       "W": [
         {
-          "title": "Prepare shelf supports",
+          "title": "Cut replacement triangular brackets",
           "parts": [
-            "WB1",
-            "WB2",
-            "WB3",
-            "WB4"
+            "WB5",
+            "WB6",
+            "WB7",
+            "WB8"
           ],
-          "text": "Trim the 9 × 9 mm blanks into triangular brackets, two per shelf. Verify the actual wall and shelf depth before cutting.",
+          "text": "On small sheet 5, mark the diagonal on each 9 × 9 blank and cut it BEFORE releasing the pieces from the larger stock. Use two triangles per shelf; keep extra triangles as spares.",
           "scene": "main"
         },
         {
@@ -2672,9 +3119,9 @@
       ],
       "O": [
         {
-          "part": "G",
+          "part": "G4",
           "side": "bottom",
-          "mount": "Fixed lower oven sill/rail (not a moving drawer); verify a solid landing and that the glazing stays clear. Add a small stop/support if needed to prevent the ribbon carrying the open door's weight.",
+          "mount": "Glue two fabric tabs to fixed divider F and the bare back of bottom rail G4. Keep clear of the glazing and lower front H. Test the fit and support the open door.",
           "tab": [
             10,
             5
