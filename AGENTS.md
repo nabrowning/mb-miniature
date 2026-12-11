@@ -26,3 +26,5 @@ Visual-first assembly is mandatory: one primary player with short action prompts
 All primary assembly actions must show angled 3D pieces with recognizable IDs and glue faces. Flat orthographic views may remain optional references. Test physical contact, jig intersections, and curing sequence; mark schematic hardware and unresolved fit explicitly.
 
 Contextual glue mode is mandatory: show labeled actual mating pieces in the same orientation, ghosted dry-fit footprint and exploded glue view with matching contact links. Only use parts installed earlier or in the current operation; future parts cannot create a red contact region. Do not guess missing contact. Finish by seating the parts in the same player.
+
+Every furniture guide must include a visual gathering checklist with active piece IDs, shapes, dimensions, quantities, hardware and borrowed guides; exclude superseded cuts and flag unconfirmed hardware. Keep collection checks independent of cut/build progress.

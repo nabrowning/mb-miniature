@@ -123,3 +123,7 @@ Primary glue closeups use actual cut geometry and an angle exposing the relevant
 ### Contextual glue mode
 
 Glue actions now derive contact from the current assembly operation and earlier steps in the same scene. A dry-fit view shows the mating parts and their footprint, followed by an exploded angled view with ghosted labeled mates and red contact surfaces. Oven back A only receives the B/C/E U-shaped footprint, not future divider F or cooktop D. Missing contact is a visible stop. Existing cut geometry and build step records remain unchanged; visual sub-action positions reset for the revised sequence.
+
+### Gather pieces
+
+Every assembly guide has a visual collection checklist generated from active cut parts, hardware and reusable/borrowed guides. Collection checks are separate from cut and build state. Superseded blanks are excluded; unresolved catches are flagged.

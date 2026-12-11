@@ -4638,7 +4638,7 @@
     },
     "bench": "Use a flat protected surface, L-ruler/corner clamps, removable paper/card gap shims and scrap wood. Cut a matching pair of spacer blocks at once where needed. Label each gauge with its reference edge; never glue a temporary spacer. Dry-fit the real pieces first; if they don't seat, stop and sand/test rather than forcing a nominal measurement.",
     "revision": 3,
-    "designRule": "Mandatory: minimize independent measurements, eyeballing and unsupported positioning. Prefer existing pieces as gauges, flush reference edges, flat assembly, removable matched spacers and reusable templates. Measure once from a named reference edge only when unavoidable. Every positioning-sensitive step identifies actual piece IDs, alignment, glue contacts, temporary guides, removal timing and fit checks; show non-obvious setups in animations. Preserve already-cut parts, dry-fit first and explicitly flag unresolved fit. When building in the recommended order, explicitly search later unbuilt parts for suitable temporary gauges before specifying a dedicated jig; identify IDs, orientation, return/remove instructions and a fallback. Never borrow from an already assembled unit or force an unsuitable piece. In every joining step, show the actual temporary aid in position in the primary animation and identify which piece and surface receives adhesive. Use a distinct glue color and label hidden or partial contact areas in close-up. No generic full-face coating for partial contacts. Mark no-glue steps and protect jigs/hinge bridges/sliding surfaces. The primary player is the build instruction: show one visual action at a time (position temporary aid, apply glue to actual contact face, seat parts, hold/cure, remove aid), with short in-player prompts and IDs. Include hinge, magnet, hardware and installation actions in the same Next/Back/Replay flow. Written instructions and glue maps are collapsed reference only. Do not auto-advance across a cure step. Primary visual actions must use angled 3D geometry with visible piece IDs and orientation; flat diagrams only in optional reference. Audit physical contact, jig intersections and cure sequencing as well as rendering. Glue views must be contextual: show receiving piece and labeled mating pieces in the actual assembly orientation, ghosted dry-fit contact then exploded glue application with matching contact links; only compute contact from pieces present in the current or earlier assembly steps. Never include a future part's footprint. If no contact is confirmed, stop and dry-fit; no invented red areas. Show final seating in the same player.",
+    "designRule": "Mandatory: minimize independent measurements, eyeballing and unsupported positioning. Prefer existing pieces as gauges, flush reference edges, flat assembly, removable matched spacers and reusable templates. Measure once from a named reference edge only when unavoidable. Every positioning-sensitive step identifies actual piece IDs, alignment, glue contacts, temporary guides, removal timing and fit checks; show non-obvious setups in animations. Preserve already-cut parts, dry-fit first and explicitly flag unresolved fit. When building in the recommended order, explicitly search later unbuilt parts for suitable temporary gauges before specifying a dedicated jig; identify IDs, orientation, return/remove instructions and a fallback. Never borrow from an already assembled unit or force an unsuitable piece. In every joining step, show the actual temporary aid in position in the primary animation and identify which piece and surface receives adhesive. Use a distinct glue color and label hidden or partial contact areas in close-up. No generic full-face coating for partial contacts. Mark no-glue steps and protect jigs/hinge bridges/sliding surfaces. The primary player is the build instruction: show one visual action at a time (position temporary aid, apply glue to actual contact face, seat parts, hold/cure, remove aid), with short in-player prompts and IDs. Include hinge, magnet, hardware and installation actions in the same Next/Back/Replay flow. Written instructions and glue maps are collapsed reference only. Do not auto-advance across a cure step. Primary visual actions must use angled 3D geometry with visible piece IDs and orientation; flat diagrams only in optional reference. Audit physical contact, jig intersections and cure sequencing as well as rendering. Glue views must be contextual: show receiving piece and labeled mating pieces in the actual assembly orientation, ghosted dry-fit contact then exploded glue application with matching contact links; only compute contact from pieces present in the current or earlier assembly steps. Never include a future part's footprint. If no contact is confirmed, stop and dry-fit; no invented red areas. Show final seating in the same player. Each furniture guide starts with a visual gathering checklist generated from active parts, hardware and temporary guides, showing IDs, shapes, sizes, quantities, and exclusions; gathering state is independent of cutting/build progress.",
     "installation": {
       "F": {
         "neighbors": [
@@ -4857,6 +4857,80 @@
         "Sink opening and wall openings deferred.",
         "Physical fit and adhesive tests still required."
       ]
+    },
+    "prep": {
+      "F": {
+        "extras": [
+          "Inspect existing shell and shelves; count installed parts as collected."
+        ]
+      },
+      "O": {
+        "borrow": [
+          [
+            "D",
+            "DX1-L"
+          ],
+          [
+            "D",
+            "DX1-R"
+          ]
+        ],
+        "extras": [
+          "J09 is fallback only. Use TL1 to mark J3R if available, then return TL1.",
+          "H doubles as a temporary gauge."
+        ]
+      },
+      "R": {
+        "extras": [
+          "Reuse J19 for B later."
+        ]
+      },
+      "L": {
+        "extras": [
+          "Use thin card fitting actual door gap."
+        ]
+      },
+      "S": {
+        "extras": [
+          "Actual basin and faucet; opening not confirmed."
+        ]
+      },
+      "B": {
+        "extras": [
+          "B10 doubles as temporary gauge for B11.",
+          "B7/B8 jambs and catches unconfirmed; do not glue yet."
+        ]
+      },
+      "D": {
+        "extras": [
+          "Build drawer 1 first to test openings."
+        ]
+      },
+      "T": {
+        "extras": [
+          "Use T1 as the assembly jig."
+        ]
+      },
+      "E": {
+        "extras": [
+          "Check chipped uprights before gluing."
+        ]
+      },
+      "W": {
+        "extras": [
+          "Cut WB5–WB8 diagonals while attached to stock; keep spare triangles."
+        ]
+      },
+      "G": {
+        "extras": [
+          "Already built; inventory for reference."
+        ]
+      },
+      "P": {
+        "extras": [
+          "Tree has no planned wood cutting pieces."
+        ]
+      }
     }
   },
   "hinges": {
