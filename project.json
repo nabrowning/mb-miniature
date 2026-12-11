@@ -1390,7 +1390,8 @@
     "Version 9: small sheet 5 adds replacement brackets, oven grate, supports and door rails without moving any of the four earlier sheets. WB1–WB4 and old G are historical; use the new IDs. Cut diagonals before releasing bracket blanks. Glazing G5 is plastic, not wood.",
     "Hardware/model alignment: ten unfinished furniture models use canonical cut-piece geometry. Hardware is separate from wood cuts. Nine magnet pairs planned; actual size, strength and fixed catch fit remain unverified. B7/B8 require fixed hinge jamb. Glued fabric bonding tape requires scrap flex test.",
     "Low-measurement assembly: use real cut parts as gauges, flush edges, identical removable spacers and reusable story strips. B10 locates B11; drawer 1 is built before permanent slide surfaces. Spacer dimensions are nominal, not new cuts; verify actual thickness and fit. No cutting geometry changed.",
-    "Added placement animations and locators for all ten unfinished units, door-specific hinge/magnet location diagrams and reusable scrap jig kit. Borrow later furniture parts where suitable; keep them unglued. No furniture cutting coordinates changed."
+    "Added placement animations and locators for all ten unfinished units, door-specific hinge/magnet location diagrams and reusable scrap jig kit. Borrow later furniture parts where suitable; keep them unglued. No furniture cutting coordinates changed.",
+    "Glue plans and primary assembly jig geometry added. UHU All Purpose suitable for bare wood; test exact variant/material, use thin contact film and gentle support. Red maps identify contact edge or partial area; blue guides never glued. Nominal spacers adjusted on dry fit."
   ],
   "wallParts": [
     [
@@ -2466,7 +2467,9 @@
             "H"
           ],
           "text": "Reference only: your fridge is partly assembled. Inspect the existing shell and freezer divider; do not pull glued pieces apart. Check actual clearances before adding anything.",
-          "scene": "main"
+          "scene": "main",
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Check remaining shelves",
@@ -2476,7 +2479,9 @@
             "K"
           ],
           "text": "Keep existing glued shelves. For any remaining shelf, use the fitted shell and two matching scrap spacers at the desired height; transfer one mark from the same base to both sides. Do not dismantle the fridge or assume an unverified shelf is needed.",
-          "scene": "main"
+          "scene": "main",
+          "glue": [],
+          "glueInstruction": "Reference only. If a shelf is actually needed, coat only the fitted side contact edges, never existing installed shelves. Use matched removable supports."
         },
         {
           "title": "Hang the fridge and freezer doors",
@@ -2496,7 +2501,9 @@
               "J01"
             ],
             "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
-          }
+          },
+          "glue": [],
+          "glueInstruction": "Use the hinge close-up: first glue the fixed end of each tape tab, then its door end; keep the flexible bridge and gap dry. No glue on door edges."
         },
         {
           "title": "Install fridge and freezer handles",
@@ -2505,21 +2512,37 @@
             "FH2"
           ],
           "text": "Make one 4 mm edge spacer for the free right edge. Use it to align both wire handles; place the fridge handle near the top and freezer handle near the bottom. Dry-fit the two doors closed together before gluing.",
-          "scene": "main"
+          "scene": "main",
+          "glue": [
+            {
+              "piece": "FH1",
+              "face": "y-",
+              "where": "Two wire feet only, onto D"
+            },
+            {
+              "piece": "FH2",
+              "face": "y-",
+              "where": "Two wire feet only, onto E"
+            }
+          ]
         },
         {
           "title": "Install magnetic door catches",
           "parts": [],
           "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
           "scene": "main",
-          "magnets": true
+          "magnets": true,
+          "glue": [],
+          "glueInstruction": "Use the magnet close-up: glue the fixed magnet to its catch first; after cure, glue the back of the matching magnet to the door. No glue between magnets."
         },
         {
           "title": "Install in the miniature",
           "parts": [],
           "scene": "main",
           "installation": true,
-          "text": "Set the back against the right wall, doors toward the kitchen. Use the two neighboring counters and J01 gap shims as stops; if they are not built, dry-fit their bottoms D5/R5 to locate the run."
+          "text": "Set the back against the right wall, doors toward the kitchen. Use the two neighboring counters and J01 gap shims as stops; if they are not built, dry-fit their bottoms D5/R5 to locate the run.",
+          "glue": [],
+          "glueInstruction": "Dry-fit in miniature; no glue between neighboring units or to moving parts. Fix only after verifying actual installation."
         }
       ],
       "O": [
@@ -2536,7 +2559,19 @@
             "tool": "Flat work surface + back A as dry-fit fence",
             "glue": "Glue E to B and C, not A yet.",
             "check": "A and D dry-fit across the shell."
-          }
+          },
+          "glue": [
+            {
+              "piece": "E",
+              "face": "x-",
+              "where": "Left end meeting B"
+            },
+            {
+              "piece": "E",
+              "face": "x+",
+              "where": "Right end meeting C"
+            }
+          ]
         },
         {
           "title": "Back panel",
@@ -2549,7 +2584,14 @@
             "tool": "Flat surface + corner clamps",
             "glue": "Glue A to the rear contacts.",
             "check": "The cooktop D fits; shell is square."
-          }
+          },
+          "glue": [
+            {
+              "piece": "A",
+              "face": "y+",
+              "where": "U-shaped contact with the rear of B, C and E"
+            }
+          ]
         },
         {
           "title": "Fixed lower divider",
@@ -2562,7 +2604,24 @@
             "tool": "H as a physical height gauge + actual door rails",
             "glue": "Glue F only when H, the door and fixed hinge landing all fit. Do not glue H yet.",
             "check": "F is level and leaves a solid hinge landing. Stop if the real door or cooktop conflicts."
-          }
+          },
+          "glue": [
+            {
+              "piece": "F",
+              "face": "x-",
+              "where": "Left edge"
+            },
+            {
+              "piece": "F",
+              "face": "x+",
+              "where": "Right edge"
+            },
+            {
+              "piece": "F",
+              "face": "y-",
+              "where": "Rear edge if it meets A"
+            }
+          ]
         },
         {
           "title": "Fit the rack supports",
@@ -2570,7 +2629,7 @@
             "K10",
             "K11"
           ],
-          "text": "Rest each runner on a J20 support standing on the 10 mm end, on top of E. Dry-fit the rack. Nominal runner top is about 25 mm from base; compare both sides with the borrowed gauges. Shim both equally if necessary. Glue runners to the walls, never the supports; remove once cured.",
+          "text": "Stand J20-A and J20-B on the TOP of E, directly under K10/K11. Add matching thin card shims only if needed to reach the same runner underside (nominal about 20.5 mm above E). The animation shows the nominal setup. Test the actual rack, then put a tiny thin line of glue on each runner's outside long edge and press it against its side wall. Do not glue the bottom of either runner or the blue supports. Remove supports when the glue is cured.",
           "scene": "main",
           "setup": {
             "tool": "One story strip + two identical temporary blocks",
@@ -2581,8 +2640,20 @@
             "ids": [
               "J20"
             ],
-            "borrow": "Borrow S6 and S7 (22 mm dimension) as comparison gauges only, against the inside side walls from the top of E; their 44 mm length may project outside the front. Do not glue them."
-          }
+            "borrow": "If S6/S7 are already cut, use their matching 22 mm widths only to compare heights, not as load-bearing spacers. J20 with matching thin card shims is the safer support."
+          },
+          "glue": [
+            {
+              "piece": "K10",
+              "face": "x-",
+              "where": "Long outside edge facing left wall B"
+            },
+            {
+              "piece": "K11",
+              "face": "x+",
+              "where": "Long outside edge facing right wall C"
+            }
+          ]
         },
         {
           "title": "Assemble the grate frame",
@@ -2598,7 +2669,29 @@
             "tool": "Flat surface + L-ruler",
             "glue": "Glue the four corner joints only; keep the frame flat.",
             "check": "Opposite rails parallel; nominal outer size 34 × 25 mm."
-          }
+          },
+          "glue": [
+            {
+              "piece": "K3",
+              "face": "y-",
+              "where": "Short end meeting K2"
+            },
+            {
+              "piece": "K3",
+              "face": "y+",
+              "where": "Short end meeting K1"
+            },
+            {
+              "piece": "K4",
+              "face": "y-",
+              "where": "Short end meeting K2"
+            },
+            {
+              "piece": "K4",
+              "face": "y+",
+              "where": "Short end meeting K1"
+            }
+          ]
         },
         {
           "title": "Add five grate bars",
@@ -2619,7 +2712,59 @@
           "aids": {
             "ids": [],
             "borrow": "Borrow TL1 (3 mm thickness/width), a future patio leg, if already cut and straight. It may overhang the frame; use its straight edge as a removable 3 mm gap gauge. Otherwise use a 3 mm scrap or card strip."
-          }
+          },
+          "glue": [
+            {
+              "piece": "K5",
+              "face": "y-",
+              "where": "Short end meeting K2"
+            },
+            {
+              "piece": "K5",
+              "face": "y+",
+              "where": "Short end meeting K1"
+            },
+            {
+              "piece": "K6",
+              "face": "y-",
+              "where": "Short end meeting K2"
+            },
+            {
+              "piece": "K6",
+              "face": "y+",
+              "where": "Short end meeting K1"
+            },
+            {
+              "piece": "K7",
+              "face": "y-",
+              "where": "Short end meeting K2"
+            },
+            {
+              "piece": "K7",
+              "face": "y+",
+              "where": "Short end meeting K1"
+            },
+            {
+              "piece": "K8",
+              "face": "y-",
+              "where": "Short end meeting K2"
+            },
+            {
+              "piece": "K8",
+              "face": "y+",
+              "where": "Short end meeting K1"
+            },
+            {
+              "piece": "K9",
+              "face": "y-",
+              "where": "Short end meeting K2"
+            },
+            {
+              "piece": "K9",
+              "face": "y+",
+              "where": "Short end meeting K1"
+            }
+          ]
         },
         {
           "title": "Slide in the finished rack",
@@ -2635,7 +2780,9 @@
             "K9"
           ],
           "text": "Test the grate on the two supports. Sand lightly if tight; it should clear the back and closed door. Leave removable if desired.",
-          "scene": "main"
+          "scene": "main",
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Cooktop and rear controls",
@@ -2649,7 +2796,29 @@
             "tool": "Existing shell and rear edge",
             "glue": "Glue D to fixed contacts, then I to the rear landing only.",
             "check": "I is vertical; the cooktop sits flat and clears the door."
-          }
+          },
+          "glue": [
+            {
+              "piece": "D",
+              "face": "x-",
+              "where": "Left edge where it meets B"
+            },
+            {
+              "piece": "D",
+              "face": "x+",
+              "where": "Right edge where it meets C"
+            },
+            {
+              "piece": "D",
+              "face": "y-",
+              "where": "Rear edge where it meets A"
+            },
+            {
+              "piece": "I",
+              "face": "z-",
+              "where": "Bottom edge against the rear cooktop landing; verify actual fit"
+            }
+          ]
         },
         {
           "title": "Add burners and five rear knobs",
@@ -2670,7 +2839,54 @@
             "tool": "Paper strip template from I + folded center mark",
             "glue": "Glue beads onto the dots and burners onto the dry cooktop.",
             "check": "Five knobs on the FRONT face of rear I; four burners clear the edges."
-          }
+          },
+          "glue": [
+            {
+              "piece": "OB1",
+              "face": "z-",
+              "where": "Underside of burner disc"
+            },
+            {
+              "piece": "OB2",
+              "face": "z-",
+              "where": "Underside of burner disc"
+            },
+            {
+              "piece": "OB3",
+              "face": "z-",
+              "where": "Underside of burner disc"
+            },
+            {
+              "piece": "OB4",
+              "face": "z-",
+              "where": "Underside of burner disc"
+            },
+            {
+              "piece": "ON1",
+              "face": "y-",
+              "where": "Flat rear contact of knob against I"
+            },
+            {
+              "piece": "ON2",
+              "face": "y-",
+              "where": "Flat rear contact of knob against I"
+            },
+            {
+              "piece": "ON3",
+              "face": "y-",
+              "where": "Flat rear contact of knob against I"
+            },
+            {
+              "piece": "ON4",
+              "face": "y-",
+              "where": "Flat rear contact of knob against I"
+            },
+            {
+              "piece": "ON5",
+              "face": "y-",
+              "where": "Flat rear contact of knob against I"
+            }
+          ]
         },
         {
           "title": "Assemble the new door frame",
@@ -2686,7 +2902,29 @@
             "tool": "Flat surface + L-ruler + old G as a loose sizing template",
             "glue": "Glue the four butt joints on a protected flat surface.",
             "check": "Opening is square; frame dry-fits the actual oven."
-          }
+          },
+          "glue": [
+            {
+              "piece": "G3",
+              "face": "x-",
+              "where": "Left end into G1"
+            },
+            {
+              "piece": "G3",
+              "face": "x+",
+              "where": "Right end into G2"
+            },
+            {
+              "piece": "G4",
+              "face": "x-",
+              "where": "Left end into G1"
+            },
+            {
+              "piece": "G4",
+              "face": "x+",
+              "where": "Right end into G2"
+            }
+          ]
         },
         {
           "title": "Install clear window",
@@ -2699,7 +2937,14 @@
             "tool": "Frame itself + centered plastic template",
             "glue": "Glue only the overlap to the frame, using plastic-compatible glue.",
             "check": "Plastic lies flat and does not obstruct hinge landings."
-          }
+          },
+          "glue": [
+            {
+              "piece": "G5",
+              "face": "y+",
+              "where": "Only outer overlap against rear of frame; leave window and hinge landing clean"
+            }
+          ]
         },
         {
           "title": "Fit lower front",
@@ -2718,7 +2963,14 @@
               "J01"
             ],
             "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
-          }
+          },
+          "glue": [
+            {
+              "piece": "H",
+              "face": "y-",
+              "where": "Only fixed contact strips where H meets the shell; do not glue to door"
+            }
+          ]
         },
         {
           "title": "Hang the glazed door",
@@ -2741,7 +2993,9 @@
               "J01"
             ],
             "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
-          }
+          },
+          "glue": [],
+          "glueInstruction": "Use the hinge close-up: first glue the fixed end of each tape tab, then its door end; keep the flexible bridge and gap dry. No glue on door edges."
         },
         {
           "title": "Install both oven pulls",
@@ -2750,21 +3004,37 @@
             "OH2"
           ],
           "text": "Glue a 25 mm horizontal wire bar centered on G3, not plastic. Leave about 2 mm finger clearance. Center a 12 mm decorative pull on fixed H.",
-          "scene": "main"
+          "scene": "main",
+          "glue": [
+            {
+              "piece": "OH1",
+              "face": "y-",
+              "where": "Two wire feet only, onto G3"
+            },
+            {
+              "piece": "OH2",
+              "face": "y-",
+              "where": "Two wire feet only, onto H"
+            }
+          ]
         },
         {
           "title": "Install magnetic door catches",
           "parts": [],
           "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
           "scene": "main",
-          "magnets": true
+          "magnets": true,
+          "glue": [],
+          "glueInstruction": "Use the magnet close-up: glue the fixed magnet to its catch first; after cure, glue the back of the matching magnet to the door. No glue between magnets."
         },
         {
           "title": "Install in the miniature",
           "parts": [],
           "scene": "main",
           "installation": true,
-          "text": "Put the rear against the back wall. Dry-fit L4 and B4 if their cabinets are not built; use J01 at both sides. Controls face the open front."
+          "text": "Put the rear against the back wall. Dry-fit L4 and B4 if their cabinets are not built; use J01 at both sides. Controls face the open front.",
+          "glue": [],
+          "glueInstruction": "Dry-fit in miniature; no glue between neighboring units or to moving parts. Fix only after verifying actual installation."
         }
       ],
       "R": [
@@ -2779,7 +3049,9 @@
             "tool": "Flat work surface + actual side and back pieces",
             "glue": "No glue yet.",
             "check": "Bottom fits between sides; rear edges line up."
-          }
+          },
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Attach both sides",
@@ -2793,7 +3065,19 @@
             "tool": "Corner clamps + flat surface",
             "glue": "Glue the two bottom-to-side joints only. Leave the back loose until the next step.",
             "check": "Both sides are upright; the back fits across them without force."
-          }
+          },
+          "glue": [
+            {
+              "piece": "R5",
+              "face": "x-",
+              "where": "Full left short edge; meets inside of R2"
+            },
+            {
+              "piece": "R5",
+              "face": "x+",
+              "where": "Full right short edge; meets inside of R3"
+            }
+          ]
         },
         {
           "title": "Attach the back",
@@ -2806,7 +3090,14 @@
             "tool": "Flat surface + L-ruler",
             "glue": "Glue the rear contact edges. Clamp square.",
             "check": "Top opening is square and the countertop dry-fits."
-          }
+          },
+          "glue": [
+            {
+              "piece": "R1",
+              "face": "y+",
+              "where": "Only the U-shaped contact with both side rear edges and bottom rear edge"
+            }
+          ]
         },
         {
           "title": "Install the open shelf",
@@ -2826,7 +3117,24 @@
               "J19"
             ],
             "borrow": "No later intact part is a stable 19 mm matched support; reuse the same J19 pair for both cabinets rather than stacking unrelated pieces."
-          }
+          },
+          "glue": [
+            {
+              "piece": "R6",
+              "face": "x-",
+              "where": "Left short edge"
+            },
+            {
+              "piece": "R6",
+              "face": "x+",
+              "where": "Right short edge"
+            },
+            {
+              "piece": "R6",
+              "face": "y-",
+              "where": "Rear edge if it touches R1"
+            }
+          ]
         },
         {
           "title": "Fit the countertop",
@@ -2839,14 +3147,23 @@
             "tool": "Cabinet itself + L-ruler",
             "glue": "Glue only the top contact edges; keep the visible marble finish clean.",
             "check": "Top sits flat; doors or drawers still clear it."
-          }
+          },
+          "glue": [
+            {
+              "piece": "R4",
+              "face": "z-",
+              "where": "Only the footprint of the side/back top edges (and fitted divider, if present)"
+            }
+          ]
         },
         {
           "title": "Install in the miniature",
           "parts": [],
           "scene": "main",
           "installation": true,
-          "text": "Put the back against the right wall and align the front end to the floor edge. Use fridge and J01 as reference."
+          "text": "Put the back against the right wall and align the front end to the floor edge. Use fridge and J01 as reference.",
+          "glue": [],
+          "glueInstruction": "Dry-fit in miniature; no glue between neighboring units or to moving parts. Fix only after verifying actual installation."
         }
       ],
       "L": [
@@ -2861,7 +3178,9 @@
             "tool": "Flat work surface + actual side and back pieces",
             "glue": "No glue yet.",
             "check": "Bottom fits between sides; rear edges line up."
-          }
+          },
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Attach both sides",
@@ -2875,7 +3194,19 @@
             "tool": "Corner clamps + flat surface",
             "glue": "Glue the two bottom-to-side joints only. Leave the back loose until the next step.",
             "check": "Both sides are upright; the back fits across them without force."
-          }
+          },
+          "glue": [
+            {
+              "piece": "L5",
+              "face": "x-",
+              "where": "Full left short edge; meets inside of L2"
+            },
+            {
+              "piece": "L5",
+              "face": "x+",
+              "where": "Full right short edge; meets inside of L3"
+            }
+          ]
         },
         {
           "title": "Attach the back",
@@ -2888,7 +3219,14 @@
             "tool": "Flat surface + L-ruler",
             "glue": "Glue the rear contact edges. Clamp square.",
             "check": "Top opening is square and the countertop dry-fits."
-          }
+          },
+          "glue": [
+            {
+              "piece": "L1",
+              "face": "y+",
+              "where": "Only the U-shaped contact with both side rear edges and bottom rear edge"
+            }
+          ]
         },
         {
           "title": "Fit the countertop",
@@ -2901,7 +3239,14 @@
             "tool": "Cabinet itself + L-ruler",
             "glue": "Glue only the top contact edges; keep the visible marble finish clean.",
             "check": "Top sits flat; doors or drawers still clear it."
-          }
+          },
+          "glue": [
+            {
+              "piece": "L4",
+              "face": "z-",
+              "where": "Only the footprint of the side/back top edges (and fitted divider, if present)"
+            }
+          ]
         },
         {
           "title": "Fit the fixed corner panel",
@@ -2920,7 +3265,14 @@
               "J01"
             ],
             "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
-          }
+          },
+          "glue": [
+            {
+              "piece": "L6",
+              "face": "y-",
+              "where": "Only confirmed fixed contact strips on back of L6; keep L7 seam dry"
+            }
+          ]
         },
         {
           "title": "Hang the opening door",
@@ -2939,7 +3291,9 @@
               "J01"
             ],
             "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
-          }
+          },
+          "glue": [],
+          "glueInstruction": "Use the hinge close-up: first glue the fixed end of each tape tab, then its door end; keep the flexible bridge and gap dry. No glue on door edges."
         },
         {
           "title": "Glue the opening-door knobs",
@@ -2947,21 +3301,32 @@
             "NL7"
           ],
           "text": "Make one paper corner template: 4 mm in from the free edge, 7 mm below the top. Flip the template for opposite hinges and transfer a dot to each door; glue the beads to the dots.",
-          "scene": "main"
+          "scene": "main",
+          "glue": [
+            {
+              "piece": "NL7",
+              "face": "y-",
+              "where": "Flat back of bead; one tiny dot"
+            }
+          ]
         },
         {
           "title": "Install magnetic door catches",
           "parts": [],
           "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
           "scene": "main",
-          "magnets": true
+          "magnets": true,
+          "glue": [],
+          "glueInstruction": "Use the magnet close-up: glue the fixed magnet to its catch first; after cure, glue the back of the matching magnet to the door. No glue between magnets."
         },
         {
           "title": "Install in the miniature",
           "parts": [],
           "scene": "main",
           "installation": true,
-          "text": "Put L1 against the back wall and the left end against the shared garden wall. L6 is the fixed left panel hidden behind the sink; L7 is the narrow working door beside the oven. Dry-fit S4 (unbuilt sink top) perpendicular in front of L6 and J01 beside oven."
+          "text": "Put L1 against the back wall and the left end against the shared garden wall. L6 is the fixed left panel hidden behind the sink; L7 is the narrow working door beside the oven. Dry-fit S4 (unbuilt sink top) perpendicular in front of L6 and J01 beside oven.",
+          "glue": [],
+          "glueInstruction": "Dry-fit in miniature; no glue between neighboring units or to moving parts. Fix only after verifying actual installation."
         }
       ],
       "S": [
@@ -2976,7 +3341,9 @@
             "tool": "Flat work surface + actual side and back pieces",
             "glue": "No glue yet.",
             "check": "Bottom fits between sides; rear edges line up."
-          }
+          },
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Attach both sides",
@@ -2990,7 +3357,19 @@
             "tool": "Corner clamps + flat surface",
             "glue": "Glue the two bottom-to-side joints only. Leave the back loose until the next step.",
             "check": "Both sides are upright; the back fits across them without force."
-          }
+          },
+          "glue": [
+            {
+              "piece": "S5",
+              "face": "x-",
+              "where": "Full left short edge; meets inside of S2"
+            },
+            {
+              "piece": "S5",
+              "face": "x+",
+              "where": "Full right short edge; meets inside of S3"
+            }
+          ]
         },
         {
           "title": "Attach the back",
@@ -3003,7 +3382,14 @@
             "tool": "Flat surface + L-ruler",
             "glue": "Glue the rear contact edges. Clamp square.",
             "check": "Top opening is square and the countertop dry-fits."
-          }
+          },
+          "glue": [
+            {
+              "piece": "S1",
+              "face": "y+",
+              "where": "Only the U-shaped contact with both side rear edges and bottom rear edge"
+            }
+          ]
         },
         {
           "title": "Prepare the sink opening",
@@ -3014,7 +3400,9 @@
             "tool": "Actual basin or paper template",
             "glue": "Do not cut or glue the countertop until the basin fit is verified.",
             "check": "Opening must fit the real basin, not the schematic."
-          }
+          },
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Fit the countertop",
@@ -3027,7 +3415,14 @@
             "tool": "Cabinet itself + L-ruler",
             "glue": "Glue only the top contact edges; keep the visible marble finish clean.",
             "check": "Top sits flat; doors or drawers still clear it."
-          }
+          },
+          "glue": [
+            {
+              "piece": "S4",
+              "face": "z-",
+              "where": "Only the footprint of the side/back top edges (and fitted divider, if present)"
+            }
+          ]
         },
         {
           "title": "Hang both doors",
@@ -3047,7 +3442,9 @@
               "J01"
             ],
             "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
-          }
+          },
+          "glue": [],
+          "glueInstruction": "Use the hinge close-up: first glue the fixed end of each tape tab, then its door end; keep the flexible bridge and gap dry. No glue on door edges."
         },
         {
           "title": "Glue the opening-door knobs",
@@ -3056,21 +3453,37 @@
             "NS7"
           ],
           "text": "Make one paper corner template: 4 mm in from the free edge, 7 mm below the top. Flip the template for opposite hinges and transfer a dot to each door; glue the beads to the dots.",
-          "scene": "main"
+          "scene": "main",
+          "glue": [
+            {
+              "piece": "NS6",
+              "face": "y-",
+              "where": "Flat back of bead; one tiny dot"
+            },
+            {
+              "piece": "NS7",
+              "face": "y-",
+              "where": "Flat back of bead; one tiny dot"
+            }
+          ]
         },
         {
           "title": "Install magnetic door catches",
           "parts": [],
           "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
           "scene": "main",
-          "magnets": true
+          "magnets": true,
+          "glue": [],
+          "glueInstruction": "Use the magnet close-up: glue the fixed magnet to its catch first; after cure, glue the back of the matching magnet to the door. No glue between magnets."
         },
         {
           "title": "Install in the miniature",
           "parts": [],
           "scene": "main",
           "installation": true,
-          "text": "Put S1 against shared wall and rear end against the front-left corner of L. Use L as a stop, not a ruler mark."
+          "text": "Put S1 against shared wall and rear end against the front-left corner of L. Use L as a stop, not a ruler mark.",
+          "glue": [],
+          "glueInstruction": "Dry-fit in miniature; no glue between neighboring units or to moving parts. Fix only after verifying actual installation."
         }
       ],
       "B": [
@@ -3085,7 +3498,9 @@
             "tool": "Flat work surface + actual side and back pieces",
             "glue": "No glue yet.",
             "check": "Bottom fits between sides; rear edges line up."
-          }
+          },
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Attach both sides",
@@ -3099,7 +3514,19 @@
             "tool": "Corner clamps + flat surface",
             "glue": "Glue the two bottom-to-side joints only. Leave the back loose until the next step.",
             "check": "Both sides are upright; the back fits across them without force."
-          }
+          },
+          "glue": [
+            {
+              "piece": "B5",
+              "face": "x-",
+              "where": "Full left short edge; meets inside of B2"
+            },
+            {
+              "piece": "B5",
+              "face": "x+",
+              "where": "Full right short edge; meets inside of B3"
+            }
+          ]
         },
         {
           "title": "Attach the back",
@@ -3112,7 +3539,14 @@
             "tool": "Flat surface + L-ruler",
             "glue": "Glue the rear contact edges. Clamp square.",
             "check": "Top opening is square and the countertop dry-fits."
-          }
+          },
+          "glue": [
+            {
+              "piece": "B1",
+              "face": "y+",
+              "where": "Only the U-shaped contact with both side rear edges and bottom rear edge"
+            }
+          ]
         },
         {
           "title": "Fit the internal divider",
@@ -3130,7 +3564,19 @@
           "aids": {
             "ids": [],
             "borrow": "Use B10 itself as the temporary 73 mm gauge before installing it as a shelf."
-          }
+          },
+          "glue": [
+            {
+              "piece": "B11",
+              "face": "z-",
+              "where": "Bottom edge resting on B5"
+            },
+            {
+              "piece": "B11",
+              "face": "y-",
+              "where": "Rear edge meeting B1"
+            }
+          ]
         },
         {
           "title": "Fit the internal shelf",
@@ -3150,7 +3596,24 @@
               "J19"
             ],
             "borrow": "No later intact part is a stable 19 mm matched support; reuse the same J19 pair for both cabinets rather than stacking unrelated pieces."
-          }
+          },
+          "glue": [
+            {
+              "piece": "B10",
+              "face": "x-",
+              "where": "Left end against B2"
+            },
+            {
+              "piece": "B10",
+              "face": "x+",
+              "where": "Right end against B11"
+            },
+            {
+              "piece": "B10",
+              "face": "y-",
+              "where": "Rear edge only if it touches B1"
+            }
+          ]
         },
         {
           "title": "Fit the countertop",
@@ -3163,7 +3626,14 @@
             "tool": "Cabinet itself + L-ruler",
             "glue": "Glue only the top contact edges; keep the visible marble finish clean.",
             "check": "Top sits flat; doors or drawers still clear it."
-          }
+          },
+          "glue": [
+            {
+              "piece": "B4",
+              "face": "z-",
+              "where": "Only the footprint of the side/back top edges (and fitted divider, if present)"
+            }
+          ]
         },
         {
           "title": "Fit the fixed corner panel",
@@ -3182,7 +3652,14 @@
               "J01"
             ],
             "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
-          }
+          },
+          "glue": [
+            {
+              "piece": "B9",
+              "face": "y-",
+              "where": "Only confirmed fixed contact strips on back of B9; keep B8 seam dry"
+            }
+          ]
         },
         {
           "title": "Hang the three opening doors",
@@ -3203,7 +3680,9 @@
               "J01"
             ],
             "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
-          }
+          },
+          "glue": [],
+          "glueInstruction": "Use the hinge close-up: first glue the fixed end of each tape tab, then its door end; keep the flexible bridge and gap dry. No glue on door edges."
         },
         {
           "title": "Glue the opening-door knobs",
@@ -3213,21 +3692,42 @@
             "NB8"
           ],
           "text": "Make one paper corner template: 4 mm in from the free edge, 7 mm below the top. Flip the template for opposite hinges and transfer a dot to each door; glue the beads to the dots.",
-          "scene": "main"
+          "scene": "main",
+          "glue": [
+            {
+              "piece": "NB6",
+              "face": "y-",
+              "where": "Flat back of bead; one tiny dot"
+            },
+            {
+              "piece": "NB7",
+              "face": "y-",
+              "where": "Flat back of bead; one tiny dot"
+            },
+            {
+              "piece": "NB8",
+              "face": "y-",
+              "where": "Flat back of bead; one tiny dot"
+            }
+          ]
         },
         {
           "title": "Install magnetic door catches",
           "parts": [],
           "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
           "scene": "main",
-          "magnets": true
+          "magnets": true,
+          "glue": [],
+          "glueInstruction": "Use the magnet close-up: glue the fixed magnet to its catch first; after cure, glue the back of the matching magnet to the door. No glue between magnets."
         },
         {
           "title": "Install in the miniature",
           "parts": [],
           "scene": "main",
           "installation": true,
-          "text": "Put B1 against back wall and right end against right wall. B9 is the fixed right corner panel; dry-fit unbuilt D4 perpendicular in front of it. J01 beside oven."
+          "text": "Put B1 against back wall and right end against right wall. B9 is the fixed right corner panel; dry-fit unbuilt D4 perpendicular in front of it. J01 beside oven.",
+          "glue": [],
+          "glueInstruction": "Dry-fit in miniature; no glue between neighboring units or to moving parts. Fix only after verifying actual installation."
         }
       ],
       "D": [
@@ -3242,7 +3742,9 @@
             "tool": "Flat work surface + actual side and back pieces",
             "glue": "No glue yet.",
             "check": "Bottom fits between sides; rear edges line up."
-          }
+          },
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Attach both sides",
@@ -3256,7 +3758,19 @@
             "tool": "Corner clamps + flat surface",
             "glue": "Glue the two bottom-to-side joints only. Leave the back loose until the next step.",
             "check": "Both sides are upright; the back fits across them without force."
-          }
+          },
+          "glue": [
+            {
+              "piece": "D5",
+              "face": "x-",
+              "where": "Full left short edge; meets inside of D2"
+            },
+            {
+              "piece": "D5",
+              "face": "x+",
+              "where": "Full right short edge; meets inside of D3"
+            }
+          ]
         },
         {
           "title": "Attach the back",
@@ -3269,7 +3783,14 @@
             "tool": "Flat surface + L-ruler",
             "glue": "Glue the rear contact edges. Clamp square.",
             "check": "Top opening is square and the countertop dry-fits."
-          }
+          },
+          "glue": [
+            {
+              "piece": "D1",
+              "face": "y+",
+              "where": "Only the U-shaped contact with both side rear edges and bottom rear edge"
+            }
+          ]
         },
         {
           "title": "Drawer 1: bottom",
@@ -3277,7 +3798,9 @@
             "DX1-B"
           ],
           "text": "Dry-fit this first 31 × 26 mm bottom inside the cabinet. Sand evenly until it slides without binding.",
-          "scene": "drawer1"
+          "scene": "drawer1",
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Drawer 1: side walls",
@@ -3291,7 +3814,19 @@
             "tool": "Actual drawer bottom + flat surface",
             "glue": "Glue side-wall bottom edges only.",
             "check": "Both sides upright and parallel."
-          }
+          },
+          "glue": [
+            {
+              "piece": "DX1-L",
+              "face": "z-",
+              "where": "Bottom edge"
+            },
+            {
+              "piece": "DX1-R",
+              "face": "z-",
+              "where": "Bottom edge"
+            }
+          ]
         },
         {
           "title": "Drawer 1: front and back",
@@ -3305,7 +3840,39 @@
             "tool": "Existing drawer side walls + corner clamp",
             "glue": "Glue ends to bottom and side edges.",
             "check": "Box sits flat and slides into the cabinet without binding."
-          }
+          },
+          "glue": [
+            {
+              "piece": "DX1-F",
+              "face": "z-",
+              "where": "Bottom edge"
+            },
+            {
+              "piece": "DX1-F",
+              "face": "x-",
+              "where": "Left end"
+            },
+            {
+              "piece": "DX1-F",
+              "face": "x+",
+              "where": "Right end"
+            },
+            {
+              "piece": "DX1-K",
+              "face": "z-",
+              "where": "Bottom edge"
+            },
+            {
+              "piece": "DX1-K",
+              "face": "x-",
+              "where": "Left end"
+            },
+            {
+              "piece": "DX1-K",
+              "face": "x+",
+              "where": "Right end"
+            }
+          ]
         },
         {
           "title": "Mark and fit drawer slide surfaces",
@@ -3313,7 +3880,7 @@
             "D9",
             "D10"
           ],
-          "text": "Build and test drawer 1 first. Stand J13 supports on D5; rest D9 on them and check first drawer. For D10, reuse J13 on D9, adjust with actual thickness/card shim to achieve nominal 30 mm from base, and test the drawer in all three openings. Glue dividers only after dry-fit; remove supports after cure.",
+          "text": "First build and test drawer 1. Support D9 on the pair of J13 blocks standing on D5. For D10, after D9 cures, reuse the same supports only if the actual drawer still fits; nominal gap above D9 is about 12.5 mm, so use two matched card/scrap blocks adjusted to fit if J13 is too tall. Dry-fit all three openings before gluing either divider permanently. Never glue the supports.",
           "scene": "main",
           "setup": {
             "tool": "One story strip + matched removable blocks",
@@ -3326,7 +3893,39 @@
               "J13"
             ],
             "borrow": "Borrow W1 and W2 (13 mm dimension) from the unbuilt wall shelves to transfer the first divider underside height from the top of D5. Their 49 mm length may protrude; use only as reference gauges, not load-bearing blocks."
-          }
+          },
+          "glue": [
+            {
+              "piece": "D9",
+              "face": "x-",
+              "where": "Left edge"
+            },
+            {
+              "piece": "D9",
+              "face": "x+",
+              "where": "Right edge"
+            },
+            {
+              "piece": "D9",
+              "face": "y-",
+              "where": "Rear edge if it touches D1"
+            },
+            {
+              "piece": "D10",
+              "face": "x-",
+              "where": "Left edge"
+            },
+            {
+              "piece": "D10",
+              "face": "x+",
+              "where": "Right edge"
+            },
+            {
+              "piece": "D10",
+              "face": "y-",
+              "where": "Rear edge if it touches D1"
+            }
+          ]
         },
         {
           "title": "Fit the countertop",
@@ -3339,7 +3938,14 @@
             "tool": "Actual carcass + L-ruler",
             "glue": "Glue countertop contact edges only; keep the marble face clean.",
             "check": "All three drawer openings remain clear."
-          }
+          },
+          "glue": [
+            {
+              "piece": "D4",
+              "face": "z-",
+              "where": "Only the footprint of the side/back top edges (and fitted divider, if present)"
+            }
+          ]
         },
         {
           "title": "Drawer 2: bottom",
@@ -3347,7 +3953,9 @@
             "DX2-B"
           ],
           "text": "Use the fitted first drawer as your template.",
-          "scene": "drawer2"
+          "scene": "drawer2",
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Drawer 2: side walls",
@@ -3361,7 +3969,19 @@
             "tool": "Actual drawer bottom + flat surface",
             "glue": "Glue side-wall bottom edges only.",
             "check": "Both sides upright and parallel."
-          }
+          },
+          "glue": [
+            {
+              "piece": "DX2-L",
+              "face": "z-",
+              "where": "Bottom edge"
+            },
+            {
+              "piece": "DX2-R",
+              "face": "z-",
+              "where": "Bottom edge"
+            }
+          ]
         },
         {
           "title": "Drawer 2: front and back",
@@ -3375,7 +3995,39 @@
             "tool": "Existing drawer side walls + corner clamp",
             "glue": "Glue ends to bottom and side edges.",
             "check": "Box sits flat and slides into the cabinet without binding."
-          }
+          },
+          "glue": [
+            {
+              "piece": "DX2-F",
+              "face": "z-",
+              "where": "Bottom edge"
+            },
+            {
+              "piece": "DX2-F",
+              "face": "x-",
+              "where": "Left end"
+            },
+            {
+              "piece": "DX2-F",
+              "face": "x+",
+              "where": "Right end"
+            },
+            {
+              "piece": "DX2-K",
+              "face": "z-",
+              "where": "Bottom edge"
+            },
+            {
+              "piece": "DX2-K",
+              "face": "x-",
+              "where": "Left end"
+            },
+            {
+              "piece": "DX2-K",
+              "face": "x+",
+              "where": "Right end"
+            }
+          ]
         },
         {
           "title": "Drawer 3: bottom",
@@ -3383,7 +4035,9 @@
             "DX3-B"
           ],
           "text": "Use the fitted first drawer as your template.",
-          "scene": "drawer3"
+          "scene": "drawer3",
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Drawer 3: side walls",
@@ -3397,7 +4051,19 @@
             "tool": "Actual drawer bottom + flat surface",
             "glue": "Glue side-wall bottom edges only.",
             "check": "Both sides upright and parallel."
-          }
+          },
+          "glue": [
+            {
+              "piece": "DX3-L",
+              "face": "z-",
+              "where": "Bottom edge"
+            },
+            {
+              "piece": "DX3-R",
+              "face": "z-",
+              "where": "Bottom edge"
+            }
+          ]
         },
         {
           "title": "Drawer 3: front and back",
@@ -3411,7 +4077,39 @@
             "tool": "Existing drawer side walls + corner clamp",
             "glue": "Glue ends to bottom and side edges.",
             "check": "Box sits flat and slides into the cabinet without binding."
-          }
+          },
+          "glue": [
+            {
+              "piece": "DX3-F",
+              "face": "z-",
+              "where": "Bottom edge"
+            },
+            {
+              "piece": "DX3-F",
+              "face": "x-",
+              "where": "Left end"
+            },
+            {
+              "piece": "DX3-F",
+              "face": "x+",
+              "where": "Right end"
+            },
+            {
+              "piece": "DX3-K",
+              "face": "z-",
+              "where": "Bottom edge"
+            },
+            {
+              "piece": "DX3-K",
+              "face": "x-",
+              "where": "Left end"
+            },
+            {
+              "piece": "DX3-K",
+              "face": "x+",
+              "where": "Right end"
+            }
+          ]
         },
         {
           "title": "Slide in the three boxes",
@@ -3433,7 +4131,9 @@
             "DX3-K"
           ],
           "text": "Test each box in its own opening. Sand tight spots, leave sliding surfaces bare, and never glue drawers to the cabinet.",
-          "scene": "main"
+          "scene": "main",
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Attach decorative fronts",
@@ -3454,7 +4154,24 @@
               "J01"
             ],
             "borrow": "Use the three actual drawer fronts and a straightedge as the alignment template."
-          }
+          },
+          "glue": [
+            {
+              "piece": "D6",
+              "face": "y-",
+              "where": "Only the footprint of its own drawer inner front; keep cabinet and gaps dry"
+            },
+            {
+              "piece": "D7",
+              "face": "y-",
+              "where": "Only the footprint of its own drawer inner front; keep cabinet and gaps dry"
+            },
+            {
+              "piece": "D8",
+              "face": "y-",
+              "where": "Only the footprint of its own drawer inner front; keep cabinet and gaps dry"
+            }
+          ]
         },
         {
           "title": "Glue the three drawer knobs",
@@ -3464,14 +4181,33 @@
             "ND8"
           ],
           "text": "Trace one drawer front on paper. Fold it in half both ways; the crease intersection is the center. Transfer this dot to each front and glue a bead. No half-mm measuring.",
-          "scene": "main"
+          "scene": "main",
+          "glue": [
+            {
+              "piece": "ND6",
+              "face": "y-",
+              "where": "Flat back of bead; one tiny dot"
+            },
+            {
+              "piece": "ND7",
+              "face": "y-",
+              "where": "Flat back of bead; one tiny dot"
+            },
+            {
+              "piece": "ND8",
+              "face": "y-",
+              "where": "Flat back of bead; one tiny dot"
+            }
+          ]
         },
         {
           "title": "Install in the miniature",
           "parts": [],
           "scene": "main",
           "installation": true,
-          "text": "Put D1 against right wall; back end meets the front-right corner of B. Use J01 beside fridge."
+          "text": "Put D1 against right wall; back end meets the front-right corner of B. Use J01 beside fridge.",
+          "glue": [],
+          "glueInstruction": "Dry-fit in miniature; no glue between neighboring units or to moving parts. Fix only after verifying actual installation."
         }
       ],
       "T": [
@@ -3484,7 +4220,9 @@
             "TL4"
           ],
           "text": "Use the remake scrap layout: grain along the 37 mm length. Sand all four together until the table stands level.",
-          "scene": "main"
+          "scene": "main",
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Connect the long aprons",
@@ -3498,7 +4236,29 @@
             "tool": "T1 upside down + two matching 2 mm edge spacers",
             "glue": "Glue long apron ends to legs. Keep each frame flat and square.",
             "check": "Both frames have the same width and top line."
-          }
+          },
+          "glue": [
+            {
+              "piece": "TA1",
+              "face": "x-",
+              "where": "End meeting leg"
+            },
+            {
+              "piece": "TA1",
+              "face": "x+",
+              "where": "End meeting leg"
+            },
+            {
+              "piece": "TA2",
+              "face": "x-",
+              "where": "End meeting leg"
+            },
+            {
+              "piece": "TA2",
+              "face": "x+",
+              "where": "End meeting leg"
+            }
+          ]
         },
         {
           "title": "Connect the short aprons",
@@ -3518,7 +4278,29 @@
               "J02"
             ],
             "borrow": "Use the tabletop T1 itself as the assembly jig; J02 only establishes the 2 mm overhang."
-          }
+          },
+          "glue": [
+            {
+              "piece": "TA3",
+              "face": "y-",
+              "where": "End meeting leg"
+            },
+            {
+              "piece": "TA3",
+              "face": "y+",
+              "where": "End meeting leg"
+            },
+            {
+              "piece": "TA4",
+              "face": "y-",
+              "where": "End meeting leg"
+            },
+            {
+              "piece": "TA4",
+              "face": "y+",
+              "where": "End meeting leg"
+            }
+          ]
         },
         {
           "title": "Attach the tabletop",
@@ -3537,14 +4319,58 @@
               "J02"
             ],
             "borrow": "Use the tabletop T1 itself as the assembly jig; J02 only establishes the 2 mm overhang."
-          }
+          },
+          "glue": [
+            {
+              "piece": "TL1",
+              "face": "z+",
+              "where": "Top end/edge that actually contacts underside of T1"
+            },
+            {
+              "piece": "TL2",
+              "face": "z+",
+              "where": "Top end/edge that actually contacts underside of T1"
+            },
+            {
+              "piece": "TL3",
+              "face": "z+",
+              "where": "Top end/edge that actually contacts underside of T1"
+            },
+            {
+              "piece": "TL4",
+              "face": "z+",
+              "where": "Top end/edge that actually contacts underside of T1"
+            },
+            {
+              "piece": "TA1",
+              "face": "z+",
+              "where": "Top end/edge that actually contacts underside of T1"
+            },
+            {
+              "piece": "TA2",
+              "face": "z+",
+              "where": "Top end/edge that actually contacts underside of T1"
+            },
+            {
+              "piece": "TA3",
+              "face": "z+",
+              "where": "Top end/edge that actually contacts underside of T1"
+            },
+            {
+              "piece": "TA4",
+              "face": "z+",
+              "where": "Top end/edge that actually contacts underside of T1"
+            }
+          ]
         },
         {
           "title": "Install in the miniature",
           "parts": [],
           "scene": "main",
           "installation": true,
-          "text": "Place all four feet on the existing cobblestones. Dry-fit ES1 (future outdoor shelf footprint) to check room if useful."
+          "text": "Place all four feet on the existing cobblestones. Dry-fit ES1 (future outdoor shelf footprint) to check room if useful.",
+          "glue": [],
+          "glueInstruction": "Dry-fit in miniature; no glue between neighboring units or to moving parts. Fix only after verifying actual installation."
         }
       ],
       "E": [
@@ -3557,7 +4383,9 @@
             "E4"
           ],
           "text": "Remake the 58 mm uprights with grain along their length. Sand them as a matched set; dry-fit at the four corners.",
-          "scene": "main"
+          "scene": "main",
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Fit the bottom shelf",
@@ -3570,7 +4398,14 @@
             "tool": "One upright offcut or actual post as notch template",
             "glue": "Glue the notch contact faces only.",
             "check": "Four posts stand square; bottom shelf is flat."
-          }
+          },
+          "glue": [
+            {
+              "piece": "ES1",
+              "face": "notches",
+              "where": "Only the two inside vertical faces of each corner notch touching the posts"
+            }
+          ]
         },
         {
           "title": "Fit the middle shelf",
@@ -3589,7 +4424,14 @@
               "J27"
             ],
             "borrow": "No later intact 27 mm matched support is available; reuse J27 rather than measuring four uprights."
-          }
+          },
+          "glue": [
+            {
+              "piece": "ES2",
+              "face": "notches",
+              "where": "Only the two inside vertical faces of each corner notch touching the posts"
+            }
+          ]
         },
         {
           "title": "Fit the top shelf",
@@ -3602,7 +4444,14 @@
             "tool": "Straightedge across post tops",
             "glue": "Glue only notch contacts.",
             "check": "Top shelf and posts are flush and square."
-          }
+          },
+          "glue": [
+            {
+              "piece": "ES3",
+              "face": "notches",
+              "where": "Only the two inside vertical faces of each corner notch touching the posts"
+            }
+          ]
         },
         {
           "title": "Brace the back",
@@ -3616,14 +4465,38 @@
             "tool": "Existing shelf edges + one story strip",
             "glue": "Glue ends to the rear posts; keep the braces parallel.",
             "check": "All four feet sit flat; no rocking."
-          }
+          },
+          "glue": [
+            {
+              "piece": "EB1",
+              "face": "x-",
+              "where": "Left end"
+            },
+            {
+              "piece": "EB1",
+              "face": "x+",
+              "where": "Right end"
+            },
+            {
+              "piece": "EB2",
+              "face": "x-",
+              "where": "Left end"
+            },
+            {
+              "piece": "EB2",
+              "face": "x+",
+              "where": "Right end"
+            }
+          ]
         },
         {
           "title": "Install in the miniature",
           "parts": [],
           "scene": "main",
           "installation": true,
-          "text": "Put EB1/EB2 toward the rear. Use the table and garden bed as clearance references."
+          "text": "Put EB1/EB2 toward the rear. Use the table and garden bed as clearance references.",
+          "glue": [],
+          "glueInstruction": "Dry-fit in miniature; no glue between neighboring units or to moving parts. Fix only after verifying actual installation."
         }
       ],
       "W": [
@@ -3636,7 +4509,9 @@
             "WB8"
           ],
           "text": "On small sheet 5, mark the diagonal on each 9 × 9 blank and cut it BEFORE releasing the pieces from the larger stock. Use two triangles per shelf; keep extra triangles as spares.",
-          "scene": "main"
+          "scene": "main",
+          "glue": [],
+          "glueInstruction": "No glue in this step."
         },
         {
           "title": "Attach the lower shelf",
@@ -3655,7 +4530,19 @@
               "J03"
             ],
             "borrow": "Use the first finished shelf as a template for the second; do not remeasure bracket positions."
-          }
+          },
+          "glue": [
+            {
+              "piece": "WB5",
+              "face": "z+",
+              "where": "Horizontal top edge against W1 underside; do not glue rear wall edge"
+            },
+            {
+              "piece": "WB6",
+              "face": "z+",
+              "where": "Horizontal top edge against W1 underside; do not glue rear wall edge"
+            }
+          ]
         },
         {
           "title": "Attach the upper shelf",
@@ -3674,20 +4561,54 @@
               "J03"
             ],
             "borrow": "Use the first finished shelf as a template for the second; do not remeasure bracket positions."
-          }
+          },
+          "glue": [
+            {
+              "piece": "WB7",
+              "face": "z+",
+              "where": "Horizontal top edge against W2 underside; do not glue rear wall edge"
+            },
+            {
+              "piece": "WB8",
+              "face": "z+",
+              "where": "Horizontal top edge against W2 underside; do not glue rear wall edge"
+            }
+          ]
         },
         {
           "title": "Install in the miniature",
           "parts": [],
           "scene": "main",
           "installation": true,
-          "text": "Wait for wall and window. Use window edge and back counter as references. Use a single level mark for lower shelf; repeat with J27 plus a shim adjusted to actual shelf thickness for upper shelf (nominal undersides 72 and 100 mm)."
+          "text": "Wait for wall and window. Use window edge and back counter as references. Use a single level mark for lower shelf; repeat with J27 plus a shim adjusted to actual shelf thickness for upper shelf (nominal undersides 72 and 100 mm).",
+          "glue": [
+            {
+              "piece": "WB5",
+              "face": "y-",
+              "where": "Rear vertical edge against finished wall (after confirming fit)"
+            },
+            {
+              "piece": "WB6",
+              "face": "y-",
+              "where": "Rear vertical edge against finished wall (after confirming fit)"
+            },
+            {
+              "piece": "WB7",
+              "face": "y-",
+              "where": "Rear vertical edge against finished wall (after confirming fit)"
+            },
+            {
+              "piece": "WB8",
+              "face": "y-",
+              "where": "Rear vertical edge against finished wall (after confirming fit)"
+            }
+          ]
         }
       ]
     },
     "bench": "Use a flat protected surface, L-ruler/corner clamps, removable paper/card gap shims and scrap wood. Cut a matching pair of spacer blocks at once where needed. Label each gauge with its reference edge; never glue a temporary spacer. Dry-fit the real pieces first; if they don't seat, stop and sand/test rather than forcing a nominal measurement.",
     "revision": 2,
-    "designRule": "Mandatory: minimize independent measurements, eyeballing and unsupported positioning. Prefer existing pieces as gauges, flush reference edges, flat assembly, removable matched spacers and reusable templates. Measure once from a named reference edge only when unavoidable. Every positioning-sensitive step identifies actual piece IDs, alignment, glue contacts, temporary guides, removal timing and fit checks; show non-obvious setups in animations. Preserve already-cut parts, dry-fit first and explicitly flag unresolved fit. When building in the recommended order, explicitly search later unbuilt parts for suitable temporary gauges before specifying a dedicated jig; identify IDs, orientation, return/remove instructions and a fallback. Never borrow from an already assembled unit or force an unsuitable piece.",
+    "designRule": "Mandatory: minimize independent measurements, eyeballing and unsupported positioning. Prefer existing pieces as gauges, flush reference edges, flat assembly, removable matched spacers and reusable templates. Measure once from a named reference edge only when unavoidable. Every positioning-sensitive step identifies actual piece IDs, alignment, glue contacts, temporary guides, removal timing and fit checks; show non-obvious setups in animations. Preserve already-cut parts, dry-fit first and explicitly flag unresolved fit. When building in the recommended order, explicitly search later unbuilt parts for suitable temporary gauges before specifying a dedicated jig; identify IDs, orientation, return/remove instructions and a fallback. Never borrow from an already assembled unit or force an unsuitable piece. In every joining step, show the actual temporary aid in position in the primary animation and identify which piece and surface receives adhesive. Use a distinct glue color and label hidden or partial contact areas in close-up. No generic full-face coating for partial contacts. Mark no-glue steps and protect jigs/hinge bridges/sliding surfaces.",
     "installation": {
       "F": {
         "neighbors": [
@@ -3838,6 +4759,40 @@
           27,
           2,
           "Reuse for wall shelf separation with adjustment."
+        ]
+      ]
+    },
+    "gluePractice": {
+      "note": "Use the glue you have: UHU All Purpose classic or solvent-free is suitable for bare wood; apply a thin film to one contact surface. Read your exact tube label; other UHU variants may differ. Prefer wood PVA for close-fitting structural joints when available. Do not force a poor joint with extra glue.",
+      "steps": [
+        "Dry-fit all joints and positioning aids first. Sand mating surfaces flat; brush dust off. Keep paint/finish off contact areas.",
+        "Put a tiny amount of glue on a clean disposable palette, then transfer with a toothpick or scrap sliver. Spread a thin continuous film only over the marked contact strip. Avoid large drops, squeeze-out and puddles.",
+        "Balsa end grain absorbs glue rapidly. If the first film disappears, follow the adhesive's instructions and test a light recoat on scrap; do not flood thin wood. Avoid relying on end grain alone for fragile loaded joints.",
+        "Seat and support the joint using gentle pressure, a square or corner clamps with scrap pads. Do not crush balsa or squeeze the joint dry. Keep spacers separated by a removable nonstick barrier where needed.",
+        "Lift visible excess promptly with a clean dry toothpick or the product-approved cleanup method; for water-based wood glue use a barely damp cloth, not a wet one. Don't smear solvent or glue across the finish.",
+        "Keep jigs in place until the adhesive can hold the joint safely. Follow the exact product cure time before loading or opening doors. For typical Titebond wood glue: clamp unstressed joints 30–60 min and avoid stressing for 24 h.",
+        "Use ventilation for solvent-based UHU; keep away from ignition and heat. No iron on fabric tape. Test actual tape on scrap for adhesion and repeated flex. Test clear plastic for damage/clouding. Test metal/bead adhesion and magnet pull; epoxy rated for metal/wood is an alternative."
+      ],
+      "sources": [
+        [
+          "UHU All Purpose (classic)",
+          "https://www.uhu.com/en-en/products/uhu-all-purpose-adhesive-folding-box-125-ml-e"
+        ],
+        [
+          "UHU solvent-free",
+          "https://www.uhu.com/en-en/products/uhu-all-purpose-adhesive-solvent-free-folding"
+        ],
+        [
+          "Titebond glue FAQs",
+          "https://titebond.com/resources/use/glues"
+        ],
+        [
+          "Titebond application tips",
+          "https://www.titebond.com/resources/use/glues/applicationtips"
+        ],
+        [
+          "Model Aviation: Gluing",
+          "https://library.modelaviation.com/article/gluing"
         ]
       ]
     }

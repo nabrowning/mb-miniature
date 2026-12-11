@@ -107,3 +107,7 @@ Use cut parts as physical gauges, removable matched spacers, flush edges and sto
 ### Installation and reusable gauges
 
 Each of the ten furniture guides ends with a locator and a slide-in animation in the canonical full miniature. Door-specific front locators identify hinge and magnet positions. The reusable J01/J02/J03/J13/J19/J20/J27 scrap kit appears in Cutting plans and applicable assembly steps; borrow later unbuilt parts first where a stable fit exists, return them after use. Dedicated supports are nominal and must be dry-fitted. No furniture cut dimensions or prior board coordinates changed.
+
+### Glue and in-animation jigs
+
+The assembly player now includes blue removable jig geometry in the primary animation for shelf supports, divider locator, door gap, table edge and bracket gauges, with explicit red orthographic glue-face maps and per-piece contact instructions. Partial/hidden contacts are labeled rather than coating an entire face; hinge/magnet steps use their dedicated guides. The Balsa glue guide records UHU All Purpose and wood-glue manufacturer sources, light application, dry fit, clamping and cure guidance. Actual jig thickness, magnet/tape and appliance fit remain physical checks. No furniture cut lists or layouts changed.
