@@ -103,3 +103,7 @@ Full miniature and assembly use shared piece geometry. Hardware is separate from
 ### Low-measurement assembly
 
 Use cut parts as physical gauges, removable matched spacers, flush edges and story strips. B10 temporarily lies on B5 against B2 to locate B11. First drawer is assembled before the permanent dividers. The guide adds explicit tools, glue contacts and checks, with focused B11/shelf/divider diagrams. Nominal spacer heights must be verified against the actual wood; no new wood cuts or board coordinates changed. Only the drawer guide's saved step is reset to the first drawer if needed; cut and build completion records stay intact.
+
+### Installation and reusable gauges
+
+Each of the ten furniture guides ends with a locator and a slide-in animation in the canonical full miniature. Door-specific front locators identify hinge and magnet positions. The reusable J01/J02/J03/J13/J19/J20/J27 scrap kit appears in Cutting plans and applicable assembly steps; borrow later unbuilt parts first where a stable fit exists, return them after use. Dedicated supports are nominal and must be dry-fitted. No furniture cut dimensions or prior board coordinates changed.

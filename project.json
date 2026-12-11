@@ -1389,7 +1389,8 @@
     "Working doors use two thin fabric ribbon tabs per door, not paper. Suggested tab sizes are starting points only; dry-fit to the real wood. Keep glue off the flex bridge. Oven G4 is bottom-hinged and needs a fixed lower landing/support; fridge D/E hinge at the back-wall end. B7/B8 proposed center hinge positions need a fixed jamb not yet confirmed or cut; do not hinge to another moving door. Rear controls, grate and separate door-frame cuts are now planned; confirm physical fit first.",
     "Version 9: small sheet 5 adds replacement brackets, oven grate, supports and door rails without moving any of the four earlier sheets. WB1–WB4 and old G are historical; use the new IDs. Cut diagonals before releasing bracket blanks. Glazing G5 is plastic, not wood.",
     "Hardware/model alignment: ten unfinished furniture models use canonical cut-piece geometry. Hardware is separate from wood cuts. Nine magnet pairs planned; actual size, strength and fixed catch fit remain unverified. B7/B8 require fixed hinge jamb. Glued fabric bonding tape requires scrap flex test.",
-    "Low-measurement assembly: use real cut parts as gauges, flush edges, identical removable spacers and reusable story strips. B10 locates B11; drawer 1 is built before permanent slide surfaces. Spacer dimensions are nominal, not new cuts; verify actual thickness and fit. No cutting geometry changed."
+    "Low-measurement assembly: use real cut parts as gauges, flush edges, identical removable spacers and reusable story strips. B10 locates B11; drawer 1 is built before permanent slide surfaces. Spacer dimensions are nominal, not new cuts; verify actual thickness and fit. No cutting geometry changed.",
+    "Added placement animations and locators for all ten unfinished units, door-specific hinge/magnet location diagrams and reusable scrap jig kit. Borrow later furniture parts where suitable; keep them unglued. No furniture cutting coordinates changed."
   ],
   "wallParts": [
     [
@@ -2489,6 +2490,12 @@
             "tool": "Flat board + removable gap shims + fabric-tape tabs",
             "glue": "Follow the fabric-tape close-up: glue the fixed end first, then the door end; keep the bridge dry.",
             "check": "Remove shims only after glue sets; each confirmed door closes flush and swings freely."
+          },
+          "aids": {
+            "ids": [
+              "J01"
+            ],
+            "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
           }
         },
         {
@@ -2506,6 +2513,13 @@
           "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
           "scene": "main",
           "magnets": true
+        },
+        {
+          "title": "Install in the miniature",
+          "parts": [],
+          "scene": "main",
+          "installation": true,
+          "text": "Set the back against the right wall, doors toward the kitchen. Use the two neighboring counters and J01 gap shims as stops; if they are not built, dry-fit their bottoms D5/R5 to locate the run."
         }
       ],
       "O": [
@@ -2556,12 +2570,18 @@
             "K10",
             "K11"
           ],
-          "text": "Use a single story strip referenced from the base to transfer the nominal rack support top height of 25 mm to both sides. Support each K10/K11 on identical scrap blocks, keeping the support top edges aligned. Dry-fit the rack between them.",
+          "text": "Rest each runner on a J20 support standing on the 10 mm end, on top of E. Dry-fit the rack. Nominal runner top is about 25 mm from base; compare both sides with the borrowed gauges. Shim both equally if necessary. Glue runners to the walls, never the supports; remove once cured.",
           "scene": "main",
           "setup": {
             "tool": "One story strip + two identical temporary blocks",
             "glue": "Glue the runners to the side walls only; keep blocks removable.",
             "check": "Grate slides in and clears both side walls, back and door."
+          },
+          "aids": {
+            "ids": [
+              "J20"
+            ],
+            "borrow": "Borrow S6 and S7 (22 mm dimension) as comparison gauges only, against the inside side walls from the top of E; their 44 mm length may project outside the front. Do not glue them."
           }
         },
         {
@@ -2589,12 +2609,16 @@
             "K8",
             "K9"
           ],
-          "text": "Lay the five bars inside the rack, between K1/K2. Use the same 3 mm spacer between each successive bar; distribute the remaining end gaps equally by eye from a folded paper center mark. Test the spacing without glue first.",
+          "text": "Dry-fit five bars, evenly spaced using the borrowed 3 mm gauge between adjacent bars. Glue only bar ends; keep gauge clear of glue and return it to the table pile.",
           "scene": "ovenRack",
           "setup": {
             "tool": "One 3 mm-wide removable scrap spacer",
             "glue": "Glue bar ends only; remove the spacer after each bar.",
             "check": "Five bars are parallel; the open spaces remain clear."
+          },
+          "aids": {
+            "ids": [],
+            "borrow": "Borrow TL1 (3 mm thickness/width), a future patio leg, if already cut and straight. It may overhang the frame; use its straight edge as a removable 3 mm gap gauge. Otherwise use a 3 mm scrap or card strip."
           }
         },
         {
@@ -2688,6 +2712,12 @@
             "tool": "Flat base + door gap shim",
             "glue": "Glue H to stationary contacts only, not the hinge or moving door.",
             "check": "H stays fixed and the door can lower without rubbing."
+          },
+          "aids": {
+            "ids": [
+              "J01"
+            ],
+            "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
           }
         },
         {
@@ -2705,6 +2735,12 @@
             "tool": "Removable gap shim + scrap support for lowered door",
             "glue": "Glue fabric tape following the hinge close-up. Keep glazing, H and the flexible bridge clear.",
             "check": "Door lowers smoothly; support it when open."
+          },
+          "aids": {
+            "ids": [
+              "J01"
+            ],
+            "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
           }
         },
         {
@@ -2722,6 +2758,13 @@
           "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
           "scene": "main",
           "magnets": true
+        },
+        {
+          "title": "Install in the miniature",
+          "parts": [],
+          "scene": "main",
+          "installation": true,
+          "text": "Put the rear against the back wall. Dry-fit L4 and B4 if their cabinets are not built; use J01 at both sides. Controls face the open front."
         }
       ],
       "R": [
@@ -2770,13 +2813,19 @@
           "parts": [
             "R6"
           ],
-          "text": "Rest the two spacers on top of R5, one at each side; rest R6 on them. Align its rear edge to R1. Nominal shelf underside is 22 mm above cabinet base.",
+          "text": "Stand two J19 supports on top of R5, one at each side. Rest R6 on their 19 mm-high tops. Check rear contact and fit. Glue the shelf edges only; remove both supports after curing and save for the next cabinet.",
           "scene": "main",
           "setup": {
             "tool": "Two identical 19 mm-high temporary spacers",
             "glue": "Glue shelf side/rear contacts, not spacers.",
             "check": "Both spacers remove freely; shelf is level.",
             "diagram": "shelf"
+          },
+          "aids": {
+            "ids": [
+              "J19"
+            ],
+            "borrow": "No later intact part is a stable 19 mm matched support; reuse the same J19 pair for both cabinets rather than stacking unrelated pieces."
           }
         },
         {
@@ -2791,6 +2840,13 @@
             "glue": "Glue only the top contact edges; keep the visible marble finish clean.",
             "check": "Top sits flat; doors or drawers still clear it."
           }
+        },
+        {
+          "title": "Install in the miniature",
+          "parts": [],
+          "scene": "main",
+          "installation": true,
+          "text": "Put the back against the right wall and align the front end to the floor edge. Use fridge and J01 as reference."
         }
       ],
       "L": [
@@ -2858,6 +2914,12 @@
             "tool": "L6 + L7 + gap shim",
             "glue": "Glue only L6 to fixed contact points.",
             "check": "L7 remains removable and can open without hitting adjacent oven."
+          },
+          "aids": {
+            "ids": [
+              "J01"
+            ],
+            "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
           }
         },
         {
@@ -2871,6 +2933,12 @@
             "tool": "Flat board + removable gap shims + fabric-tape tabs",
             "glue": "Follow the fabric-tape close-up: glue the fixed end first, then the door end; keep the bridge dry.",
             "check": "Remove shims only after glue sets; each confirmed door closes flush and swings freely."
+          },
+          "aids": {
+            "ids": [
+              "J01"
+            ],
+            "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
           }
         },
         {
@@ -2887,6 +2955,13 @@
           "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
           "scene": "main",
           "magnets": true
+        },
+        {
+          "title": "Install in the miniature",
+          "parts": [],
+          "scene": "main",
+          "installation": true,
+          "text": "Put L1 against the back wall and the left end against the shared garden wall. L6 is the fixed left panel hidden behind the sink; L7 is the narrow working door beside the oven. Dry-fit S4 (unbuilt sink top) perpendicular in front of L6 and J01 beside oven."
         }
       ],
       "S": [
@@ -2966,6 +3041,12 @@
             "tool": "Flat board + removable gap shims + fabric-tape tabs",
             "glue": "Follow the fabric-tape close-up: glue the fixed end first, then the door end; keep the bridge dry.",
             "check": "Remove shims only after glue sets; each confirmed door closes flush and swings freely."
+          },
+          "aids": {
+            "ids": [
+              "J01"
+            ],
+            "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
           }
         },
         {
@@ -2983,6 +3064,13 @@
           "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
           "scene": "main",
           "magnets": true
+        },
+        {
+          "title": "Install in the miniature",
+          "parts": [],
+          "scene": "main",
+          "installation": true,
+          "text": "Put S1 against shared wall and rear end against the front-left corner of L. Use L as a stop, not a ruler mark."
         }
       ],
       "B": [
@@ -3031,13 +3119,17 @@
           "parts": [
             "B11"
           ],
-          "text": "Lay B10 FLAT on B5, against the inside face of B2. Stand B11 immediately against the other end of B10, on B5, with its rear edge against B1. B10 sets the 73 mm working opening; do not measure the divider position independently.",
+          "text": "Lay B10 flat on B5 against B2. Slide B11 against its other end with rear edge against B1; glue B11 bottom/rear only. Remove B10 and save for the next step.",
           "scene": "main",
           "setup": {
             "tool": "B10 itself (73 × 26 mm) + corner clamp",
             "glue": "Dry-fit B10 first. Glue only B11's bottom and rear edges; protect the temporary B10 from glue. Remove B10 once B11 is secure.",
             "check": "B11 is vertical and reaches the underside of B4. B10 can slide out and fit between B2 and B11 at shelf height.",
             "diagram": "divider"
+          },
+          "aids": {
+            "ids": [],
+            "borrow": "Use B10 itself as the temporary 73 mm gauge before installing it as a shelf."
           }
         },
         {
@@ -3045,13 +3137,19 @@
           "parts": [
             "B10"
           ],
-          "text": "Place the spacers on TOP of B5, one at each end of the working opening. Rest B10 on them with its rear edge against B1; nominal shelf underside is 22 mm above the cabinet base (3 mm bottom + 19 mm spacer). If the real bottom differs, adjust both spacers equally.",
+          "text": "Stand two J19 supports on top of B5, one at each side. Rest B10 on their 19 mm-high tops. Check rear contact and fit. Glue the shelf edges only; remove both supports after curing and save for the next cabinet.",
           "scene": "main",
           "setup": {
             "tool": "Two identical 19 mm-high removable scrap/card spacers (nominal)",
             "glue": "Glue B10's ends to B2/B11 and its rear edge if it contacts B1. Keep glue off spacers.",
             "check": "Shelf lies flat and both spacers slide out after cure.",
             "diagram": "shelf"
+          },
+          "aids": {
+            "ids": [
+              "J19"
+            ],
+            "borrow": "No later intact part is a stable 19 mm matched support; reuse the same J19 pair for both cabinets rather than stacking unrelated pieces."
           }
         },
         {
@@ -3078,6 +3176,12 @@
             "tool": "All four front panels + one reusable gap shim",
             "glue": "Glue only B9 to confirmed stationary contacts; keep opening doors loose.",
             "check": "Three doors fit with even gaps. If the total widths do not fit, sand to fit; no forced gap."
+          },
+          "aids": {
+            "ids": [
+              "J01"
+            ],
+            "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
           }
         },
         {
@@ -3093,6 +3197,12 @@
             "tool": "Flat board + removable gap shims + fabric-tape tabs",
             "glue": "Follow the fabric-tape close-up: glue the fixed end first, then the door end; keep the bridge dry.",
             "check": "Remove shims only after glue sets; each confirmed door closes flush and swings freely."
+          },
+          "aids": {
+            "ids": [
+              "J01"
+            ],
+            "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
           }
         },
         {
@@ -3111,6 +3221,13 @@
           "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
           "scene": "main",
           "magnets": true
+        },
+        {
+          "title": "Install in the miniature",
+          "parts": [],
+          "scene": "main",
+          "installation": true,
+          "text": "Put B1 against back wall and right end against right wall. B9 is the fixed right corner panel; dry-fit unbuilt D4 perpendicular in front of it. J01 beside oven."
         }
       ],
       "D": [
@@ -3196,13 +3313,19 @@
             "D9",
             "D10"
           ],
-          "text": "Build drawer 1 first and test it before gluing D9/D10. Mark the divider UNDERSIDES at 16 and 30 mm from the cabinet base on one scrap strip; transfer both marks to each side from the same base. Use matched removable blocks to hold each divider level. Test the same drawer in all three openings.",
+          "text": "Build and test drawer 1 first. Stand J13 supports on D5; rest D9 on them and check first drawer. For D10, reuse J13 on D9, adjust with actual thickness/card shim to achieve nominal 30 mm from base, and test the drawer in all three openings. Glue dividers only after dry-fit; remove supports after cure.",
           "scene": "main",
           "setup": {
             "tool": "One story strip + matched removable blocks",
             "glue": "Glue divider edges only after the test drawer slides in all openings. Remove the blocks after cure.",
             "check": "Both dividers are level; each opening fits the test drawer.",
             "diagram": "drawer"
+          },
+          "aids": {
+            "ids": [
+              "J13"
+            ],
+            "borrow": "Borrow W1 and W2 (13 mm dimension) from the unbuilt wall shelves to transfer the first divider underside height from the top of D5. Their 49 mm length may protrude; use only as reference gauges, not load-bearing blocks."
           }
         },
         {
@@ -3325,6 +3448,12 @@
             "tool": "Three fronts + reusable 1 mm shim + straightedge",
             "glue": "Glue one front to its own box only; protect cabinet and gaps from glue.",
             "check": "All three drawers slide independently after cure."
+          },
+          "aids": {
+            "ids": [
+              "J01"
+            ],
+            "borrow": "Use the three actual drawer fronts and a straightedge as the alignment template."
           }
         },
         {
@@ -3336,6 +3465,13 @@
           ],
           "text": "Trace one drawer front on paper. Fold it in half both ways; the crease intersection is the center. Transfer this dot to each front and glue a bead. No half-mm measuring.",
           "scene": "main"
+        },
+        {
+          "title": "Install in the miniature",
+          "parts": [],
+          "scene": "main",
+          "installation": true,
+          "text": "Put D1 against right wall; back end meets the front-right corner of B. Use J01 beside fridge."
         }
       ],
       "T": [
@@ -3370,12 +3506,18 @@
             "TA3",
             "TA4"
           ],
-          "text": "Lay T1 upside down on a protected surface. Position the two long frames on its underside using 2 mm edge spacers. Place TA3/TA4 between the legs with their top edges against the underside of T1.",
+          "text": "Turn T1 upside down. Use two J02 strips to align the leg frames against the tabletop edges; move the strips to the remaining edges to check centering. Glue only the current permanent contacts, not J02. Remove the strips.",
           "scene": "main",
           "setup": {
             "tool": "T1 upside down + 2 mm removable edge spacers",
             "glue": "Glue short apron ends only; do not glue T1 or spacers yet.",
             "check": "All four feet are level; apron assembly fits centered on T1."
+          },
+          "aids": {
+            "ids": [
+              "J02"
+            ],
+            "borrow": "Use the tabletop T1 itself as the assembly jig; J02 only establishes the 2 mm overhang."
           }
         },
         {
@@ -3383,13 +3525,26 @@
           "parts": [
             "T1"
           ],
-          "text": "Keep T1 upside down. Center the finished leg/apron assembly using the same spacers against all four edges.",
+          "text": "Turn T1 upside down. Use two J02 strips to align the leg frames against the tabletop edges; move the strips to the remaining edges to check centering. Glue only the current permanent contacts, not J02. Remove the strips.",
           "scene": "main",
           "setup": {
             "tool": "Same 2 mm edge spacers",
             "glue": "Glue the four leg tops and contacting apron top edges to T1.",
             "check": "Table stands level when turned upright after cure."
+          },
+          "aids": {
+            "ids": [
+              "J02"
+            ],
+            "borrow": "Use the tabletop T1 itself as the assembly jig; J02 only establishes the 2 mm overhang."
           }
+        },
+        {
+          "title": "Install in the miniature",
+          "parts": [],
+          "scene": "main",
+          "installation": true,
+          "text": "Place all four feet on the existing cobblestones. Dry-fit ES1 (future outdoor shelf footprint) to check room if useful."
         }
       ],
       "E": [
@@ -3422,12 +3577,18 @@
           "parts": [
             "ES2"
           ],
-          "text": "From the bottom of one post, mark the nominal middle shelf underside at 28 mm on a scrap story strip. Transfer to all four posts. Place equal-height spacers on ES1, then rest ES2 on them (about 27 mm above ES1 top; adjust to actual thickness).",
+          "text": "Stand two J27 blocks on ES1. Rest ES2 on them and fit all notches. Check level and adjust both equally if necessary. Glue ES2 to posts only; remove both blocks after cure.",
           "scene": "main",
           "setup": {
             "tool": "One 28 mm story mark + two matching spacers",
             "glue": "Glue ES2 at the post contacts; do not glue spacers.",
             "check": "Shelf lies flat and all four corners seat."
+          },
+          "aids": {
+            "ids": [
+              "J27"
+            ],
+            "borrow": "No later intact 27 mm matched support is available; reuse J27 rather than measuring four uprights."
           }
         },
         {
@@ -3456,6 +3617,13 @@
             "glue": "Glue ends to the rear posts; keep the braces parallel.",
             "check": "All four feet sit flat; no rocking."
           }
+        },
+        {
+          "title": "Install in the miniature",
+          "parts": [],
+          "scene": "main",
+          "installation": true,
+          "text": "Put EB1/EB2 toward the rear. Use the table and garden bed as clearance references."
         }
       ],
       "W": [
@@ -3475,12 +3643,18 @@
           "parts": [
             "W1"
           ],
-          "text": "Turn W1 upside down. Align the vertical wall-contact edges of both brackets with the shelf's rear edge using a straightedge. Place one bracket 5 mm from each end using the same spacer. ",
+          "text": "Turn W1 upside down, align the rear bracket edges to its rear edge with a straightedge. Use J03 from each end to position brackets. Glue bracket-to-shelf faces only; remove J03.",
           "scene": "main",
           "setup": {
             "tool": "One 5 mm-wide scrap spacer + flat rear-edge fence",
             "glue": "Glue only bracket-to-shelf contact edges; leave wall-contact edges bare.",
             "check": "Both brackets are square to the shelf and rear edges are flush. Mount only after the wall is ready."
+          },
+          "aids": {
+            "ids": [
+              "J03"
+            ],
+            "borrow": "Use the first finished shelf as a template for the second; do not remeasure bracket positions."
           }
         },
         {
@@ -3488,19 +3662,185 @@
           "parts": [
             "W2"
           ],
-          "text": "Turn W2 upside down. Align the vertical wall-contact edges of both brackets with the shelf's rear edge using a straightedge. Place one bracket 5 mm from each end using the same spacer. Copy the first shelf rather than measuring again.",
+          "text": "Turn W2 upside down, align the rear bracket edges to its rear edge with a straightedge. Use J03 from each end to position brackets. Glue bracket-to-shelf faces only; remove J03.",
           "scene": "main",
           "setup": {
             "tool": "One 5 mm-wide scrap spacer + flat rear-edge fence",
             "glue": "Glue only bracket-to-shelf contact edges; leave wall-contact edges bare.",
             "check": "Both brackets are square to the shelf and rear edges are flush. Mount only after the wall is ready."
+          },
+          "aids": {
+            "ids": [
+              "J03"
+            ],
+            "borrow": "Use the first finished shelf as a template for the second; do not remeasure bracket positions."
           }
+        },
+        {
+          "title": "Install in the miniature",
+          "parts": [],
+          "scene": "main",
+          "installation": true,
+          "text": "Wait for wall and window. Use window edge and back counter as references. Use a single level mark for lower shelf; repeat with J27 plus a shim adjusted to actual shelf thickness for upper shelf (nominal undersides 72 and 100 mm)."
         }
       ]
     },
     "bench": "Use a flat protected surface, L-ruler/corner clamps, removable paper/card gap shims and scrap wood. Cut a matching pair of spacer blocks at once where needed. Label each gauge with its reference edge; never glue a temporary spacer. Dry-fit the real pieces first; if they don't seat, stop and sand/test rather than forcing a nominal measurement.",
     "revision": 2,
-    "designRule": "Mandatory: minimize independent measurements, eyeballing and unsupported positioning. Prefer existing pieces as gauges, flush reference edges, flat assembly, removable matched spacers and reusable templates. Measure once from a named reference edge only when unavoidable. Every positioning-sensitive step identifies actual piece IDs, alignment, glue contacts, temporary guides, removal timing and fit checks; show non-obvious setups in animations. Preserve already-cut parts, dry-fit first and explicitly flag unresolved fit."
+    "designRule": "Mandatory: minimize independent measurements, eyeballing and unsupported positioning. Prefer existing pieces as gauges, flush reference edges, flat assembly, removable matched spacers and reusable templates. Measure once from a named reference edge only when unavoidable. Every positioning-sensitive step identifies actual piece IDs, alignment, glue contacts, temporary guides, removal timing and fit checks; show non-obvious setups in animations. Preserve already-cut parts, dry-fit first and explicitly flag unresolved fit. When building in the recommended order, explicitly search later unbuilt parts for suitable temporary gauges before specifying a dedicated jig; identify IDs, orientation, return/remove instructions and a fallback. Never borrow from an already assembled unit or force an unsuitable piece.",
+    "installation": {
+      "F": {
+        "neighbors": [
+          "D",
+          "R"
+        ],
+        "location": "Right wall, between the drawer counter and open shelf counter.",
+        "align": "Set the back against the right wall, doors toward the kitchen. Use the two neighboring counters and J01 gap shims as stops; if they are not built, dry-fit their bottoms D5/R5 to locate the run.",
+        "check": "Leave the fridge removable. Check both doors clear the counters."
+      },
+      "O": {
+        "neighbors": [
+          "L",
+          "B"
+        ],
+        "location": "Back wall, between left and back counters.",
+        "align": "Put the rear against the back wall. Dry-fit L4 and B4 if their cabinets are not built; use J01 at both sides. Controls face the open front.",
+        "check": "Leave oven removable; check door swing and countertop height."
+      },
+      "R": {
+        "neighbors": [
+          "F",
+          "D"
+        ],
+        "location": "Right wall, nearest the open front, beside the fridge.",
+        "align": "Put the back against the right wall and align the front end to the floor edge. Use fridge and J01 as reference.",
+        "check": "Open shelves face the kitchen; do not glue to fridge."
+      },
+      "L": {
+        "neighbors": [
+          "S",
+          "O"
+        ],
+        "location": "Back-left kitchen corner, behind the sink and left of the oven.",
+        "align": "Put L1 against the back wall and the left end against the shared garden wall. L6 is the fixed left panel hidden behind the sink; L7 is the narrow working door beside the oven. Dry-fit S4 (unbuilt sink top) perpendicular in front of L6 and J01 beside oven.",
+        "check": "Check L7 opens and both countertops meet without overlap. Dry-fit the corner before gluing either cabinet."
+      },
+      "S": {
+        "neighbors": [
+          "L",
+          "O"
+        ],
+        "location": "Shared garden wall, perpendicular to left counter.",
+        "align": "Put S1 against shared wall and rear end against the front-left corner of L. Use L as a stop, not a ruler mark.",
+        "check": "Basin and doors face kitchen; check L7 and both sink doors."
+      },
+      "B": {
+        "neighbors": [
+          "O",
+          "D"
+        ],
+        "location": "Back wall, right of oven; drawer counter wraps around right corner.",
+        "align": "Put B1 against back wall and right end against right wall. B9 is the fixed right corner panel; dry-fit unbuilt D4 perpendicular in front of it. J01 beside oven.",
+        "check": "Check drawers and B doors clear the corner; B7/B8 jambs remain unconfirmed."
+      },
+      "D": {
+        "neighbors": [
+          "B",
+          "F"
+        ],
+        "location": "Right wall, between back counter corner and fridge.",
+        "align": "Put D1 against right wall; back end meets the front-right corner of B. Use J01 beside fridge.",
+        "check": "Drawers pull into kitchen; keep fridge and drawers free of glue."
+      },
+      "T": {
+        "neighbors": [
+          "G",
+          "E"
+        ],
+        "location": "Front-right garden cobblestones.",
+        "align": "Place all four feet on the existing cobblestones. Dry-fit ES1 (future outdoor shelf footprint) to check room if useful.",
+        "check": "Keep garden door path clear; leave freestanding."
+      },
+      "E": {
+        "neighbors": [
+          "G",
+          "T"
+        ],
+        "location": "Rear-right garden, behind patio table.",
+        "align": "Put EB1/EB2 toward the rear. Use the table and garden bed as clearance references.",
+        "check": "Open shelves face front; all feet sit flat; leave freestanding."
+      },
+      "W": {
+        "neighbors": [
+          "B",
+          "O"
+        ],
+        "location": "Back wall, above back counter and right of the kitchen window.",
+        "align": "Wait for wall and window. Use window edge and back counter as references. Use a single level mark for lower shelf; repeat with J27 plus a shim adjusted to actual shelf thickness for upper shelf (nominal undersides 72 and 100 mm).",
+        "check": "Both rear bracket edges sit flat on wall; glue only rear contacts, not counter."
+      }
+    },
+    "jigs": {
+      "note": "Borrow unbuilt parts first if they are safe, available and geometrically suitable. Never glue borrowed pieces. Use clean removable paper or a thin protective film at glue joints. Dedicated jigs are scrap/card only; do not cut a new furniture sheet. All dimensions are nominal whole-mm marks; actual wood thickness and fitted clearances govern.",
+      "parts": [
+        [
+          "J01",
+          "Gap shims",
+          1,
+          15,
+          4,
+          "Card or scrap; use same shim for repeated 1 mm gaps."
+        ],
+        [
+          "J02",
+          "Table edge spacers",
+          2,
+          15,
+          2,
+          "Use one matched pair for all four edges."
+        ],
+        [
+          "J03",
+          "5 mm bracket gauge",
+          5,
+          15,
+          1,
+          "Reuse for every wall bracket."
+        ],
+        [
+          "J13",
+          "Drawer divider supports",
+          10,
+          13,
+          2,
+          "Stand on 10 mm end; check actual bottom thickness."
+        ],
+        [
+          "J19",
+          "Interior shelf supports",
+          10,
+          19,
+          2,
+          "Reuse in R and B; stand on 10 mm end."
+        ],
+        [
+          "J20",
+          "Oven runner supports",
+          10,
+          20,
+          2,
+          "Stand on 10 mm end; shim/test to match actual runner top."
+        ],
+        [
+          "J27",
+          "Outdoor middle shelf supports",
+          10,
+          27,
+          2,
+          "Reuse for wall shelf separation with adjustment."
+        ]
+      ]
+    }
   },
   "hinges": {
     "material": "Your heat-activated fabric bonding tape, used as glued tabs, NOT heat activated. The linked search does not establish tape construction. Some fusible webs are not durable fabric; bend a scrap repeatedly. If it tears, frays apart, gets sticky or stiff, use thin woven cotton/polyester strips instead. Paper is only a spacer.",
@@ -3613,15 +3953,15 @@
     "steps": [
       {
         "title": "Dry-fit with the door open",
-        "text": "Open the door to roughly 90° (oven: lower it). Hold the door's inside face and the fixed mounting surface approximately coplanar. Support both pieces. Check the closed position with a removable spacer before gluing."
+        "text": "Use the front locator to identify the marked hinge edge. Dry-fit the door closed with J01 shims, then support it open and mark the stationary wood landing. Do not glue until the door closes flush."
       },
       {
         "title": "Glue the fixed end of the fabric tape",
-        "text": "Cut two tabs of the listed size. Apply a thin film of tested glue to the fixed landing only, press one end of each tab there and let it set. Leave the bridge and free end dry and flexible. Place tabs near opposite ends of the hinge edge, clear of corners and shelves."
+        "text": "Glue only the fixed end of each blue tab onto the stationary wood. Keep the door end and flexible bridge dry. Let cure."
       },
       {
         "title": "Glue the door ends",
-        "text": "Recheck the alignment and gap. Glue the other ends to bare wood on the back of the door, with both pieces still supported and open. Remove the spacer once glue cannot creep into the gap. Let everything cure before moving."
+        "text": "Support the door open; glue only the free end onto the bare back of the door. Keep glue out of the gap. Let cure before testing."
       },
       {
         "title": "Test the swing",
@@ -3868,9 +4208,9 @@
   "magnets": {
     "note": "One small, weak-enough magnet pair per hinged door (18 magnets total). Actual magnet size unknown: start with a pair from your stock, preferably thin enough to surface-mount without changing the door gap. Do not cut recesses in thin balsa. Use a tiny scrap-wood catch if there is no fixed landing; measure after dry-fit, not from an assumed dimension. Keep magnets away from children and pets.",
     "steps": [
-      "Dry-fit the closed door and identify a fixed landing opposite the hinge. Temporarily tape the magnets in place and verify the door shuts flush and opens without tearing the fabric.",
+      "Use the purple dot on the actual door locator. Close the door with J01 shims and find a fixed landing directly behind the dot. Temporarily hold the real magnets with removable tape; the door must still close flush.",
       "Mark the two attracting faces before separating the pair. Glue the fixed-side magnet first using a tiny amount of glue rated for metal and wood; keep the contact face clean. Let cure fully.",
-      "Place the second magnet on the cured first magnet so it attracts. Mark its matching position and orientation on the door. Remove it and glue its back to the marked spot on the inside of the door; do not glue the magnets together. Let cure with the door open.",
+      "Let the loose magnet attach to the fixed one. Mark its exposed back with a removable transfer mark, gently close the door to transfer the location, then open. Remove the loose magnet and glue its marked back onto the inside door mark. Cure with door open; never glue the magnets together.",
       "Close gently and test several times. If the pull is too strong, use weaker magnets or a thin nonmagnetic spacer. Verify the magnets cannot detach."
     ],
     "doors": {
