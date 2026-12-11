@@ -31,6 +31,10 @@ Do not commit personal photos, private details, or local backup files to this pu
 5. Mark cuts and construction progress locally; export a backup. Local edits do not update GitHub or regenerate cut lists; record approved design changes in project.json.
 6. Commit related data, code and documentation together. Update the index.html cache version when app.js changes. Verify layouts, fit and historical cuts before treating a draft as ready.
 
+### Mandatory low-measurement assembly rule
+
+Every design and build step must minimize measuring and guesswork. Use existing pieces as physical gauges, flush reference edges, flat assembly, removable spacers and reusable templates before resorting to ruler marks. Specify positioning, glue contacts, temporary pieces and a fit check; depict non-obvious setups in the animations. Measure once and transfer marks from a named edge when unavoidable. Review the physical assembly sequence before committing changes; preserve already-cut pieces and flag unresolved fit. See `AGENTS.md` for the binding repository instructions.
+
 ### Cutting rules
 
 - All new piece sizes and pencil/ruler coordinates in whole millimeters; stock thickness may be fractional. Use 1 mm waste gaps, zero edge allowance, cut on waste side and sand to fit.

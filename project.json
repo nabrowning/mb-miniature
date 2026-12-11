@@ -2060,7 +2060,7 @@
   "workflow": [
     "1. Record measurements, quantities and uncertainty in project.json; preserve historical cuts and do not upload personal photos.",
     "2. Review Full miniature, Floor plan, Front views and Design & fit. Confirm actual appliance sizes and joints before approving new parts.",
-    "3. Update project.json cut lists and grain axes together; keep whole-mm cut sizes, 1 mm waste gaps and stable piece IDs. Update app.js only for rendering, calculation and workflow UI.",
+    "3. Update project.json cut lists and grain axes together; keep whole-mm cut sizes, 1 mm waste gaps and stable piece IDs. Update app.js only for rendering, calculation and workflow UI. Apply the mandatory low-measurement assembly rule in buildGuide.designRule and AGENTS.md; review physical sequencing, references, glue contacts and positioning aids before approving design changes.",
     "4. On Cutting boards choose the stock, verify the actual sheet dimensions and grain, choose a layout, then follow the drawing checklist. Cut one furniture unit or row at a time; label every piece and dry-fit before gluing.",
     "5. Mark cuts and construction progress locally; export a backup. Local edits do not update GitHub or regenerate cut lists; record approved design changes in project.json.",
     "6. Commit related data, code and documentation together. Update the index.html cache version when app.js changes. Verify layouts, fit and historical cuts before treating a draft as ready."
@@ -3499,7 +3499,8 @@
       ]
     },
     "bench": "Use a flat protected surface, L-ruler/corner clamps, removable paper/card gap shims and scrap wood. Cut a matching pair of spacer blocks at once where needed. Label each gauge with its reference edge; never glue a temporary spacer. Dry-fit the real pieces first; if they don't seat, stop and sand/test rather than forcing a nominal measurement.",
-    "revision": 2
+    "revision": 2,
+    "designRule": "Mandatory: minimize independent measurements, eyeballing and unsupported positioning. Prefer existing pieces as gauges, flush reference edges, flat assembly, removable matched spacers and reusable templates. Measure once from a named reference edge only when unavoidable. Every positioning-sensitive step identifies actual piece IDs, alignment, glue contacts, temporary guides, removal timing and fit checks; show non-obvious setups in animations. Preserve already-cut parts, dry-fit first and explicitly flag unresolved fit."
   },
   "hinges": {
     "material": "Your heat-activated fabric bonding tape, used as glued tabs, NOT heat activated. The linked search does not establish tape construction. Some fusible webs are not durable fabric; bend a scrap repeatedly. If it tears, frays apart, gets sticky or stiff, use thin woven cotton/polyester strips instead. Paper is only a spacer.",
