@@ -95,3 +95,7 @@ The original oven carcass A–F, H and I sizes are unchanged; old door blank G r
 ### Hardware and magnetic catches
 
 Full miniature and assembly use shared piece geometry. Hardware is separate from wood: five rear oven knobs, four decorative burners, two oven pulls, two fridge handles, six cabinet door knobs and three drawer knobs. Fabric bonding tape is cold-glued, subject to scrap flex/adhesion test. Nine magnet pairs are planned for hinged doors; see the door-specific catches and animated glue/polarity steps. No magnets on drawers or fixed panels. B7/B8 remain blocked pending a fixed hinge jamb. Actual magnet dimensions and catch fit must be checked; no new wood cuts or layout changes.
+
+### Low-measurement assembly
+
+Use cut parts as physical gauges, removable matched spacers, flush edges and story strips. B10 temporarily lies on B5 against B2 to locate B11. First drawer is assembled before the permanent dividers. The guide adds explicit tools, glue contacts and checks, with focused B11/shelf/divider diagrams. Nominal spacer heights must be verified against the actual wood; no new wood cuts or board coordinates changed. Only the drawer guide's saved step is reset to the first drawer if needed; cut and build completion records stay intact.
