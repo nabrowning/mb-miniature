@@ -155,3 +155,5 @@ Every furniture player has Start over beside Replay: return only that furniture 
 ### Paint orientation in animation players
 
 `finishes.paintOrientation` stores per-piece finish/conditional/bare face classifications in furniture-local coordinates (+y front, +z top). All ten assembly guides and the catalog preview use symbolic teal finished faces, tan bare wood, lavender optional/exposure-dependent finish, red glue/contact overlays and blue temporary guides. Each relevant step includes two opposite 3D face views plus directional labels and the existing finish constraints. Colors are orientation aids, not paint colors; all physical glue/hinge/catch/glazing/sliding contact patches stay bare, even on a finished face. Hardware-only schematic close-ups keep their original meanings. No dimensions, coordinates, or progress records changed.
+
+Assembly and All pieces preview navigation appears above and below the visual player. Both control rows use the same current step/action and disabled states, and invoke the same playback handlers.
