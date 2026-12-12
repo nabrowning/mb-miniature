@@ -147,3 +147,7 @@ Distress & sort defaults to Needs distressing, with separate filters for check-f
 ### All pieces catalog
 
 Search every canonical furniture/wall cutout by ID (unit-qualified IDs such as `F:D` disambiguate repeated IDs), part name or furniture; filter by furniture. Selected parts show dimensions, grain, 3D shape and an amber installed-position highlight with ghosted neighbors, related assembly steps with a read-only animation preview, current board coordinates/links and distress/paint/exposure guidance. Historical pieces are labeled; unverified garden-bed geometry and deferred wall openings are not fabricated. Hardware and temporary jigs are not model cutouts. Search and preview do not write assembly progress. No cut dimensions or coordinates changed.
+
+### Restart assembly playback
+
+Every furniture player has Start over beside Replay: return only that furniture to step 1, action 1. The All pieces preview also has Start over, returning to the selected cutout's first primary step/action without changing saved assembly position. Neither clears cutting, gathering, distress sorting, build-completion checks or other furniture playback positions.
