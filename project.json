@@ -119,6 +119,15 @@
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
           "thinSmall"
+        ],
+        [
+          "L8",
+          "L7 magnet catch block",
+          8,
+          6,
+          3,
+          "8 × 6 mm blank; actual magnets unmeasured. Use actual attracted magnet pair as depth gauge. Adjust block from scrap if needed; nominal position is not a measuring instruction.",
+          "joinery"
         ]
       ]
     },
@@ -330,6 +339,15 @@
           1.5,
           "Draft for 35 × 27 mm nominal cavity. Dry-fit before cutting; sand to clear both sides and the closed door.",
           "thinSmall"
+        ],
+        [
+          "OC1",
+          "Oven upper magnet catch block",
+          8,
+          6,
+          3,
+          "8 × 6 mm blank; actual magnets unmeasured. Use actual attracted magnet pair as depth gauge. Adjust block from scrap if needed; nominal position is not a measuring instruction.",
+          "joinery"
         ]
       ],
       "door": {
@@ -488,6 +506,51 @@
           3,
           "Thick-sheet divider blank; fit between actual bottom and countertop; sand to fit.",
           "structure"
+        ],
+        [
+          "B12",
+          "Lower center hinge jamb",
+          6,
+          20,
+          3,
+          "Grain along height. Transfer actual gap between bottom/shelf/top; sand to fit. Center behind B7/B8 seam; no shelf notch.",
+          "joinery"
+        ],
+        [
+          "B13",
+          "Upper center hinge jamb",
+          6,
+          19,
+          3,
+          "Grain along height. Transfer actual gap between bottom/shelf/top; sand to fit. Center behind B7/B8 seam; no shelf notch.",
+          "joinery"
+        ],
+        [
+          "B14",
+          "B6 magnet catch block",
+          8,
+          6,
+          3,
+          "8 × 6 mm blank; actual magnets unmeasured. Use actual attracted magnet pair as depth gauge. Adjust block from scrap if needed; nominal position is not a measuring instruction.",
+          "joinery"
+        ],
+        [
+          "B15",
+          "B7 magnet catch block",
+          8,
+          6,
+          3,
+          "8 × 6 mm blank; actual magnets unmeasured. Use actual attracted magnet pair as depth gauge. Adjust block from scrap if needed; nominal position is not a measuring instruction.",
+          "joinery"
+        ],
+        [
+          "B16",
+          "B8 magnet catch block",
+          8,
+          6,
+          3,
+          "8 × 6 mm blank; actual magnets unmeasured. Use actual attracted magnet pair as depth gauge. Adjust block from scrap if needed; nominal position is not a measuring instruction.",
+          "joinery"
         ]
       ],
       "shelfSupportHeight": 20
@@ -565,6 +628,24 @@
           1.5,
           "Use whole-mm marks; dry-fit and lightly sand if necessary.",
           "thinSmall"
+        ],
+        [
+          "S8",
+          "S6 magnet catch block",
+          8,
+          6,
+          3,
+          "8 × 6 mm blank; actual magnets unmeasured. Use actual attracted magnet pair as depth gauge. Adjust block from scrap if needed; nominal position is not a measuring instruction.",
+          "joinery"
+        ],
+        [
+          "S9",
+          "S7 magnet catch block",
+          8,
+          6,
+          3,
+          "8 × 6 mm blank; actual magnets unmeasured. Use actual attracted magnet pair as depth gauge. Adjust block from scrap if needed; nominal position is not a measuring instruction.",
+          "joinery"
         ]
       ]
     },
@@ -911,6 +992,24 @@
           "Shelf 2",
           34.5,
           30
+        ],
+        [
+          "FC1",
+          "Fridge D magnet catch block",
+          8,
+          6,
+          3,
+          "8 × 6 mm blank; actual magnets unmeasured. Use actual attracted magnet pair as depth gauge. Adjust block from scrap if needed; nominal position is not a measuring instruction.",
+          "joinery"
+        ],
+        [
+          "FC2",
+          "Freezer E magnet catch block",
+          8,
+          6,
+          3,
+          "8 × 6 mm blank; actual magnets unmeasured. Use actual attracted magnet pair as depth gauge. Adjust block from scrap if needed; nominal position is not a measuring instruction.",
+          "joinery"
         ]
       ]
     },
@@ -2063,6 +2162,61 @@
       "axis": "x",
       "priority": "preferred",
       "reason": "Grain along one bracket leg; cut diagonal while blank is supported."
+    },
+    "B:B12": {
+      "axis": "y",
+      "priority": "critical",
+      "reason": "Along vertical jamb; use sound scrap."
+    },
+    "B:B13": {
+      "axis": "y",
+      "priority": "critical",
+      "reason": "Along vertical jamb; use sound scrap."
+    },
+    "B:B14": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along longer dimension if possible."
+    },
+    "B:B15": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along longer dimension if possible."
+    },
+    "B:B16": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along longer dimension if possible."
+    },
+    "L:L8": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along longer dimension if possible."
+    },
+    "S:S8": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along longer dimension if possible."
+    },
+    "S:S9": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along longer dimension if possible."
+    },
+    "F:FC1": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along longer dimension if possible."
+    },
+    "F:FC2": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along longer dimension if possible."
+    },
+    "O:OC1": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along longer dimension if possible."
     }
   },
   "workflow": [
@@ -2376,7 +2530,7 @@
             "z+"
           ],
           "conditional": [],
-          "extra": "Both door faces finished. B7/B8 fixed jamb still unconfirmed."
+          "extra": "Both door faces finished; left hinge attaches to B2. Leave hinge/catch patches bare."
         },
         "B:B7": {
           "finished": [
@@ -2388,7 +2542,7 @@
             "z+"
           ],
           "conditional": [],
-          "extra": "Both door faces finished. B7/B8 fixed jamb still unconfirmed."
+          "extra": "Both door faces finished; hinge attaches to split jamb B12/B13. Leave glue patches bare."
         },
         "B:B8": {
           "finished": [
@@ -2400,7 +2554,7 @@
             "z+"
           ],
           "conditional": [],
-          "extra": "Both door faces finished. B7/B8 fixed jamb still unconfirmed."
+          "extra": "Both door faces finished; hinge attaches to split jamb B12/B13. Leave glue patches bare."
         },
         "B:B9": {
           "finished": [
@@ -3274,6 +3428,103 @@
           ],
           "conditional": [],
           "extra": "Both broad faces and top/bottom edges; bare short ends."
+        },
+        "B:B12": {
+          "finished": [],
+          "conditional": [
+            "y+",
+            "y-"
+          ],
+          "extra": "Leave hinge landings and top/bottom glue faces bare; optional finish elsewhere."
+        },
+        "B:B13": {
+          "finished": [],
+          "conditional": [
+            "y+",
+            "y-"
+          ],
+          "extra": "Leave hinge landings and top/bottom glue faces bare; optional finish elsewhere."
+        },
+        "B:B14": {
+          "finished": [],
+          "conditional": [
+            "x-",
+            "x+",
+            "z-"
+          ],
+          "extra": "Keep fixed-wood and magnet contact faces bare."
+        },
+        "B:B15": {
+          "finished": [],
+          "conditional": [
+            "x-",
+            "x+",
+            "z-"
+          ],
+          "extra": "Keep fixed-wood and magnet contact faces bare."
+        },
+        "B:B16": {
+          "finished": [],
+          "conditional": [
+            "x-",
+            "x+",
+            "z-"
+          ],
+          "extra": "Keep fixed-wood and magnet contact faces bare."
+        },
+        "L:L8": {
+          "finished": [],
+          "conditional": [
+            "x-",
+            "x+",
+            "z-"
+          ],
+          "extra": "Keep fixed-wood and magnet contact faces bare."
+        },
+        "S:S8": {
+          "finished": [],
+          "conditional": [
+            "x-",
+            "x+",
+            "z-"
+          ],
+          "extra": "Keep fixed-wood and magnet contact faces bare."
+        },
+        "S:S9": {
+          "finished": [],
+          "conditional": [
+            "x-",
+            "x+",
+            "z-"
+          ],
+          "extra": "Keep fixed-wood and magnet contact faces bare."
+        },
+        "F:FC1": {
+          "finished": [],
+          "conditional": [
+            "x-",
+            "x+",
+            "z-"
+          ],
+          "extra": "Keep fixed-wood and magnet contact faces bare."
+        },
+        "F:FC2": {
+          "finished": [],
+          "conditional": [
+            "x-",
+            "x+",
+            "z-"
+          ],
+          "extra": "Keep fixed-wood and magnet contact faces bare."
+        },
+        "O:OC1": {
+          "finished": [],
+          "conditional": [
+            "x-",
+            "x+",
+            "z-"
+          ],
+          "extra": "Keep fixed-wood and magnet contact faces bare."
         }
       }
     },
@@ -3405,7 +3656,18 @@
       "W:WB5": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare.",
       "W:WB6": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare.",
       "W:WB7": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare.",
-      "W:WB8": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare."
+      "W:WB8": "Both visible faces and exposed diagonal; leave wall and shelf contact edges bare.",
+      "B:B12": "Leave hinge landings and top/bottom glue faces bare; optional finish elsewhere.",
+      "B:B13": "Leave hinge landings and top/bottom glue faces bare; optional finish elsewhere.",
+      "B:B14": "Keep fixed-wood and magnet contact faces bare.",
+      "B:B15": "Keep fixed-wood and magnet contact faces bare.",
+      "B:B16": "Keep fixed-wood and magnet contact faces bare.",
+      "L:L8": "Keep fixed-wood and magnet contact faces bare.",
+      "S:S8": "Keep fixed-wood and magnet contact faces bare.",
+      "S:S9": "Keep fixed-wood and magnet contact faces bare.",
+      "F:FC1": "Keep fixed-wood and magnet contact faces bare.",
+      "F:FC2": "Keep fixed-wood and magnet contact faces bare.",
+      "O:OC1": "Keep fixed-wood and magnet contact faces bare."
     },
     "distressActions": {
       "definition": "Suggested rustic wood distressing, not a paint schedule. Distress now = exposed wood worth marking. Check fit = only if still exposed in final placement. Optional = painted appliance wear, not carved marks. Later = deferred walls. Skip = no façade distress needed.",
@@ -3424,11 +3686,11 @@
         },
         "B:B7": {
           "action": "distress",
-          "note": "Distress outward/front broad face and exposed edges. Inner face is visible when open but distressing it is optional. Keep inner hinge/magnet and glue patches smooth. Fixed hinge jamb remains unconfirmed."
+          "note": "Distress outward/front broad face and exposed edges. Inner face is visible when open but distressing it is optional. Keep inner hinge/magnet and glue patches smooth. Keep hinge patches bare."
         },
         "B:B8": {
           "action": "distress",
-          "note": "Distress outward/front broad face and exposed edges. Inner face is visible when open but distressing it is optional. Keep inner hinge/magnet and glue patches smooth. Fixed hinge jamb remains unconfirmed."
+          "note": "Distress outward/front broad face and exposed edges. Inner face is visible when open but distressing it is optional. Keep inner hinge/magnet and glue patches smooth. Keep hinge patches bare."
         },
         "B:B9": {
           "action": "check",
@@ -3921,6 +4183,50 @@
         "G:G5": {
           "action": "skip",
           "note": "Already built; leave alone or refinish visible surfaces in place."
+        },
+        "B:B12": {
+          "action": "skip",
+          "note": "Functional support; no distress. Keep contact surfaces smooth."
+        },
+        "B:B13": {
+          "action": "skip",
+          "note": "Functional support; no distress. Keep contact surfaces smooth."
+        },
+        "B:B14": {
+          "action": "skip",
+          "note": "Functional support; no distress. Keep contact surfaces smooth."
+        },
+        "B:B15": {
+          "action": "skip",
+          "note": "Functional support; no distress. Keep contact surfaces smooth."
+        },
+        "B:B16": {
+          "action": "skip",
+          "note": "Functional support; no distress. Keep contact surfaces smooth."
+        },
+        "L:L8": {
+          "action": "skip",
+          "note": "Functional support; no distress. Keep contact surfaces smooth."
+        },
+        "S:S8": {
+          "action": "skip",
+          "note": "Functional support; no distress. Keep contact surfaces smooth."
+        },
+        "S:S9": {
+          "action": "skip",
+          "note": "Functional support; no distress. Keep contact surfaces smooth."
+        },
+        "F:FC1": {
+          "action": "skip",
+          "note": "Functional support; no distress. Keep contact surfaces smooth."
+        },
+        "F:FC2": {
+          "action": "skip",
+          "note": "Functional support; no distress. Keep contact surfaces smooth."
+        },
+        "O:OC1": {
+          "action": "skip",
+          "note": "Functional support; no distress. Keep contact surfaces smooth."
         }
       }
     },
@@ -4013,15 +4319,15 @@
         },
         "B:B6": {
           "faces": 2,
-          "note": "Outer and inner door faces; B7/B8 jamb unconfirmed. Leave hinge/catch patches bare."
+          "note": "Both door faces visible when open; leave hinge/catch patches bare."
         },
         "B:B7": {
           "faces": 2,
-          "note": "Outer and inner door faces; B7/B8 jamb unconfirmed. Leave hinge/catch patches bare."
+          "note": "Outer and inner door faces; Leave hinge/catch patches bare."
         },
         "B:B8": {
           "faces": 2,
-          "note": "Outer and inner door faces; B7/B8 jamb unconfirmed. Leave hinge/catch patches bare."
+          "note": "Outer and inner door faces; Leave hinge/catch patches bare."
         },
         "B:B9": {
           "faces": 0,
@@ -4438,6 +4744,50 @@
         "M:M3": {
           "faces": 1,
           "note": "Kitchen-facing face only in normal display; outside if you choose to display the rear/side. Openings deferred."
+        },
+        "B:B12": {
+          "faces": 2,
+          "note": "Both side faces visible with doors open."
+        },
+        "B:B13": {
+          "faces": 2,
+          "note": "Both side faces visible with doors open."
+        },
+        "B:B14": {
+          "faces": 1,
+          "note": "Interior catch; no façade."
+        },
+        "B:B15": {
+          "faces": 1,
+          "note": "Interior catch; no façade."
+        },
+        "B:B16": {
+          "faces": 1,
+          "note": "Interior catch; no façade."
+        },
+        "L:L8": {
+          "faces": 1,
+          "note": "Interior catch; no façade."
+        },
+        "S:S8": {
+          "faces": 1,
+          "note": "Interior catch; no façade."
+        },
+        "S:S9": {
+          "faces": 1,
+          "note": "Interior catch; no façade."
+        },
+        "F:FC1": {
+          "faces": 1,
+          "note": "Interior catch; no façade."
+        },
+        "F:FC2": {
+          "faces": 1,
+          "note": "Interior catch; no façade."
+        },
+        "O:OC1": {
+          "faces": 1,
+          "note": "Interior catch; no façade."
         }
       }
     },
@@ -4458,19 +4808,19 @@
             },
             {
               "key": "B:B6",
-              "face": "Broad outward/front face; exposed edges only. Keep rear attachment/hinge areas smooth. B7/B8 hinge jamb still unresolved."
+              "face": "Broad outward/front face; exposed edges only. Keep rear attachment/hinge areas smooth."
             },
             {
               "key": "B:B7",
-              "face": "Broad outward/front face; exposed edges only. Keep rear attachment/hinge areas smooth. B7/B8 hinge jamb still unresolved."
+              "face": "Broad outward/front face; exposed edges only. Keep rear attachment/hinge areas smooth."
             },
             {
               "key": "B:B8",
-              "face": "Broad outward/front face; exposed edges only. Keep rear attachment/hinge areas smooth. B7/B8 hinge jamb still unresolved."
+              "face": "Broad outward/front face; exposed edges only. Keep rear attachment/hinge areas smooth."
             },
             {
               "key": "B:B9",
-              "face": "Broad outward/front face; exposed edges only. Keep rear attachment/hinge areas smooth. B7/B8 hinge jamb still unresolved."
+              "face": "Broad outward/front face; exposed edges only. Keep rear attachment/hinge areas smooth."
             },
             {
               "key": "S:S6",
@@ -4965,7 +5315,7 @@
     }
   ],
   "adaptiveBuild": {
-    "definition": "Physical completion is explicit; playback position is not completion. A dependency is cured/verified, not merely viewed. Missing or unconfirmed items do not authorize glue. Aids can be confirmed with a safe substitute. Installation for movable furniture is a dry placement until neighbors and unfinished work permit final fixing. B7/B8 remain unresolved.",
+    "definition": "Physical completion is explicit; playback position is not completion. A dependency is cured/verified, not merely viewed. Missing or unconfirmed items do not authorize glue. Aids can be confirmed with a safe substitute. Installation for movable furniture is a dry placement until neighbors and unfinished work permit final fixing. B7/B8 require cured split jamb and dry-fit.",
     "aids": {
       "J01": {
         "name": "Gap card / shim",
@@ -4983,7 +5333,7 @@
         "instead": "Mark 5 mm once on card, use the same mark on both ends; align rear edges with a straightedge. Do not glue the gauge."
       },
       "J09": {
-        "name": "Oven 9 mm-height supports",
+        "name": "Oven 9 mm-high supports",
         "why": "Hold the divider or rack runners level while glue cures. The first divider also needs H as the front height reference.",
         "instead": "Borrow both DX1-L/R (9 mm high on their long edges), or two matching stable 9 mm scrap/card supports. Do not substitute your 20 mm blocks."
       },
@@ -5071,9 +5421,390 @@
         "name": "Shared brace story strip",
         "why": "Transfers the same brace height to both posts so the braces stay level.",
         "instead": "Mark the two reference heights once on scrap card; reuse it at both ends."
+      },
+      "jamb": {
+        "name": "Center seam + real shelf gaps",
+        "why": "A stationary hinge support is needed; a continuous post would intersect B10.",
+        "instead": "Dry-fit B7/B8 closed with a thin seam card; center split posts behind seam. Transfer actual gaps above/below shelf and sand blanks. Front edges flush with B2/B3, not door faces."
+      },
+      "catchBlock": {
+        "name": "Actual magnet pair as depth gauge",
+        "why": "Unknown magnet thickness can hold the door ajar; a dedicated stationary block provides landing.",
+        "instead": "Temporarily tape attracted pair to rear free edge, close door flush, fit loose block behind pair and mark fixed-wood contact. Remove magnets, glue block and cure; then install magnets. Existing suitable fixed landing may be used instead."
       }
     },
     "rules": {
+      "F:0": {
+        "title": "Check the existing fridge",
+        "requires": [],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Inspect the partly assembled shell. Do not dismantle glued pieces.",
+        "inspection": true
+      },
+      "F:1": {
+        "title": "Check remaining shelves",
+        "requires": [
+          "F:0"
+        ],
+        "pieces": [
+          "F:I",
+          "F:J",
+          "F:K"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Inspect actual remaining shelves. If installed, leave them alone; if missing, record the missing shelf and defer.",
+        "inspection": true
+      },
+      "F:2": {
+        "title": "Hang the fridge and freezer doors",
+        "requires": [
+          "F:0",
+          "F:1"
+        ],
+        "pieces": [
+          "F:D",
+          "F:E",
+          "F:Tape-D",
+          "F:Tape-E"
+        ],
+        "aids": [
+          "J01",
+          "hinge"
+        ],
+        "defer": "Wait for the shelf inspection and door panels; keep access to the interior."
+      },
+      "F:3": {
+        "title": "Install fridge and freezer handles",
+        "requires": [
+          "F:2"
+        ],
+        "pieces": [
+          "F:FH1",
+          "F:FH2"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Handles can wait; they do not block magnetic catches."
+      },
+      "F:4": {
+        "requires": [
+          "F:2"
+        ],
+        "pieces": [
+          "F:FC1",
+          "F:FC2",
+          "F:D",
+          "F:E",
+          "F:Magnets-D",
+          "F:Magnets-E"
+        ],
+        "aids": [
+          "catchBlock",
+          "clamp"
+        ],
+        "defer": "Catch is optional for now; existing verified fixed landing may substitute.",
+        "title": "Fit fixed catch FC1 / FC2"
+      },
+      "F:5": {
+        "title": "Install magnetic door catches",
+        "requires": [
+          "F:2",
+          "F:4"
+        ],
+        "pieces": [
+          "F:Magnets-D",
+          "F:Magnets-E",
+          "F:FC1",
+          "F:FC2"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Magnetic closure can wait."
+      },
+      "F:6": {
+        "title": "Install in the miniature",
+        "requires": [
+          "F:0"
+        ],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Dry-place only, even if doors or shelves are unfinished; check width and future access."
+      },
+      "O:0": {
+        "title": "Bottom and sides",
+        "requires": [],
+        "pieces": [
+          "O:E",
+          "O:B",
+          "O:C"
+        ],
+        "aids": [
+          "square",
+          "clamp"
+        ],
+        "defer": "Dry-fit A as rear fence if available; otherwise a true square and flat reference can substitute. Check actual A before committing."
+      },
+      "O:1": {
+        "title": "Back panel",
+        "requires": [
+          "O:0"
+        ],
+        "pieces": [
+          "O:A"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Back is needed for the divider and stable shell."
+      },
+      "O:2": {
+        "title": "Fixed lower divider",
+        "requires": [
+          "O:1"
+        ],
+        "pieces": [
+          "O:F",
+          "O:H"
+        ],
+        "aids": [
+          "J09",
+          "clamp"
+        ],
+        "defer": "H is the actual front-height gauge. Leave divider loose until H and 9 mm supports are available."
+      },
+      "O:3": {
+        "title": "Fit the rack supports",
+        "requires": [
+          "O:2"
+        ],
+        "pieces": [
+          "O:K10",
+          "O:K11"
+        ],
+        "aids": [
+          "J09",
+          "clamp"
+        ],
+        "defer": "Leave supports unglued until both 9 mm gauges and F are secure; grate frame can be built separately."
+      },
+      "O:4": {
+        "title": "Assemble the grate frame",
+        "requires": [],
+        "pieces": [
+          "O:K1",
+          "O:K2",
+          "O:K3",
+          "O:K4"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Independent bench assembly; can build before the oven shell."
+      },
+      "O:5": {
+        "title": "Add five grate bars",
+        "requires": [
+          "O:4"
+        ],
+        "pieces": [
+          "O:K5",
+          "O:K6",
+          "O:K7",
+          "O:K8",
+          "O:K9"
+        ],
+        "aids": [
+          "J3R"
+        ],
+        "defer": "Finish grate on bench independently of oven carcass."
+      },
+      "O:6": {
+        "title": "Slide in the finished rack",
+        "requires": [
+          "O:3",
+          "O:5"
+        ],
+        "pieces": [
+          "O:K1",
+          "O:K2",
+          "O:K3",
+          "O:K4",
+          "O:K5",
+          "O:K6",
+          "O:K7",
+          "O:K8",
+          "O:K9"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Leave grate removable and wait for the support pair to cure."
+      },
+      "O:7": {
+        "title": "Cooktop and rear controls",
+        "requires": [
+          "O:1",
+          "O:2",
+          "O:3"
+        ],
+        "pieces": [
+          "O:D",
+          "O:I"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Leave cooktop loose until rack support work is finished so access remains open."
+      },
+      "O:8": {
+        "title": "Add burners and five rear knobs",
+        "requires": [
+          "O:7"
+        ],
+        "pieces": [
+          "O:OB1",
+          "O:OB2",
+          "O:OB3",
+          "O:OB4",
+          "O:ON1",
+          "O:ON2",
+          "O:ON3",
+          "O:ON4",
+          "O:ON5"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Burners and knobs can be deferred without blocking the door or rack."
+      },
+      "O:9": {
+        "title": "Assemble the new door frame",
+        "requires": [],
+        "pieces": [
+          "O:G1",
+          "O:G2",
+          "O:G3",
+          "O:G4"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Independent bench assembly; do not need oven body to make door frame."
+      },
+      "O:10": {
+        "title": "Install clear window",
+        "requires": [
+          "O:9"
+        ],
+        "pieces": [
+          "O:G5"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Glazing can wait; keep frame flat and protect hinge ends."
+      },
+      "O:11": {
+        "title": "Fit lower front",
+        "requires": [
+          "O:2",
+          "O:10"
+        ],
+        "pieces": [
+          "O:H"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Dry-fit H against the actual framed door and divider before gluing; avoid trapping the hinge clearance."
+      },
+      "O:12": {
+        "title": "Hang the glazed door",
+        "requires": [
+          "O:6",
+          "O:7",
+          "O:10",
+          "O:11"
+        ],
+        "pieces": [
+          "O:G1",
+          "O:G2",
+          "O:G3",
+          "O:G4",
+          "O:G5",
+          "O:Tape-G4"
+        ],
+        "aids": [
+          "J01",
+          "hinge"
+        ],
+        "defer": "Wait for the rack clearance and actual lower-front/door fit."
+      },
+      "O:13": {
+        "title": "Install both oven pulls",
+        "requires": [
+          "O:12"
+        ],
+        "pieces": [
+          "O:OH1",
+          "O:OH2"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Pulls can wait; never glue the handle to glazing."
+      },
+      "O:14": {
+        "requires": [
+          "O:12"
+        ],
+        "pieces": [
+          "O:OC1",
+          "O:G3",
+          "O:Magnets-G4"
+        ],
+        "aids": [
+          "catchBlock",
+          "clamp"
+        ],
+        "defer": "Optional internal catch; if actual magnets do not fit the narrow rail clearance, leave deferred or use an external magnetic fabric keeper on solid wood.",
+        "title": "Fit fixed catch OC1"
+      },
+      "O:15": {
+        "title": "Install magnetic door catches",
+        "requires": [
+          "O:12",
+          "O:14"
+        ],
+        "pieces": [
+          "O:Magnets-G4",
+          "O:OC1"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Magnetic closure can wait."
+      },
+      "O:16": {
+        "title": "Install in the miniature",
+        "requires": [
+          "O:1"
+        ],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Dry-place only; keep removable while finishing oven."
+      },
       "R:0": {
         "title": "Start with the bottom",
         "requires": [],
@@ -5109,170 +5840,6 @@
         ],
         "pieces": [
           "R:R1"
-        ],
-        "aids": [
-          "clamp"
-        ],
-        "defer": "The back squares the body. Leave all subsequent carcass joints unglued until it is secure."
-      },
-      "L:0": {
-        "title": "Start with the bottom",
-        "requires": [],
-        "pieces": [
-          "L:L5",
-          "L:L2",
-          "L:L3"
-        ],
-        "aids": [
-          "square"
-        ],
-        "defer": "Dry-fit only. If the back is missing, use a square fence; do not glue yet."
-      },
-      "L:1": {
-        "title": "Attach both sides",
-        "requires": [
-          "L:0"
-        ],
-        "pieces": [
-          "L:L2",
-          "L:L3"
-        ],
-        "aids": [
-          "square",
-          "clamp"
-        ],
-        "defer": "Without the sides, the cabinet cannot support its back or top."
-      },
-      "L:2": {
-        "title": "Attach the back",
-        "requires": [
-          "L:1"
-        ],
-        "pieces": [
-          "L:L1"
-        ],
-        "aids": [
-          "clamp"
-        ],
-        "defer": "The back squares the body. Leave all subsequent carcass joints unglued until it is secure."
-      },
-      "S:0": {
-        "title": "Start with the bottom",
-        "requires": [],
-        "pieces": [
-          "S:S5",
-          "S:S2",
-          "S:S3"
-        ],
-        "aids": [
-          "square"
-        ],
-        "defer": "Dry-fit only. If the back is missing, use a square fence; do not glue yet."
-      },
-      "S:1": {
-        "title": "Attach both sides",
-        "requires": [
-          "S:0"
-        ],
-        "pieces": [
-          "S:S2",
-          "S:S3"
-        ],
-        "aids": [
-          "square",
-          "clamp"
-        ],
-        "defer": "Without the sides, the cabinet cannot support its back or top."
-      },
-      "S:2": {
-        "title": "Attach the back",
-        "requires": [
-          "S:1"
-        ],
-        "pieces": [
-          "S:S1"
-        ],
-        "aids": [
-          "clamp"
-        ],
-        "defer": "The back squares the body. Leave all subsequent carcass joints unglued until it is secure."
-      },
-      "B:0": {
-        "title": "Start with the bottom",
-        "requires": [],
-        "pieces": [
-          "B:B5",
-          "B:B2",
-          "B:B3"
-        ],
-        "aids": [
-          "square"
-        ],
-        "defer": "Dry-fit only. If the back is missing, use a square fence; do not glue yet."
-      },
-      "B:1": {
-        "title": "Attach both sides",
-        "requires": [
-          "B:0"
-        ],
-        "pieces": [
-          "B:B2",
-          "B:B3"
-        ],
-        "aids": [
-          "square",
-          "clamp"
-        ],
-        "defer": "Without the sides, the cabinet cannot support its back or top."
-      },
-      "B:2": {
-        "title": "Attach the back",
-        "requires": [
-          "B:1"
-        ],
-        "pieces": [
-          "B:B1"
-        ],
-        "aids": [
-          "clamp"
-        ],
-        "defer": "The back squares the body. Leave all subsequent carcass joints unglued until it is secure."
-      },
-      "D:0": {
-        "title": "Start with the bottom",
-        "requires": [],
-        "pieces": [
-          "D:D5",
-          "D:D2",
-          "D:D3"
-        ],
-        "aids": [
-          "square"
-        ],
-        "defer": "Dry-fit only. If the back is missing, use a square fence; do not glue yet."
-      },
-      "D:1": {
-        "title": "Attach both sides",
-        "requires": [
-          "D:0"
-        ],
-        "pieces": [
-          "D:D2",
-          "D:D3"
-        ],
-        "aids": [
-          "square",
-          "clamp"
-        ],
-        "defer": "Without the sides, the cabinet cannot support its back or top."
-      },
-      "D:2": {
-        "title": "Attach the back",
-        "requires": [
-          "D:1"
-        ],
-        "pieces": [
-          "D:D1"
         ],
         "aids": [
           "clamp"
@@ -5316,6 +5883,47 @@
           "fit"
         ],
         "defer": "Leave removable until neighbor clearances are checked."
+      },
+      "L:0": {
+        "title": "Start with the bottom",
+        "requires": [],
+        "pieces": [
+          "L:L5",
+          "L:L2",
+          "L:L3"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Dry-fit only. If the back is missing, use a square fence; do not glue yet."
+      },
+      "L:1": {
+        "title": "Attach both sides",
+        "requires": [
+          "L:0"
+        ],
+        "pieces": [
+          "L:L2",
+          "L:L3"
+        ],
+        "aids": [
+          "square",
+          "clamp"
+        ],
+        "defer": "Without the sides, the cabinet cannot support its back or top."
+      },
+      "L:2": {
+        "title": "Attach the back",
+        "requires": [
+          "L:1"
+        ],
+        "pieces": [
+          "L:L1"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "The back squares the body. Leave all subsequent carcass joints unglued until it is secure."
       },
       "L:3": {
         "title": "Fit the countertop",
@@ -5373,19 +5981,37 @@
         "defer": "Attach knob to loose L7 on the bench using the known hinge side; no assembled cabinet or fixed panel required. Leave hinge/catch areas bare."
       },
       "L:7": {
-        "title": "Install magnetic door catches",
         "requires": [
           "L:5"
         ],
         "pieces": [
+          "L:L8",
+          "L:L7",
           "L:Magnets-L7"
+        ],
+        "aids": [
+          "catchBlock",
+          "clamp"
+        ],
+        "defer": "Catch is optional for now; existing verified fixed landing may substitute.",
+        "title": "Fit fixed catch L8"
+      },
+      "L:8": {
+        "title": "Install magnetic door catches",
+        "requires": [
+          "L:5",
+          "L:7"
+        ],
+        "pieces": [
+          "L:Magnets-L7",
+          "L:L8"
         ],
         "aids": [
           "fit"
         ],
-        "defer": "Door may function without magnets; leave catches for later."
+        "defer": "Magnetic closure can wait."
       },
-      "L:8": {
+      "L:9": {
         "title": "Install in the miniature",
         "requires": [
           "L:4"
@@ -5395,6 +6021,47 @@
           "fit"
         ],
         "defer": "Dry-place only if hinges or catches are unfinished; keep the unit removable."
+      },
+      "S:0": {
+        "title": "Start with the bottom",
+        "requires": [],
+        "pieces": [
+          "S:S5",
+          "S:S2",
+          "S:S3"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Dry-fit only. If the back is missing, use a square fence; do not glue yet."
+      },
+      "S:1": {
+        "title": "Attach both sides",
+        "requires": [
+          "S:0"
+        ],
+        "pieces": [
+          "S:S2",
+          "S:S3"
+        ],
+        "aids": [
+          "square",
+          "clamp"
+        ],
+        "defer": "Without the sides, the cabinet cannot support its back or top."
+      },
+      "S:2": {
+        "title": "Attach the back",
+        "requires": [
+          "S:1"
+        ],
+        "pieces": [
+          "S:S1"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "The back squares the body. Leave all subsequent carcass joints unglued until it is secure."
       },
       "S:3": {
         "title": "Prepare the sink opening",
@@ -5455,20 +6122,42 @@
         "defer": "Knobs can be glued to loose doors on the bench using the known hinge sides; leave hinge and catch areas bare."
       },
       "S:7": {
-        "title": "Install magnetic door catches",
         "requires": [
           "S:5"
         ],
         "pieces": [
+          "S:S8",
+          "S:S9",
+          "S:S6",
+          "S:S7",
           "S:Magnets-S6",
           "S:Magnets-S7"
         ],
         "aids": [
-          "fit"
+          "catchBlock",
+          "clamp"
         ],
-        "defer": "The doors can remain without catches temporarily."
+        "defer": "Catch is optional for now; existing verified fixed landing may substitute.",
+        "title": "Fit fixed catch S8 / S9"
       },
       "S:8": {
+        "title": "Install magnetic door catches",
+        "requires": [
+          "S:5",
+          "S:7"
+        ],
+        "pieces": [
+          "S:Magnets-S6",
+          "S:Magnets-S7",
+          "S:S8",
+          "S:S9"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Magnetic closure can wait."
+      },
+      "S:9": {
         "title": "Install in the miniature",
         "requires": [
           "S:4"
@@ -5478,6 +6167,47 @@
           "fit"
         ],
         "defer": "Dry-place only; keep removable for door and basin access."
+      },
+      "B:0": {
+        "title": "Start with the bottom",
+        "requires": [],
+        "pieces": [
+          "B:B5",
+          "B:B2",
+          "B:B3"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Dry-fit only. If the back is missing, use a square fence; do not glue yet."
+      },
+      "B:1": {
+        "title": "Attach both sides",
+        "requires": [
+          "B:0"
+        ],
+        "pieces": [
+          "B:B2",
+          "B:B3"
+        ],
+        "aids": [
+          "square",
+          "clamp"
+        ],
+        "defer": "Without the sides, the cabinet cannot support its back or top."
+      },
+      "B:2": {
+        "title": "Attach the back",
+        "requires": [
+          "B:1"
+        ],
+        "pieces": [
+          "B:B1"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "The back squares the body. Leave all subsequent carcass joints unglued until it is secure."
       },
       "B:3": {
         "title": "Fit the internal divider",
@@ -5536,6 +6266,256 @@
           "clamp"
         ],
         "defer": "Dry-fit all four front panels together. Leave B9 unglued if a panel is missing."
+      },
+      "B:7": {
+        "requires": [
+          "B:6"
+        ],
+        "pieces": [
+          "B:B12",
+          "B:B13",
+          "B:B7",
+          "B:B8"
+        ],
+        "aids": [
+          "J01",
+          "jamb",
+          "clamp"
+        ],
+        "defer": "B6 can hang independently. B7/B8 need cured split jamb.",
+        "title": "Install split center hinge jamb B12 / B13"
+      },
+      "B:8": {
+        "title": "Hang B6 only",
+        "requires": [
+          "B:6"
+        ],
+        "pieces": [
+          "B:B6",
+          "B:Tape-B6"
+        ],
+        "aids": [
+          "J01",
+          "hinge"
+        ],
+        "defer": "B6 can be hung independently. Leave other doors loose; its knob and catch can wait."
+      },
+      "B:9": {
+        "title": "Fit B6 knob",
+        "requires": [],
+        "pieces": [
+          "B:B6",
+          "B:NB6"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Independent bench work; keep hinge and magnet landing areas bare. Knob can also wait until after hanging."
+      },
+      "B:10": {
+        "requires": [
+          "B:8"
+        ],
+        "pieces": [
+          "B:B14",
+          "B:B6",
+          "B:Magnets-B6"
+        ],
+        "aids": [
+          "catchBlock",
+          "clamp"
+        ],
+        "defer": "Catch is optional for now; existing verified fixed landing may substitute.",
+        "title": "Fit fixed catch B14"
+      },
+      "B:11": {
+        "title": "Fit B6 magnetic catch",
+        "requires": [
+          "B:8",
+          "B:10"
+        ],
+        "pieces": [
+          "B:Magnets-B6",
+          "B:B14"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Magnetic closure can wait."
+      },
+      "B:12": {
+        "title": "Hang B7 only",
+        "requires": [
+          "B:6",
+          "B:7"
+        ],
+        "pieces": [
+          "B:B7",
+          "B:Tape-B7",
+          "B:B12",
+          "B:B13"
+        ],
+        "aids": [
+          "J01",
+          "hinge"
+        ],
+        "defer": "Leave door loose until both jamb pieces cure."
+      },
+      "B:13": {
+        "title": "Fit B7 knob",
+        "requires": [],
+        "pieces": [
+          "B:B7",
+          "B:NB7"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Independent bench work; keep hinge and magnet landing areas bare. Knob can also wait until after hanging."
+      },
+      "B:14": {
+        "requires": [
+          "B:12"
+        ],
+        "pieces": [
+          "B:B15",
+          "B:B7",
+          "B:Magnets-B7"
+        ],
+        "aids": [
+          "catchBlock",
+          "clamp"
+        ],
+        "defer": "Catch is optional for now; existing verified fixed landing may substitute.",
+        "title": "Fit fixed catch B15"
+      },
+      "B:15": {
+        "title": "Fit B7 magnetic catch",
+        "requires": [
+          "B:12",
+          "B:14"
+        ],
+        "pieces": [
+          "B:Magnets-B7",
+          "B:B15"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Magnetic closure can wait."
+      },
+      "B:16": {
+        "title": "Hang B8 only",
+        "requires": [
+          "B:6",
+          "B:7"
+        ],
+        "pieces": [
+          "B:B8",
+          "B:Tape-B8",
+          "B:B12",
+          "B:B13"
+        ],
+        "aids": [
+          "J01",
+          "hinge"
+        ],
+        "defer": "Leave door loose until both jamb pieces cure."
+      },
+      "B:17": {
+        "title": "Fit B8 knob",
+        "requires": [],
+        "pieces": [
+          "B:B8",
+          "B:NB8"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Independent bench work; keep hinge and magnet landing areas bare. Knob can also wait until after hanging."
+      },
+      "B:18": {
+        "requires": [
+          "B:16"
+        ],
+        "pieces": [
+          "B:B16",
+          "B:B8",
+          "B:Magnets-B8"
+        ],
+        "aids": [
+          "catchBlock",
+          "clamp"
+        ],
+        "defer": "Catch is optional for now; existing verified fixed landing may substitute.",
+        "title": "Fit fixed catch B16"
+      },
+      "B:19": {
+        "title": "Fit B8 magnetic catch",
+        "requires": [
+          "B:16",
+          "B:18"
+        ],
+        "pieces": [
+          "B:Magnets-B8",
+          "B:B16"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Magnetic closure can wait."
+      },
+      "B:20": {
+        "title": "Install in the miniature",
+        "requires": [
+          "B:6"
+        ],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Dry-place only; preserve access."
+      },
+      "D:0": {
+        "title": "Start with the bottom",
+        "requires": [],
+        "pieces": [
+          "D:D5",
+          "D:D2",
+          "D:D3"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Dry-fit only. If the back is missing, use a square fence; do not glue yet."
+      },
+      "D:1": {
+        "title": "Attach both sides",
+        "requires": [
+          "D:0"
+        ],
+        "pieces": [
+          "D:D2",
+          "D:D3"
+        ],
+        "aids": [
+          "square",
+          "clamp"
+        ],
+        "defer": "Without the sides, the cabinet cannot support its back or top."
+      },
+      "D:2": {
+        "title": "Attach the back",
+        "requires": [
+          "D:1"
+        ],
+        "pieces": [
+          "D:D1"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "The back squares the body. Leave all subsequent carcass joints unglued until it is secure."
       },
       "D:3": {
         "title": "Drawer 1: bottom",
@@ -5774,337 +6754,6 @@
         ],
         "defer": "Dry-place only; preserve access for drawer fit and front installation."
       },
-      "F:0": {
-        "title": "Check the existing fridge",
-        "requires": [],
-        "pieces": [],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Inspect the partly assembled shell. Do not dismantle glued pieces.",
-        "inspection": true
-      },
-      "F:1": {
-        "title": "Check remaining shelves",
-        "requires": [
-          "F:0"
-        ],
-        "pieces": [
-          "F:I",
-          "F:J",
-          "F:K"
-        ],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Inspect actual remaining shelves. If installed, leave them alone; if missing, record the missing shelf and defer.",
-        "inspection": true
-      },
-      "F:2": {
-        "title": "Hang the fridge and freezer doors",
-        "requires": [
-          "F:0",
-          "F:1"
-        ],
-        "pieces": [
-          "F:D",
-          "F:E",
-          "F:Tape-D",
-          "F:Tape-E"
-        ],
-        "aids": [
-          "J01",
-          "hinge"
-        ],
-        "defer": "Wait for the shelf inspection and door panels; keep access to the interior."
-      },
-      "F:3": {
-        "title": "Install fridge and freezer handles",
-        "requires": [
-          "F:2"
-        ],
-        "pieces": [
-          "F:FH1",
-          "F:FH2"
-        ],
-        "aids": [
-          "paper"
-        ],
-        "defer": "Handles can wait; they do not block magnetic catches."
-      },
-      "F:4": {
-        "title": "Install magnetic door catches",
-        "requires": [
-          "F:2"
-        ],
-        "pieces": [
-          "F:Magnets-D",
-          "F:Magnets-E"
-        ],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Catches can wait; leave fridge removable."
-      },
-      "F:5": {
-        "title": "Install in the miniature",
-        "requires": [
-          "F:0"
-        ],
-        "pieces": [],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Dry-place only, even if doors or shelves are unfinished; check width and future access."
-      },
-      "O:0": {
-        "title": "Bottom and sides",
-        "requires": [],
-        "pieces": [
-          "O:E",
-          "O:B",
-          "O:C"
-        ],
-        "aids": [
-          "square",
-          "clamp"
-        ],
-        "defer": "Dry-fit A as rear fence if available; otherwise a true square and flat reference can substitute. Check actual A before committing."
-      },
-      "O:1": {
-        "title": "Back panel",
-        "requires": [
-          "O:0"
-        ],
-        "pieces": [
-          "O:A"
-        ],
-        "aids": [
-          "clamp"
-        ],
-        "defer": "Back is needed for the divider and stable shell."
-      },
-      "O:2": {
-        "title": "Fixed lower divider",
-        "requires": [
-          "O:1"
-        ],
-        "pieces": [
-          "O:F",
-          "O:H"
-        ],
-        "aids": [
-          "J09",
-          "clamp"
-        ],
-        "defer": "H is the actual front-height gauge. Leave divider loose until H and 9 mm supports are available."
-      },
-      "O:3": {
-        "title": "Fit the rack supports",
-        "requires": [
-          "O:2"
-        ],
-        "pieces": [
-          "O:K10",
-          "O:K11"
-        ],
-        "aids": [
-          "J09",
-          "clamp"
-        ],
-        "defer": "Leave supports unglued until both 9 mm gauges and F are secure; grate frame can be built separately."
-      },
-      "O:4": {
-        "title": "Assemble the grate frame",
-        "requires": [],
-        "pieces": [
-          "O:K1",
-          "O:K2",
-          "O:K3",
-          "O:K4"
-        ],
-        "aids": [
-          "square"
-        ],
-        "defer": "Independent bench assembly; can build before the oven shell."
-      },
-      "O:5": {
-        "title": "Add five grate bars",
-        "requires": [
-          "O:4"
-        ],
-        "pieces": [
-          "O:K5",
-          "O:K6",
-          "O:K7",
-          "O:K8",
-          "O:K9"
-        ],
-        "aids": [
-          "J3R"
-        ],
-        "defer": "Finish grate on bench independently of oven carcass."
-      },
-      "O:6": {
-        "title": "Slide in the finished rack",
-        "requires": [
-          "O:3",
-          "O:5"
-        ],
-        "pieces": [
-          "O:K1",
-          "O:K2",
-          "O:K3",
-          "O:K4",
-          "O:K5",
-          "O:K6",
-          "O:K7",
-          "O:K8",
-          "O:K9"
-        ],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Leave grate removable and wait for the support pair to cure."
-      },
-      "O:7": {
-        "title": "Cooktop and rear controls",
-        "requires": [
-          "O:1",
-          "O:2",
-          "O:3"
-        ],
-        "pieces": [
-          "O:D",
-          "O:I"
-        ],
-        "aids": [
-          "clamp"
-        ],
-        "defer": "Leave cooktop loose until rack support work is finished so access remains open."
-      },
-      "O:8": {
-        "title": "Add burners and five rear knobs",
-        "requires": [
-          "O:7"
-        ],
-        "pieces": [
-          "O:OB1",
-          "O:OB2",
-          "O:OB3",
-          "O:OB4",
-          "O:ON1",
-          "O:ON2",
-          "O:ON3",
-          "O:ON4",
-          "O:ON5"
-        ],
-        "aids": [
-          "paper"
-        ],
-        "defer": "Burners and knobs can be deferred without blocking the door or rack."
-      },
-      "O:9": {
-        "title": "Assemble the new door frame",
-        "requires": [],
-        "pieces": [
-          "O:G1",
-          "O:G2",
-          "O:G3",
-          "O:G4"
-        ],
-        "aids": [
-          "square"
-        ],
-        "defer": "Independent bench assembly; do not need oven body to make door frame."
-      },
-      "O:10": {
-        "title": "Install clear window",
-        "requires": [
-          "O:9"
-        ],
-        "pieces": [
-          "O:G5"
-        ],
-        "aids": [
-          "clamp"
-        ],
-        "defer": "Glazing can wait; keep frame flat and protect hinge ends."
-      },
-      "O:11": {
-        "title": "Fit lower front",
-        "requires": [
-          "O:2",
-          "O:10"
-        ],
-        "pieces": [
-          "O:H"
-        ],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Dry-fit H against the actual framed door and divider before gluing; avoid trapping the hinge clearance."
-      },
-      "O:12": {
-        "title": "Hang the glazed door",
-        "requires": [
-          "O:6",
-          "O:7",
-          "O:10",
-          "O:11"
-        ],
-        "pieces": [
-          "O:G1",
-          "O:G2",
-          "O:G3",
-          "O:G4",
-          "O:G5",
-          "O:Tape-G4"
-        ],
-        "aids": [
-          "J01",
-          "hinge"
-        ],
-        "defer": "Wait for the rack clearance and actual lower-front/door fit."
-      },
-      "O:13": {
-        "title": "Install both oven pulls",
-        "requires": [
-          "O:12"
-        ],
-        "pieces": [
-          "O:OH1",
-          "O:OH2"
-        ],
-        "aids": [
-          "paper"
-        ],
-        "defer": "Pulls can wait; never glue the handle to glazing."
-      },
-      "O:14": {
-        "title": "Install magnetic door catches",
-        "requires": [
-          "O:12"
-        ],
-        "pieces": [
-          "O:Magnets-G4"
-        ],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Catch can wait; verify fixed landing beneath cooktop."
-      },
-      "O:15": {
-        "title": "Install in the miniature",
-        "requires": [
-          "O:1"
-        ],
-        "pieces": [],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Dry-place only; keep removable while finishing oven."
-      },
       "T:0": {
         "title": "Prepare four matching legs",
         "requires": [],
@@ -6308,139 +6957,6 @@
           "J27"
         ],
         "defer": "Assemble shelves on the bench now. Do not glue to wall until the window, wall and fit are confirmed."
-      },
-      "B:7": {
-        "title": "Hang B6 only",
-        "requires": [
-          "B:6"
-        ],
-        "pieces": [
-          "B:B6",
-          "B:Tape-B6"
-        ],
-        "aids": [
-          "J01",
-          "hinge"
-        ],
-        "defer": "B6 can be hung independently. Leave other doors loose; its knob and catch can wait."
-      },
-      "B:8": {
-        "title": "Fit B6 knob",
-        "requires": [],
-        "pieces": [
-          "B:B6",
-          "B:NB6"
-        ],
-        "aids": [
-          "paper"
-        ],
-        "defer": "Independent bench work; keep hinge and magnet landing areas bare. Knob can also wait until after hanging."
-      },
-      "B:9": {
-        "title": "Fit B6 magnetic catch",
-        "requires": [
-          "B:7"
-        ],
-        "pieces": [
-          "B:Magnets-B6"
-        ],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Magnet can wait; door may be left without a catch temporarily."
-      },
-      "B:10": {
-        "title": "Hang B7 only",
-        "requires": [
-          "B:6"
-        ],
-        "pieces": [
-          "B:B7"
-        ],
-        "aids": [
-          "J01",
-          "hinge"
-        ],
-        "defer": "Leave this door loose. The center jamb must be designed and checked; B6 and independent knob preparation can proceed.",
-        "hardBlock": "No confirmed stationary center hinge jamb at the B7/B8 seam. Do not glue this door."
-      },
-      "B:11": {
-        "title": "Fit B7 knob",
-        "requires": [],
-        "pieces": [
-          "B:B7",
-          "B:NB7"
-        ],
-        "aids": [
-          "paper"
-        ],
-        "defer": "Independent bench work; keep hinge and magnet landing areas bare. Knob can also wait until after hanging."
-      },
-      "B:12": {
-        "title": "Fit B7 magnetic catch",
-        "requires": [
-          "B:10"
-        ],
-        "pieces": [
-          "B:Magnets-B7"
-        ],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Magnet can wait; door may be left without a catch temporarily.",
-        "hardBlock": "Hinge and fixed catch for B7 are unconfirmed. Leave magnets loose."
-      },
-      "B:13": {
-        "title": "Hang B8 only",
-        "requires": [
-          "B:6"
-        ],
-        "pieces": [
-          "B:B8"
-        ],
-        "aids": [
-          "J01",
-          "hinge"
-        ],
-        "defer": "Leave this door loose. The center jamb must be designed and checked; B6 and independent knob preparation can proceed.",
-        "hardBlock": "No confirmed stationary center hinge jamb at the B7/B8 seam. Do not glue this door."
-      },
-      "B:14": {
-        "title": "Fit B8 knob",
-        "requires": [],
-        "pieces": [
-          "B:B8",
-          "B:NB8"
-        ],
-        "aids": [
-          "paper"
-        ],
-        "defer": "Independent bench work; keep hinge and magnet landing areas bare. Knob can also wait until after hanging."
-      },
-      "B:15": {
-        "title": "Fit B8 magnetic catch",
-        "requires": [
-          "B:13"
-        ],
-        "pieces": [
-          "B:Magnets-B8"
-        ],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Magnet can wait; door may be left without a catch temporarily.",
-        "hardBlock": "Hinge and fixed catch for B8 are unconfirmed. Leave magnets loose."
-      },
-      "B:16": {
-        "title": "Install in the miniature",
-        "requires": [
-          "B:6"
-        ],
-        "pieces": [],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Dry-place only; keep removable for the unresolved jambs and catch work."
       }
     }
   },
@@ -6498,7 +7014,7 @@
             "D",
             "E"
           ],
-          "text": "Dry-fit D and E CLOSED first with shims and a straightedge across their edges. Mark the hinge-side landing from the fitted doors; support each door open with scrap at the same height as the fixed landing. Both fridge hinges go at the back-wall end.",
+          "text": "Dry-fit D and E CLOSED first with shims and a straightedge across their edges. Mark the hinge-side landing from the fitted doors; support each door open with scrap at the same height as the fixed landing. Both fridge hinges go at the back-wall end. Use the named stationary landing; complete one door at a time.",
           "scene": "main",
           "setup": {
             "tool": "Flat board + removable gap shims + fabric-tape tabs",
@@ -6536,9 +7052,37 @@
           ]
         },
         {
+          "title": "Fit fixed catch FC1 / FC2",
+          "parts": [
+            "FC1",
+            "FC2"
+          ],
+          "scene": "main",
+          "catchLanding": true,
+          "text": "With cured hinges, temporarily tape the attracted pair to the bare rear free edge. Close door flush and dry-fit block behind magnets. Mark contact, remove magnets, glue block only to inner side C (underside of H/F if touching). Cure; verify actual magnet depth and flush closure. Keep magnet face bare. Existing reliable fixed landing may be used instead.",
+          "setup": {
+            "tool": "Actual magnet pair + removable tape + closed door",
+            "glue": "Only block-to-fixed wood contact; no magnets yet.",
+            "check": "Block stationary, door closes flush, pair fits."
+          },
+          "glue": [
+            {
+              "piece": "FC1",
+              "face": "x+",
+              "where": "Fixed wood contact; adjust to actual magnet stack"
+            },
+            {
+              "piece": "FC2",
+              "face": "x+",
+              "where": "Fixed wood contact; adjust to actual magnet stack"
+            }
+          ],
+          "visualNote": "Nominal block position; actual pair sets setback."
+        },
+        {
           "title": "Install magnetic door catches",
           "parts": [],
-          "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
+          "text": "D: glue fixed magnet to FC1 bare front face, cure, then glue matching magnet to bare rear of D. Check attracting polarity and flush closure; keep magnets separate until cured. E: glue fixed magnet to FC2 bare front face, cure, then glue matching magnet to bare rear of E. Check attracting polarity and flush closure; keep magnets separate until cured.",
           "scene": "main",
           "magnets": true,
           "glue": [],
@@ -7004,7 +7548,7 @@
             "G4",
             "G5"
           ],
-          "text": "Dry-fit the door closed against H and cooktop; mark the lower hinge landing on F and G4. Support the open door on scrap, level with the fixed landing. Check clearance above H; sand to fit if required.",
+          "text": "Dry-fit the door closed against H and cooktop; mark the lower hinge landing on F and G4. Support the open door on scrap, level with the fixed landing. Check clearance above H; sand to fit if required. Use the named stationary landing; complete one door at a time. G4 has a narrow bare strip below glazing. Fit tape to that strip; if H rubs, lightly sand H top edge to establish clearance. Never glue glazing.",
           "scene": "main",
           "setup": {
             "tool": "Removable gap shim + scrap support for lowered door",
@@ -7042,9 +7586,31 @@
           ]
         },
         {
+          "title": "Fit fixed catch OC1",
+          "parts": [
+            "OC1"
+          ],
+          "scene": "main",
+          "catchLanding": true,
+          "text": "With cured hinges, temporarily tape the attracted pair to the bare rear free edge. Close door flush and dry-fit block behind magnets. Mark contact, remove magnets, glue block only to cooktop D underside behind solid G3 rail. Cure; verify actual magnet depth and flush closure. Keep magnet face bare. Existing reliable fixed landing may be used instead. Oven-specific stop: check the full magnet footprint on bare G3, clear of G5 and D. If it does not fit, do not cut or glue OC1; use the external removable keeper option or leave catch deferred.",
+          "setup": {
+            "tool": "Actual magnet pair + removable tape + closed door",
+            "glue": "Only block-to-fixed wood contact; no magnets yet.",
+            "check": "Block stationary, door closes flush, pair fits."
+          },
+          "glue": [
+            {
+              "piece": "OC1",
+              "face": "z+",
+              "where": "Fixed wood contact; adjust to actual magnet stack"
+            }
+          ],
+          "visualNote": "Nominal block position; actual pair sets setback."
+        },
+        {
           "title": "Install magnetic door catches",
           "parts": [],
-          "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
+          "text": "G4: glue fixed magnet to OC1 bare front face, cure, then glue matching magnet to bare rear of G3. Check attracting polarity and flush closure; keep magnets separate until cured. Never glue onto G5 or force magnets into the cooktop. If the internal pair cannot fit, omit it; an external removable keeper can attach to the cooktop top and front solid rail.",
           "scene": "main",
           "magnets": true,
           "glue": [],
@@ -7326,7 +7892,7 @@
           "parts": [
             "L7"
           ],
-          "text": "Dry-fit L7 CLOSED first with shims and a straightedge across their edges. Mark the hinge-side landing from the fitted doors; support each door open with scrap at the same height as the fixed landing.  Nominal door seams are 0.5 mm. Use thin card fitting your actual gap; do not force a 1 mm shim.",
+          "text": "Dry-fit L7 CLOSED first with shims and a straightedge across their edges. Mark the hinge-side landing from the fitted doors; support each door open with scrap at the same height as the fixed landing.  Nominal door seams are 0.5 mm. Use thin card fitting your actual gap; do not force a 1 mm shim. Use the named stationary landing; complete one door at a time.",
           "scene": "main",
           "setup": {
             "tool": "Flat board + removable gap shims + fabric-tape tabs",
@@ -7358,9 +7924,31 @@
           ]
         },
         {
+          "title": "Fit fixed catch L8",
+          "parts": [
+            "L8"
+          ],
+          "scene": "main",
+          "catchLanding": true,
+          "text": "With cured hinges, temporarily tape the attracted pair to the bare rear free edge. Close door flush and dry-fit block behind magnets. Mark contact, remove magnets, glue block only to underside of L4. Cure; verify actual magnet depth and flush closure. Keep magnet face bare. Existing reliable fixed landing may be used instead.",
+          "setup": {
+            "tool": "Actual magnet pair + removable tape + closed door",
+            "glue": "Only block-to-fixed wood contact; no magnets yet.",
+            "check": "Block stationary, door closes flush, pair fits."
+          },
+          "glue": [
+            {
+              "piece": "L8",
+              "face": "z+",
+              "where": "Fixed wood contact; adjust to actual magnet stack"
+            }
+          ],
+          "visualNote": "Nominal block position; actual pair sets setback."
+        },
+        {
           "title": "Install magnetic door catches",
           "parts": [],
-          "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
+          "text": "L7: glue fixed magnet to L8 bare front face, cure, then glue matching magnet to bare rear of L7. Check attracting polarity and flush closure; keep magnets separate until cured.",
           "scene": "main",
           "magnets": true,
           "glue": [],
@@ -7490,7 +8078,7 @@
             "S6",
             "S7"
           ],
-          "text": "Dry-fit S6 and S7 CLOSED first with shims and a straightedge across their edges. Mark the hinge-side landing from the fitted doors; support each door open with scrap at the same height as the fixed landing.  Nominal door seams are 0.5 mm. Use thin card fitting your actual gap; do not force a 1 mm shim.",
+          "text": "Dry-fit S6 and S7 CLOSED first with shims and a straightedge across their edges. Mark the hinge-side landing from the fitted doors; support each door open with scrap at the same height as the fixed landing.  Nominal door seams are 0.5 mm. Use thin card fitting your actual gap; do not force a 1 mm shim. Use the named stationary landing; complete one door at a time.",
           "scene": "main",
           "setup": {
             "tool": "Flat board + removable gap shims + fabric-tape tabs",
@@ -7528,9 +8116,37 @@
           ]
         },
         {
+          "title": "Fit fixed catch S8 / S9",
+          "parts": [
+            "S8",
+            "S9"
+          ],
+          "scene": "main",
+          "catchLanding": true,
+          "text": "With cured hinges, temporarily tape the attracted pair to the bare rear free edge. Close door flush and dry-fit block behind magnets. Mark contact, remove magnets, glue block only to underside of S4. Cure; verify actual magnet depth and flush closure. Keep magnet face bare. Existing reliable fixed landing may be used instead.",
+          "setup": {
+            "tool": "Actual magnet pair + removable tape + closed door",
+            "glue": "Only block-to-fixed wood contact; no magnets yet.",
+            "check": "Block stationary, door closes flush, pair fits."
+          },
+          "glue": [
+            {
+              "piece": "S8",
+              "face": "z+",
+              "where": "Fixed wood contact; adjust to actual magnet stack"
+            },
+            {
+              "piece": "S9",
+              "face": "z+",
+              "where": "Fixed wood contact; adjust to actual magnet stack"
+            }
+          ],
+          "visualNote": "Nominal block position; actual pair sets setback."
+        },
+        {
           "title": "Install magnetic door catches",
           "parts": [],
-          "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
+          "text": "S6: glue fixed magnet to S8 bare front face, cure, then glue matching magnet to bare rear of S6. Check attracting polarity and flush closure; keep magnets separate until cured. S7: glue fixed magnet to S9 bare front face, cure, then glue matching magnet to bare rear of S7. Check attracting polarity and flush closure; keep magnets separate until cured.",
           "scene": "main",
           "magnets": true,
           "glue": [],
@@ -7735,11 +8351,48 @@
           "visualNote": "Dry-fit fixed contact strips; keep neighboring door free"
         },
         {
+          "title": "Install split center hinge jamb B12 / B13",
+          "parts": [
+            "B12",
+            "B13"
+          ],
+          "scene": "main",
+          "text": "Dry-fit B7/B8 loose with thin seam card; mark seam center on B5/B10 using a straightedge. B12 fits between B5 top and B10 underside; B13 between B10 top and B4 underside. Both 6 mm deep, 3 mm wide, centered behind seam, front ends flush with B2/B3 front edges. Transfer real heights and sand to fit. Glue top and bottom ends only, cure, remove loose doors. Leave both hinge faces bare. Heights are nominal: use the actual gaps; do not force them or lift B10.",
+          "setup": {
+            "tool": "Loose B7/B8 + thin card + shelf + straightedge",
+            "glue": "B12 bottom to B5, top to B10; B13 bottom to B10, top to B4. Never glue moving doors.",
+            "check": "Posts vertical, flush and secure; doors close with even seams."
+          },
+          "glue": [
+            {
+              "piece": "B12",
+              "face": "z-",
+              "where": "Bottom end to stationary wood"
+            },
+            {
+              "piece": "B12",
+              "face": "z+",
+              "where": "Top end to stationary wood"
+            },
+            {
+              "piece": "B13",
+              "face": "z-",
+              "where": "Bottom end to stationary wood"
+            },
+            {
+              "piece": "B13",
+              "face": "z+",
+              "where": "Top end to stationary wood"
+            }
+          ],
+          "visualNote": "Two short posts; no notch through B10."
+        },
+        {
           "title": "Hang B6 only",
           "parts": [
             "B6"
           ],
-          "text": "Stand facing the front (oven left, B9 fixed right). B6 is the leftmost opening door; hinge its LEFT edge to the inside front corner of fixed B2. Dry-fit B6 closed with a thin card and B7 loose as a seam reference. Mark two tape positions on B2's inside face and matching bare patches on B6's rear. Support B6 open on a flat bench with a removable shim as needed. Glue only the B2 ends of two fabric tabs first; cure. Then glue the free ends to B6's rear; leave the flexible bridge and door edge dry. Cure fully, then gently test the outward swing. If the overlay or tape binds, stop and adjust the actual fit.",
+          "text": "Stand facing the front (oven left, B9 fixed right). B6 is the leftmost opening door; hinge its LEFT edge to the inside front corner of fixed B2. Dry-fit B6 closed with a thin card and B7 loose as a seam reference. Mark two tape positions on B2's inside face and matching bare patches on B6's rear. Support B6 open on a flat bench with a removable shim as needed. Glue only the B2 ends of two fabric tabs first; cure. Then glue the free ends to B6's rear; leave the flexible bridge and door edge dry. Cure fully, then gently test the outward swing. If the overlay or tape binds, stop and adjust the actual fit. Use the named stationary landing; complete one door at a time.",
           "scene": "main",
           "setup": {
             "tool": "Two fabric tabs, thin gap card, removable support / clamp",
@@ -7773,9 +8426,32 @@
           "doorPart": "B6"
         },
         {
+          "title": "Fit fixed catch B14",
+          "parts": [
+            "B14"
+          ],
+          "scene": "main",
+          "catchLanding": true,
+          "doorPart": "B6",
+          "text": "With cured hinges, temporarily tape the attracted pair to the bare rear free edge. Close door flush and dry-fit block behind magnets. Mark contact, remove magnets, glue block only to underside of B4. Cure; verify actual magnet depth and flush closure. Keep magnet face bare. Existing reliable fixed landing may be used instead.",
+          "setup": {
+            "tool": "Actual magnet pair + removable tape + closed door",
+            "glue": "Only block-to-fixed wood contact; no magnets yet.",
+            "check": "Block stationary, door closes flush, pair fits."
+          },
+          "glue": [
+            {
+              "piece": "B14",
+              "face": "z+",
+              "where": "Fixed wood contact; adjust to actual magnet stack"
+            }
+          ],
+          "visualNote": "Nominal block position; actual pair sets setback."
+        },
+        {
           "title": "Fit B6 magnetic catch",
           "parts": [],
-          "text": "After B6 hinges are cured, close it and dry-fit the real magnet pair opposite the left hinge. B6's rear free-right edge needs a stationary catch beneath B4; verify a real wood landing, clearance and polarity before gluing. Glue fixed magnet first, cure, then glue door magnet's back. Keep magnets separate until cured; test gently.",
+          "text": "B6: glue fixed magnet to B14 bare front face, cure, then glue matching magnet to bare rear of B6. Check attracting polarity and flush closure; keep magnets separate until cured.",
           "scene": "main",
           "magnets": true,
           "glue": [],
@@ -7787,12 +8463,12 @@
           "parts": [
             "B7"
           ],
-          "text": "STOP: B7 has a proposed right hinge at the B7/B8 seam, but no stationary center jamb is confirmed. Dry-fit the loose panel closed using a thin card and the adjacent panels; do not attach fabric to the other moving door. Defer this door until a real fixed support and clearance are verified.",
+          "text": "B7: right hinge attaches to left side of B12 lower and B13 upper. Dry-fit closed with seam card, open and support, glue fixed tape ends to jambs, cure, then glue free ends to door rear, cure. Bridge and seam stay dry; never attach to another door. Test swing. Swing B7 alone first, with B8 held closed or removed; test each door for interference at the shared jamb.",
           "scene": "main",
           "setup": {
-            "tool": "Two fabric tabs, thin gap card, removable support / clamp",
-            "glue": "None until a stationary jamb is designed and verified.",
-            "check": "Leave door loose; record as deferred."
+            "tool": "Two fabric tabs + thin card + removable support",
+            "glue": "B12/B13 fixed ends first, then rear of B7.",
+            "check": "Closes flush and swings without rubbing."
           },
           "aids": {
             "ids": [
@@ -7809,7 +8485,7 @@
           "parts": [
             "NB7"
           ],
-          "text": "B7 only: place the knob 4 mm in from the left free edge, 7 mm below the top, using the reusable paper corner template. Glue the bead's flat back to the painted FRONT, not the rear. You may do this with the loose door flat on the bench; the proposed hinge side must remain as shown.",
+          "text": "B7 only: place the knob 4 mm in from the left free edge, 7 mm below the top, using the reusable paper corner template. Glue the bead's flat back to the painted FRONT, not the rear. You may do this with the loose door flat on the bench; the hinge side must remain as shown.",
           "scene": "main",
           "glue": [
             {
@@ -7821,9 +8497,32 @@
           "doorPart": "B7"
         },
         {
+          "title": "Fit fixed catch B15",
+          "parts": [
+            "B15"
+          ],
+          "scene": "main",
+          "catchLanding": true,
+          "doorPart": "B7",
+          "text": "With cured hinges, temporarily tape the attracted pair to the bare rear free edge. Close door flush and dry-fit block behind magnets. Mark contact, remove magnets, glue block only to underside of B4. Cure; verify actual magnet depth and flush closure. Keep magnet face bare. Existing reliable fixed landing may be used instead.",
+          "setup": {
+            "tool": "Actual magnet pair + removable tape + closed door",
+            "glue": "Only block-to-fixed wood contact; no magnets yet.",
+            "check": "Block stationary, door closes flush, pair fits."
+          },
+          "glue": [
+            {
+              "piece": "B15",
+              "face": "z+",
+              "where": "Fixed wood contact; adjust to actual magnet stack"
+            }
+          ],
+          "visualNote": "Nominal block position; actual pair sets setback."
+        },
+        {
           "title": "Fit B7 magnetic catch",
           "parts": [],
-          "text": "STOP: B7 must be hung on a verified fixed jamb before fitting its catch. Do not attach a magnet to another moving door.",
+          "text": "B7: glue fixed magnet to B15 bare front face, cure, then glue matching magnet to bare rear of B7. Check attracting polarity and flush closure; keep magnets separate until cured.",
           "scene": "main",
           "magnets": true,
           "glue": [],
@@ -7835,12 +8534,12 @@
           "parts": [
             "B8"
           ],
-          "text": "STOP: B8 has a proposed left hinge at the B7/B8 seam, but no stationary center jamb is confirmed. Dry-fit the loose panel closed using a thin card and the adjacent panels; do not attach fabric to the other moving door. Defer this door until a real fixed support and clearance are verified.",
+          "text": "B8: left hinge attaches to right side of B12 lower and B13 upper. Dry-fit closed with seam card, open and support, glue fixed tape ends to jambs, cure, then glue free ends to door rear, cure. Bridge and seam stay dry; never attach to another door. Test swing. Swing B8 alone first with B7 closed; do not force both doors open together at the shared jamb.",
           "scene": "main",
           "setup": {
-            "tool": "Two fabric tabs, thin gap card, removable support / clamp",
-            "glue": "None until a stationary jamb is designed and verified.",
-            "check": "Leave door loose; record as deferred."
+            "tool": "Two fabric tabs + thin card + removable support",
+            "glue": "B12/B13 fixed ends first, then rear of B8.",
+            "check": "Closes flush and swings without rubbing."
           },
           "aids": {
             "ids": [
@@ -7857,7 +8556,7 @@
           "parts": [
             "NB8"
           ],
-          "text": "B8 only: place the knob 4 mm in from the right free edge, 7 mm below the top, using the reusable paper corner template. Glue the bead's flat back to the painted FRONT, not the rear. You may do this with the loose door flat on the bench; the proposed hinge side must remain as shown.",
+          "text": "B8 only: place the knob 4 mm in from the right free edge, 7 mm below the top, using the reusable paper corner template. Glue the bead's flat back to the painted FRONT, not the rear. You may do this with the loose door flat on the bench; the hinge side must remain as shown.",
           "scene": "main",
           "glue": [
             {
@@ -7869,9 +8568,32 @@
           "doorPart": "B8"
         },
         {
+          "title": "Fit fixed catch B16",
+          "parts": [
+            "B16"
+          ],
+          "scene": "main",
+          "catchLanding": true,
+          "doorPart": "B8",
+          "text": "With cured hinges, temporarily tape the attracted pair to the bare rear free edge. Close door flush and dry-fit block behind magnets. Mark contact, remove magnets, glue block only to underside of B4. Cure; verify actual magnet depth and flush closure. Keep magnet face bare. Existing reliable fixed landing may be used instead.",
+          "setup": {
+            "tool": "Actual magnet pair + removable tape + closed door",
+            "glue": "Only block-to-fixed wood contact; no magnets yet.",
+            "check": "Block stationary, door closes flush, pair fits."
+          },
+          "glue": [
+            {
+              "piece": "B16",
+              "face": "z+",
+              "where": "Fixed wood contact; adjust to actual magnet stack"
+            }
+          ],
+          "visualNote": "Nominal block position; actual pair sets setback."
+        },
+        {
           "title": "Fit B8 magnetic catch",
           "parts": [],
-          "text": "STOP: B8 must be hung on a verified fixed jamb before fitting its catch. Do not attach a magnet to another moving door.",
+          "text": "B8: glue fixed magnet to B16 bare front face, cure, then glue matching magnet to bare rear of B8. Check attracting polarity and flush closure; keep magnets separate until cured.",
           "scene": "main",
           "magnets": true,
           "glue": [],
@@ -7883,7 +8605,7 @@
           "parts": [],
           "scene": "main",
           "installation": true,
-          "text": "Put B1 against back wall and right end against right wall. B9 is the fixed right corner panel; dry-fit unbuilt D4 perpendicular in front of it. J01 beside oven. Keep B7/B8 loose; do not permanently fix cabinet until access and hinge support are resolved.",
+          "text": "Put B1 against back wall and right end against right wall. B9 is the fixed right corner panel; dry-fit unbuilt D4 perpendicular in front of it. J01 beside oven. Dry-fit all doors and catches; keep unit removable until finished.",
           "glue": [],
           "glueInstruction": "Dry-fit in miniature; no glue between neighboring units or to moving parts. Fix only after verifying actual installation."
         }
@@ -8853,7 +9575,7 @@
         ],
         "location": "Back wall, right of oven; drawer counter wraps around right corner.",
         "align": "Put B1 against back wall and right end against right wall. B9 is the fixed right corner panel; dry-fit unbuilt D4 perpendicular in front of it. J01 beside oven.",
-        "check": "Check drawers and B doors clear the corner; B7/B8 jambs remain unconfirmed."
+        "check": "Check drawer/door clearances, cured split jamb and actual catches before final installation."
       },
       "D": {
         "neighbors": [
@@ -8940,8 +9662,8 @@
           "Oven runner supports (fallback)",
           10,
           9,
-          "Stand on 10 mm edge on E under F, then reuse on F under runners. Borrow DX1-L/R first.",
-          "Stand on 10 mm edge atop divider F. Borrow DX1-L/R first."
+          2,
+          "Stand 9 mm dimension upright on E under F, then reuse on F under runners. Borrow DX1-L/R first."
         ],
         [
           "J27",
@@ -9022,7 +9744,8 @@
     "prep": {
       "F": {
         "extras": [
-          "Inspect existing shell and shelves; count installed parts as collected."
+          "Inspect existing shell and shelves; count installed parts as collected.",
+          "New FC1 / FC2 catch block(s); verify actual magnets; existing secure landing can substitute."
         ]
       },
       "O": {
@@ -9038,7 +9761,8 @@
         ],
         "extras": [
           "J09 is fallback only. Use TL1 to mark J3R if available, then return TL1.",
-          "H doubles as a temporary gauge."
+          "H doubles as a temporary gauge.",
+          "New OC1 catch block(s); verify actual magnets; existing secure landing can substitute."
         ]
       },
       "R": {
@@ -9048,19 +9772,21 @@
       },
       "L": {
         "extras": [
-          "Use thin card fitting actual door gap."
+          "Use thin card fitting actual door gap.",
+          "New L8 catch block(s); verify actual magnets; existing secure landing can substitute."
         ]
       },
       "S": {
         "extras": [
-          "Actual basin and faucet; opening not confirmed."
+          "Actual basin and faucet; opening not confirmed.",
+          "New S8 / S9 catch block(s); verify actual magnets; existing secure landing can substitute."
         ]
       },
       "B": {
         "extras": [
           "B10 doubles as temporary gauge for B11.",
-          "B7/B8 jambs and catches unconfirmed; do not glue yet.",
-          "Gather two existing 20 mm-high blocks for B10."
+          "Gather two existing 20 mm-high blocks for B10.",
+          "New B12/B13 split jamb; B14–B16 catch blocks."
         ]
       },
       "D": {
@@ -9104,102 +9830,129 @@
         {
           "part": "D",
           "side": "left",
-          "mount": "Fixed side B at the back-wall end (left when looking at the fridge front). Test landing and swing.",
+          "mount": "Inside front corner of B; fixed ends first, then rear of D. Dry-fit actual overlay.",
           "tab": [
             12,
             6
           ],
-          "material": "glued fabric bonding tape"
+          "material": "glued fabric bonding tape",
+          "fixedParts": [
+            "B"
+          ]
         },
         {
           "part": "E",
           "side": "left",
-          "mount": "Fixed side B at the back-wall end (left when looking at the fridge front). Test landing and swing.",
+          "mount": "Inside front corner of B; fixed ends first, then rear of E. Dry-fit actual overlay.",
           "tab": [
             10,
             5
           ],
-          "material": "glued fabric bonding tape"
+          "material": "glued fabric bonding tape",
+          "fixedParts": [
+            "B"
+          ]
         }
       ],
       "O": [
         {
           "part": "G4",
           "side": "bottom",
-          "mount": "Glue two fabric tabs to fixed divider F and the bare back of bottom rail G4. Keep clear of the glazing and lower front H. Test the fit and support the open door.",
+          "mount": "F top/front edge to G4 bare rear below glazing; H stays dry. Dry-fit tape and clearance.",
           "tab": [
             10,
             5
           ],
-          "material": "glued fabric bonding tape"
+          "material": "glued fabric bonding tape",
+          "fixedParts": [
+            "F"
+          ]
         }
       ],
       "L": [
         {
           "part": "L7",
           "side": "right",
-          "mount": "Inner face of fixed right side at front edge; verify corner clearance.",
+          "mount": "Inside front corner of L3; fixed ends first, then rear of L7. Dry-fit actual overlay.",
           "tab": [
             9,
             4
           ],
-          "material": "glued fabric bonding tape"
+          "material": "glued fabric bonding tape",
+          "fixedParts": [
+            "L3"
+          ]
         }
       ],
       "S": [
         {
           "part": "S6",
           "side": "left",
-          "mount": "Inner face of fixed left side at front edge.",
+          "mount": "Inside front corner of S2; fixed ends first, then rear of S6. Dry-fit actual overlay.",
           "tab": [
             9,
             4
           ],
-          "material": "glued fabric bonding tape"
+          "material": "glued fabric bonding tape",
+          "fixedParts": [
+            "S2"
+          ]
         },
         {
           "part": "S7",
           "side": "right",
-          "mount": "Inner face of fixed right side at front edge.",
+          "mount": "Inside front corner of S3; fixed ends first, then rear of S7. Dry-fit actual overlay.",
           "tab": [
             9,
             4
           ],
-          "material": "glued fabric bonding tape"
+          "material": "glued fabric bonding tape",
+          "fixedParts": [
+            "S3"
+          ]
         }
       ],
       "B": [
         {
           "part": "B6",
           "side": "left",
-          "mount": "Inner face of fixed left side at front edge.",
+          "mount": "Inside front corner of B2; fixed ends first, then rear of B6. Dry-fit actual overlay.",
           "tab": [
             9,
             4
           ],
-          "material": "glued fabric bonding tape"
+          "material": "glued fabric bonding tape",
+          "fixedParts": [
+            "B2"
+          ]
         },
         {
           "part": "B7",
           "side": "right",
-          "mount": "Proposed center hinge seam requires a fixed jamb anchored to the cabinet. The current cut list has no confirmed jamb here. Dry-fit and plan support before installing. Animation is a reference only until the fixed support is verified; do not glue these hinges yet.",
+          "mount": "Left side of B12/B13: one tab per stationary jamb, then rear of B7. Never attach to adjacent door.",
           "tab": [
             9,
             4
           ],
-          "blocked": true,
-          "material": "glued fabric bonding tape"
+          "material": "glued fabric bonding tape",
+          "fixedParts": [
+            "B12",
+            "B13"
+          ]
         },
         {
           "part": "B8",
           "side": "left",
-          "mount": "Proposed center hinge seam requires a fixed jamb anchored to the cabinet. The current cut list has no confirmed jamb here. Dry-fit and plan support before installing. Animation is a reference only until the fixed support is verified; do not glue these hinges yet.",
+          "mount": "Right side of B12/B13: one tab per stationary jamb, then rear of B8. Never attach to adjacent door.",
           "tab": [
             9,
             4
           ],
-          "blocked": true,
-          "material": "glued fabric bonding tape"
+          "material": "glued fabric bonding tape",
+          "fixedParts": [
+            "B12",
+            "B13"
+          ]
         }
       ]
     },
@@ -9470,67 +10223,300 @@
       "F": [
         {
           "part": "D",
-          "landing": "Fixed C side at the free right edge, near the top of the lower door.",
+          "landing": "Bare front face of fixed FC1, opposite bare rear of D. Use actual pair to establish setback/polarity. Never attach to a moving door.",
           "side": "left",
-          "blocked": false
+          "blocked": false,
+          "fixedPart": "FC1"
         },
         {
           "part": "E",
-          "landing": "Fixed C side at the free right edge, near the bottom of the freezer door.",
+          "landing": "Bare front face of fixed FC2, opposite bare rear of E. Use actual pair to establish setback/polarity. Never attach to a moving door.",
           "side": "left",
-          "blocked": false
+          "blocked": false,
+          "fixedPart": "FC2"
         }
       ],
       "O": [
         {
           "part": "G4",
-          "landing": "Inside upper rail G3, opposite the bottom hinge G4. Match to a fixed catch beneath cooktop D; dry-fit a scrap landing if necessary. Never glue onto plastic G5.",
+          "landing": "Bare front face of fixed OC1, opposite bare rear of G3. Use actual pair to establish setback/polarity. Never attach to a moving door. For the oven, glazing covers part of G3 and cooktop D occupies the top region: do not force a magnet into the narrow overlap. If there is no clear solid-wood landing of the full magnet size, omit the internal catch; use a removable external magnetic fabric keeper attached to the cooktop top and solid front rail, or leave the door without a catch.",
           "side": "bottom",
-          "blocked": false
+          "blocked": false,
+          "fixedPart": "OC1"
         }
       ],
       "L": [
         {
           "part": "L7",
-          "landing": "Inside free left edge of L7; match to a fixed catch behind L6, if supported.",
+          "landing": "Bare front face of fixed L8, opposite bare rear of L7. Use actual pair to establish setback/polarity. Never attach to a moving door.",
           "side": "right",
-          "blocked": false
+          "blocked": false,
+          "fixedPart": "L8"
         }
       ],
       "S": [
         {
           "part": "S6",
-          "landing": "Inside free right edge of S6; use a fixed top catch near center, not the other moving door.",
+          "landing": "Bare front face of fixed S8, opposite bare rear of S6. Use actual pair to establish setback/polarity. Never attach to a moving door.",
           "side": "left",
-          "blocked": false
+          "blocked": false,
+          "fixedPart": "S8"
         },
         {
           "part": "S7",
-          "landing": "Inside free left edge of S7; use a separate fixed top catch near center.",
+          "landing": "Bare front face of fixed S9, opposite bare rear of S7. Use actual pair to establish setback/polarity. Never attach to a moving door.",
           "side": "right",
-          "blocked": false
+          "blocked": false,
+          "fixedPart": "S9"
         }
       ],
       "B": [
         {
           "part": "B6",
-          "landing": "Inside free right edge of B6; fixed top catch opposite B2.",
+          "landing": "Bare front face of fixed B14, opposite bare rear of B6. Use actual pair to establish setback/polarity. Never attach to a moving door.",
           "side": "left",
-          "blocked": false
+          "blocked": false,
+          "fixedPart": "B14"
         },
         {
           "part": "B7",
-          "landing": "Inside free left edge of B7; fixed top catch. Wait until the hinge jamb is verified.",
+          "landing": "Bare front face of fixed B15, opposite bare rear of B7. Use actual pair to establish setback/polarity. Never attach to a moving door.",
           "side": "right",
-          "blocked": true
+          "blocked": false,
+          "fixedPart": "B15"
         },
         {
           "part": "B8",
-          "landing": "Inside free right edge of B8; fixed top catch. Wait until the hinge jamb is verified.",
+          "landing": "Bare front face of fixed B16, opposite bare rear of B8. Use actual pair to establish setback/polarity. Never attach to a moving door.",
           "side": "left",
-          "blocked": true
+          "blocked": false,
+          "fixedPart": "B16"
         }
       ]
     }
+  },
+  "joinery": {
+    "revision": 1,
+    "stock": [
+      100,
+      60
+    ],
+    "note": "New 3 mm scrap only; cut whole-mm blanks and sand to fit. Existing board coordinates unchanged.",
+    "geometry": {
+      "B": [
+        {
+          "key": "B12",
+          "x": 49.5,
+          "y": 24,
+          "z": 3,
+          "o": "yz"
+        },
+        {
+          "key": "B13",
+          "x": 49.5,
+          "y": 24,
+          "z": 26,
+          "o": "yz"
+        },
+        {
+          "key": "B14",
+          "x": 17.25,
+          "y": 25,
+          "z": 39,
+          "o": "xz"
+        },
+        {
+          "key": "B15",
+          "x": 25.75,
+          "y": 25,
+          "z": 39,
+          "o": "xz"
+        },
+        {
+          "key": "B16",
+          "x": 68,
+          "y": 25,
+          "z": 39,
+          "o": "xz"
+        }
+      ],
+      "L": [
+        {
+          "key": "L8",
+          "x": 32.75,
+          "y": 25,
+          "z": 39,
+          "o": "xz"
+        }
+      ],
+      "S": [
+        {
+          "key": "S8",
+          "x": 14.25,
+          "y": 25,
+          "z": 39,
+          "o": "xz"
+        },
+        {
+          "key": "S9",
+          "x": 22.75,
+          "y": 25,
+          "z": 39,
+          "o": "xz"
+        }
+      ],
+      "F": [
+        {
+          "key": "FC1",
+          "x": 30,
+          "y": 33,
+          "z": 56,
+          "o": "xz"
+        },
+        {
+          "key": "FC2",
+          "x": 30,
+          "y": 33,
+          "z": 81,
+          "o": "xz"
+        }
+      ],
+      "O": [
+        {
+          "key": "OC1",
+          "x": 16.5,
+          "y": 25,
+          "z": 40,
+          "o": "xz"
+        }
+      ]
+    },
+    "legacyIndex": {
+      "F": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 5,
+        "5": 6
+      },
+      "O": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 15,
+        "15": 16
+      },
+      "R": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      },
+      "L": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 8,
+        "8": 9
+      },
+      "S": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 8,
+        "8": 9
+      },
+      "B": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 8,
+        "8": 9,
+        "9": 11,
+        "10": 12,
+        "11": 13,
+        "12": 15,
+        "13": 16,
+        "14": 17,
+        "15": 19,
+        "16": 20
+      },
+      "D": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18
+      },
+      "T": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4
+      },
+      "E": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      },
+      "W": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3
+      }
+    },
+    "audit": [
+      "B7/B8: two split fixed jambs; shelf untouched.",
+      "All nine magnetic door catches: named stationary blocks; actual magnet depth and footprint require dry fit.",
+      "Oven: lower hinge must clear H and glazing; internal catch optional if rail clearance insufficient.",
+      "All cabinet, drawer, table, outdoor shelf, wall shelf structural glue contacts checked in nominal geometry; actual fit remains required.",
+      "J09: two 9 mm-high supports; correct quantity.",
+      "No existing cutout dimensions or historical board coordinates changed."
+    ]
   }
 }
