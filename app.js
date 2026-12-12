@@ -357,13 +357,13 @@ function assemblyDrawing(id,steps,index,phase='place'){
  const upside=id==='T'&&/Connect|Attach the tabletop/.test(step.title)||id==='W'&&/Attach the .* shelf/.test(step.title);const A=-32*Math.PI/180,T=34*Math.PI/180,C=Math.cos(A),S=Math.sin(A),ct=Math.cos(T),st=Math.sin(T);
  const project=([x,y,z])=>{if(upside){y=-y;z=-z}const a=x*C-y*S,b=x*S+y*C;return [a,b*st-z*ct,b*ct+z*st]};
  let faces=[];
- function poly(v,c,q){const pts=v.map(project),normal=(pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]);if(normal<=0)return;faces.push({q:pts,c,key:q.key,moving:motion.has(q.key),temporary:!!q.temporary,active:current.has(q.key),move:project(q.move),d:pts.reduce((n,a)=>n+a[2],0)/pts.length})}
+ function poly(v,c,q){const pts=v.map(project),normal=(pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]);if(normal<=0)return;faces.push({q:pts,c,key:q.key,moving:motion.has(q.key),temporary:!!q.temporary,active:current.has(q.key),pending:id==='B'&&['B7','B8','NB7','NB8'].includes(q.key),move:project(q.move),d:pts.reduce((n,a)=>n+a[2],0)/pts.length})}
  const colors=q=>q.temporary?['#6997b2','#91bad0','#bdd8e8']:current.has(q.key)?['#c68a43','#dfad66','#f0cd94']:['#779581','#a1b9a4','#c1d1b8'];
  for(const q of sh.filter(q=>visible.has(q.key)))shapeGeometry(q,(v,i)=>poly(v,paintFill(q,v,i,q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb'][i]:q.hardware&&!current.has(q.key)?['#54616a','#718087','#a0aeb3'][i]:colors(q)[i]),q));
  const bound=sh.flatMap(q=>{const pts=[];for(const a of [0,q.size[0]])for(const b of [0,q.size[1]])for(const c of [0,q.size[2]]){pts.push(project([q.x+a,q.y+b,q.z+c]));pts.push(project([q.x+a+q.move[0],q.y+b+q.move[1],q.z+c+q.move[2]]))}return pts});
  const xs=bound.map(v=>v[0]),ys=bound.map(v=>v[1]),x0=Math.min(...xs)-6,y0=Math.min(...ys)-6,w=Math.max(...xs)-x0+6,h=Math.max(...ys)-y0+6;
  const orderedFaces=depthOrder(faces);
- const art=orderedFaces.map(f=>'<polygon data-assembly-piece="'+esc(f.key)+'" class="'+(f.moving?(phase==='remove'?'assembly-removing':'assembly-moving'):'')+'" '+(f.moving?'style="--dx:'+f.move[0]+'px;--dy:'+f.move[1]+'px"':'')+' points="'+f.q.map(v=>v.slice(0,2).join(',')).join(' ')+'" fill="'+f.c+'" stroke="'+(f.active&&!f.temporary?'#986025':'#526b58')+'" stroke-width="'+(f.split?0:f.active?.65:.35)+'"><title>'+esc(f.key)+'</title></polygon>').join('');
+ const art=orderedFaces.map(f=>'<polygon data-assembly-piece="'+esc(f.key)+'" class="'+(f.moving?(phase==='remove'?'assembly-removing':'assembly-moving'):'')+'" '+(f.moving?'style="--dx:'+f.move[0]+'px;--dy:'+f.move[1]+'px"':'')+' points="'+f.q.map(v=>v.slice(0,2).join(',')).join(' ')+'" fill="'+f.c+'" stroke="'+(f.active&&!f.temporary?'#986025':'#526b58')+'" stroke-width="'+(f.split?0:f.active?.65:.35)+'" '+(f.pending?'stroke-dasharray="2 1.5"':'')+'><title>'+esc(f.key)+'</title></polygon>').join('');
  // Keep labels in two clear gutters rather than shrinking text onto narrow parts.
  // Leaders follow the same motion as the pieces and stay above all model faces.
  const labelKeys=saved.assemblyAllIds?visible:new Set([...current,...(id==='T'&&step.aids?.ids.includes('J02')?['T1']:[])]);
@@ -374,13 +374,13 @@ function assemblyDrawing(id,steps,index,phase='place'){
  const pointIn=(x,y,poly)=>{let inside=false;for(let k=0,j=poly.length-1;k<poly.length;j=k++){const a=poly[k],b=poly[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside};
  const area=poly=>Math.abs(poly.reduce((n,a,k)=>{const b=poly[(k+1)%poly.length];return n+a[0]*b[1]-b[0]*a[1]},0))/2;
  const centroid=poly=>[poly.reduce((n,v)=>n+v[0],0)/poly.length,poly.reduce((n,v)=>n+v[1],0)/poly.length];
- const anchors=items.map(q=>{
+ const hiddenIds=[];const anchors=items.map(q=>{
   const candidates=orderedFaces.map((f,j)=>({f,j})).filter(v=>v.f.key===q.key).sort((a,b)=>area(b.f.q)-area(a.f.q));
   // Prefer the center of a face that is not covered by another final-position face.
-  const exposed=candidates.find(({f,j})=>{const [x,y]=centroid(f.q);return !orderedFaces.slice(j+1).some(g=>g.key!==q.key&&pointIn(x,y,g.q))});
-  const chosen=exposed||candidates[0],pt=chosen?centroid(chosen.f.q):project([q.x+q.size[0]/2,q.y+q.size[1]/2,q.z+q.size[2]/2]);
+  const exposed=candidates.map(({f,j})=>{const c=centroid(f.q),samples=[c,...f.q.map(v=>[c[0]*.35+v[0]*.65,c[1]*.35+v[1]*.65])];const pt=samples.find(([x,y])=>!orderedFaces.slice(j+1).some(g=>g.key!==q.key&&pointIn(x,y,g.q)));return pt?{f,pt}:null}).find(Boolean);
+  if(!exposed){hiddenIds.push(q.key);return null}const pt=exposed.pt;
   const move=project(q.move);return {key:q.key,x:ox+pt[0]*scale,y:oy+pt[1]*scale,dx:move[0]*scale,dy:move[1]*scale,active:current.has(q.key),moving:motion.has(q.key)};
- }).sort((a,b)=>a.x-b.x||a.y-b.y);
+ }).filter(Boolean).sort((a,b)=>a.x-b.x||a.y-b.y);
  const split=anchors.length===1?(anchors[0].x<canvasW/2?1:0):Math.ceil(anchors.length/2);
  const reduceMotion=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  const labels=[anchors.slice(0,split),anchors.slice(split)].map((group,side)=>{
@@ -400,7 +400,7 @@ function assemblyDrawing(id,steps,index,phase='place'){
  const a=P([F.x,F.y+F.size[1],F.z]),b=P([F.x+F.size[0],F.y+F.size[1],F.z]),c=P([H.x,H.y+H.size[1],H.z+H.size[2]]),e=P([H.x+H.size[0],H.y+H.size[1],H.z+H.size[2]]);
  gaugeArt='<g data-gauge-alignment="H-F"><path d="M'+a.join(' ')+' L'+b.join(' ')+' M'+c.join(' ')+' L'+e.join(' ')+'" stroke="#376c98" stroke-width="2.2" stroke-dasharray="4 2" fill="none"/><text x="180" y="'+(canvasH-5)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#376c98" stroke="#fffdf6" stroke-width="3" paint-order="stroke">Top of H = underside of F</text></g>';
  }
- return '<svg class="assembly-drawing" viewBox="0 0 '+canvasW+' '+canvasH+'" role="img" aria-label="'+esc(step.title+' — piece IDs label the moving parts')+'"><g transform="translate('+ox+' '+oy+') scale('+scale+')">'+art+'</g>'+gaugeArt+labels+'</svg>'+dimensionKey(items.filter(q=>!q.hardware&&(current.has(q.key)||saved.assemblyAllIds||q.key==='T1')),project);
+ return '<svg class="assembly-drawing" viewBox="0 0 '+canvasW+' '+canvasH+'" role="img" aria-label="'+esc(step.title+' — piece IDs label the moving parts')+'"><g transform="translate('+ox+' '+oy+') scale('+scale+')">'+art+'</g>'+gaugeArt+labels+'</svg>'+(hiddenIds.length?'<div class="hidden-assembly-ids"><strong>Hidden behind other pieces (no pointer):</strong> '+esc(hiddenIds.join(' · '))+'</div>':'')+dimensionKey(items.filter(q=>!q.hardware&&(current.has(q.key)||saved.assemblyAllIds||q.key==='T1')),project);
 }
 function guideIndex(id){const n=p.buildGuide?.guides[id]?.length||0;return Math.max(0,Math.min(n-1,Number(saved.assemblySteps[id])||0))}
 // Close-ups use a flat open joint and an edge-on swing view, not a new cut plan.
@@ -684,7 +684,22 @@ function visualBodyGeometry(id,steps,i,frame){
  return assemblyDrawing(id,steps,i,frame.kind);
 }
 
-function visualBody(id,steps,i,frame){const s=steps[i],panel=paintOrientationPanel(id,s,frame);return (s.installation?'':paintLegend())+'<div class="animation-body '+(panel?'has-paint':'')+'"><div class="animation-main">'+visualBodyGeometry(id,steps,i,frame)+'</div>'+panel+'</div>';}
+function assemblyFrontReference(id,step,frame){
+ const u=by(id),sh=assemblyShapes(id),fronts=({B:['B6','B7','B8','B9'],L:['L6','L7'],S:['S6','S7'],D:['D6','D7','D8'],F:['D','E'],O:['G1','G2','G3','G4','H'],R:[]})[id];
+ if(!fronts||step.scene!=='main'||step.installation)return '';
+ const back=({F:'A',O:'A'})[id]||id+'1';
+ const info=id==='B'?'Oven on LEFT · drawer counter on RIGHT. B9 is the fixed right corner; B7/B8 are dry-fit only until the jambs are verified.':id==='L'?'Fixed L6 on LEFT · opening L7 on RIGHT.':id==='S'?'Left and right are as seen standing in front of the doors.':id==='R'?'Open shelf faces the kitchen.':id==='D'?'Drawer fronts face the kitchen; D6 bottom, D7 middle, D8 top.':id==='F'?'Freezer E above fridge D.':'Glazed oven door above fixed lower front H.';
+ let view='Front-facing view (looking into the furniture)';
+ if(['glue','contact','join'].includes(frame.kind)){const face=frame.items?.[0]?.face;if(face==='y-')view='Rear-facing close-up (looking at the back)';else if(face==='x-'||face==='x+')view=(face==='x-'?'Left':'Right')+'-side close-up (front-relative)';else if(face==='z-')view='Underside close-up (looking from below)';else if(face==='z+'||face==='notches')view='Top / contact close-up';}
+ if(frame.kind==='hinge'||frame.kind==='magnet')view='Inside-joint close-up / schematic (not front elevation)';
+ let strip='';
+ if(['B','L','S'].includes(id)){
+ const panels=fronts.map(k=>sh.find(q=>q.key===k)).sort((a,b)=>a.x-b.x);
+ strip='<div class="front-reference-panels" aria-label="Front elevation from left to right">'+panels.map(q=>'<span style="flex:'+q.size[0]+'" class="'+(id==='B'&&['B7','B8'].includes(q.key)?'front-wait':/^(B9|L6)$/.test(q.key)?'front-fixed':'')+'">'+esc(q.key)+(/^(B9|L6)$/.test(q.key)?' fixed':'')+'</span>').join('')+'</div>';
+ }
+ return '<div class="front-reference"><strong>'+esc(view)+'</strong><span> FRONT = '+esc(id==='R'?'open shelf':'door / handle side')+' · BACK = '+esc(back)+' (wall side).</span>'+strip+'<small>'+esc(info)+'</small></div>';
+}
+function visualBody(id,steps,i,frame){const s=steps[i],panel=paintOrientationPanel(id,s,frame);return assemblyFrontReference(id,s,frame)+(s.installation?'':paintLegend())+'<div class="animation-body '+(panel?'has-paint':'')+'"><div class="animation-main">'+visualBodyGeometry(id,steps,i,frame)+'</div>'+panel+'</div>';}
 let animationFocus=false;
 function animationStage(title){return '<div class="animation-stage '+(animationFocus?'is-focused':'')+'"><div class="animation-stage-head"><strong>'+esc(title)+'</strong><button data-animation-focus aria-pressed="'+animationFocus+'">'+(animationFocus?'Exit fit-to-screen':'Fit to screen')+'</button></div>';}
 function toggleAnimationFocus(){animationFocus=!animationFocus;const el=$('panel').querySelector('.animation-stage');if(el){el.classList.toggle('is-focused',animationFocus);const b=el.querySelector('[data-animation-focus]');b.textContent=animationFocus?'Exit fit-to-screen':'Fit to screen';b.setAttribute('aria-pressed',String(animationFocus));}}
