@@ -2086,6 +2086,1195 @@
       "edge": "#e6e5e4",
       "application": "Finish only; physical application method and added thickness not yet specified."
     },
+    "paintOrientation": {
+      "coordinateSystem": "Furniture-local x−=left, x+=right, y−=back, y+=front, z−=bottom, z+=top, viewed facing the front of the furniture. Diagonal = exposed sloping bracket edge. Directions stay attached to each face as pieces move or turn. Finish colors are symbolic, not actual paint colors. Glue footprints and hinge/catch/glazing/sliding contacts must stay bare even on a marked finished face; partial masks depend on actual fit.",
+      "pieces": {
+        "L:L1": {
+          "finished": [
+            "y+"
+          ],
+          "conditional": [
+            "y-"
+          ],
+          "extra": "Inside face faces the open front; rear against wall. Mask joint strips."
+        },
+        "L:L2": {
+          "finished": [
+            "x+",
+            "y+"
+          ],
+          "conditional": [
+            "x-"
+          ],
+          "extra": "Inside face points right in the furniture-local view; outer left face only if exposed."
+        },
+        "L:L3": {
+          "finished": [
+            "x-",
+            "y+"
+          ],
+          "conditional": [
+            "x+"
+          ],
+          "extra": "Inside face points left in the furniture-local view; outer right face only if exposed."
+        },
+        "L:L4": {
+          "finished": [
+            "z+",
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [
+            "z-"
+          ],
+          "extra": "Marble top; underside only where exposed. Mask glue footprint."
+        },
+        "L:L5": {
+          "finished": [
+            "z+",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Upper inside face points up; floor-facing bottom stays bare."
+        },
+        "B:B1": {
+          "finished": [
+            "y+"
+          ],
+          "conditional": [
+            "y-"
+          ],
+          "extra": "Inside face faces the open front; rear against wall. Mask joint strips."
+        },
+        "B:B2": {
+          "finished": [
+            "x+",
+            "y+"
+          ],
+          "conditional": [
+            "x-"
+          ],
+          "extra": "Inside face points right in the furniture-local view; outer left face only if exposed."
+        },
+        "B:B3": {
+          "finished": [
+            "x-",
+            "y+"
+          ],
+          "conditional": [
+            "x+"
+          ],
+          "extra": "Inside face points left in the furniture-local view; outer right face only if exposed."
+        },
+        "B:B4": {
+          "finished": [
+            "z+",
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [
+            "z-"
+          ],
+          "extra": "Marble top; underside only where exposed. Mask glue footprint."
+        },
+        "B:B5": {
+          "finished": [
+            "z+",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Upper inside face points up; floor-facing bottom stays bare."
+        },
+        "S:S1": {
+          "finished": [
+            "y+"
+          ],
+          "conditional": [
+            "y-"
+          ],
+          "extra": "Inside face faces the open front; rear against wall. Mask joint strips."
+        },
+        "S:S2": {
+          "finished": [
+            "x+",
+            "y+"
+          ],
+          "conditional": [
+            "x-"
+          ],
+          "extra": "Inside face points right in the furniture-local view; outer left face only if exposed."
+        },
+        "S:S3": {
+          "finished": [
+            "x-",
+            "y+"
+          ],
+          "conditional": [
+            "x+"
+          ],
+          "extra": "Inside face points left in the furniture-local view; outer right face only if exposed."
+        },
+        "S:S4": {
+          "finished": [
+            "z+",
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [
+            "z-"
+          ],
+          "extra": "Marble top; underside only where exposed. Mask glue footprint."
+        },
+        "S:S5": {
+          "finished": [
+            "z+",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Upper inside face points up; floor-facing bottom stays bare."
+        },
+        "D:D1": {
+          "finished": [
+            "y+"
+          ],
+          "conditional": [
+            "y-"
+          ],
+          "extra": "Inside face faces the open front; rear against wall. Mask joint strips."
+        },
+        "D:D2": {
+          "finished": [
+            "x+",
+            "y+"
+          ],
+          "conditional": [
+            "x-"
+          ],
+          "extra": "Inside face points right in the furniture-local view; outer left face only if exposed."
+        },
+        "D:D3": {
+          "finished": [
+            "x-",
+            "y+"
+          ],
+          "conditional": [
+            "x+"
+          ],
+          "extra": "Inside face points left in the furniture-local view; outer right face only if exposed."
+        },
+        "D:D4": {
+          "finished": [
+            "z+",
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [
+            "z-"
+          ],
+          "extra": "Marble top; underside only where exposed. Mask glue footprint."
+        },
+        "D:D5": {
+          "finished": [
+            "z+",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Upper inside face points up; floor-facing bottom stays bare."
+        },
+        "R:R1": {
+          "finished": [
+            "y+"
+          ],
+          "conditional": [
+            "y-"
+          ],
+          "extra": "Inside face faces the open front; rear against wall. Mask joint strips."
+        },
+        "R:R2": {
+          "finished": [
+            "x+",
+            "y+"
+          ],
+          "conditional": [
+            "x-"
+          ],
+          "extra": "Inside face points right in the furniture-local view; outer left face only if exposed."
+        },
+        "R:R3": {
+          "finished": [
+            "x-",
+            "y+"
+          ],
+          "conditional": [
+            "x+"
+          ],
+          "extra": "Inside face points left in the furniture-local view; outer right face only if exposed."
+        },
+        "R:R4": {
+          "finished": [
+            "z+",
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [
+            "z-"
+          ],
+          "extra": "Marble top; underside only where exposed. Mask glue footprint."
+        },
+        "R:R5": {
+          "finished": [
+            "z+",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Upper inside face points up; floor-facing bottom stays bare."
+        },
+        "L:L6": {
+          "finished": [
+            "y+",
+            "x-",
+            "x+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [
+            "y-"
+          ],
+          "extra": "Finished front points out; check blind corner clearance before paint."
+        },
+        "L:L7": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Both door faces finished; mark the inside (rear) for fabric hinge and catch."
+        },
+        "B:B6": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Both door faces finished. B7/B8 fixed jamb still unconfirmed."
+        },
+        "B:B7": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Both door faces finished. B7/B8 fixed jamb still unconfirmed."
+        },
+        "B:B8": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Both door faces finished. B7/B8 fixed jamb still unconfirmed."
+        },
+        "B:B9": {
+          "finished": [
+            "y+",
+            "x-",
+            "x+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [
+            "y-"
+          ],
+          "extra": "Fixed corner face points front; only finish exposed strips after dry-fit."
+        },
+        "B:B10": {
+          "finished": [
+            "z-",
+            "z+",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Top and underside of shelf; front edge out."
+        },
+        "B:B11": {
+          "finished": [
+            "x-",
+            "y+"
+          ],
+          "conditional": [
+            "x+"
+          ],
+          "extra": "Working-cabinet face points left; other broad face faces blind corner."
+        },
+        "S:S6": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Both door faces finished; inside (rear) receives hinge/catch."
+        },
+        "S:S7": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Both door faces finished; inside (rear) receives hinge/catch."
+        },
+        "D:D6": {
+          "finished": [
+            "y+",
+            "x-",
+            "x+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Decorative front points out. Rear is the bare glue face against drawer."
+        },
+        "D:D7": {
+          "finished": [
+            "y+",
+            "x-",
+            "x+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Decorative front points out. Rear is the bare glue face against drawer."
+        },
+        "D:D8": {
+          "finished": [
+            "y+",
+            "x-",
+            "x+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Decorative front points out. Rear is the bare glue face against drawer."
+        },
+        "D:D9": {
+          "finished": [
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Front edge only. Both broad sliding faces stay bare."
+        },
+        "D:D10": {
+          "finished": [
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Front edge only. Both broad sliding faces stay bare."
+        },
+        "D:DX1-B": {
+          "finished": [],
+          "conditional": [
+            "z+"
+          ],
+          "extra": "Inside top optional; underside and sliding edges bare."
+        },
+        "D:DX1-L": {
+          "finished": [],
+          "conditional": [
+            "x+",
+            "z+"
+          ],
+          "extra": "Optional inner face points right; outer sliding face stays bare."
+        },
+        "D:DX1-R": {
+          "finished": [],
+          "conditional": [
+            "x-",
+            "z+"
+          ],
+          "extra": "Optional inner face points left; outer sliding face stays bare."
+        },
+        "D:DX1-F": {
+          "finished": [
+            "y-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Inner face points toward back of drawer; outward face is bare for decorative front."
+        },
+        "D:DX1-K": {
+          "finished": [
+            "y+",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Inner face points toward front of drawer; back/contact surfaces stay bare."
+        },
+        "D:DX2-B": {
+          "finished": [],
+          "conditional": [
+            "z+"
+          ],
+          "extra": "Inside top optional; underside and sliding edges bare."
+        },
+        "D:DX2-L": {
+          "finished": [],
+          "conditional": [
+            "x+",
+            "z+"
+          ],
+          "extra": "Optional inner face points right; outer sliding face stays bare."
+        },
+        "D:DX2-R": {
+          "finished": [],
+          "conditional": [
+            "x-",
+            "z+"
+          ],
+          "extra": "Optional inner face points left; outer sliding face stays bare."
+        },
+        "D:DX2-F": {
+          "finished": [
+            "y-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Inner face points toward back of drawer; outward face is bare for decorative front."
+        },
+        "D:DX2-K": {
+          "finished": [
+            "y+",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Inner face points toward front of drawer; back/contact surfaces stay bare."
+        },
+        "D:DX3-B": {
+          "finished": [],
+          "conditional": [
+            "z+"
+          ],
+          "extra": "Inside top optional; underside and sliding edges bare."
+        },
+        "D:DX3-L": {
+          "finished": [],
+          "conditional": [
+            "x+",
+            "z+"
+          ],
+          "extra": "Optional inner face points right; outer sliding face stays bare."
+        },
+        "D:DX3-R": {
+          "finished": [],
+          "conditional": [
+            "x-",
+            "z+"
+          ],
+          "extra": "Optional inner face points left; outer sliding face stays bare."
+        },
+        "D:DX3-F": {
+          "finished": [
+            "y-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Inner face points toward back of drawer; outward face is bare for decorative front."
+        },
+        "D:DX3-K": {
+          "finished": [
+            "y+",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Inner face points toward front of drawer; back/contact surfaces stay bare."
+        },
+        "R:R6": {
+          "finished": [
+            "z-",
+            "z+",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Both broad shelf faces finished; front edge out."
+        },
+        "F:A": {
+          "finished": [
+            "y+"
+          ],
+          "conditional": [
+            "y-"
+          ],
+          "extra": "Inside points toward doors; rear against wall."
+        },
+        "F:B": {
+          "finished": [
+            "x+",
+            "y+"
+          ],
+          "conditional": [
+            "x-"
+          ],
+          "extra": "Inner face points right; exposed outer upper face can be painted. Mask hinge landings."
+        },
+        "F:C": {
+          "finished": [
+            "x-",
+            "y+"
+          ],
+          "conditional": [
+            "x+"
+          ],
+          "extra": "Inner face points left; exposed outer upper face can be painted."
+        },
+        "F:D": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Both door faces; inside (rear) receives fabric hinge and magnet."
+        },
+        "F:E": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Both door faces; inside (rear) receives fabric hinge and magnet."
+        },
+        "F:F": {
+          "finished": [
+            "z-",
+            "z+",
+            "y+",
+            "x-",
+            "x+"
+          ],
+          "conditional": [
+            "y-"
+          ],
+          "extra": "Top and interior ceiling; rear edge only if exposed."
+        },
+        "F:G": {
+          "finished": [
+            "z+",
+            "y+"
+          ],
+          "conditional": [
+            "z-"
+          ],
+          "extra": "Inside/top face up; underside only if exposed."
+        },
+        "F:H": {
+          "finished": [
+            "z-",
+            "z+",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Top and underside of divider/shelf; front edge toward doors."
+        },
+        "F:I": {
+          "finished": [
+            "z-",
+            "z+",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Top and underside of divider/shelf; front edge toward doors."
+        },
+        "F:J": {
+          "finished": [
+            "z-",
+            "z+",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Top and underside of divider/shelf; front edge toward doors."
+        },
+        "F:K": {
+          "finished": [
+            "z-",
+            "z+",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Top and underside of divider/shelf; front edge toward doors."
+        },
+        "O:A": {
+          "finished": [
+            "y+"
+          ],
+          "conditional": [
+            "y-"
+          ],
+          "extra": "Oven interior faces front; rear only if exposed."
+        },
+        "O:B": {
+          "finished": [
+            "x+",
+            "y+"
+          ],
+          "conditional": [
+            "x-"
+          ],
+          "extra": "Inside points right; outer face if exposed."
+        },
+        "O:C": {
+          "finished": [
+            "x-",
+            "y+"
+          ],
+          "conditional": [
+            "x+"
+          ],
+          "extra": "Inside points left; outer face if exposed."
+        },
+        "O:D": {
+          "finished": [
+            "z+",
+            "y+"
+          ],
+          "conditional": [
+            "z-",
+            "x-",
+            "x+",
+            "y-"
+          ],
+          "extra": "Cooktop faces up; underside and edges if visible."
+        },
+        "O:E": {
+          "finished": [
+            "z+",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Inside/top face up; underside bare."
+        },
+        "O:F": {
+          "finished": [
+            "z+",
+            "y+"
+          ],
+          "conditional": [
+            "z-",
+            "x-",
+            "x+",
+            "y-"
+          ],
+          "extra": "Upper face is oven floor; underside/edges only if exposed. Mask hinge landing."
+        },
+        "O:H": {
+          "finished": [
+            "y+",
+            "x-",
+            "x+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [
+            "y-"
+          ],
+          "extra": "Front face points out; rear only if visible. H doubles as a temporary gauge before installation."
+        },
+        "O:I": {
+          "finished": [
+            "y+",
+            "x-",
+            "x+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [
+            "y-"
+          ],
+          "extra": "Front face points out; rear only if visible. H doubles as a temporary gauge before installation."
+        },
+        "O:G1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Front and rear frame faces; leave glazing overlap, joints and hinge landings bare."
+        },
+        "O:G2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Front and rear frame faces; leave glazing overlap, joints and hinge landings bare."
+        },
+        "O:G3": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Front and rear frame faces; leave glazing overlap, joints and hinge landings bare."
+        },
+        "O:G4": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Front and rear frame faces; leave glazing overlap, joints and hinge landings bare."
+        },
+        "O:G5": {
+          "finished": [],
+          "conditional": [],
+          "extra": "Clear glazing: do not paint."
+        },
+        "O:K1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Silver/grey rack finish; mask joint/contact areas."
+        },
+        "O:K2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Silver/grey rack finish; mask joint/contact areas."
+        },
+        "O:K3": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Silver/grey rack finish; mask joint/contact areas."
+        },
+        "O:K4": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Silver/grey rack finish; mask joint/contact areas."
+        },
+        "O:K5": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Silver/grey rack finish; mask joint/contact areas."
+        },
+        "O:K6": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Silver/grey rack finish; mask joint/contact areas."
+        },
+        "O:K7": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Silver/grey rack finish; mask joint/contact areas."
+        },
+        "O:K8": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Silver/grey rack finish; mask joint/contact areas."
+        },
+        "O:K9": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Silver/grey rack finish; mask joint/contact areas."
+        },
+        "O:K10": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Silver/grey rack finish; mask joint/contact areas."
+        },
+        "O:K11": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Silver/grey rack finish; mask joint/contact areas."
+        },
+        "W:W1": {
+          "finished": [
+            "z-",
+            "z+",
+            "x-",
+            "x+",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Top and underside; bare rear edge against wall."
+        },
+        "W:W2": {
+          "finished": [
+            "z-",
+            "z+",
+            "x-",
+            "x+",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Top and underside; bare rear edge against wall."
+        },
+        "W:WB5": {
+          "finished": [
+            "x-",
+            "x+",
+            "diagonal"
+          ],
+          "conditional": [],
+          "extra": "Both triangular faces and diagonal; bare rear and top mounting edges."
+        },
+        "W:WB6": {
+          "finished": [
+            "x-",
+            "x+",
+            "diagonal"
+          ],
+          "conditional": [],
+          "extra": "Both triangular faces and diagonal; bare rear and top mounting edges."
+        },
+        "W:WB7": {
+          "finished": [
+            "x-",
+            "x+",
+            "diagonal"
+          ],
+          "conditional": [],
+          "extra": "Both triangular faces and diagonal; bare rear and top mounting edges."
+        },
+        "W:WB8": {
+          "finished": [
+            "x-",
+            "x+",
+            "diagonal"
+          ],
+          "conditional": [],
+          "extra": "Both triangular faces and diagonal; bare rear and top mounting edges."
+        },
+        "T:T1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Top and underside; keep apron/leg contact patches bare."
+        },
+        "T:TL1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-"
+          ],
+          "conditional": [],
+          "extra": "All four long faces; top end joins table/apron and stays bare. Mask joint patches."
+        },
+        "T:TL2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-"
+          ],
+          "conditional": [],
+          "extra": "All four long faces; top end joins table/apron and stays bare. Mask joint patches."
+        },
+        "T:TL3": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-"
+          ],
+          "conditional": [],
+          "extra": "All four long faces; top end joins table/apron and stays bare. Mask joint patches."
+        },
+        "T:TL4": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-"
+          ],
+          "conditional": [],
+          "extra": "All four long faces; top end joins table/apron and stays bare. Mask joint patches."
+        },
+        "T:TA1": {
+          "finished": [
+            "y-",
+            "y+",
+            "z-"
+          ],
+          "conditional": [],
+          "extra": "Both broad faces and lower edge; top and short ends bare."
+        },
+        "T:TA2": {
+          "finished": [
+            "y-",
+            "y+",
+            "z-"
+          ],
+          "conditional": [],
+          "extra": "Both broad faces and lower edge; top and short ends bare."
+        },
+        "T:TA3": {
+          "finished": [
+            "x-",
+            "x+",
+            "z-"
+          ],
+          "conditional": [],
+          "extra": "Both broad faces and lower edge; top and short ends bare."
+        },
+        "T:TA4": {
+          "finished": [
+            "x-",
+            "x+",
+            "z-"
+          ],
+          "conditional": [],
+          "extra": "Both broad faces and lower edge; top and short ends bare."
+        },
+        "E:E1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [
+            "z-",
+            "z+"
+          ],
+          "extra": "All four long faces; ends only if exposed. Mask shelf contacts."
+        },
+        "E:E2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [
+            "z-",
+            "z+"
+          ],
+          "extra": "All four long faces; ends only if exposed. Mask shelf contacts."
+        },
+        "E:E3": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [
+            "z-",
+            "z+"
+          ],
+          "extra": "All four long faces; ends only if exposed. Mask shelf contacts."
+        },
+        "E:E4": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [
+            "z-",
+            "z+"
+          ],
+          "extra": "All four long faces; ends only if exposed. Mask shelf contacts."
+        },
+        "E:ES1": {
+          "finished": [
+            "z-",
+            "z+",
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Top, underside and exposed perimeter; keep corner notches bare. ES1 underside hidden in display."
+        },
+        "E:ES2": {
+          "finished": [
+            "z-",
+            "z+",
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Top, underside and exposed perimeter; keep corner notches bare. ES1 underside hidden in display."
+        },
+        "E:ES3": {
+          "finished": [
+            "z-",
+            "z+",
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [],
+          "extra": "Top, underside and exposed perimeter; keep corner notches bare. ES1 underside hidden in display."
+        },
+        "E:EB1": {
+          "finished": [
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Both broad faces and top/bottom edges; bare short ends."
+        },
+        "E:EB2": {
+          "finished": [
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Both broad faces and top/bottom edges; bare short ends."
+        }
+      }
+    },
     "paintFaces": {
       "L:L1": "Inside face; exposed outer strips/edges only. Wall-facing back can stay bare.",
       "L:L2": "Both faces where visible; front edge. Leave joint strips bare.",

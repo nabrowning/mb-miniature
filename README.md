@@ -151,3 +151,7 @@ Search every canonical furniture/wall cutout by ID (unit-qualified IDs such as `
 ### Restart assembly playback
 
 Every furniture player has Start over beside Replay: return only that furniture to step 1, action 1. The All pieces preview also has Start over, returning to the selected cutout's first primary step/action without changing saved assembly position. Neither clears cutting, gathering, distress sorting, build-completion checks or other furniture playback positions.
+
+### Paint orientation in animation players
+
+`finishes.paintOrientation` stores per-piece finish/conditional/bare face classifications in furniture-local coordinates (+y front, +z top). All ten assembly guides and the catalog preview use symbolic teal finished faces, tan bare wood, lavender optional/exposure-dependent finish, red glue/contact overlays and blue temporary guides. Each relevant step includes two opposite 3D face views plus directional labels and the existing finish constraints. Colors are orientation aids, not paint colors; all physical glue/hinge/catch/glazing/sliding contact patches stay bare, even on a finished face. Hardware-only schematic close-ups keep their original meanings. No dimensions, coordinates, or progress records changed.

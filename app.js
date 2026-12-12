@@ -184,7 +184,7 @@ function assemblyShapes(id,view='main'){
  function add(k,x,y,z,o='xy',move=[0,0,24],shape='box'){
   const v=get(k);if(!v)throw Error('Unknown assembly piece '+id+':'+k);
   const [w,h,t]=[v[2],v[3],th(k)],size=o==='xz'?[w,t,h]:o==='yz'?[t,w,h]:o==='zx'?[h,t,w]:o==='yx'?[h,w,t]:[w,h,t];
-  sh.push({key:k,x,y,z,size,move,shape});
+  sh.push({key:k,x,y,z,size,move,shape,paintUnit:id});
  }
  const W=fw(u),D=fd(u),t=3,thin=p.material.thinBalsa.thickness;
  function drawers(n,local){const k='DX'+n+'-',x=local?0:(W-get(k+'B')[2])/2,y=local?0:D-2-26,z=local?0:u.drawer.boxBaseZ[n-1],w=get(k+'B')[2],d=get(k+'B')[3],bt=th(k+'B'),m=local?[0,0,22]:[0,34,0];
@@ -315,18 +315,54 @@ function patchDimensions(patch,P,offset=0,color='#8f2924'){
  const v=patch.v,a=v[0],b=v[1],c=v[2],e=v[3],len=(x,y)=>Math.hypot(...x.map((v,i)=>v-y[i])),u=len(a,b),w=len(b,c),center=P(v.reduce((s,p)=>s.map((n,i)=>n+p[i]/4),[0,0,0])),mid=(a,b)=>a.map((v,i)=>(v+b[i])/2);
  return u>=w?dimLine(P(mid(a,e)),P(mid(b,c)),mmLabel(u),center,offset,color):dimLine(P(mid(a,b)),P(mid(e,c)),mmLabel(w),center,offset,color);
 }
+// Finish classification lives in furniture-local coordinates, never screen directions.
+const paintFaceNames={'x-':'Left','x+':'Right','y-':'Back','y+':'Front','z-':'Bottom','z+':'Top',diagonal:'Sloping edge',notch:'Notch contact'};
+const paintSwatches={finish:'#448c83',bare:'#ead0a5',conditional:'#b7a1d2',glass:'#b8d8df'};
+function paintFace(q,vertices){
+ const o=[q.x,q.y,q.z],s=q.size,axis=['x','y','z'],eps=.0001;
+ for(let j=0;j<3;j++){if(vertices.every(v=>Math.abs(v[j]-o[j])<eps))return axis[j]+'-';if(vertices.every(v=>Math.abs(v[j]-o[j]-s[j])<eps))return axis[j]+'+'}
+ return q.shape==='bracket'?'diagonal':q.shape==='notch'?'notch':null;
+}
+function paintSpec(q){return !q.temporary&&!q.hardware&&q.paintUnit?p.finishes?.paintOrientation?.pieces[q.paintUnit+':'+q.key]:null}
+function paintState(q,face){const spec=paintSpec(q);if(!spec)return null;if(q.shape==='glass')return 'glass';return spec.finished.includes(face)?'finish':spec.conditional.includes(face)?'conditional':'bare'}
+function paintFill(q,vertices,i,fallback){const state=paintState(q,paintFace(q,vertices));if(!state)return fallback;const palettes={finish:['#367c75','#448c83','#65aaa0'],bare:['#c9a979','#e0c298','#f3dbb3'],conditional:['#9983b4','#b7a1d2','#d0bee5'],glass:['#b8d8df','#b8d8df','#cce7eb']};return palettes[state][i]}
+function paintLegend(){return '<div class="paint-legend"><span><i style="background:#448c83"></i> Finished face</span><span><i style="background:#ead0a5"></i> Bare wood</span><span><i style="background:#b7a1d2"></i> Finish if exposed / optional</span><span><i style="background:#c43c34"></i> Glue/contact</span><span><i style="background:#91bad0"></i> Temporary guide</span></div>'}
+function paintDiagram(q,reverse){
+ const A=(reverse?148:-32)*Math.PI/180,T=(reverse?-33:33)*Math.PI/180,C=Math.cos(A),S=Math.sin(A),ct=Math.cos(T),st=Math.sin(T);
+ const P=([x,y,z])=>{const a=x*C-y*S,b=x*S+y*C;return [a,b*st-z*ct,b*ct+z*st]},faces=[],pts=[];
+ shapeGeometry(q,(v,i)=>{const ps=v.map(P);pts.push(...ps);const n=(ps[1][0]-ps[0][0])*(ps[2][1]-ps[0][1])-(ps[1][1]-ps[0][1])*(ps[2][0]-ps[0][0]);if(n>0)faces.push({q:ps,c:paintFill(q,v,i,'#ead0a5'),face:paintFace(q,v),d:ps.reduce((n,v)=>n+v[2],0)/ps.length})});
+ const xs=pts.map(v=>v[0]),ys=pts.map(v=>v[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),sc=Math.min(114/Math.max(1,x1-x0),65/Math.max(1,y1-y0)),ox=76-(x0+x1)*sc/2,oy=43-(y0+y1)*sc/2,XY=v=>[ox+v[0]*sc,oy+v[1]*sc];
+ const art=depthOrder(faces).map(f=>'<polygon points="'+f.q.map(XY).map(v=>v.join(',')).join(' ')+'" fill="'+f.c+'" stroke="#5f6e60" stroke-width=".6"><title>'+esc((paintFaceNames[f.face]||'Contact')+' · '+(paintState(q,f.face)||'unknown'))+'</title></polygon>').join('');
+ const seen=[...new Set(faces.map(f=>paintFaceNames[f.face]).filter(Boolean))];
+ return '<svg viewBox="0 0 152 94" role="img" aria-label="'+esc(q.key+' '+seen.join(', ')+' view')+'">'+art+'<text x="76" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#34483d">'+esc(reverse?'Back / right / bottom':'Front / left / top')+'</text></svg>';
+}
+function paintOrientationPanel(id,step,frame){
+ if(step.installation)return '';
+ const shapes=assemblyShapes(id,step.scene),keys=new Set(step.parts);
+ for(const f of frame.items||[])keys.add(f.piece);
+ if(frame.door){if(id==='O')for(const k of ['G1','G2','G3','G4','G5'])keys.add(k);else keys.add(frame.door.part)}
+ // For glue frames, also show the receiving piece even when already assembled.
+ const groups=new Map();
+ for(const q of shapes.filter(q=>keys.has(q.key)&&paintSpec(q))){const spec=paintSpec(q),sig=JSON.stringify([q.size,q.shape,spec]);if(!groups.has(sig))groups.set(sig,{q,ids:[]});groups.get(sig).ids.push(q.key)}
+ if(!groups.size)return '';
+ const names=arr=>arr.map(k=>paintFaceNames[k]||k).join(', '),all=['x-','x+','y-','y+','z-','z+'];
+ const cards=[...groups.values()].map(({q,ids})=>{const s=paintSpec(q),bare=all.filter(k=>!s.finished.includes(k)&&!s.conditional.includes(k));const v=by(id).parts.find(v=>v[0]===q.key);
+ return '<div class="paint-card"><strong>'+esc(ids.join(' · '))+'</strong><small>'+v[2]+' × '+v[3]+' × '+(v[4]??3)+' mm</small><div class="paint-views">'+paintDiagram(q,false)+paintDiagram(q,true)+'</div>'+(q.shape==='glass'?'<p>Clear plastic — no paint.</p>':'<div class="paint-lines">'+(s.finished.length?'<span><i style="background:#448c83"></i><b>Finish:</b> '+esc(names(s.finished))+'</span>':'')+(s.conditional.length?'<span><i style="background:#b7a1d2"></i><b>Optional:</b> '+esc(names(s.conditional))+'</span>':'')+(bare.length?'<span><i style="background:#ead0a5"></i><b>Bare:</b> '+esc(names(bare))+'</span>':'')+'</div>')+'<p>'+esc(s.extra)+'</p></div>'});
+ return '<details class="paint-orientation" open><summary><strong>Paint orientation · '+[...groups.values()].reduce((n,v)=>n+v.ids.length,0)+' pieces</strong></summary><p class="muted">Directions refer to the furniture as seen from its front, not the camera angle. Keep all glue, hinge, magnet, glazing and sliding contact patches bare.</p><div class="paint-grid">'+cards.join('')+'</div></details>';
+}
+
 function assemblyDrawing(id,steps,index,phase='place'){
  const step=steps[index],current=new Set(step.parts),visible=new Set(steps.slice(0,index+1).filter(s=>s.scene===step.scene).flatMap(s=>s.parts)),sh=assemblyShapes(id,step.scene);const jigs=assemblyJigs(id,step,sh);const tempIds=new Set(jigs.map(j=>j.key));for(const j of jigs){sh.push(j);visible.add(j.key);current.add(j.key)}const motion=new Set();if(phase==='setup'){for(const k of step.parts)visible.delete(k);for(const j of jigs)motion.add(j.key);if(id==='T'&&step.aids?.ids.includes('J02'))visible.add('T1')}else if(phase==='place'){for(const k of step.parts)motion.add(k);if(id==='T'&&step.aids?.ids.includes('J02'))visible.add('T1')}else if(phase==='remove'){for(const j of jigs)motion.add(j.key)}else if(phase==='finished'){for(const j of jigs)visible.delete(j.key)}
  const upside=id==='T'&&/Connect|Attach the tabletop/.test(step.title)||id==='W'&&/Attach the .* shelf/.test(step.title);const A=-32*Math.PI/180,T=34*Math.PI/180,C=Math.cos(A),S=Math.sin(A),ct=Math.cos(T),st=Math.sin(T);
  const project=([x,y,z])=>{if(upside){y=-y;z=-z}const a=x*C-y*S,b=x*S+y*C;return [a,b*st-z*ct,b*ct+z*st]};
  let faces=[];
- function poly(v,c,q){const pts=v.map(project),normal=(pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]);if(normal<=0)return;faces.push({q:pts,c,key:q.key,moving:motion.has(q.key),temporary:!!q.temporary,move:project(q.move),d:pts.reduce((n,a)=>n+a[2],0)/pts.length})}
+ function poly(v,c,q){const pts=v.map(project),normal=(pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]);if(normal<=0)return;faces.push({q:pts,c,key:q.key,moving:motion.has(q.key),temporary:!!q.temporary,active:current.has(q.key),move:project(q.move),d:pts.reduce((n,a)=>n+a[2],0)/pts.length})}
  const colors=q=>q.temporary?['#6997b2','#91bad0','#bdd8e8']:current.has(q.key)?['#c68a43','#dfad66','#f0cd94']:['#779581','#a1b9a4','#c1d1b8'];
- for(const q of sh.filter(q=>visible.has(q.key)))shapeGeometry(q,(v,i)=>poly(v,q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb'][i]:q.hardware&&!current.has(q.key)?['#54616a','#718087','#a0aeb3'][i]:colors(q)[i],q));
+ for(const q of sh.filter(q=>visible.has(q.key)))shapeGeometry(q,(v,i)=>poly(v,paintFill(q,v,i,q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb'][i]:q.hardware&&!current.has(q.key)?['#54616a','#718087','#a0aeb3'][i]:colors(q)[i]),q));
  const bound=sh.flatMap(q=>{const pts=[];for(const a of [0,q.size[0]])for(const b of [0,q.size[1]])for(const c of [0,q.size[2]]){pts.push(project([q.x+a,q.y+b,q.z+c]));pts.push(project([q.x+a+q.move[0],q.y+b+q.move[1],q.z+c+q.move[2]]))}return pts});
  const xs=bound.map(v=>v[0]),ys=bound.map(v=>v[1]),x0=Math.min(...xs)-6,y0=Math.min(...ys)-6,w=Math.max(...xs)-x0+6,h=Math.max(...ys)-y0+6;
  const orderedFaces=depthOrder(faces);
- const art=orderedFaces.map(f=>'<polygon data-assembly-piece="'+esc(f.key)+'" class="'+(f.moving?(phase==='remove'?'assembly-removing':'assembly-moving'):'')+'" '+(f.moving?'style="--dx:'+f.move[0]+'px;--dy:'+f.move[1]+'px"':'')+' points="'+f.q.map(v=>v.slice(0,2).join(',')).join(' ')+'" fill="'+f.c+'" stroke="#526b58" stroke-width="'+(f.split?0:.35)+'"><title>'+esc(f.key)+'</title></polygon>').join('');
+ const art=orderedFaces.map(f=>'<polygon data-assembly-piece="'+esc(f.key)+'" class="'+(f.moving?(phase==='remove'?'assembly-removing':'assembly-moving'):'')+'" '+(f.moving?'style="--dx:'+f.move[0]+'px;--dy:'+f.move[1]+'px"':'')+' points="'+f.q.map(v=>v.slice(0,2).join(',')).join(' ')+'" fill="'+f.c+'" stroke="'+(f.active&&!f.temporary?'#986025':'#526b58')+'" stroke-width="'+(f.split?0:f.active?.65:.35)+'"><title>'+esc(f.key)+'</title></polygon>').join('');
  // Keep labels in two clear gutters rather than shrinking text onto narrow parts.
  // Leaders follow the same motion as the pieces and stay above all model faces.
  const labelKeys=saved.assemblyAllIds?visible:new Set([...current,...(id==='T'&&step.aids?.ids.includes('J02')?['T1']:[])]);
@@ -537,7 +573,7 @@ function glueRegions(id,step,q,f,sh){
 function isoView(objects,{angle=-35,tilt=34,patches=[],marks=[],title='',footer='',selected=[],animateTool=false,moves={},links=[],dimensioned=false,contactLengths=false,matePatches=[]}={}){
  const A=angle*Math.PI/180,T=tilt*Math.PI/180,C=Math.cos(A),S=Math.sin(A),ct=Math.cos(T),st=Math.sin(T);
  const proj=([x,y,z])=>{const a=x*C-y*S,b=x*S+y*C;return [a,b*st-z*ct,b*ct+z*st]};
- const faces=[],pts=[];for(const q of objects){shapeGeometry(q,(v,i)=>{const points=v.map(proj);pts.push(...points);const n=(points[1][0]-points[0][0])*(points[2][1]-points[0][1])-(points[1][1]-points[0][1])*(points[2][0]-points[0][0]);if(n<=0)return;const palette=q.palette||(q.temporary?['#6997b2','#91bad0','#bdd8e8']:q.hardware?['#778791','#a1b1b9','#c0cdd2']:q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb']:selected.includes(q.key)?['#c68a43','#dfad66','#f0cd94']:['#779581','#a1b9a4','#c1d1b8']);faces.push({q:points,key:q.key,ghost:!!q.ghost,c:palette[i],d:points.reduce((a,v)=>a+v[2],0)/points.length});});}
+ const faces=[],pts=[];for(const q of objects){shapeGeometry(q,(v,i)=>{const points=v.map(proj);pts.push(...points);const n=(points[1][0]-points[0][0])*(points[2][1]-points[0][1])-(points[1][1]-points[0][1])*(points[2][0]-points[0][0]);if(n<=0)return;const palette=q.palette||(q.temporary?['#6997b2','#91bad0','#bdd8e8']:q.hardware?['#778791','#a1b1b9','#c0cdd2']:q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb']:selected.includes(q.key)?['#c68a43','#dfad66','#f0cd94']:['#779581','#a1b9a4','#c1d1b8']);faces.push({q:points,key:q.key,ghost:!!q.ghost,c:paintFill(q,v,i,palette[i]),d:points.reduce((a,v)=>a+v[2],0)/points.length});});}
  const all=pts.concat(patches.flatMap(p=>p.v.map(proj)),marks.map(m=>proj(m.p))),minX=Math.min(...all.map(v=>v[0])),maxX=Math.max(...all.map(v=>v[0])),minY=Math.min(...all.map(v=>v[1])),maxY=Math.max(...all.map(v=>v[1])),scale=Math.min(244/Math.max(1,maxX-minX),160/Math.max(1,maxY-minY)),ox=180-(minX+maxX)/2*scale,oy=116-(minY+maxY)/2*scale;
  const XY=v=>[ox+v[0]*scale,oy+v[1]*scale],P=v=>XY(proj(v)),str=vs=>vs.map(v=>v.join(',')).join(' '),text=(x,y,t,size=12,color='#30483a')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="'+color+'">'+esc(t)+'</text>';
  let art='';
@@ -600,7 +636,7 @@ function glueContextView(id,step,frame){
  if(stop)return isoView([q],{angle,tilt,selected:[q.key],title:q.key+' · '+name,dimensioned:true,footer:'STOP · no confirmed mating surface'})+'<div class="visual-key">Dry-fit actual parts before gluing. No red area is authorized.</div>';
  if(stage==='contact')return isoView([q,...ctx.mates.map(v=>({...v,showLabel:true,ghost:true}))],{angle,tilt,patches,selected:[q.key],title:q.key+' touches '+ids,footer:'Dry-fit · red is the contact footprint',links:[],dimensioned:true,contactLengths:measured});
  if(stage==='join')return isoView([q,...ctx.mates.map(v=>({...v,showLabel:true}))],{angle,tilt,selected:[q.key],title:q.key+' joins '+ids,footer:'Match the same edges · press gently',moves:Object.fromEntries(ctx.mates.map(v=>[v.key,delta]))});
- return isoView(objects,{angle,tilt,patches,selected:[q.key],links,title:q.key+' · '+name,footer:ctx.conditional?'Dry-fit first · red contacts only':'Thin film on red only',animateTool:true,dimensioned:true,contactLengths:measured,matePatches})+'<div class="visual-key"><span class="key-red"></span> Glue '+esc(q.key)+' <span class="key-green"></span> Meets '+esc(ids)+'</div>'+(measured?'<div class="joint-sizes">'+ctx.regions.map((r,i)=>'<span data-joint-pair="'+esc(q.key+' / '+ctx.mates[i].key)+'">'+esc(q.key+' ↔ '+ctx.mates[i].key)+' · '+mmLabel(Math.max(r[2],r[3]))+' contact</span>').join('')+'</div>':'');
+ return isoView(objects,{angle,tilt,patches,selected:[q.key],links,title:q.key+' · '+name,footer:ctx.conditional?'Dry-fit first · red contacts only':'Thin film on red only',animateTool:true,dimensioned:true,contactLengths:measured,matePatches})+'<div class="visual-key"><span class="key-red"></span> Glue '+esc(q.key)+' Meets '+esc(ids)+'</div>'+(measured?'<div class="joint-sizes">'+ctx.regions.map((r,i)=>'<span data-joint-pair="'+esc(q.key+' / '+ctx.mates[i].key)+'">'+esc(q.key+' ↔ '+ctx.mates[i].key)+' · '+mmLabel(Math.max(r[2],r[3]))+' contact</span>').join('')+'</div>':'');
 }
 function visualGlue(id,step,frame){return glueContextView(id,step,frame)}
 function doorModel(id,door,kind){
@@ -632,7 +668,7 @@ function visualMagnet(id,door,n,still=false){
  if(n===2){mb.x=ma.x;mb.z=ma.z+1;if(!still)moves.M2=[10,0,0];}
  return isoView([a,b,...(n===0||n>=2?[ma,mb]:[ma])],{angle:-35,tilt:n===1||n===3?-48:42,selected:[leaf],patches,moves,title:door.part+' · '+['dry fit','fixed magnet','match polarity','door magnet'][n],footer:['Verify actual catch & thickness','Red = glue on back of M1','Match attracting faces; mark door','Red = glue on back of M2'][n],animateTool:n===1||n===3})+'<div class="visual-key">Schematic catch · test your real magnets</div>';
 }
-function visualBody(id,steps,i,frame){
+function visualBodyGeometry(id,steps,i,frame){
  const s=steps[i];
  if(frame.kind==='install')return installationDrawing(id);
  if(frame.kind==='glue'||frame.kind==='contact'||frame.kind==='join')return glueContextView(id,s,frame);
@@ -644,6 +680,8 @@ function visualBody(id,steps,i,frame){
  if(frame.kind==='check')return '<svg class="visual-svg" viewBox="0 0 360 110" role="img" aria-label="Dry fit before cutting"><path d="M155 48l16 16 35 -36" fill="none" stroke="#608567" stroke-width="5" stroke-linecap="round"/><text x="180" y="93" text-anchor="middle" fill="#30483a" font-size="13">Check against actual parts</text></svg>';
  return assemblyDrawing(id,steps,i,frame.kind);
 }
+
+function visualBody(id,steps,i,frame){const s=steps[i];return (s.installation?'':paintLegend())+visualBodyGeometry(id,steps,i,frame)+paintOrientationPanel(id,s,frame);}
 
 // Canonical part lookup, with read-only assembly previews.
 let catalogQuery='',catalogUnit='all',catalogKey='',catalogStep=-1,catalogAction=0,catalogAngle=-32;
@@ -768,7 +806,7 @@ function assemblyGuide(id){
  const i=guideIndex(id),step=steps[i],frames=visualFrames(id,i),n=visualIndex(id,i),f=frames[n],last=i===steps.length-1&&n===frames.length-1;
  const map=new Map([...by(id).parts,...(p.hardware?.[id]||[]).map(v=>[v.id,v.name,v.w,v.h])].map(v=>[v[0],v]));
  const shortPieces=step.parts.map(k=>{const v=map.get(k);return '<span><b>'+esc(k)+'</b> '+v[2]+' × '+v[3]+' mm</span>'}).join('');
- return '<div class="assembly-guide" id="assemblyGuide"><div class="assembly-header"><strong>Build '+buildNumber(id)+' · '+(i+1)+' / '+steps.length+'</strong><small>Action '+(n+1)+' / '+frames.length+'</small></div><progress value="'+(i+n/frames.length)+'" max="'+steps.length+'"></progress>'+prepGuide(id,i===0&&n===0)+'<h3>'+esc(step.title)+'</h3><div class="visual-player" data-phase="'+esc(f.kind)+'"><div class="visual-prompt"><strong>'+esc(f.title)+'</strong><small>'+esc(f.sub)+'</small></div>'+visualBody(id,steps,i,f)+(f.kind==='glue'?'<div class="visual-key"><span class="key-red"></span> Glue only red</div>':f.kind==='setup'||f.kind==='remove'||f.kind==='place'||f.kind==='cure'?'<div class="visual-key"><span class="key-blue"></span> Temporary <span class="key-amber"></span> New <span class="key-green"></span> Built</div>':'')+'</div><div class="assembly-controls"><button data-visual-step="-1" '+(i===0&&n===0?'disabled':'')+'>← Back</button><button data-assembly-replay>↻ Replay</button><button data-assembly-restart title="Return to the first step of this furniture guide">Start over</button><button class="active" data-visual-step="1" '+(last?'disabled':'')+'>'+((f.kind==='cure'||f.still)?'Cured · Next →':'Next →')+'</button></div><label class="visual-label-toggle"><input type="checkbox" id="assemblyAllIds" '+(saved.assemblyAllIds?'checked':'')+'> Show all piece labels</label><div class="visual-dots">'+frames.map((v,k)=>'<button data-visual-jump="'+k+'" aria-label="'+esc(v.title)+'" title="'+esc(v.title)+'" class="'+(k===n?'active':'')+'">'+(k+1)+'</button>').join('')+'</div><details class="cut-fold"><summary>Written reference, sizes &amp; glue details</summary><p>'+esc(step.text)+'</p>'+glueGuide(id,step)+setupGuide(step)+aidGuide(step)+gluePracticeGuide()+'<div class="assembly-pieces">'+shortPieces+'</div><details class="cut-fold"><summary>Reusable bench setup</summary><p>'+esc(p.buildGuide.bench)+'</p></details>'+hingeGuide(id,false)+magnetGuide(id,false)+'</details><div class="assembly-controls"><button data-assembly-complete '+(!last&&!saved.done[id]?'disabled':'')+'>'+(saved.done[id]?'Mark not built':id==='B'?'Mark built (B7/B8 jamb pending)':'Mark furniture built ✓')+'</button>'+(saved.done[id]&&nextBuild()?'<button data-start-build>Go to next build →</button>':'')+'</div></div>';
+ return '<div class="assembly-guide" id="assemblyGuide"><div class="assembly-header"><strong>Build '+buildNumber(id)+' · '+(i+1)+' / '+steps.length+'</strong><small>Action '+(n+1)+' / '+frames.length+'</small></div><progress value="'+(i+n/frames.length)+'" max="'+steps.length+'"></progress>'+prepGuide(id,i===0&&n===0)+'<h3>'+esc(step.title)+'</h3><div class="visual-player" data-phase="'+esc(f.kind)+'"><div class="visual-prompt"><strong>'+esc(f.title)+'</strong><small>'+esc(f.sub)+'</small></div>'+visualBody(id,steps,i,f)+(f.kind==='glue'?'<div class="visual-key"><span class="key-red"></span> Glue only red</div>':f.kind==='setup'||f.kind==='remove'||f.kind==='place'||f.kind==='cure'?'<div class="visual-key"><span class="key-blue"></span> Temporary · <span class="key-amber"></span> New piece label / outline · <span class="key-green"></span> Built label</div>':'')+'</div><div class="assembly-controls"><button data-visual-step="-1" '+(i===0&&n===0?'disabled':'')+'>← Back</button><button data-assembly-replay>↻ Replay</button><button data-assembly-restart title="Return to the first step of this furniture guide">Start over</button><button class="active" data-visual-step="1" '+(last?'disabled':'')+'>'+((f.kind==='cure'||f.still)?'Cured · Next →':'Next →')+'</button></div><label class="visual-label-toggle"><input type="checkbox" id="assemblyAllIds" '+(saved.assemblyAllIds?'checked':'')+'> Show all piece labels</label><div class="visual-dots">'+frames.map((v,k)=>'<button data-visual-jump="'+k+'" aria-label="'+esc(v.title)+'" title="'+esc(v.title)+'" class="'+(k===n?'active':'')+'">'+(k+1)+'</button>').join('')+'</div><details class="cut-fold"><summary>Written reference, sizes &amp; glue details</summary><p>'+esc(step.text)+'</p>'+glueGuide(id,step)+setupGuide(step)+aidGuide(step)+gluePracticeGuide()+'<div class="assembly-pieces">'+shortPieces+'</div><details class="cut-fold"><summary>Reusable bench setup</summary><p>'+esc(p.buildGuide.bench)+'</p></details>'+hingeGuide(id,false)+magnetGuide(id,false)+'</details><div class="assembly-controls"><button data-assembly-complete '+(!last&&!saved.done[id]?'disabled':'')+'>'+(saved.done[id]?'Mark not built':id==='B'?'Mark built (B7/B8 jamb pending)':'Mark furniture built ✓')+'</button>'+(saved.done[id]&&nextBuild()?'<button data-start-build>Go to next build →</button>':'')+'</div></div>';
 }
 function restartAssembly(id){if(!p.buildGuide.guides[id]?.length)return; saved.assemblySteps[id]=0;saved.visualPhase[id]={step:0,phase:0};save();refreshAssembly();}
 function refreshAssembly(){const g=$('assemblyGuide');if(g)g.outerHTML=assemblyGuide(sceneSelection)}
