@@ -143,3 +143,7 @@ Distress & sort now uses `finishes.faceSorting`, an exhaustive partition of all 
 ### Explicit distress actions
 
 Distress & sort defaults to Needs distressing, with separate filters for check-fit, optional appliance paint wear, deferred walls, skip, and all pieces. `finishes.distressActions` assigns exactly one action and physical surface instruction per model cutout; `finishes.faceSorting` remains the independent exposure partition. Every card shows the action first. Keep fixed blind-corner fronts conditional; exposed sink/open-shelf outer sides are suggested distress targets. No geometry, layout or existing checklist records changed.
+
+### All pieces catalog
+
+Search every canonical furniture/wall cutout by ID (unit-qualified IDs such as `F:D` disambiguate repeated IDs), part name or furniture; filter by furniture. Selected parts show dimensions, grain, 3D shape and an amber installed-position highlight with ghosted neighbors, related assembly steps with a read-only animation preview, current board coordinates/links and distress/paint/exposure guidance. Historical pieces are labeled; unverified garden-bed geometry and deferred wall openings are not fabricated. Hardware and temporary jigs are not model cutouts. Search and preview do not write assembly progress. No cut dimensions or coordinates changed.
