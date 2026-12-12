@@ -197,10 +197,10 @@ function assemblyShapes(id,view='main'){
  if(view.startsWith('drawer')){drawers(Number(view.slice(6)),true);return sh}
  if(['R','L','S','B','D'].includes(id)){
   add(id+'5',t,t,0,'xy',[0,0,-15]);add(id+'2',0,t,0,'yz',[-22,0,0]);add(id+'3',W-t,t,0,'yz',[22,0,0]);add(id+'1',0,0,0,'xz',[0,-25,0]);add(id+'4',0,0,45,'xy',[0,0,25]);
-  if(id==='R')add('R6',t,t,22,'xy',[0,26,0]);
+  if(id==='R')add('R6',t,t,t+u.shelfSupportHeight,'xy',[0,26,0]);
   if(id==='L'){add('L6',.25,30,.5,'xz',[0,25,0]);add('L7',W-16.25,30,.5,'xz',[0,25,0])}
   if(id==='S'){add('S6',.25,30,.5,'xz',[0,25,0]);add('S7',W-22.25,30,.5,'xz',[0,25,0])}
-  if(id==='B'){add('B11',W-32-1,t,3,'yz',[0,25,0]);add('B10',t,t,22,'xy',[0,25,0]);for(let n=6;n<=8;n++)add('B'+n,.25+(n-6)*25.5,30,.5,'xz',[0,28,0]);add('B9',W-32.25,30,.5,'xz',[0,28,0])}
+  if(id==='B'){add('B11',W-32-1,t,3,'yz',[0,25,0]);add('B10',t,t,t+u.shelfSupportHeight,'xy',[0,25,0]);for(let n=6;n<=8;n++)add('B'+n,.25+(n-6)*25.5,30,.5,'xz',[0,28,0]);add('B9',W-32.25,30,.5,'xz',[0,28,0])}
   if(id==='D'){add('D9',t,t,16,'xy',[0,28,0]);add('D10',t,t,30,'xy',[0,28,0]);for(let n=1;n<=3;n++){drawers(n,false);add('D'+(5+n),.5,D-2,1+(n-1)*15,'xz',[0,26,0])}}
  }else if(id==='F'){
   const w=get('A')[2],d=get('B')[2],h=get('A')[3];
@@ -246,7 +246,7 @@ function assemblyJigs(id,step,sh){
  function support(key,q,z,h,x=q.x+1,y=q.y+2){add(key,x,y,z,[Math.min(3,q.size[0]),Math.min(10,q.size[1]-2),h])}
  if(id==='O'&&step.parts.length===1&&step.parts[0]==='F'){const H=find('H'),F=find('F'),E=find('E'),z=E.z+E.size[2],h=F.z-z;add('H gauge',H.x,H.y,H.z,H.size,[0,19,0]);add('DX1-L',F.x+1,F.y+.5,z,[1.5,26,h],[0,18,0]);add('DX1-R',F.x+F.size[0]-2.5,F.y+.5,z,[1.5,26,h],[0,18,0]);}
  if(id==='O'&&step.parts.includes('K10')){const z=find('F').z+find('F').size[2];for(const [i,k] of ['K10','K11'].entries()){const q=find(k);add(i?'DX1-R':'DX1-L',q.x+(i?1.5:0),3.5,z,[1.5,26,q.z-z],[0,18,0])}}
- if((id==='B'&&step.parts.includes('B10'))||(id==='R'&&step.parts.includes('R6'))){const q=find(id==='B'?'B10':'R6');add('J19-A',q.x+2,q.y+5,3,[3,10,q.z-3]);add('J19-B',q.x+q.size[0]-5,q.y+5,3,[3,10,q.z-3])}
+ if((id==='B'&&step.parts.includes('B10'))||(id==='R'&&step.parts.includes('R6'))){const q=find(id==='B'?'B10':'R6'),w=20,z=3,y=q.y+(q.size[1]-w)/2,h=q.z-z;if(id==='B'){add('J20-A',q.x+2,y,z,[w,w,h]);add('J20-B',q.x+q.size[0]-w-2,y,z,[w,w,h])}else add('J20',q.x+(q.size[0]-w)/2,y,z,[w,w,h])}
  if(id==='B'&&step.parts.includes('B11')){const q=find('B10');add('B10 gauge',q.x,q.y,3,q.size,[0,18,0])}
  if(id==='D'&&step.parts.some(k=>k==='D9'||k==='D10')){const upper=step.parts.includes('D10'),q=find(upper?'D10':'D9'),z=upper?find('D9').z+find('D9').size[2]:3,k=upper?'J12':'J13';add(k+'-A',q.x+2,q.y+4,z,[3,10,q.z-z],[0,18,0]);add(k+'-B',q.x+q.size[0]-5,q.y+4,z,[3,10,q.z-z],[0,18,0]);}
  if(id==='E'&&step.parts.includes('ES2')){const q=find('ES2'),base=find('ES1').size[2];add('J27-A',q.x+4,q.y+3,base,[3,10,q.z-base]);add('J27-B',q.x+q.size[0]-7,q.y+3,base,[3,10,q.z-base]);}
@@ -457,6 +457,8 @@ function setupGuide(step){
  const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="11" fill="#34483d">'+esc(t)+'</text>';
  if(s.diagram==='divider'){
  art='<svg viewBox="0 0 300 124" role="img" aria-label="Top view: temporary B10 sets the position of B11"><rect x="20" y="22" width="260" height="72" fill="#f3e6ce" stroke="#927955"/><rect x="20" y="22" width="260" height="7" fill="#91ae99"/><rect x="20" y="29" width="7" height="65" fill="#91ae99"/><rect x="273" y="29" width="7" height="65" fill="#91ae99"/><rect x="27" y="29" width="174" height="62" fill="#c9dce6" stroke="#517f9a" stroke-dasharray="4 2"/>'+label(114,55,'B10 · temporary gauge')+label(114,70,'73 mm')+'<g><rect x="201" y="29" width="7" height="65" fill="#e5ae61" stroke="#986025"/><animateTransform attributeName="transform" type="translate" from="32 0" to="0 0" dur="1.5s" fill="freeze"/></g>'+label(232,53,'B11')+label(232,67,'glue')+label(150,15,'B1 · rear fence')+label(16,105,'B2')+label(150,113,'OPEN FRONT · top view')+'</svg>';
+ }else if(s.diagram==='shelf20pair'||s.diagram==='shelf20single'){
+ const pair=s.diagram==='shelf20pair',w=pair?73:32,sc=3,x=150-w*sc/2,y=106,top=y-20*sc,blocks=pair?[x+6,x+w*sc-66]:[150-30];art='<svg viewBox="0 0 300 133" role="img" aria-label="20 mm blocks beneath shelf"><rect x="'+(x-9)+'" y="16" width="9" height="99" fill="#91ae99"/><rect x="'+(x+w*sc)+'" y="16" width="9" height="99" fill="#91ae99"/><rect x="'+x+'" y="'+y+'" width="'+(w*sc)+'" height="9" fill="#91ae99"/>'+blocks.map(b=>'<rect x="'+b+'" y="'+top+'" width="60" height="60" fill="#c9dce6" stroke="#517f9a" stroke-dasharray="3 2"/>'+label(b+30,top+33,'20 mm')).join('')+'<rect x="'+x+'" y="'+(top-7)+'" width="'+(w*sc)+'" height="7" fill="#e5ae61" stroke="#986025"/>'+label(150,24,pair?'Two matching blocks':'One centered block')+label(150,128,'Remove blue blocks after cure')+'</svg>';
  }else if(s.diagram==='shelf'||s.diagram==='drawer'){
  const drawer=s.diagram==='drawer',levels=drawer?[48,78]:[63];
  art='<svg viewBox="0 0 300 133" role="img" aria-label="Front view of matched temporary spacers supporting a shelf"><rect x="24" y="16" width="10" height="100" fill="#91ae99"/><rect x="266" y="16" width="10" height="100" fill="#91ae99"/><rect x="34" y="106" width="232" height="10" fill="#91ae99"/>'+levels.map((y,i)=>'<rect x="45" y="'+(y+5)+'" width="30" height="'+((i===levels.length-1?106:levels[i+1])-y-5)+'" fill="#c9dce6" stroke="#517f9a" stroke-dasharray="3 2"/><rect x="225" y="'+(y+5)+'" width="30" height="'+((i===levels.length-1?106:levels[i+1])-y-5)+'" fill="#c9dce6" stroke="#517f9a" stroke-dasharray="3 2"/><rect x="34" y="'+y+'" width="232" height="5" fill="#e5ae61" stroke="#986025"/>').join('')+label(150,29,drawer?'Same story marks both sides':'Shelf rests on equal spacers')+label(150,97,drawer?'16 / 30 mm from base':'Temporary blocks')+label(150,128,'Reference from base; remove blue spacers')+'</svg>';
@@ -478,14 +480,14 @@ function installationDrawing(id){
 }
 function jigKit(){
  const rows=p.buildGuide.jigs.parts;let x=0,y=0,rowH=0,art='',used=[];
- for(const [id,name,w,h,count] of rows){for(let i=0;i<count;i++){if(x+w>80){x=0;y+=rowH+1;rowH=0}art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#c8dce7" stroke="#527e96" stroke-width=".35"/>'+ (w>=5?'<text x="'+(x+w/2)+'" y="'+(y+h/2+1)+'" font-size="2.5" text-anchor="middle" fill="#34483d">'+id+'</text>':'');used.push([id,x,y,w,h]);x+=w+1;rowH=Math.max(rowH,h)}}
- return '<details class="cut-fold"><summary>Reusable scrap spacer kit · '+rows.length+' sizes</summary><p>'+esc(p.buildGuide.jigs.note)+'</p><svg viewBox="-2 -2 84 '+(y+rowH+4)+'" role="img" aria-label="Spacer scrap cutting plan">'+art+'</svg><p><small>Illustrative packed scrap plan; use any clean offcuts with sufficient area. Narrow J01/J02 strips can be card instead of balsa.</small></p><table><tr><th>ID</th><th>Cut (mm)</th><th>Qty</th><th>Use</th></tr>'+rows.map(v=>'<tr><td>'+esc(v[0])+'</td><td>'+v[2]+' × '+v[3]+'</td><td>'+v[4]+'</td><td>'+esc(v[1])+'</td></tr>').join('')+'</table></details>';
+ for(const [id,name,w,h,count] of rows){if(id==='J20')continue;for(let i=0;i<count;i++){if(x+w>80){x=0;y+=rowH+1;rowH=0}art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#c8dce7" stroke="#527e96" stroke-width=".35"/>'+ (w>=5?'<text x="'+(x+w/2)+'" y="'+(y+h/2+1)+'" font-size="2.5" text-anchor="middle" fill="#34483d">'+id+'</text>':'');used.push([id,x,y,w,h]);x+=w+1;rowH=Math.max(rowH,h)}}
+ return '<details class="cut-fold"><summary>Reusable scrap spacer kit · '+rows.length+' sizes</summary><p>'+esc(p.buildGuide.jigs.note)+'</p><svg viewBox="-2 -2 84 '+(y+rowH+4)+'" role="img" aria-label="Spacer scrap cutting plan">'+art+'</svg><p><small>Illustrative packed scrap plan; use any clean offcuts with sufficient area. Narrow J01/J02 strips can be card instead of balsa.</small></p><table><tr><th>ID</th><th>Cut (mm)</th><th>Qty</th><th>Use</th></tr>'+rows.map(v=>'<tr><td>'+esc(v[0])+'</td><td>'+(v[0]==='J20'?'Existing · 20 mm high':v[2]+' × '+v[3])+'</td><td>'+v[4]+'</td><td>'+esc(v[1])+'</td></tr>').join('')+'</table></details>';
 }
 function aidGuide(step){
  if(!step.aids)return '';
  const rows=p.buildGuide.jigs.parts.filter(v=>step.aids.ids.includes(v[0]));
  let a='<div class="cut-detail"><strong>Temporary guides — NEVER glue</strong><p>'+esc(step.aids.borrow)+'</p>';
- if(rows.length)a+=rows.map(v=>'<p><strong>'+esc(v[0])+'</strong> · '+esc(v[1])+' · '+v[2]+' × '+v[3]+' mm · '+v[4]+' needed</p>').join('');
+ if(rows.length)a+=rows.map(v=>'<p><strong>'+esc(v[0])+'</strong> · '+esc(v[1])+' · '+(v[0]==='J20'?'20 mm high · '+(step.parts.includes('R6')?'1':'2')+' needed · no cuts':v[2]+' × '+v[3]+' mm · '+v[4]+' needed')+'</p>').join('');
  return a+jigKit()+'</div>';
 }
 function doorLocator(id,door,kind){
@@ -787,7 +789,7 @@ function prepItems(id){
  }
  for(const [uid,key] of meta.borrow||[]){const v=by(uid).parts.find(v=>v[0]===key);if(v)out.push({key:uid+':'+key,name:'Borrow from '+by(uid).name,w:v[2],h:v[3],t:v[4]??3,group:'Temporary guides · never glue',shape:'rect',note:'Return after use'});}
  const aids=new Set(guides.flatMap(s=>s.aids?.ids||[]));if((p.hinges.doors[id]||[]).length)aids.add('J01');if(id==='W')aids.add('J27');
- for(const v of p.buildGuide.jigs.parts.filter(v=>aids.has(v[0])))out.push({key:v[0],name:v[1]+' · '+v[4]+' needed',w:v[2],h:v[3],group:'Temporary guides · never glue',shape:'rect',note:id==='O'&&v[0]==='J09'?'Fallback only':v[0]==='J01'?'Use card fitting actual gap':'Reuse scrap/card'});
+ for(const v of p.buildGuide.jigs.parts.filter(v=>aids.has(v[0])))out.push({key:v[0],name:v[1]+' · '+(v[0]==='J20'&&id==='R'?1:v[4])+' needed',w:v[2],h:v[3],group:'Temporary guides · never glue',shape:'rect',note:v[0]==='J20'?'Existing blocks; 20 mm height only; no cutting':id==='O'&&v[0]==='J09'?'Fallback only':v[0]==='J01'?'Use card fitting actual gap':'Reuse scrap/card'});
  if(id==='S')out.push({key:'Basin',name:'Actual sink basin & faucet',group:'Hardware · proposed sizes',shape:'basin',note:'No dimensions confirmed'});
  return out;
 }

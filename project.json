@@ -489,7 +489,8 @@
           "Thick-sheet divider blank; fit between actual bottom and countertop; sand to fit.",
           "structure"
         ]
-      ]
+      ],
+      "shelfSupportHeight": 20
     },
     {
       "id": "S",
@@ -978,7 +979,8 @@
           "Fit between cabinet sides; sand gently if tight.",
           "thinSmall"
         ]
-      ]
+      ],
+      "shelfSupportHeight": 20
     },
     {
       "id": "W",
@@ -5655,19 +5657,19 @@
           "parts": [
             "R6"
           ],
-          "text": "Stand two J19 supports on top of R5, one at each side. Rest R6 on their 19 mm-high tops. Check rear contact and fit. Glue the shelf edges only; remove both supports after curing and save for the next cabinet.",
+          "text": "Stand one 20 mm-high block centered on R5 (two if both fit without binding). Rest R6 on top and use corner clamps to keep it level. Check rear contact and fit. Glue only the shelf edges; remove the block after curing.",
           "scene": "main",
           "setup": {
-            "tool": "Two identical 19 mm-high temporary spacers",
+            "tool": "One existing 20 mm-high block + corner clamps (two narrower blocks if they fit)",
             "glue": "Glue shelf side/rear contacts, not spacers.",
-            "check": "Both spacers remove freely; shelf is level.",
-            "diagram": "shelf"
+            "check": "R6 is level, underside 20 mm above the top of R5; blocks can slide out after cure.",
+            "diagram": "shelf20single"
           },
           "aids": {
             "ids": [
-              "J19"
+              "J20"
             ],
-            "borrow": "No later intact part is a stable 19 mm matched support; reuse the same J19 pair for both cabinets rather than stacking unrelated pieces."
+            "borrow": "Use one centered 20 mm-high block; the opening is only 32 mm wide, so two 20 mm cubes will not fit side by side. Clamp level; two narrower 20 mm-high blocks are fine."
           },
           "glue": [
             {
@@ -5685,7 +5687,8 @@
               "face": "y-",
               "where": "Rear edge if it touches R1"
             }
-          ]
+          ],
+          "visualNote": "20 mm support height above R5; no measuring or new cuts"
         },
         {
           "title": "Fit the countertop",
@@ -6170,19 +6173,19 @@
           "parts": [
             "B10"
           ],
-          "text": "Stand two J19 supports on top of B5, one at each side. Rest B10 on their 19 mm-high tops. Check rear contact and fit. Glue the shelf edges only; remove both supports after curing and save for the next cabinet.",
+          "text": "Stand two matching 20 mm-high blocks on B5, one near each end of B10. Rest B10 on their tops; dry-fit against B2 and B11 and check rear contact. Glue only the shelf edges; remove blocks after curing.",
           "scene": "main",
           "setup": {
-            "tool": "Two identical 19 mm-high removable scrap/card spacers (nominal)",
+            "tool": "Two existing matching 20 mm-high blocks",
             "glue": "Glue B10's ends to B2/B11 and its rear edge if it contacts B1. Keep glue off spacers.",
-            "check": "Shelf lies flat and both spacers slide out after cure.",
-            "diagram": "shelf"
+            "check": "B10 is level, underside 20 mm above the top of B5; blocks can slide out after cure.",
+            "diagram": "shelf20pair"
           },
           "aids": {
             "ids": [
-              "J19"
+              "J20"
             ],
-            "borrow": "No later intact part is a stable 19 mm matched support; reuse the same J19 pair for both cabinets rather than stacking unrelated pieces."
+            "borrow": "Reuse your existing 20 mm-high blocks; two needed. Never glue them."
           },
           "glue": [
             {
@@ -6200,7 +6203,8 @@
               "face": "y-",
               "where": "Rear edge only if it touches B1"
             }
-          ]
+          ],
+          "visualNote": "20 mm support height above B5; no measuring or new cuts"
         },
         {
           "title": "Fit the countertop",
@@ -7358,12 +7362,12 @@
           "Stand on 10 mm end; check actual bottom thickness."
         ],
         [
-          "J19",
-          "Interior shelf supports",
-          10,
-          19,
+          "J20",
+          "Existing 20 mm-high shelf blocks",
+          20,
+          20,
           2,
-          "Reuse in R and B; stand on 10 mm end."
+          "Existing blocks, not a cutout. Two for B10; one centered for R6 (two narrow blocks if they fit). Footprint illustrative; only height matters."
         ],
         [
           "J09",
@@ -7473,7 +7477,7 @@
       },
       "R": {
         "extras": [
-          "Reuse J19 for B later."
+          "Gather one existing 20 mm-high block for R6; reuse the blocks for B10."
         ]
       },
       "L": {
@@ -7489,7 +7493,8 @@
       "B": {
         "extras": [
           "B10 doubles as temporary gauge for B11.",
-          "B7/B8 jambs and catches unconfirmed; do not glue yet."
+          "B7/B8 jambs and catches unconfirmed; do not glue yet.",
+          "Gather two existing 20 mm-high blocks for B10."
         ]
       },
       "D": {

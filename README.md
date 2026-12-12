@@ -106,7 +106,7 @@ Use cut parts as physical gauges, removable matched spacers, flush edges and sto
 
 ### Installation and reusable gauges
 
-Each of the ten furniture guides ends with a locator and a slide-in animation in the canonical full miniature. Door-specific front locators identify hinge and magnet positions. The reusable J01/J02/J03/J13/J19/J20/J27 scrap kit appears in Cutting plans and applicable assembly steps; borrow later unbuilt parts first where a stable fit exists, return them after use. Dedicated supports are nominal and must be dry-fitted. No furniture cut dimensions or prior board coordinates changed.
+Each of the ten furniture guides ends with a locator and a slide-in animation in the canonical full miniature. Door-specific front locators identify hinge and magnet positions. The reusable J01/J02/J03/J13/J20/J27 scrap kit appears in Cutting plans and applicable assembly steps; borrow later unbuilt parts first where a stable fit exists, return them after use. Dedicated supports are nominal and must be dry-fitted. No furniture cut dimensions or prior board coordinates changed.
 
 ### Glue and in-animation jigs
 
@@ -161,3 +161,7 @@ Assembly and All pieces preview navigation appears above and below the visual pl
 ### Compact assembly player
 
 Top and bottom navigation share the same handlers. Animation and paint/edge card sit side by side when width permits; multiple paint cards use a piece selector. Dimension thumbnails and gathering checklist are collapsed by default, still available. Fit to screen opens an in-page viewport overlay for the current animation, with Escape or Exit to return. Face names distinguish broad faces, edges, long faces, and ends; notch contacts remain bare. Small screens or unusually tall diagrams may still require scrolling inside the player. No geometry or progress data changed.
+
+### 20 mm shelf blocks
+
+Both B10 and R6 use existing 20 mm-high blocks directly on their cabinet bottoms; shelf undersides are at nominal Z=23 mm (3 mm base + 20 mm). B10 uses two, R6 uses one centered with clamps because two 20 mm cubes cannot fit across the 32 mm opening. J20 replaces the former 19 mm scrap jig and is excluded from the scrap cutting diagram. No cutout dimensions or coordinates changed; leave already installed shelves alone.
