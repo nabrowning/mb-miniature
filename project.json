@@ -4964,6 +4964,1415 @@
       ]
     }
   ],
+  "adaptiveBuild": {
+    "definition": "Physical completion is explicit; playback position is not completion. A dependency is cured/verified, not merely viewed. Missing or unconfirmed items do not authorize glue. Aids can be confirmed with a safe substitute. Installation for movable furniture is a dry placement until neighbors and unfinished work permit final fixing. B7/B8 remain unresolved.",
+    "aids": {
+      "J01": {
+        "name": "Gap card / shim",
+        "why": "Keeps moving fronts from rubbing and establishes a repeatable seam. A forced shim can make the whole row too wide.",
+        "instead": "Use a folded or single scrap of paper/card that fits the real gap. For doors use the actual thin seam (nominal 0.5 mm); for drawer fronts use the planned 1 mm gap. Never glue the card."
+      },
+      "J02": {
+        "name": "Table overhang gauge",
+        "why": "Keeps the leg frame centered beneath the tabletop, with the same overhang on all edges.",
+        "instead": "Use two matching 2 mm-thick scraps or a single reusable 2 mm paper/card template. Dry-fit the actual tabletop; remove before curing."
+      },
+      "J03": {
+        "name": "Bracket setback gauge",
+        "why": "Places both brackets the same distance from their shelf ends, avoiding a tilted shelf or mismatched pair.",
+        "instead": "Mark 5 mm once on card, use the same mark on both ends; align rear edges with a straightedge. Do not glue the gauge."
+      },
+      "J09": {
+        "name": "Oven 9 mm-height supports",
+        "why": "Hold the divider or rack runners level while glue cures. The first divider also needs H as the front height reference.",
+        "instead": "Borrow both DX1-L/R (9 mm high on their long edges), or two matching stable 9 mm scrap/card supports. Do not substitute your 20 mm blocks."
+      },
+      "J13": {
+        "name": "Lower drawer divider supports",
+        "why": "Set the underside of D9 so the first drawer fits without binding.",
+        "instead": "Use a matched stable 13 mm pair from the top of D5. W1/W2 can transfer the mark, but are not load-bearing supports. Test the actual first drawer before glue."
+      },
+      "J12": {
+        "name": "Upper drawer divider supports",
+        "why": "Set the second divider from the top of D9, preserving the clearance of both remaining drawers.",
+        "instead": "Use matched 12 mm supports plus equal thin shims, or adjusted J13 supports. Dry-fit drawer 1 in both openings; do not force a fixed height."
+      },
+      "J20": {
+        "name": "Existing 20 mm blocks",
+        "why": "Supports the shelf at the same height without measuring and keeps it level until cured.",
+        "instead": "Use your existing 20 mm-high blocks: two for B10; one centered for R6 with clamps. Two 20 mm cubes do not fit across R6. Matching stable 20 mm scrap is also fine."
+      },
+      "J27": {
+        "name": "Middle shelf / wall shelf spacer",
+        "why": "Makes the middle outdoor shelf level or transfers the wall shelf separation from one reference.",
+        "instead": "Use matched 27 mm supports for ES2, or a reusable story strip for wall shelves with a shim adjusted to actual thickness. Do not stack loose unstable blocks."
+      },
+      "J3R": {
+        "name": "3 mm grate gap card",
+        "why": "Makes the six spaces between bars and frame repeatable so the rack is even.",
+        "instead": "Trace TL1's 3 mm width onto scrap card (or mark 3 mm once). TL1 itself is too long inside the rack. Move the card between bars; never glue it."
+      },
+      "square": {
+        "name": "Flat surface and square fence",
+        "why": "Keeps the body square while the first sides cure; a skewed body can make the top or drawers bind.",
+        "instead": "Use the actual loose back as a dry fence or a true square/L-ruler and corner clamps. Dry-fit the actual back before committing if available."
+      },
+      "clamp": {
+        "name": "Level support and clamp",
+        "why": "Prevents pieces moving or tipping while glue cures.",
+        "instead": "Use a flat surface, padded clamp, straightedge or stable scrap support suitable for the joint. Keep it removable and avoid crushing balsa."
+      },
+      "hinge": {
+        "name": "Door support and gap check",
+        "why": "Sets the hinge bridge and swing clearance without bonding the door shut.",
+        "instead": "Use scrap support level with the fixed landing and thin paper/card for the actual seam. Dry-fit closed and open; let each glue end cure separately."
+      },
+      "paper": {
+        "name": "Reusable paper template",
+        "why": "Transfers one measurement to matching parts rather than repeatedly measuring tiny positions.",
+        "instead": "Trace/fold scrap paper or card; transfer marks from the same edge. Keep the template out of glue."
+      },
+      "shelfGauge": {
+        "name": "B10 as a divider gauge",
+        "why": "The real shelf establishes B11's position and ensures the shelf will fit later.",
+        "instead": "Use actual B10 dry on B5. If it is missing, wait for it; a nominal mark alone does not verify the fit."
+      },
+      "tableGauge": {
+        "name": "Actual tabletop T1",
+        "why": "The tabletop is the jig for the leg frame so its final overhang is consistent.",
+        "instead": "Dry-fit the actual tabletop upside down. If it is missing, assemble long leg/apron pairs only; do not join the short aprons yet."
+      },
+      "drawerGauge": {
+        "name": "Actual fitted first drawer",
+        "why": "Verifies both divider levels and real slide clearance before glue traps the openings.",
+        "instead": "Complete drawer 1 first. Do not guess clearance with only the nominal box dimensions."
+      },
+      "wallReady": {
+        "name": "Wall/window installation fit",
+        "why": "The shelves must sit level and clear the real window; the wall openings are deferred.",
+        "instead": "Assemble both shelf units on the bench now. Install only once wall/window and mounting surfaces are physically ready."
+      },
+      "fit": {
+        "name": "Actual placement / clearance check",
+        "why": "Neighboring furniture and historical appliance widths may differ from the draft. Permanent glue can trap doors or prevent later work.",
+        "instead": "Use real neighbors or their cut tops/footprint templates, check swing and clearance, and keep the item removable until fit is confirmed."
+      },
+      "basin": {
+        "name": "Actual sink basin template",
+        "why": "The opening depends on the real basin dimensions, not the draft.",
+        "instead": "Trace the actual basin on paper. Wait for the basin rather than guessing the cut."
+      },
+      "trim": {
+        "name": "Trim triangular brackets and check fit",
+        "why": "The cut squares are blanks; only the correct triangles sit flush against the wall and shelf.",
+        "instead": "Mark the diagonal and cut the correct triangles. Use the actual pair for this shelf; keep spares."
+      },
+      "story": {
+        "name": "Shared brace story strip",
+        "why": "Transfers the same brace height to both posts so the braces stay level.",
+        "instead": "Mark the two reference heights once on scrap card; reuse it at both ends."
+      }
+    },
+    "rules": {
+      "R:0": {
+        "title": "Start with the bottom",
+        "requires": [],
+        "pieces": [
+          "R:R5",
+          "R:R2",
+          "R:R3"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Dry-fit only. If the back is missing, use a square fence; do not glue yet."
+      },
+      "R:1": {
+        "title": "Attach both sides",
+        "requires": [
+          "R:0"
+        ],
+        "pieces": [
+          "R:R2",
+          "R:R3"
+        ],
+        "aids": [
+          "square",
+          "clamp"
+        ],
+        "defer": "Without the sides, the cabinet cannot support its back or top."
+      },
+      "R:2": {
+        "title": "Attach the back",
+        "requires": [
+          "R:1"
+        ],
+        "pieces": [
+          "R:R1"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "The back squares the body. Leave all subsequent carcass joints unglued until it is secure."
+      },
+      "L:0": {
+        "title": "Start with the bottom",
+        "requires": [],
+        "pieces": [
+          "L:L5",
+          "L:L2",
+          "L:L3"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Dry-fit only. If the back is missing, use a square fence; do not glue yet."
+      },
+      "L:1": {
+        "title": "Attach both sides",
+        "requires": [
+          "L:0"
+        ],
+        "pieces": [
+          "L:L2",
+          "L:L3"
+        ],
+        "aids": [
+          "square",
+          "clamp"
+        ],
+        "defer": "Without the sides, the cabinet cannot support its back or top."
+      },
+      "L:2": {
+        "title": "Attach the back",
+        "requires": [
+          "L:1"
+        ],
+        "pieces": [
+          "L:L1"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "The back squares the body. Leave all subsequent carcass joints unglued until it is secure."
+      },
+      "S:0": {
+        "title": "Start with the bottom",
+        "requires": [],
+        "pieces": [
+          "S:S5",
+          "S:S2",
+          "S:S3"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Dry-fit only. If the back is missing, use a square fence; do not glue yet."
+      },
+      "S:1": {
+        "title": "Attach both sides",
+        "requires": [
+          "S:0"
+        ],
+        "pieces": [
+          "S:S2",
+          "S:S3"
+        ],
+        "aids": [
+          "square",
+          "clamp"
+        ],
+        "defer": "Without the sides, the cabinet cannot support its back or top."
+      },
+      "S:2": {
+        "title": "Attach the back",
+        "requires": [
+          "S:1"
+        ],
+        "pieces": [
+          "S:S1"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "The back squares the body. Leave all subsequent carcass joints unglued until it is secure."
+      },
+      "B:0": {
+        "title": "Start with the bottom",
+        "requires": [],
+        "pieces": [
+          "B:B5",
+          "B:B2",
+          "B:B3"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Dry-fit only. If the back is missing, use a square fence; do not glue yet."
+      },
+      "B:1": {
+        "title": "Attach both sides",
+        "requires": [
+          "B:0"
+        ],
+        "pieces": [
+          "B:B2",
+          "B:B3"
+        ],
+        "aids": [
+          "square",
+          "clamp"
+        ],
+        "defer": "Without the sides, the cabinet cannot support its back or top."
+      },
+      "B:2": {
+        "title": "Attach the back",
+        "requires": [
+          "B:1"
+        ],
+        "pieces": [
+          "B:B1"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "The back squares the body. Leave all subsequent carcass joints unglued until it is secure."
+      },
+      "D:0": {
+        "title": "Start with the bottom",
+        "requires": [],
+        "pieces": [
+          "D:D5",
+          "D:D2",
+          "D:D3"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Dry-fit only. If the back is missing, use a square fence; do not glue yet."
+      },
+      "D:1": {
+        "title": "Attach both sides",
+        "requires": [
+          "D:0"
+        ],
+        "pieces": [
+          "D:D2",
+          "D:D3"
+        ],
+        "aids": [
+          "square",
+          "clamp"
+        ],
+        "defer": "Without the sides, the cabinet cannot support its back or top."
+      },
+      "D:2": {
+        "title": "Attach the back",
+        "requires": [
+          "D:1"
+        ],
+        "pieces": [
+          "D:D1"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "The back squares the body. Leave all subsequent carcass joints unglued until it is secure."
+      },
+      "R:3": {
+        "title": "Install the open shelf",
+        "requires": [
+          "R:2"
+        ],
+        "pieces": [
+          "R:R6"
+        ],
+        "aids": [
+          "J20",
+          "clamp"
+        ],
+        "defer": "Keep R4 loose until R6 is fitted; work on other units meanwhile."
+      },
+      "R:4": {
+        "title": "Fit the countertop",
+        "requires": [
+          "R:3"
+        ],
+        "pieces": [
+          "R:R4"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Leave the countertop loose while checking the open shelf and adjacent fridge."
+      },
+      "R:5": {
+        "title": "Install in the miniature",
+        "requires": [
+          "R:4"
+        ],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Leave removable until neighbor clearances are checked."
+      },
+      "L:3": {
+        "title": "Fit the countertop",
+        "requires": [
+          "L:2"
+        ],
+        "pieces": [
+          "L:L4"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Leave the top loose; later facade placement uses its reference."
+      },
+      "L:4": {
+        "title": "Fit the fixed corner panel",
+        "requires": [
+          "L:3"
+        ],
+        "pieces": [
+          "L:L6",
+          "L:L7"
+        ],
+        "aids": [
+          "J01",
+          "clamp"
+        ],
+        "defer": "Keep L6 loose until L7 can be dry-fitted alongside it. Prepare the door on the bench instead."
+      },
+      "L:5": {
+        "title": "Hang the opening door",
+        "requires": [
+          "L:4"
+        ],
+        "pieces": [
+          "L:L7",
+          "L:Tape-L7"
+        ],
+        "aids": [
+          "J01",
+          "hinge"
+        ],
+        "defer": "Knob preparation is possible separately; leave door and catches unglued."
+      },
+      "L:6": {
+        "title": "Glue the opening-door knobs",
+        "requires": [],
+        "pieces": [
+          "L:NL7",
+          "L:L7"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Attach knob to loose L7 on the bench using the known hinge side; no assembled cabinet or fixed panel required. Leave hinge/catch areas bare."
+      },
+      "L:7": {
+        "title": "Install magnetic door catches",
+        "requires": [
+          "L:5"
+        ],
+        "pieces": [
+          "L:Magnets-L7"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Door may function without magnets; leave catches for later."
+      },
+      "L:8": {
+        "title": "Install in the miniature",
+        "requires": [
+          "L:4"
+        ],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Dry-place only if hinges or catches are unfinished; keep the unit removable."
+      },
+      "S:3": {
+        "title": "Prepare the sink opening",
+        "requires": [],
+        "pieces": [
+          "S:S4",
+          "S:Basin"
+        ],
+        "aids": [
+          "basin"
+        ],
+        "defer": "Prepare on the bench; do not cut the opening until you have the actual basin."
+      },
+      "S:4": {
+        "title": "Fit the countertop",
+        "requires": [
+          "S:2",
+          "S:3"
+        ],
+        "pieces": [
+          "S:S4"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Leave countertop loose until the basin opening fits."
+      },
+      "S:5": {
+        "title": "Hang both doors",
+        "requires": [
+          "S:2",
+          "S:4"
+        ],
+        "pieces": [
+          "S:S6",
+          "S:S7",
+          "S:Tape-S6",
+          "S:Tape-S7"
+        ],
+        "aids": [
+          "J01",
+          "hinge"
+        ],
+        "defer": "Doors and knobs can be prepared separately; leave hinges/catches for later."
+      },
+      "S:6": {
+        "title": "Glue the opening-door knobs",
+        "requires": [],
+        "pieces": [
+          "S:NS6",
+          "S:NS7",
+          "S:S6",
+          "S:S7"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Knobs can be glued to loose doors on the bench using the known hinge sides; leave hinge and catch areas bare."
+      },
+      "S:7": {
+        "title": "Install magnetic door catches",
+        "requires": [
+          "S:5"
+        ],
+        "pieces": [
+          "S:Magnets-S6",
+          "S:Magnets-S7"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "The doors can remain without catches temporarily."
+      },
+      "S:8": {
+        "title": "Install in the miniature",
+        "requires": [
+          "S:4"
+        ],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Dry-place only; keep removable for door and basin access."
+      },
+      "B:3": {
+        "title": "Fit the internal divider",
+        "requires": [
+          "B:2"
+        ],
+        "pieces": [
+          "B:B11",
+          "B:B10"
+        ],
+        "aids": [
+          "shelfGauge"
+        ],
+        "defer": "B10 is the actual fit gauge. Wait for it; do not permanently locate B11 by guessing."
+      },
+      "B:4": {
+        "title": "Fit the internal shelf",
+        "requires": [
+          "B:3"
+        ],
+        "pieces": [
+          "B:B10"
+        ],
+        "aids": [
+          "J20",
+          "clamp"
+        ],
+        "defer": "Keep B4 and the corner front loose until the shelf can be fitted."
+      },
+      "B:5": {
+        "title": "Fit the countertop",
+        "requires": [
+          "B:4"
+        ],
+        "pieces": [
+          "B:B4"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Keep top loose until B10 and B11 are secure."
+      },
+      "B:6": {
+        "title": "Fit the fixed corner panel",
+        "requires": [
+          "B:5"
+        ],
+        "pieces": [
+          "B:B9",
+          "B:B6",
+          "B:B7",
+          "B:B8"
+        ],
+        "aids": [
+          "J01",
+          "clamp"
+        ],
+        "defer": "Dry-fit all four front panels together. Leave B9 unglued if a panel is missing."
+      },
+      "B:7": {
+        "title": "Hang the three opening doors",
+        "requires": [
+          "B:6"
+        ],
+        "pieces": [
+          "B:B6",
+          "B:B7",
+          "B:B8",
+          "B:Tape-B6"
+        ],
+        "aids": [
+          "J01",
+          "hinge"
+        ],
+        "defer": "B6 can be hung; B7/B8 must stay loose until fixed jambs are verified.",
+        "partial": "B6 hinge only; B7/B8 fixed jambs unconfirmed."
+      },
+      "B:8": {
+        "title": "Glue the opening-door knobs",
+        "requires": [],
+        "pieces": [
+          "B:NB6",
+          "B:NB7",
+          "B:NB8",
+          "B:B6",
+          "B:B7",
+          "B:B8"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Knobs can be glued to loose panels on the bench using the planned free edges; leave B7/B8 hinge landings bare. Verify hinge orientation before bonding."
+      },
+      "B:9": {
+        "title": "Install magnetic door catches",
+        "requires": [
+          "B:7"
+        ],
+        "pieces": [
+          "B:Magnets-B6"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Only B6 catch may be fitted, after B6 hinge is complete and its fixed catch is verified.",
+        "partial": "B6 catch only; B7/B8 catches remain blocked.",
+        "acceptPartial": [
+          "B:7"
+        ]
+      },
+      "B:10": {
+        "title": "Install in the miniature",
+        "requires": [
+          "B:6"
+        ],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Dry-place only; keep removable for the unresolved jambs and catch work."
+      },
+      "D:3": {
+        "title": "Drawer 1: bottom",
+        "requires": [
+          "D:2"
+        ],
+        "pieces": [
+          "D:DX1-B"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "First drawer is the template for the other drawers and both divider levels."
+      },
+      "D:4": {
+        "title": "Drawer 1: side walls",
+        "requires": [
+          "D:3"
+        ],
+        "pieces": [
+          "D:DX1-L",
+          "D:DX1-R",
+          "D:DX1-F",
+          "D:DX1-K"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Use the actual end pieces dry to check width before gluing sides."
+      },
+      "D:5": {
+        "title": "Drawer 1: front and back",
+        "requires": [
+          "D:4"
+        ],
+        "pieces": [
+          "D:DX1-F",
+          "D:DX1-K"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Complete and cure this first box before checking dividers or duplicating drawer sizes."
+      },
+      "D:6": {
+        "title": "Fit lower drawer divider",
+        "requires": [
+          "D:5"
+        ],
+        "pieces": [
+          "D:D9"
+        ],
+        "aids": [
+          "J13",
+          "drawerGauge"
+        ],
+        "defer": "Do not glue D9 until drawer 1 fits below it."
+      },
+      "D:7": {
+        "title": "Fit upper drawer divider",
+        "requires": [
+          "D:6"
+        ],
+        "pieces": [
+          "D:D10"
+        ],
+        "aids": [
+          "J12",
+          "drawerGauge"
+        ],
+        "defer": "Do not glue D10 until D9 is cured and the test drawer fits."
+      },
+      "D:8": {
+        "title": "Fit the countertop",
+        "requires": [
+          "D:7"
+        ],
+        "pieces": [
+          "D:D4"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Leave countertop loose until both divider levels and first drawer clearance are confirmed."
+      },
+      "D:9": {
+        "title": "Drawer 2: bottom",
+        "requires": [
+          "D:5"
+        ],
+        "pieces": [
+          "D:DX2-B"
+        ],
+        "aids": [],
+        "defer": "Drawer 2 can be built on the bench while cabinet dividers are missing."
+      },
+      "D:10": {
+        "title": "Drawer 2: side walls",
+        "requires": [
+          "D:9"
+        ],
+        "pieces": [
+          "D:DX2-L",
+          "D:DX2-R",
+          "D:DX2-F",
+          "D:DX2-K"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Wait for matching end pieces to dry-fit the width."
+      },
+      "D:11": {
+        "title": "Drawer 2: front and back",
+        "requires": [
+          "D:10"
+        ],
+        "pieces": [
+          "D:DX2-F",
+          "D:DX2-K"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Finish this box independently from drawer 3 and cabinet divider work."
+      },
+      "D:12": {
+        "title": "Drawer 3: bottom",
+        "requires": [
+          "D:5"
+        ],
+        "pieces": [
+          "D:DX3-B"
+        ],
+        "aids": [],
+        "defer": "Drawer 3 can be built independently of drawer 2 after the first box is fitted."
+      },
+      "D:13": {
+        "title": "Drawer 3: side walls",
+        "requires": [
+          "D:12"
+        ],
+        "pieces": [
+          "D:DX3-L",
+          "D:DX3-R",
+          "D:DX3-F",
+          "D:DX3-K"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Wait for matching end pieces to dry-fit the width."
+      },
+      "D:14": {
+        "title": "Drawer 3: front and back",
+        "requires": [
+          "D:13"
+        ],
+        "pieces": [
+          "D:DX3-F",
+          "D:DX3-K"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Finish this box separately."
+      },
+      "D:15": {
+        "title": "Slide in the three boxes",
+        "requires": [
+          "D:8",
+          "D:5",
+          "D:11",
+          "D:14"
+        ],
+        "pieces": [
+          "D:DX1-B",
+          "D:DX1-L",
+          "D:DX1-R",
+          "D:DX1-F",
+          "D:DX1-K",
+          "D:DX2-B",
+          "D:DX2-L",
+          "D:DX2-R",
+          "D:DX2-F",
+          "D:DX2-K",
+          "D:DX3-B",
+          "D:DX3-L",
+          "D:DX3-R",
+          "D:DX3-F",
+          "D:DX3-K"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Keep drawers removable. Wait for all three boxes and both fitted divider levels."
+      },
+      "D:16": {
+        "title": "Attach decorative fronts",
+        "requires": [
+          "D:15"
+        ],
+        "pieces": [
+          "D:D6",
+          "D:D7",
+          "D:D8"
+        ],
+        "aids": [
+          "J01"
+        ],
+        "defer": "Fit all three decorative fronts together with one gap card; do not attach an isolated front by guessing spacing."
+      },
+      "D:17": {
+        "title": "Glue the three drawer knobs",
+        "requires": [
+          "D:16"
+        ],
+        "pieces": [
+          "D:ND6",
+          "D:ND7",
+          "D:ND8"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Knobs can wait without blocking the cabinet's structural work."
+      },
+      "D:18": {
+        "title": "Install in the miniature",
+        "requires": [
+          "D:8"
+        ],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Dry-place only; preserve access for drawer fit and front installation."
+      },
+      "F:0": {
+        "title": "Check the existing fridge",
+        "requires": [],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Inspect the partly assembled shell. Do not dismantle glued pieces.",
+        "inspection": true
+      },
+      "F:1": {
+        "title": "Check remaining shelves",
+        "requires": [
+          "F:0"
+        ],
+        "pieces": [
+          "F:I",
+          "F:J",
+          "F:K"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Inspect actual remaining shelves. If installed, leave them alone; if missing, record the missing shelf and defer.",
+        "inspection": true
+      },
+      "F:2": {
+        "title": "Hang the fridge and freezer doors",
+        "requires": [
+          "F:0",
+          "F:1"
+        ],
+        "pieces": [
+          "F:D",
+          "F:E",
+          "F:Tape-D",
+          "F:Tape-E"
+        ],
+        "aids": [
+          "J01",
+          "hinge"
+        ],
+        "defer": "Wait for the shelf inspection and door panels; keep access to the interior."
+      },
+      "F:3": {
+        "title": "Install fridge and freezer handles",
+        "requires": [
+          "F:2"
+        ],
+        "pieces": [
+          "F:FH1",
+          "F:FH2"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Handles can wait; they do not block magnetic catches."
+      },
+      "F:4": {
+        "title": "Install magnetic door catches",
+        "requires": [
+          "F:2"
+        ],
+        "pieces": [
+          "F:Magnets-D",
+          "F:Magnets-E"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Catches can wait; leave fridge removable."
+      },
+      "F:5": {
+        "title": "Install in the miniature",
+        "requires": [
+          "F:0"
+        ],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Dry-place only, even if doors or shelves are unfinished; check width and future access."
+      },
+      "O:0": {
+        "title": "Bottom and sides",
+        "requires": [],
+        "pieces": [
+          "O:E",
+          "O:B",
+          "O:C"
+        ],
+        "aids": [
+          "square",
+          "clamp"
+        ],
+        "defer": "Dry-fit A as rear fence if available; otherwise a true square and flat reference can substitute. Check actual A before committing."
+      },
+      "O:1": {
+        "title": "Back panel",
+        "requires": [
+          "O:0"
+        ],
+        "pieces": [
+          "O:A"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Back is needed for the divider and stable shell."
+      },
+      "O:2": {
+        "title": "Fixed lower divider",
+        "requires": [
+          "O:1"
+        ],
+        "pieces": [
+          "O:F",
+          "O:H"
+        ],
+        "aids": [
+          "J09",
+          "clamp"
+        ],
+        "defer": "H is the actual front-height gauge. Leave divider loose until H and 9 mm supports are available."
+      },
+      "O:3": {
+        "title": "Fit the rack supports",
+        "requires": [
+          "O:2"
+        ],
+        "pieces": [
+          "O:K10",
+          "O:K11"
+        ],
+        "aids": [
+          "J09",
+          "clamp"
+        ],
+        "defer": "Leave supports unglued until both 9 mm gauges and F are secure; grate frame can be built separately."
+      },
+      "O:4": {
+        "title": "Assemble the grate frame",
+        "requires": [],
+        "pieces": [
+          "O:K1",
+          "O:K2",
+          "O:K3",
+          "O:K4"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Independent bench assembly; can build before the oven shell."
+      },
+      "O:5": {
+        "title": "Add five grate bars",
+        "requires": [
+          "O:4"
+        ],
+        "pieces": [
+          "O:K5",
+          "O:K6",
+          "O:K7",
+          "O:K8",
+          "O:K9"
+        ],
+        "aids": [
+          "J3R"
+        ],
+        "defer": "Finish grate on bench independently of oven carcass."
+      },
+      "O:6": {
+        "title": "Slide in the finished rack",
+        "requires": [
+          "O:3",
+          "O:5"
+        ],
+        "pieces": [
+          "O:K1",
+          "O:K2",
+          "O:K3",
+          "O:K4",
+          "O:K5",
+          "O:K6",
+          "O:K7",
+          "O:K8",
+          "O:K9"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Leave grate removable and wait for the support pair to cure."
+      },
+      "O:7": {
+        "title": "Cooktop and rear controls",
+        "requires": [
+          "O:1",
+          "O:2",
+          "O:3"
+        ],
+        "pieces": [
+          "O:D",
+          "O:I"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Leave cooktop loose until rack support work is finished so access remains open."
+      },
+      "O:8": {
+        "title": "Add burners and five rear knobs",
+        "requires": [
+          "O:7"
+        ],
+        "pieces": [
+          "O:OB1",
+          "O:OB2",
+          "O:OB3",
+          "O:OB4",
+          "O:ON1",
+          "O:ON2",
+          "O:ON3",
+          "O:ON4",
+          "O:ON5"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Burners and knobs can be deferred without blocking the door or rack."
+      },
+      "O:9": {
+        "title": "Assemble the new door frame",
+        "requires": [],
+        "pieces": [
+          "O:G1",
+          "O:G2",
+          "O:G3",
+          "O:G4"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Independent bench assembly; do not need oven body to make door frame."
+      },
+      "O:10": {
+        "title": "Install clear window",
+        "requires": [
+          "O:9"
+        ],
+        "pieces": [
+          "O:G5"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Glazing can wait; keep frame flat and protect hinge ends."
+      },
+      "O:11": {
+        "title": "Fit lower front",
+        "requires": [
+          "O:2",
+          "O:10"
+        ],
+        "pieces": [
+          "O:H"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Dry-fit H against the actual framed door and divider before gluing; avoid trapping the hinge clearance."
+      },
+      "O:12": {
+        "title": "Hang the glazed door",
+        "requires": [
+          "O:6",
+          "O:7",
+          "O:10",
+          "O:11"
+        ],
+        "pieces": [
+          "O:G1",
+          "O:G2",
+          "O:G3",
+          "O:G4",
+          "O:G5",
+          "O:Tape-G4"
+        ],
+        "aids": [
+          "J01",
+          "hinge"
+        ],
+        "defer": "Wait for the rack clearance and actual lower-front/door fit."
+      },
+      "O:13": {
+        "title": "Install both oven pulls",
+        "requires": [
+          "O:12"
+        ],
+        "pieces": [
+          "O:OH1",
+          "O:OH2"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Pulls can wait; never glue the handle to glazing."
+      },
+      "O:14": {
+        "title": "Install magnetic door catches",
+        "requires": [
+          "O:12"
+        ],
+        "pieces": [
+          "O:Magnets-G4"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Catch can wait; verify fixed landing beneath cooktop."
+      },
+      "O:15": {
+        "title": "Install in the miniature",
+        "requires": [
+          "O:1"
+        ],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Dry-place only; keep removable while finishing oven."
+      },
+      "T:0": {
+        "title": "Prepare four matching legs",
+        "requires": [],
+        "pieces": [
+          "T:TL1",
+          "T:TL2",
+          "T:TL3",
+          "T:TL4"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Prepare four matched sound legs. Apron work waits for them."
+      },
+      "T:1": {
+        "title": "Connect the long aprons",
+        "requires": [
+          "T:0"
+        ],
+        "pieces": [
+          "T:TA1",
+          "T:TA2"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Make long leg/apron pairs even if tabletop or short aprons are missing."
+      },
+      "T:2": {
+        "title": "Connect the short aprons",
+        "requires": [
+          "T:1"
+        ],
+        "pieces": [
+          "T:TA3",
+          "T:TA4",
+          "T:T1"
+        ],
+        "aids": [
+          "J02",
+          "tableGauge"
+        ],
+        "defer": "Do not join short aprons until actual tabletop is available as the alignment jig."
+      },
+      "T:3": {
+        "title": "Attach the tabletop",
+        "requires": [
+          "T:2"
+        ],
+        "pieces": [
+          "T:T1"
+        ],
+        "aids": [
+          "J02",
+          "tableGauge"
+        ],
+        "defer": "Keep tabletop loose until leg frame is square and cured."
+      },
+      "T:4": {
+        "title": "Install in the miniature",
+        "requires": [
+          "T:3"
+        ],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Leave freestanding; check door path."
+      },
+      "E:0": {
+        "title": "Prepare four uprights",
+        "requires": [],
+        "pieces": [
+          "E:E1",
+          "E:E2",
+          "E:E3",
+          "E:E4"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Prepare four matching sound uprights."
+      },
+      "E:1": {
+        "title": "Fit the bottom shelf",
+        "requires": [
+          "E:0"
+        ],
+        "pieces": [
+          "E:ES1"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Check actual notches; use the posts as the template."
+      },
+      "E:2": {
+        "title": "Fit the middle shelf",
+        "requires": [
+          "E:1"
+        ],
+        "pieces": [
+          "E:ES2"
+        ],
+        "aids": [
+          "J27",
+          "clamp"
+        ],
+        "defer": "Leave ES3 loose until middle shelf can be fitted; don't trap access."
+      },
+      "E:3": {
+        "title": "Fit the top shelf",
+        "requires": [
+          "E:2"
+        ],
+        "pieces": [
+          "E:ES3"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Wait for middle shelf and use the post tops as reference."
+      },
+      "E:4": {
+        "title": "Brace the back",
+        "requires": [
+          "E:3"
+        ],
+        "pieces": [
+          "E:EB1",
+          "E:EB2"
+        ],
+        "aids": [
+          "story"
+        ],
+        "defer": "Braces can wait, but do not use or move the unit until stable."
+      },
+      "E:5": {
+        "title": "Install in the miniature",
+        "requires": [
+          "E:4"
+        ],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Leave freestanding after confirming stability."
+      },
+      "W:0": {
+        "title": "Cut replacement triangular brackets",
+        "requires": [],
+        "pieces": [
+          "W:WB5",
+          "W:WB6",
+          "W:WB7",
+          "W:WB8"
+        ],
+        "aids": [
+          "trim"
+        ],
+        "defer": "Trim any available bracket pair now; the individual shelves can be built independently.",
+        "prepOnly": true
+      },
+      "W:1": {
+        "title": "Attach the lower shelf",
+        "requires": [],
+        "pieces": [
+          "W:W1",
+          "W:WB5",
+          "W:WB6"
+        ],
+        "aids": [
+          "J03",
+          "trim"
+        ],
+        "defer": "Lower shelf is an independent bench assembly. Use only its own trimmed bracket pair."
+      },
+      "W:2": {
+        "title": "Attach the upper shelf",
+        "requires": [],
+        "pieces": [
+          "W:W2",
+          "W:WB7",
+          "W:WB8"
+        ],
+        "aids": [
+          "J03",
+          "trim"
+        ],
+        "defer": "Upper shelf is an independent bench assembly. Use lower shelf as a template if available, otherwise the same 5 mm gauge."
+      },
+      "W:3": {
+        "title": "Install in the miniature",
+        "requires": [
+          "W:1",
+          "W:2"
+        ],
+        "pieces": [],
+        "aids": [
+          "wallReady",
+          "J27"
+        ],
+        "defer": "Assemble shelves on the bench now. Do not glue to wall until the window, wall and fit are confirmed."
+      }
+    }
+  },
   "buildGuide": {
     "order": [
       "F",
