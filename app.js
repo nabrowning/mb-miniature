@@ -6,6 +6,7 @@ saved.edits??={};saved.cut??={};saved.done??={};saved.assemblySteps??={};saved.h
 // Changed cut coordinates invalidate drawing checklists, not historical cut/progress records.
 if(saved.layoutVersion!==p.version){if(p.version===9&&saved.layoutVersion===8){saved.assemblySteps.O=0;saved.assemblySteps.W=0;}else if([6,7].includes(saved.layoutVersion)&&[7,8].includes(p.version)){saved.protocol??={};for(const k of Object.keys(saved.protocol))if(k.startsWith('thinSmall:')||k.startsWith('thinLarge:'))delete saved.protocol[k]}else saved.protocol={};saved.layoutVersion=p.version;try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}}
 if(saved.buildGuideRevision!==p.buildGuide.revision){if(saved.buildGuideRevision===2&&p.buildGuide.revision===3){if(saved.assemblySteps.D>6)saved.assemblySteps.D++;}else if(saved.assemblySteps.D>2)saved.assemblySteps.D=3;saved.buildGuideRevision=p.buildGuide.revision;try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}}
+if(saved.backCounterDoorRevision!==p.buildGuide.backCounterDoorRevision){const old={...saved.work.steps},map={7:7,8:8,9:9,10:16};for(let i=7;i<=16;i++)delete saved.work.steps['B:'+i];for(const [from,to] of Object.entries(map)){const v=old['B:'+from];if(!v)continue;const copy={...v};if(Number(from)===7||Number(from)===9){copy.done=!!v.partial;delete copy.partial;}saved.work.steps['B:'+to]=copy;if(Number(from)===8&&v.done){saved.work.steps['B:11']={done:true};saved.work.steps['B:14']={done:true};}}const i=saved.assemblySteps.B;if(i>=7){saved.assemblySteps.B=map[i]??7;saved.visualPhase.B={step:saved.assemblySteps.B,phase:0};}saved.backCounterDoorRevision=p.buildGuide.backCounterDoorRevision;try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}}
 const save=()=>{try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}};
 const units=()=>p.units.map(u=>({...u,...saved.edits[u.id]})),by=id=>units().find(u=>u.id===id);
 let page='full',wall='back',board='structure',sheet=0,row='all',unit='all',angle=-25,tilt=32,zoom=1,mode='cutaway',labels=true,doors=false,finish='#a8bfaa';
@@ -228,6 +229,7 @@ function assemblyShapes(id,view='main'){
  return sh;
 }
 function shapeGeometry(q,emit){
+ if(q.ribbon){for(const v of q.ribbon){emit(v,1);emit([...v].reverse(),1)}return;}
  const {x,y,z,size:[w,d,h]}=q;
  function bx(a,b,c,W,D,H){if(Math.min(W,D,H)<=0)return;const A=[a,b,c],B=[a+W,b,c],C=[a+W,b+D,c],E=[a,b+D,c],F=[a,b,c+H],G=[a+W,b,c+H],I=[a+W,b+D,c+H],J=[a,b+D,c+H];emit([A,B,G,F],0);emit([B,C,I,G],0);emit([C,E,J,I],1);emit([E,A,F,J],1);emit([F,G,I,J],2);emit([E,C,B,A],0)}
  if(q.shape==='notch'){bx(x+3,y,z,w-6,d,h);bx(x,y+3,z,3,d-6,h);bx(x+w-3,y+3,z,3,d-6,h)}
@@ -353,17 +355,17 @@ function paintOrientationPanel(id,step,frame){
 }
 
 function assemblyDrawing(id,steps,index,phase='place'){
- const step=steps[index],current=new Set(step.parts),visible=new Set(steps.slice(0,index+1).filter(s=>s.scene===step.scene).flatMap(s=>s.parts)),sh=assemblyShapes(id,step.scene);const jigs=assemblyJigs(id,step,sh);const tempIds=new Set(jigs.map(j=>j.key));for(const j of jigs){sh.push(j);visible.add(j.key);current.add(j.key)}const motion=new Set();if(phase==='setup'){for(const k of step.parts)visible.delete(k);for(const j of jigs)motion.add(j.key);if(id==='T'&&step.aids?.ids.includes('J02'))visible.add('T1')}else if(phase==='place'){for(const k of step.parts)motion.add(k);if(id==='T'&&step.aids?.ids.includes('J02'))visible.add('T1')}else if(phase==='remove'){for(const j of jigs)motion.add(j.key)}else if(phase==='finished'){for(const j of jigs)visible.delete(j.key)}
+ const step=steps[index],current=new Set(step.parts),visible=new Set(steps.slice(0,index+1).filter(s=>s.scene===step.scene).flatMap(s=>s.parts)),sh=assemblyShapes(id,step.scene);const jigs=assemblyJigs(id,step,sh);const tempIds=new Set(jigs.map(j=>j.key));for(const j of jigs){sh.push(j);visible.add(j.key);current.add(j.key)}const motion=new Set();if(id==='B'&&step.parts.includes('B9')&&['setup','cure','place'].includes(phase)){for(const k of ['B6','B7','B8'])visible.add(k)}if(phase==='setup'){for(const k of step.parts)visible.delete(k);for(const j of jigs)motion.add(j.key);if(id==='T'&&step.aids?.ids.includes('J02'))visible.add('T1')}else if(phase==='place'){for(const k of step.parts)motion.add(k);if(id==='T'&&step.aids?.ids.includes('J02'))visible.add('T1')}else if(phase==='remove'){for(const j of jigs)motion.add(j.key)}else if(phase==='finished'){for(const j of jigs)visible.delete(j.key)}
  const upside=id==='T'&&/Connect|Attach the tabletop/.test(step.title)||id==='W'&&/Attach the .* shelf/.test(step.title);const A=-32*Math.PI/180,T=34*Math.PI/180,C=Math.cos(A),S=Math.sin(A),ct=Math.cos(T),st=Math.sin(T);
  const project=([x,y,z])=>{if(upside){y=-y;z=-z}const a=x*C-y*S,b=x*S+y*C;return [a,b*st-z*ct,b*ct+z*st]};
  let faces=[];
- function poly(v,c,q){const pts=v.map(project),normal=(pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]);if(normal<=0)return;faces.push({q:pts,c,key:q.key,moving:motion.has(q.key),temporary:!!q.temporary,active:current.has(q.key),pending:id==='B'&&['B7','B8','NB7','NB8'].includes(q.key),move:project(q.move),d:pts.reduce((n,a)=>n+a[2],0)/pts.length})}
+ function poly(v,c,q){const pts=v.map(project),normal=(pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]);if(normal<=0)return;faces.push({q:pts,c,key:q.key,moving:motion.has(q.key),temporary:!!q.temporary,active:current.has(q.key),pending:id==='B'&&(['B7','B8','NB7','NB8'].includes(q.key)||step.parts.includes('B9')&&q.key==='B6'),ghost:id==='B'&&step.parts.includes('B9')&&['B6','B7','B8'].includes(q.key),move:project(q.move),d:pts.reduce((n,a)=>n+a[2],0)/pts.length})}
  const colors=q=>q.temporary?['#6997b2','#91bad0','#bdd8e8']:current.has(q.key)?['#c68a43','#dfad66','#f0cd94']:['#779581','#a1b9a4','#c1d1b8'];
  for(const q of sh.filter(q=>visible.has(q.key)))shapeGeometry(q,(v,i)=>poly(v,paintFill(q,v,i,q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb'][i]:q.hardware&&!current.has(q.key)?['#54616a','#718087','#a0aeb3'][i]:colors(q)[i]),q));
  const bound=sh.flatMap(q=>{const pts=[];for(const a of [0,q.size[0]])for(const b of [0,q.size[1]])for(const c of [0,q.size[2]]){pts.push(project([q.x+a,q.y+b,q.z+c]));pts.push(project([q.x+a+q.move[0],q.y+b+q.move[1],q.z+c+q.move[2]]))}return pts});
  const xs=bound.map(v=>v[0]),ys=bound.map(v=>v[1]),x0=Math.min(...xs)-6,y0=Math.min(...ys)-6,w=Math.max(...xs)-x0+6,h=Math.max(...ys)-y0+6;
  const orderedFaces=depthOrder(faces);
- const art=orderedFaces.map(f=>'<polygon data-assembly-piece="'+esc(f.key)+'" class="'+(f.moving?(phase==='remove'?'assembly-removing':'assembly-moving'):'')+'" '+(f.moving?'style="--dx:'+f.move[0]+'px;--dy:'+f.move[1]+'px"':'')+' points="'+f.q.map(v=>v.slice(0,2).join(',')).join(' ')+'" fill="'+f.c+'" stroke="'+(f.active&&!f.temporary?'#986025':'#526b58')+'" stroke-width="'+(f.split?0:f.active?.65:.35)+'" '+(f.pending?'stroke-dasharray="2 1.5"':'')+'><title>'+esc(f.key)+'</title></polygon>').join('');
+ const art=orderedFaces.map(f=>'<polygon data-assembly-piece="'+esc(f.key)+'" class="'+(f.moving?(phase==='remove'?'assembly-removing':'assembly-moving'):'')+'" '+(f.moving?'style="--dx:'+f.move[0]+'px;--dy:'+f.move[1]+'px"':'')+' points="'+f.q.map(v=>v.slice(0,2).join(',')).join(' ')+'" fill="'+f.c+'" stroke="'+(f.active&&!f.temporary?'#986025':'#526b58')+'" stroke-width="'+(f.split?0:f.active?.65:.35)+'" '+(f.pending?'stroke-dasharray="2 1.5"':'')+' '+(f.ghost?'opacity=".35"':'')+'><title>'+esc(f.key)+'</title></polygon>').join('');
  // Keep labels in two clear gutters rather than shrinking text onto narrow parts.
  // Leaders follow the same motion as the pieces and stay above all model faces.
  const labelKeys=saved.assemblyAllIds?visible:new Set([...current,...(id==='T'&&step.aids?.ids.includes('J02')?['T1']:[])]);
@@ -512,11 +514,11 @@ function visualFrames(id,index){
   return frames;
  }
  if(/Hang/.test(step.title)){
-  for(const door of p.hinges.doors[id]||[]){add('locator','Find hinge · '+door.part,door.side==='bottom'?'Bottom edge':door.side+' edge',{door,hardware:'hinge'});if(door.blocked){add('blocked','Stop · fixed support missing',door.part+' — do not glue',{door});continue}add('hinge','Dry-fit '+door.part,'J01 gap · support the open door',{door,n:0});add('hinge','Glue fixed ends','Thin film · leave bridge dry',{door,n:1});add('hinge','Let fixed ends cure','Support tabs · keep bridge dry',{door,n:1,still:true});add('hinge','Glue door ends','Keep gap dry',{door,n:2});add('hinge','Wait for glue to cure','Keep door supported',{door,n:2,still:true});add('hinge','Test the swing','Open and close gently',{door,n:3});}
+  for(const door of (p.hinges.doors[id]||[]).filter(v=>!step.doorPart||v.part===step.doorPart)){add('locator','Find hinge · '+door.part,door.side==='bottom'?'Bottom edge':door.side+' edge',{door,hardware:'hinge'});if(door.blocked){add('blocked','Stop · fixed support missing',door.part+' — do not glue',{door});continue}if(id==='B'&&door.part==='B6')add('doorclosed','Dry-fit B6 CLOSED','Leftmost panel · B7 loose · check gap',{door});add('hinge','Dry-fit '+door.part,'J01 gap · support the open door',{door,n:0});add('hinge','Glue fixed ends','Thin film · leave bridge dry',{door,n:1});add('hinge','Let fixed ends cure','Support tabs · keep bridge dry',{door,n:1,still:true});add('hinge','Glue door ends','Keep gap dry',{door,n:2});add('hinge','Wait for glue to cure','Keep door supported',{door,n:2,still:true});add('hinge','Test the swing','Open and close gently',{door,n:3});}
   return frames;
  }
  if(step.magnets){
-  for(const door of p.magnets.doors[id]||[]){add('locator','Find catch · '+door.part,'Inside · opposite hinge',{door,hardware:'magnet'});if(door.blocked){add('blocked','Stop · fixed support missing',door.part+' — do not glue',{door});continue}add('magnet','Dry-fit magnet pair','Check fixed landing and gap',{door,n:0});add('magnet','Glue fixed magnet','Back only · let cure',{door,n:1});add('magnet','Wait for fixed magnet to cure','Do not attach loose magnet yet',{door,n:1,still:true});add('magnet','Match polarity / mark door','Magnets attract · no glue yet',{door,n:2});add('magnet','Glue door magnet','Glue its back · keep door open',{door,n:3});add('magnet','Let cure before closing','Do not glue magnets together',{door,n:3,still:true});add('magnet','Test closing gently','Remove if pull is too strong',{door,n:4});}
+  for(const door of (p.magnets.doors[id]||[]).filter(v=>!step.doorPart||v.part===step.doorPart)){add('locator','Find catch · '+door.part,'Inside · opposite hinge',{door,hardware:'magnet'});if(door.blocked){add('blocked','Stop · fixed support missing',door.part+' — do not glue',{door});continue}add('magnet','Dry-fit magnet pair','Check fixed landing and gap',{door,n:0});add('magnet','Glue fixed magnet','Back only · let cure',{door,n:1});add('magnet','Wait for fixed magnet to cure','Do not attach loose magnet yet',{door,n:1,still:true});add('magnet','Match polarity / mark door','Magnets attract · no glue yet',{door,n:2});add('magnet','Glue door magnet','Glue its back · keep door open',{door,n:3});add('magnet','Let cure before closing','Do not glue magnets together',{door,n:3,still:true});add('magnet','Test closing gently','Remove if pull is too strong',{door,n:4});}
   return frames;
  }
  if(jigs.length)add('setup',id==='O'&&step.parts.length===1&&step.parts[0]==='F'?'Position H + two supports':'Position temporary guides',id==='O'&&step.parts.length===1&&step.parts[0]==='F'?'H bottom flush with base · blue stays dry':'Blue · never glue');
@@ -573,7 +575,7 @@ function glueRegions(id,step,q,f,sh){
  return {regions,conditional:!regions.length||/if it|verify|confirmed|fixed contact/i.test(msg)};
 }
 
-function isoView(objects,{angle=-35,tilt=34,patches=[],marks=[],title='',footer='',selected=[],animateTool=false,moves={},links=[],dimensioned=false,contactLengths=false,matePatches=[]}={}){
+function isoView(objects,{angle=-35,tilt=34,patches=[],marks=[],title='',footer='',selected=[],animateTool=false,moves={},links=[],dimensioned=false,contactLengths=false,matePatches=[],allLabels=saved.assemblyAllIds}={}){
  const A=angle*Math.PI/180,T=tilt*Math.PI/180,C=Math.cos(A),S=Math.sin(A),ct=Math.cos(T),st=Math.sin(T);
  const proj=([x,y,z])=>{const a=x*C-y*S,b=x*S+y*C;return [a,b*st-z*ct,b*ct+z*st]};
  const faces=[],pts=[];for(const q of objects){shapeGeometry(q,(v,i)=>{const points=v.map(proj);pts.push(...points);const n=(points[1][0]-points[0][0])*(points[2][1]-points[0][1])-(points[1][1]-points[0][1])*(points[2][0]-points[0][0]);if(n<=0)return;const palette=q.palette||(q.temporary?['#6997b2','#91bad0','#bdd8e8']:q.hardware?['#778791','#a1b1b9','#c0cdd2']:q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb']:selected.includes(q.key)?['#c68a43','#dfad66','#f0cd94']:['#779581','#a1b9a4','#c1d1b8']);faces.push({q:points,key:q.key,ghost:!!q.ghost,c:paintFill(q,v,i,palette[i]),d:points.reduce((a,v)=>a+v[2],0)/points.length});});}
@@ -586,7 +588,7 @@ function isoView(objects,{angle=-35,tilt=34,patches=[],marks=[],title='',footer=
  if(dimensioned&&objects.length===1)art+=partDimensionLines(objects[0],P,10);
  if(animateTool&&patches.length){const q=patches[0].v.map(P),a=q[0],b=q[1],c=q[2],e=q[3],start=[(a[0]+e[0])/2,(a[1]+e[1])/2],end=[(b[0]+c[0])/2,(b[1]+c[1])/2];art+='<g transform="translate('+start.join(' ')+')"><path d="M0 0l29 -29" stroke="#b18a51" stroke-width="4" stroke-linecap="round"/><circle r="2.8" fill="#c43c34"/><animateTransform attributeName="transform" type="translate" values="'+start.join(' ')+';'+end.join(' ')+'" dur="1.6s" fill="freeze"/></g>';}
  for(const m of marks){const [x,y]=P(m.p);art+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+(m.color||'#477fa5')+'" stroke="white" stroke-width="1.3"/>';}
- const labs=objects.filter(q=>saved.assemblyAllIds||selected.includes(q.key)||q.showLabel).map(q=>({q,p:P([q.x+q.size[0]/2,q.y+q.size[1]/2,q.z+q.size[2]/2])})).sort((a,b)=>a.p[0]-b.p[0]);
+ const labs=objects.filter(q=>allLabels||selected.includes(q.key)||q.showLabel).map(q=>({q,p:P([q.x+q.size[0]/2,q.y+q.size[1]/2,q.z+q.size[2]/2])})).sort((a,b)=>a.p[0]-b.p[0]);
  for(const [i,{q,p}] of labs.entries()){const x=i<Math.ceil(labs.length/2)?42:318,y=48+(i%Math.max(1,Math.ceil(labs.length/2)))*23,w=Math.max(36,Math.min(78,q.key.length*6.2+10));art+='<g><path d="M'+x+' '+y+' L'+p.join(' ')+'" stroke="#72532f" stroke-width="1.2"/><rect x="'+(x-w/2)+'" y="'+(y-9)+'" width="'+w+'" height="18" rx="4" fill="#fff7e5" stroke="#a58b63"/>'+text(x,y+4,q.key,11)+'</g>';}
  return '<svg class="visual-svg" viewBox="0 0 360 236" role="img" aria-label="'+esc(title+' '+footer)+'">'+text(180,18,title,13)+art+text(180,226,footer,11)+'</svg>'+(dimensioned?dimensionKey(objects.filter(q=>!q.hardware&&(saved.assemblyAllIds||selected.includes(q.key)||q.showLabel)),proj):'');
 }
@@ -671,13 +673,45 @@ function visualMagnet(id,door,n,still=false){
  if(n===2){mb.x=ma.x;mb.z=ma.z+1;if(!still)moves.M2=[10,0,0];}
  return isoView([a,b,...(n===0||n>=2?[ma,mb]:[ma])],{angle:-35,tilt:n===1||n===3?-48:42,selected:[leaf],patches,moves,title:door.part+' · '+['dry fit','fixed magnet','match polarity','door magnet'][n],footer:['Verify actual catch & thickness','Red = glue on back of M1','Match attracting faces; mark door','Red = glue on back of M2'][n],animateTool:n===1||n===3})+'<div class="visual-key">Schematic catch · test your real magnets</div>';
 }
+// B6 is an overlay door. Open position is a dry-fit illustration, not a specified rigid hinge axis.
+function backCounterClosed(door){
+ const sh=assemblyShapes('B'),ids=['B1','B2','B3','B4','B5','B9','B6','B7','B8'],q=sh.find(v=>v.key===door.part),x=door.side==='left'?q.x:q.x+q.size[0];
+ const objects=sh.filter(v=>ids.includes(v.key)).map(v=>({...v,ghost:['B6','B7','B8'].includes(v.key)&&v.key!==door.part,showLabel:v.key===door.part||v.key==='B9'||v.key==='B2'}));
+ return isoView(objects,{angle:-28,tilt:22,selected:[door.part],marks:[.2,.8].map(t=>({p:[x,q.y+q.size[1]+.4,q.z+q.size[2]*t],color:'#477fa5'})),allLabels:false,title:door.part+' · FRONT (kitchen side)',footer:door.blocked?'Blue = proposed seam · no fixed jamb':'Blue = left hinge edge · B7/B8 loose'})+'<div class="visual-key">Oven LEFT · fixed B9 RIGHT · blue marks indicate hinge edge, not glue on front.</div>';
+}
+function backCounterHinge(n,still=false){
+ const sh=assemblyShapes('B'),side=sh.find(q=>q.key==='B2'),leaf=sh.find(q=>q.key==='B6'),edge=leaf.x,front=leaf.y+leaf.size[1],z=leaf.z,h=leaf.size[2],w=leaf.size[0];
+ // A schematic, collision-free open pose, not a prescribed rigid axis for the fabric.
+ const open={...leaf,x:edge,y:front,z,size:[leaf.size[1],w,h],paintUnit:null,showLabel:true,palette:['#c9a979','#448c83','#65aaa0']};
+ const fixed={...side,showLabel:true},base={...sh.find(q=>q.key==='B5'),ghost:true},back={...sh.find(q=>q.key==='B1'),ghost:true},x=side.x+side.size[0],dx=open.x+open.size[0],fy=side.y+side.size[1],dy=open.y;
+ const patches=[],marks=[],tabs=[],moves={},blue=['#477fa5','#6997b2','#91bad0'];
+ const ribbon=(key,path,z0,along)=>{const faces=path.slice(1).map((p,i)=>{const q=path[i];return [[q[0],q[1],z0],[p[0],p[1],z0],[p[0],p[1],z0+along],[q[0],q[1],z0+along]]});const xs=path.map(v=>v[0]),ys=path.map(v=>v[1]);return {key,x:Math.min(...xs),y:Math.min(...ys),z:z0,size:[Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys),along],ribbon:faces,palette:blue}};
+ for(const [i,t] of [.2,.8].entries()){
+ const z0=z+h*t-2,along=4,land=3,doorStart=dy+.4;
+ const fixedPatch=facePatch(fixed,'x+',[fy-side.y-land,z0-side.z,land,along]);
+ const doorPatch=facePatch(open,'x+',[doorStart-open.y,z0-open.z,land,along]);
+ if(n===1&&!still)patches.push({key:'B2 fixed end '+(i+1),v:fixedPatch});
+ if(n===2&&!still)patches.push({key:'B6 rear end '+(i+1),v:doorPatch});
+ if(n===0){marks.push({p:[x+.1,fy-land/2,z0+2],color:'#477fa5'},{p:[dx+.1,doorStart+land/2,z0+2],color:'#477fa5'});}
+ else{
+ const p0=[x+.06,fy-land],p1=[x+.06,fy],p2=[dx+.06,doorStart],p3=[dx+.06,doorStart+land];
+ const free=n===1||n===2&&!still,freeEnd=[p3[0]+2,p3[1]-.6],freeStart=[p2[0]+2,p2[1]];
+ const path=free?[p0,p1,freeStart,freeEnd]:[p0,p1,p2,p3];
+ const key='Fabric tab '+(i+1);tabs.push(ribbon(key,path,z0,along));
+ if(n===1&&!still)moves[key]=[3,0,0];
+ }
+ }
+ if(n===3)return '<div class="door-swing-views">'+backCounterClosed({part:'B6',side:'left'})+isoView([base,back,fixed,open,...tabs],{angle:36,tilt:27,allLabels:false,selected:['B6'],title:'B6 · OPEN outward',footer:'Check both positions; no rubbing'})+'</div><p class="visual-key">Compare closed and open. The flexible fabric bends around the overlay corner; verify the actual swing.</p>';
+ return isoView([base,back,fixed,open,...tabs],{angle:42,tilt:25,allLabels:false,selected:['B6'],patches,marks,moves,animateTool:n>0&&!still,title:['B6 · open dry-fit','B2 · '+(still?'fixed ends cure':'glue fixed ends only'),'B6 · '+(still?'door ends cure':'glue rear ends only')][n],footer:['Support door; match bare landing marks',still?'Free ends and bridge stay dry':'Red = B2 inside landing only',still?'Hold until fully cured':'Red = B6 rear landing only'][n]})+'<div class="visual-key">Two continuous fabric tabs, about 9 × 4 mm each; trim/test against real fit. '+(n===0?'Dry-fit closed first; support door open with removable shim or padded clamp.':n===1?'Blue free ends stay lifted and unglued; let fixed ends cure.':still?'Both ends seated; flexible bridge stays dry. Cure before swinging.':'Apply glue to bare rear landing only; lower the free fabric end onto it. Keep glue out of the bridge.')+'</div>';
+}
+
 function visualBodyGeometry(id,steps,i,frame){
  const s=steps[i];
  if(frame.kind==='install')return installationDrawing(id);
  if(frame.kind==='glue'||frame.kind==='contact'||frame.kind==='join')return glueContextView(id,s,frame);
- if(frame.kind==='locator')return visualDoorLocator(id,frame.door,frame.hardware);
- if(frame.kind==='blocked')return '<div class="notice">Fixed jamb not confirmed. Leave this door loose.</div>'+visualDoorLocator(id,frame.door,'hinge');
- if(frame.kind==='hinge')return visualHinge(id,frame.door,frame.n,frame.still);
+ if(frame.kind==='doorclosed')return backCounterClosed(frame.door);if(frame.kind==='locator')return id==='B'&&frame.hardware==='hinge'?backCounterClosed(frame.door):visualDoorLocator(id,frame.door,frame.hardware);
+ if(frame.kind==='blocked')return '<div class="notice">Fixed jamb not confirmed. Leave this door loose. Do not glue to another door.</div>'+(id==='B'?backCounterClosed(frame.door):visualDoorLocator(id,frame.door,'hinge'));
+ if(frame.kind==='hinge')return id==='B'&&frame.door.part==='B6'?backCounterHinge(frame.n,frame.still):visualHinge(id,frame.door,frame.n,frame.still);
  if(frame.kind==='magnet')return visualMagnet(id,frame.door,frame.n,frame.still);
  if(frame.kind==='fit')return s.installation?installationDrawing(id):assemblyDrawing(id,steps,i,'cure');
  if(frame.kind==='check')return '<svg class="visual-svg" viewBox="0 0 360 110" role="img" aria-label="Dry fit before cutting"><path d="M155 48l16 16 35 -36" fill="none" stroke="#608567" stroke-width="5" stroke-linecap="round"/><text x="180" y="93" text-anchor="middle" fill="#30483a" font-size="13">Check against actual parts</text></svg>';
@@ -691,7 +725,7 @@ function assemblyFrontReference(id,step,frame){
  const info=id==='B'?'Oven on LEFT · drawer counter on RIGHT. B9 is the fixed right corner; B7/B8 are dry-fit only until the jambs are verified.':id==='L'?'Fixed L6 on LEFT · opening L7 on RIGHT.':id==='S'?'Left and right are as seen standing in front of the doors.':id==='R'?'Open shelf faces the kitchen.':id==='D'?'Drawer fronts face the kitchen; D6 bottom, D7 middle, D8 top.':id==='F'?'Freezer E above fridge D.':'Glazed oven door above fixed lower front H.';
  let view='Front-facing view (looking into the furniture)';
  if(['glue','contact','join'].includes(frame.kind)){const face=frame.items?.[0]?.face;if(face==='y-')view='Rear-facing close-up (looking at the back)';else if(face==='x-'||face==='x+')view=(face==='x-'?'Left':'Right')+'-side close-up (front-relative)';else if(face==='z-')view='Underside close-up (looking from below)';else if(face==='z+'||face==='notches')view='Top / contact close-up';}
- if(frame.kind==='hinge'||frame.kind==='magnet')view='Inside-joint close-up / schematic (not front elevation)';
+ if(frame.kind==='doorclosed'||frame.kind==='locator'&&id==='B')view='FRONT — door closed / dry-fit';if(frame.kind==='hinge'||frame.kind==='magnet')view='Inside-joint close-up / schematic (not front elevation)';
  let strip='';
  if(['B','L','S'].includes(id)){
  const panels=fronts.map(k=>sh.find(q=>q.key===k)).sort((a,b)=>a.x-b.x);
@@ -753,7 +787,7 @@ function catalogBoardCards(a){
 function catalogRelated(a){
  if(a.retired)return [];
  const steps=p.buildGuide.guides[a.uid]||[],door=a.uid==='O'&&/^G[1-5]$/.test(a.id)?'G4':a.id;
- return steps.map((s,i)=>({s,i,primary:s.parts.includes(a.id),catchStep:!!s.magnets&&!!p.magnets?.doors[a.uid]?.some(v=>v.part===door)})).filter(({s,primary,catchStep})=>primary||catchStep||(s.glue||[]).some(v=>v.piece===a.id)||(a.uid==='O'&&a.id==='H'&&s.parts.includes('F'))||(a.uid==='S'&&a.id==='S4'&&/sink opening/i.test(s.title)));
+ return steps.map((s,i)=>({s,i,primary:s.parts.includes(a.id),catchStep:!!s.magnets&&(!s.doorPart||s.doorPart===door)&&!!p.magnets?.doors[a.uid]?.some(v=>v.part===door)})).filter(({s,primary,catchStep})=>primary||catchStep||(s.glue||[]).some(v=>v.piece===a.id)||(a.uid==='O'&&a.id==='H'&&s.parts.includes('F'))||(a.uid==='S'&&a.id==='S4'&&/sink opening/i.test(s.title)));
 }
 function catalogAssembly(a){
  const related=catalogRelated(a),steps=p.buildGuide.guides[a.uid]||[];
@@ -830,7 +864,7 @@ const workLabels={ready:'Ready',check:'Check supplies',blocked:'Blocked',partial
 const workRule=key=>p.adaptiveBuild.rules[key];
 const workRecord=key=>saved.work.steps[key]||{};
 function workRecordEdit(key){return saved.work.steps[key]??={}}
-function workDone(key){const r=workRecord(key),rule=workRule(key);if(r.done!==undefined)return r.done===true;return !rule.partial&&!!saved.done[key.split(':')[0]]}
+function workDone(key){const r=workRecord(key),rule=workRule(key);if(rule.hardBlock)return false;if(r.done!==undefined)return r.done===true;return !rule.partial&&!!saved.done[key.split(':')[0]]}
 function workPiece(key){
  const [uid,id]=key.split(':'),u=by(uid),v=u?.parts.find(v=>v[0]===id),hardware=(p.hardware?.[uid]||[]).find(v=>v.id===id);
  return {key,uid,id,name:v?.[1]||hardware?.name||(id==='Basin'?'Actual sink basin':id.startsWith('Tape-')?'Fabric hinge tabs · '+id.slice(5):id.startsWith('Magnets-')?'Magnet pair · '+id.slice(8):id),v,u};
@@ -848,7 +882,7 @@ function workStatus(key){
  const deps=rule.requires.filter(k=>!workDone(k)&&!(rule.acceptPartial?.includes(k)&&workRecord(k).partial));
  const missing=rule.pieces.filter(k=>workAvailability(k)==='missing'),unknown=rule.pieces.filter(k=>workAvailability(k)==='unknown');
  const aids=rule.aids.filter(k=>!r.aids?.[k]);
- const base=workDone(key)?'done':rule.partial&&r.partial?'partial':deps.length||missing.length?'blocked':unknown.length||aids.length?'check':rule.partial?'partial':'ready';
+ const base=workDone(key)?'done':rule.hardBlock?'blocked':rule.partial&&r.partial?'partial':deps.length||missing.length?'blocked':unknown.length||aids.length?'check':rule.partial?'partial':'ready';
  return {key,rule,r,deps,missing,unknown,aids,base,status:base==='done'?'done':r.deferred||rule.partial&&r.partial?'deferred':base};
 }
 function workAll(){return p.buildGuide.order.flatMap(id=>p.buildGuide.guides[id].map((s,i)=>workStatus(id+':'+i)))}
@@ -863,7 +897,7 @@ function workNext(key){
 function workStatusText(s){
  if(s.base==='done')return 'Recorded as physically completed.';
  if(s.rule.partial&&s.r.partial)return 'B6 recorded as finished. B7/B8 still blocked by unconfirmed fixed jambs.';
- const chunks=[];
+ const chunks=[];if(s.rule.hardBlock)chunks.push(s.rule.hardBlock);
  if(s.deps.length)chunks.push('Needs '+s.deps.map(workStepName).join('; ')+' first.');
  if(s.missing.length)chunks.push('Missing: '+s.missing.map(k=>workPiece(k).id).join(', ')+'.');
  if(s.unknown.length)chunks.push('Confirm you have: '+s.unknown.map(k=>workPiece(k).id).join(', ')+'.');
@@ -882,7 +916,7 @@ function workPanel(id,i){
  const labels={present:'Have it',missing:'Missing',unknown:'Not checked'};
  const pieces=r.pieces.map(k=>{const v=workPiece(k),state=workAvailability(k);return '<div class="work-piece"><span><strong>'+esc(v.id)+'</strong> · '+esc(v.name)+'</span><select data-work-availability="'+esc(k)+'" aria-label="'+esc(v.id+' availability')+'">'+Object.entries(labels).map(([v,t])=>'<option value="'+v+'" '+(v===state?'selected':'')+'>'+t+'</option>').join('')+'</select></div>'}).join('');
  const canComplete=s.base==='ready'&&!rec.deferred,canPartial=s.base==='partial'&&!rec.partial&&!rec.deferred;
- const action=s.rule.partial&&rec.partial?'<button data-work-undo-partial="'+esc(key)+'">Undo B6 record</button>':s.base==='done'?'<button data-work-undo="'+esc(key)+'">Undo completion</button>':canComplete?'<button class="active" data-work-complete="'+esc(key)+'">Step done ✓</button>':canPartial?'<button class="active" data-work-partial="'+esc(key)+'">B6 only done ✓</button>':!r.partial?'<button data-work-record="'+esc(key)+'" title="Only record work that is already physically completed and cured">Already done?</button>':'<button data-work-record-partial="'+esc(key)+'">Already finished B6?</button>';
+ const action=r.hardBlock?'':s.rule.partial&&rec.partial?'<button data-work-undo-partial="'+esc(key)+'">Undo B6 record</button>':s.base==='done'?'<button data-work-undo="'+esc(key)+'">Undo completion</button>':canComplete?'<button class="active" data-work-complete="'+esc(key)+'">Step done ✓</button>':canPartial?'<button class="active" data-work-partial="'+esc(key)+'">B6 only done ✓</button>':!r.partial?'<button data-work-record="'+esc(key)+'" title="Only record work that is already physically completed and cured">Already done?</button>':'<button data-work-record-partial="'+esc(key)+'">Already finished B6?</button>';
  return '<section class="work-panel '+esc(s.base)+'"><div class="work-summary"><strong>'+esc(workLabels[s.status])+'</strong><span>'+esc(workStatusText(s))+'</span></div>'+(s.base==='done'?'':'<details class="work-check" data-work-section="supplies" '+(s.base==='blocked'?'open':'')+'><summary>Supplies '+availableCount+'/'+r.pieces.length+' · positioning aids '+(r.aids.length-s.aids.length)+'/'+r.aids.length+'</summary>'+(r.pieces.length?'<div class="work-quick"><button data-work-have-all="'+esc(key)+'">I have all these pieces</button></div>'+pieces:'')+r.aids.map(k=>workAidDetails(k,key)).join('')+(r.aids.length?'<small>Check each aid when you have it or a safe substitute and have verified the fit. No need to cut a dedicated jig.</small><button data-work-aids-all="'+esc(key)+'" title="Confirm only after checking each aid or substitute">All aids ready</button>':'')+'</details><details class="work-check" data-work-section="defer"><summary>Can I skip this?</summary><p>'+esc(r.defer)+'</p>'+(deps.length?'<p><strong>Would block:</strong> '+esc(deps.map(workStepName).join('; '))+'</p>':'<p>No unfinished step directly depends on this operation.</p>')+'</details>')+'<div class="work-quick">'+action+(s.base!=='done'&&!rec.partial?(rec.deferred?'<button data-work-resume="'+esc(key)+'">Resume deferred step</button>':'<select data-work-reason="'+esc(key)+'" aria-label="Reason to defer">'+Object.entries(workReasons).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('')+'</select><button data-work-defer="'+esc(key)+'">Skip / save for later</button>'):'')+(next?'<button data-work-open="'+esc(next)+'">Next available →</button>':'')+'<button data-work-queue>Work queue</button></div>'+(s.base==='blocked'||s.base==='check'||rec.deferred?'<small class="work-warning">Reference only until required parts, aids and earlier work are confirmed. Do not glue yet.</small>':s.rule.partial?'<small class="work-warning">B6 only. Never glue B7/B8 until fixed jambs are verified.</small>':'')+(r.defer.includes('bench')&&s.base==='ready'?'<small>'+esc(r.defer)+'</small>':'')+'</section>';
 }
 function workQueue(){
@@ -904,7 +938,7 @@ function workRefresh(){
 }
 function workDefer(key,reason){const r=workRecordEdit(key);r.deferred=reason;save()}
 function workComplete(key,retrospective=false){
- const s=workStatus(key);if(s.rule.partial||(!retrospective&&(s.base!=='ready'||s.r.deferred)))return false;
+ const s=workStatus(key);if(s.rule.hardBlock||s.rule.partial||(!retrospective&&(s.base!=='ready'||s.r.deferred)))return false;
  const r=workRecordEdit(key);r.done=true;delete r.deferred;save();return true;
 }
 function workFurnitureDone(id){return p.buildGuide.guides[id].every((s,i)=>workRule(id+':'+i).prepOnly||workDone(id+':'+i))}

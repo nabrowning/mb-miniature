@@ -5537,68 +5537,6 @@
         ],
         "defer": "Dry-fit all four front panels together. Leave B9 unglued if a panel is missing."
       },
-      "B:7": {
-        "title": "Hang the three opening doors",
-        "requires": [
-          "B:6"
-        ],
-        "pieces": [
-          "B:B6",
-          "B:B7",
-          "B:B8",
-          "B:Tape-B6"
-        ],
-        "aids": [
-          "J01",
-          "hinge"
-        ],
-        "defer": "B6 can be hung; B7/B8 must stay loose until fixed jambs are verified.",
-        "partial": "B6 hinge only; B7/B8 fixed jambs unconfirmed."
-      },
-      "B:8": {
-        "title": "Glue the opening-door knobs",
-        "requires": [],
-        "pieces": [
-          "B:NB6",
-          "B:NB7",
-          "B:NB8",
-          "B:B6",
-          "B:B7",
-          "B:B8"
-        ],
-        "aids": [
-          "paper"
-        ],
-        "defer": "Knobs can be glued to loose panels on the bench using the planned free edges; leave B7/B8 hinge landings bare. Verify hinge orientation before bonding."
-      },
-      "B:9": {
-        "title": "Install magnetic door catches",
-        "requires": [
-          "B:7"
-        ],
-        "pieces": [
-          "B:Magnets-B6"
-        ],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Only B6 catch may be fitted, after B6 hinge is complete and its fixed catch is verified.",
-        "partial": "B6 catch only; B7/B8 catches remain blocked.",
-        "acceptPartial": [
-          "B:7"
-        ]
-      },
-      "B:10": {
-        "title": "Install in the miniature",
-        "requires": [
-          "B:6"
-        ],
-        "pieces": [],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Dry-place only; keep removable for the unresolved jambs and catch work."
-      },
       "D:3": {
         "title": "Drawer 1: bottom",
         "requires": [
@@ -6370,10 +6308,144 @@
           "J27"
         ],
         "defer": "Assemble shelves on the bench now. Do not glue to wall until the window, wall and fit are confirmed."
+      },
+      "B:7": {
+        "title": "Hang B6 only",
+        "requires": [
+          "B:6"
+        ],
+        "pieces": [
+          "B:B6",
+          "B:Tape-B6"
+        ],
+        "aids": [
+          "J01",
+          "hinge"
+        ],
+        "defer": "B6 can be hung independently. Leave other doors loose; its knob and catch can wait."
+      },
+      "B:8": {
+        "title": "Fit B6 knob",
+        "requires": [],
+        "pieces": [
+          "B:B6",
+          "B:NB6"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Independent bench work; keep hinge and magnet landing areas bare. Knob can also wait until after hanging."
+      },
+      "B:9": {
+        "title": "Fit B6 magnetic catch",
+        "requires": [
+          "B:7"
+        ],
+        "pieces": [
+          "B:Magnets-B6"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Magnet can wait; door may be left without a catch temporarily."
+      },
+      "B:10": {
+        "title": "Hang B7 only",
+        "requires": [
+          "B:6"
+        ],
+        "pieces": [
+          "B:B7"
+        ],
+        "aids": [
+          "J01",
+          "hinge"
+        ],
+        "defer": "Leave this door loose. The center jamb must be designed and checked; B6 and independent knob preparation can proceed.",
+        "hardBlock": "No confirmed stationary center hinge jamb at the B7/B8 seam. Do not glue this door."
+      },
+      "B:11": {
+        "title": "Fit B7 knob",
+        "requires": [],
+        "pieces": [
+          "B:B7",
+          "B:NB7"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Independent bench work; keep hinge and magnet landing areas bare. Knob can also wait until after hanging."
+      },
+      "B:12": {
+        "title": "Fit B7 magnetic catch",
+        "requires": [
+          "B:10"
+        ],
+        "pieces": [
+          "B:Magnets-B7"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Magnet can wait; door may be left without a catch temporarily.",
+        "hardBlock": "Hinge and fixed catch for B7 are unconfirmed. Leave magnets loose."
+      },
+      "B:13": {
+        "title": "Hang B8 only",
+        "requires": [
+          "B:6"
+        ],
+        "pieces": [
+          "B:B8"
+        ],
+        "aids": [
+          "J01",
+          "hinge"
+        ],
+        "defer": "Leave this door loose. The center jamb must be designed and checked; B6 and independent knob preparation can proceed.",
+        "hardBlock": "No confirmed stationary center hinge jamb at the B7/B8 seam. Do not glue this door."
+      },
+      "B:14": {
+        "title": "Fit B8 knob",
+        "requires": [],
+        "pieces": [
+          "B:B8",
+          "B:NB8"
+        ],
+        "aids": [
+          "paper"
+        ],
+        "defer": "Independent bench work; keep hinge and magnet landing areas bare. Knob can also wait until after hanging."
+      },
+      "B:15": {
+        "title": "Fit B8 magnetic catch",
+        "requires": [
+          "B:13"
+        ],
+        "pieces": [
+          "B:Magnets-B8"
+        ],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Magnet can wait; door may be left without a catch temporarily.",
+        "hardBlock": "Hinge and fixed catch for B8 are unconfirmed. Leave magnets loose."
+      },
+      "B:16": {
+        "title": "Install in the miniature",
+        "requires": [
+          "B:6"
+        ],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Dry-place only; keep removable for the unresolved jambs and catch work."
       }
     }
   },
   "buildGuide": {
+    "backCounterDoorRevision": 1,
     "order": [
       "F",
       "O",
@@ -7640,12 +7712,12 @@
           "parts": [
             "B9"
           ],
-          "text": "Lay B6, B7, B8 and B9 side by side across the cabinet front with thin shims. B9 is the rightmost fixed panel next to the corner. Align all bottom edges against a straightedge and check the actual span before bonding. Nominal door seams are 0.5 mm. Use thin card fitting your actual gap; do not force a 1 mm shim.",
+          "text": "Face the cabinet from the kitchen: B2 left, B3 right, B1 behind. Lay B6, B7, B8 and B9 loose across the front, left to right; B9 is fixed at the far right. Align bottom edges with a straightedge; use thin card at the seams only if it fits. Dry-fit B9 against the front edge of B11 and B3. Glue only actual stationary contact strips on B9's rear; remove loose doors and gap cards after cure. Do not glue B8 to B9.",
           "scene": "main",
           "setup": {
-            "tool": "All four front panels + one reusable gap shim",
+            "tool": "All four loose front panels + thin card + straightedge",
             "glue": "Glue only B9 to confirmed stationary contacts; keep opening doors loose.",
-            "check": "Three doors fit with even gaps. If the total widths do not fit, sand to fit; no forced gap."
+            "check": "B9 is secure on stationary wood; B6/B7/B8 remain loose. All fronts fit without forced seams."
           },
           "aids": {
             "ids": [
@@ -7663,70 +7735,155 @@
           "visualNote": "Dry-fit fixed contact strips; keep neighboring door free"
         },
         {
-          "title": "Hang the three opening doors",
+          "title": "Hang B6 only",
           "parts": [
-            "B6",
-            "B7",
-            "B8"
+            "B6"
           ],
-          "text": "Dry-fit B6, B7 and B8 CLOSED first with shims and a straightedge across their edges. Mark the hinge-side landing from the fitted doors; support each door open with scrap at the same height as the fixed landing. B6 can hinge to B2; B7/B8 are blocked until a fixed center jamb is confirmed. Nominal door seams are 0.5 mm. Use thin card fitting your actual gap; do not force a 1 mm shim.",
+          "text": "Stand facing the front (oven left, B9 fixed right). B6 is the leftmost opening door; hinge its LEFT edge to the inside front corner of fixed B2. Dry-fit B6 closed with a thin card and B7 loose as a seam reference. Mark two tape positions on B2's inside face and matching bare patches on B6's rear. Support B6 open on a flat bench with a removable shim as needed. Glue only the B2 ends of two fabric tabs first; cure. Then glue the free ends to B6's rear; leave the flexible bridge and door edge dry. Cure fully, then gently test the outward swing. If the overlay or tape binds, stop and adjust the actual fit.",
           "scene": "main",
           "setup": {
-            "tool": "Flat board + removable gap shims + fabric-tape tabs",
-            "glue": "Follow the fabric-tape close-up: glue the fixed end first, then the door end; keep the bridge dry.",
-            "check": "Remove shims only after glue sets; each confirmed door closes flush and swings freely."
+            "tool": "Two fabric tabs, thin gap card, removable support / clamp",
+            "glue": "B2 inside face first; B6 rear second. No glue on the bridge, the door edge, or B7.",
+            "check": "B6 closes flush, opens outward without rubbing B2/B7, and tape remains attached."
           },
           "aids": {
             "ids": [
               "J01"
             ],
-            "borrow": "Dry-fit adjacent door panels as alignment references; do not glue a moving door to another door."
+            "borrow": "Use adjacent loose front panels only as dry-fit references; do not glue doors together."
           },
           "glue": [],
-          "glueInstruction": "Use the hinge close-up: first glue the fixed end of each tape tab, then its door end; keep the flexible bridge and gap dry. No glue on door edges."
+          "glueInstruction": "Use the hinge close-up: first glue the fixed end of each tape tab, then its door end; keep the flexible bridge and gap dry. No glue on door edges.",
+          "doorPart": "B6"
         },
         {
-          "title": "Glue the opening-door knobs",
+          "title": "Fit B6 knob",
           "parts": [
-            "NB6",
-            "NB7",
-            "NB8"
+            "NB6"
           ],
-          "text": "Make one paper corner template: 4 mm in from the free edge, 7 mm below the top. Flip the template for opposite hinges and transfer a dot to each door; glue the beads to the dots.",
+          "text": "B6 only: place the knob 4 mm in from the right free edge, 7 mm below the top, using the reusable paper corner template. Glue the bead's flat back to the painted FRONT, not the rear. Support the door or lay it flat before hanging if preferred; don't stress cured hinges.",
           "scene": "main",
           "glue": [
             {
               "piece": "NB6",
               "face": "y-",
               "where": "Flat back of bead; one tiny dot"
-            },
+            }
+          ],
+          "doorPart": "B6"
+        },
+        {
+          "title": "Fit B6 magnetic catch",
+          "parts": [],
+          "text": "After B6 hinges are cured, close it and dry-fit the real magnet pair opposite the left hinge. B6's rear free-right edge needs a stationary catch beneath B4; verify a real wood landing, clearance and polarity before gluing. Glue fixed magnet first, cure, then glue door magnet's back. Keep magnets separate until cured; test gently.",
+          "scene": "main",
+          "magnets": true,
+          "glue": [],
+          "glueInstruction": "Use the magnet close-up: glue the fixed magnet to its catch first; after cure, glue the back of the matching magnet to the door. No glue between magnets.",
+          "doorPart": "B6"
+        },
+        {
+          "title": "Hang B7 only",
+          "parts": [
+            "B7"
+          ],
+          "text": "STOP: B7 has a proposed right hinge at the B7/B8 seam, but no stationary center jamb is confirmed. Dry-fit the loose panel closed using a thin card and the adjacent panels; do not attach fabric to the other moving door. Defer this door until a real fixed support and clearance are verified.",
+          "scene": "main",
+          "setup": {
+            "tool": "Two fabric tabs, thin gap card, removable support / clamp",
+            "glue": "None until a stationary jamb is designed and verified.",
+            "check": "Leave door loose; record as deferred."
+          },
+          "aids": {
+            "ids": [
+              "J01"
+            ],
+            "borrow": "Use adjacent loose front panels only as dry-fit references; do not glue doors together."
+          },
+          "glue": [],
+          "glueInstruction": "Use the hinge close-up: first glue the fixed end of each tape tab, then its door end; keep the flexible bridge and gap dry. No glue on door edges.",
+          "doorPart": "B7"
+        },
+        {
+          "title": "Fit B7 knob",
+          "parts": [
+            "NB7"
+          ],
+          "text": "B7 only: place the knob 4 mm in from the left free edge, 7 mm below the top, using the reusable paper corner template. Glue the bead's flat back to the painted FRONT, not the rear. You may do this with the loose door flat on the bench; the proposed hinge side must remain as shown.",
+          "scene": "main",
+          "glue": [
             {
               "piece": "NB7",
               "face": "y-",
               "where": "Flat back of bead; one tiny dot"
-            },
+            }
+          ],
+          "doorPart": "B7"
+        },
+        {
+          "title": "Fit B7 magnetic catch",
+          "parts": [],
+          "text": "STOP: B7 must be hung on a verified fixed jamb before fitting its catch. Do not attach a magnet to another moving door.",
+          "scene": "main",
+          "magnets": true,
+          "glue": [],
+          "glueInstruction": "Use the magnet close-up: glue the fixed magnet to its catch first; after cure, glue the back of the matching magnet to the door. No glue between magnets.",
+          "doorPart": "B7"
+        },
+        {
+          "title": "Hang B8 only",
+          "parts": [
+            "B8"
+          ],
+          "text": "STOP: B8 has a proposed left hinge at the B7/B8 seam, but no stationary center jamb is confirmed. Dry-fit the loose panel closed using a thin card and the adjacent panels; do not attach fabric to the other moving door. Defer this door until a real fixed support and clearance are verified.",
+          "scene": "main",
+          "setup": {
+            "tool": "Two fabric tabs, thin gap card, removable support / clamp",
+            "glue": "None until a stationary jamb is designed and verified.",
+            "check": "Leave door loose; record as deferred."
+          },
+          "aids": {
+            "ids": [
+              "J01"
+            ],
+            "borrow": "Use adjacent loose front panels only as dry-fit references; do not glue doors together."
+          },
+          "glue": [],
+          "glueInstruction": "Use the hinge close-up: first glue the fixed end of each tape tab, then its door end; keep the flexible bridge and gap dry. No glue on door edges.",
+          "doorPart": "B8"
+        },
+        {
+          "title": "Fit B8 knob",
+          "parts": [
+            "NB8"
+          ],
+          "text": "B8 only: place the knob 4 mm in from the right free edge, 7 mm below the top, using the reusable paper corner template. Glue the bead's flat back to the painted FRONT, not the rear. You may do this with the loose door flat on the bench; the proposed hinge side must remain as shown.",
+          "scene": "main",
+          "glue": [
             {
               "piece": "NB8",
               "face": "y-",
               "where": "Flat back of bead; one tiny dot"
             }
-          ]
+          ],
+          "doorPart": "B8"
         },
         {
-          "title": "Install magnetic door catches",
+          "title": "Fit B8 magnetic catch",
           "parts": [],
-          "text": "Use one pair per working door. Follow the door-specific placement and four animated gluing steps below. Do not glue until any fixed catch or hinge jamb is verified.",
+          "text": "STOP: B8 must be hung on a verified fixed jamb before fitting its catch. Do not attach a magnet to another moving door.",
           "scene": "main",
           "magnets": true,
           "glue": [],
-          "glueInstruction": "Use the magnet close-up: glue the fixed magnet to its catch first; after cure, glue the back of the matching magnet to the door. No glue between magnets."
+          "glueInstruction": "Use the magnet close-up: glue the fixed magnet to its catch first; after cure, glue the back of the matching magnet to the door. No glue between magnets.",
+          "doorPart": "B8"
         },
         {
           "title": "Install in the miniature",
           "parts": [],
           "scene": "main",
           "installation": true,
-          "text": "Put B1 against back wall and right end against right wall. B9 is the fixed right corner panel; dry-fit unbuilt D4 perpendicular in front of it. J01 beside oven.",
+          "text": "Put B1 against back wall and right end against right wall. B9 is the fixed right corner panel; dry-fit unbuilt D4 perpendicular in front of it. J01 beside oven. Keep B7/B8 loose; do not permanently fix cabinet until access and hinge support are resolved.",
           "glue": [],
           "glueInstruction": "Dry-fit in miniature; no glue between neighboring units or to moving parts. Fix only after verifying actual installation."
         }

@@ -175,3 +175,9 @@ Availability can also be changed directly from All pieces. Explicit unknown/miss
 ### Assembly view orientation
 
 The local geometry uses +Y for the front, +X for front-relative right. B6/B7/B8/B9 read left to right from the kitchen; B1 is the wall-facing back. The assembly player now identifies front/rear/side/contact views and shows a front-elevation order strip for cabinet doors. Occluded pieces no longer have leaders pointing to unrelated visible faces; when Show all labels is enabled, hidden IDs are listed separately. B7/B8 and their planned knobs have dashed outlines in the main assembly preview, reflecting unresolved hinge jambs (loose dry-fit only). No geometry, dimensions or progress changed.
+
+### Back counter: individual door operations
+
+B9 stays fixed at the far right; dry-fit all three loose fronts before fixing it. After B9, the guide isolates B6 hinge, knob and catch, then B7 and B8 each with their own hinge/knob/catch operations. B6 is the only currently confirmed hinge landing (B2); B7/B8 hinge and catch steps are explicitly blocked until a real stationary center jamb/catch is verified. Individual knob preparation can proceed on loose doors. B6 shows the actual closed overlay and a schematic open-position view of B2 and B6 with separate fixed-end and rear-end glue markings, followed by cure and closed/open checks. Actual fabric bend and clearance must be dry-fitted; no new cut dimensions or jamb invented. Legacy B6 partial records migrate to its own operation, previous completed knob work is preserved, and no legacy record can unblock B7/B8.
+
+B6 tape is drawn as a continuous flexible strip with its free end lifted before attachment; cured views omit fresh-glue overlays. Closed/open checks are schematic, not a measured swing-axis guarantee.
