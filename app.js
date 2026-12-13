@@ -264,9 +264,9 @@ function assemblyJigs(id,step,sh){
  if(id==='W'&&step.parts.some(k=>/^W[12]$/.test(k))){const q=find(step.parts[0]),z=q.z;add('J03',q.x,q.y,z-1.5,[5,Math.min(10,q.size[1]),1.5],[0,8,0])}
  if(id==='T'&&step.aids?.ids.includes('J02')){const q=find('T1');add('J02-A',q.x,q.y,q.z-1.5,[2,15,1.5],[0,-12,0]);add('J02-B',q.x+q.size[0]-2,q.y,q.z-1.5,[2,15,1.5],[0,-12,0])}
  if(step.aids?.ids.includes('J01')&&!step.installation&&!/Hang/.test(step.title)){
- if(id==='B'&&step.parts.includes('B12')){const a=find('B7'),b=find('B8');add('Seam card',a.x+a.size[0],a.y,a.z+12,[b.x-a.x-a.size[0],1.5,15],[0,12,0]);}
- else if(id==='L'||id==='B'){const q=find(id==='L'?'L6':'B9'),l=find(id==='L'?'L7':'B8'),x=id==='L'?q.x+q.size[0]:l.x+l.size[0],gap=id==='L'?l.x-x:q.x-x;add('Gap card',x,q.y,q.z+10,[gap,1.5,15],[0,12,0]);}
- if(id==='D'&&step.parts.includes('D6'))for(const k of ['D6','D7']){const q=find(k);add('J01-'+k,q.x+10,q.y,q.z+q.size[2],[15,1.5,1],[0,12,0]);}
+ if(id==='B'&&step.parts.includes('B12')){const a=find('B7'),b=find('B8');add('Seam card',a.x+a.size[0],a.y,a.z+12,[b.x-a.x-a.size[0],5,15],[0,12,0]);}
+ else if(id==='L'||id==='B'){const q=find(id==='L'?'L6':'B9'),l=find(id==='L'?'L7':'B8'),x=id==='L'?q.x+q.size[0]:l.x+l.size[0],gap=id==='L'?l.x-x:q.x-x;add('Gap card',x,q.y,q.z+10,[gap,5,15],[0,12,0]);}
+ if(id==='D'&&step.parts.includes('D6'))for(const k of ['D6','D7']){const q=find(k);add('J01-'+k,q.x+10,q.y,q.z+q.size[2],[15,5,1],[0,12,0]);}
  }
 
  if(id==='O'&&step.scene==='ovenRack'&&step.parts.includes('K5')){const q=find('K5');add('J3R',q.x+q.size[0],q.y+2,q.z,[3,15,1.5],[0,0,10])}
@@ -308,7 +308,9 @@ function dimLine(a,b,label,center,offset=8,color='#385d70'){
  const A=[a[0]+nx*offset,a[1]+ny*offset],B=[b[0]+nx*offset,b[1]+ny*offset],M=[(A[0]+B[0])/2+nx*5,(A[1]+B[1])/2+ny*5],tick=p=>'M'+(p[0]-nx*3)+' '+(p[1]-ny*3)+' L'+(p[0]+nx*3)+' '+(p[1]+ny*3);
  return '<g data-edge-length="'+esc(label)+'"><path d="M'+a.join(' ')+' L'+A.join(' ')+' M'+b.join(' ')+' L'+B.join(' ')+' M'+A.join(' ')+' L'+B.join(' ')+' '+tick(A)+' '+tick(B)+'" fill="none" stroke="'+color+'" stroke-width="1"/><text x="'+M[0]+'" y="'+(M[1]+3)+'" text-anchor="middle" font-size="10" font-weight="700" fill="'+color+'" stroke="#fffdf6" stroke-width="3" paint-order="stroke">'+esc(label)+'</text></g>';
 }
+function isGapShim(q){return q.temporary&&/^(Gap card|Seam card|J01(?:\b|-))/i.test(q.key)}
 function partDimensionLines(q,P,offset=8){
+ if(isGapShim(q))return '';
  const o=[q.x,q.y,q.z],s=q.size,center=P(o.map((v,i)=>v+s[i]/2));let art='';
  for(const axis of partAxes(q)){const others=[0,1,2].filter(i=>i!==axis),options=[];
  for(const u of [0,1])for(const v of [0,1]){const a=o.slice();a[others[0]]+=u*s[others[0]];a[others[1]]+=v*s[others[1]];const b=a.slice();b[axis]+=s[axis];const A=P(a),B=P(b),m=[(A[0]+B[0])/2,(A[1]+B[1])/2],L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(L<.1)continue;const dist=Math.abs((m[0]-center[0])*(B[1]-A[1])-(m[1]-center[1])*(B[0]-A[0]))/L;options.push({A,B,score:dist+(axis===partAxes(q)[0]?-m[1]:m[1])*.001});}
@@ -319,7 +321,7 @@ function dimensionThumbnail(q,project){
  const pts=[],faces=[];shapeGeometry(q,(vs,i)=>{const p=vs.map(project);pts.push(...p);const n=(p[1][0]-p[0][0])*(p[2][1]-p[0][1])-(p[1][1]-p[0][1])*(p[2][0]-p[0][0]);if(n>0)faces.push({q:p,c:(q.temporary?['#6997b2','#91bad0','#bdd8e8']:q.ghost?['#779581','#a1b9a4','#c1d1b8']:['#c68a43','#dfad66','#f0cd94'])[i],d:p.reduce((a,v)=>a+v[2],0)/p.length});});
  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),sc=Math.min(72/Math.max(1,maxX-minX),51/Math.max(1,maxY-minY)),ox=65-(minX+maxX)*sc/2,oy=43-(minY+maxY)*sc/2,xy=v=>[ox+v[0]*sc,oy+v[1]*sc],P=v=>xy(project(v));
  const art=depthOrder(faces).map(f=>'<polygon points="'+f.q.map(xy).map(v=>v.join(',')).join(' ')+'" fill="'+f.c+'" stroke="#746b54" stroke-width=".6"/>').join('');
- const label=partAxes(q).map(i=>Math.round(q.size[i]*100)/100).join(' × ')+' mm';
+ const label=isGapShim(q)?'Paper/card · fit actual gap':partAxes(q).map(i=>Math.round(q.size[i]*100)/100).join(' × ')+' mm';
  return '<svg class="dimension-key-piece" data-dimension-piece="'+esc(q.key)+'" viewBox="0 0 130 108" role="img" aria-label="'+esc(q.key+' '+label)+'">'+art+partDimensionLines(q,P,7)+'<text x="65" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#30483a">'+esc(q.key)+'</text><text x="65" y="102" text-anchor="middle" font-size="9" fill="#385d70">'+esc(label)+'</text></svg>';
 }
 function dimensionKey(items,project){if(!items.length)return '';return '<details class="dimension-fold"><summary>Piece dimensions · '+items.length+'</summary><div class="dimension-key" aria-label="Piece dimensions in the same orientation">'+items.map(q=>dimensionThumbnail(q,project)).join('')+'</div></details>'}
@@ -486,14 +488,14 @@ function installationDrawing(id){
 }
 function jigKit(){
  const rows=p.buildGuide.jigs.parts;let x=0,y=0,rowH=0,art='',used=[];
- for(const [id,name,w,h,count] of rows){if(id==='J20')continue;for(let i=0;i<count;i++){if(x+w>80){x=0;y+=rowH+1;rowH=0}art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#c8dce7" stroke="#527e96" stroke-width=".35"/>'+ (w>=5?'<text x="'+(x+w/2)+'" y="'+(y+h/2+1)+'" font-size="2.5" text-anchor="middle" fill="#34483d">'+id+'</text>':'');used.push([id,x,y,w,h]);x+=w+1;rowH=Math.max(rowH,h)}}
- return '<details class="cut-fold"><summary>Reusable scrap spacer kit · '+rows.length+' sizes</summary><p>'+esc(p.buildGuide.jigs.note)+'</p><svg viewBox="-2 -2 84 '+(y+rowH+4)+'" role="img" aria-label="Spacer scrap cutting plan">'+art+'</svg><p><small>Illustrative packed scrap plan; use any clean offcuts with sufficient area. Narrow J01/J02 strips can be card instead of balsa.</small></p><table><tr><th>ID</th><th>Cut (mm)</th><th>Qty</th><th>Use</th></tr>'+rows.map(v=>'<tr><td>'+esc(v[0])+'</td><td>'+(v[0]==='J20'?'Existing · 20 mm high':v[2]+' × '+v[3])+'</td><td>'+v[4]+'</td><td>'+esc(v[1])+'</td></tr>').join('')+'</table></details>';
+ for(const [id,name,w,h,count] of rows){if(id==='J20'||id==='J01')continue;for(let i=0;i<count;i++){if(x+w>80){x=0;y+=rowH+1;rowH=0}art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#c8dce7" stroke="#527e96" stroke-width=".35"/>'+ (w>=5?'<text x="'+(x+w/2)+'" y="'+(y+h/2+1)+'" font-size="2.5" text-anchor="middle" fill="#34483d">'+id+'</text>':'');used.push([id,x,y,w,h]);x+=w+1;rowH=Math.max(rowH,h)}}
+ return '<details class="cut-fold"><summary>Reusable scrap spacer kit · '+rows.length+' sizes</summary><p>'+esc(p.buildGuide.jigs.note)+'</p><svg viewBox="-2 -2 84 '+(y+rowH+4)+'" role="img" aria-label="Spacer scrap cutting plan">'+art+'</svg><p><small>Illustrative packed scrap plan; use any clean offcuts with sufficient area. J01 is paper/card only; no wood cutting. J02 may also be card.</small></p><table><tr><th>ID</th><th>Cut (mm)</th><th>Qty</th><th>Use</th></tr>'+rows.map(v=>'<tr><td>'+esc(v[0])+'</td><td>'+(v[0]==='J20'?'Existing · 20 mm high':v[0]==='J01'?'Paper/card · fit gap':v[2]+' × '+v[3])+'</td><td>'+v[4]+'</td><td>'+esc(v[1])+'</td></tr>').join('')+'</table></details>';
 }
 function aidGuide(step){
  if(!step.aids)return '';
  const rows=p.buildGuide.jigs.parts.filter(v=>step.aids.ids.includes(v[0]));
  let a='<div class="cut-detail"><strong>Temporary guides — NEVER glue</strong><p>'+esc(step.aids.borrow)+'</p>';
- if(rows.length)a+=rows.map(v=>'<p><strong>'+esc(v[0])+'</strong> · '+esc(v[1])+' · '+(v[0]==='J20'?'20 mm high · '+(step.parts.includes('R6')?'1':'2')+' needed · no cuts':v[2]+' × '+v[3]+' mm · '+v[4]+' needed')+'</p>').join('');
+ if(rows.length)a+=rows.map(v=>'<p><strong>'+esc(v[0])+'</strong> · '+esc(v[1])+' · '+(v[0]==='J20'?'20 mm high · '+(step.parts.includes('R6')?'1':'2')+' needed · no cuts':v[0]==='J01'?'Paper/card · fit actual gap · no wood cuts':v[2]+' × '+v[3]+' mm · '+v[4]+' needed')+'</p>').join('');
  return a+jigKit()+'</div>';
 }
 function doorLocator(id,door,kind){
@@ -691,7 +693,7 @@ function backCounterLayers(door,stage='closed',phase='fit'){
  const sh=assemblyShapes('B'),get=k=>sh.find(q=>q.key===k),active=door?.part;
  const shell=['B1','B2','B3','B4','B5','B10','B11'],jambs=['B12','B13'],fronts=['B6','B7','B8','B9'];
  const model=(ids,highlight,title,footer,angle=-25,extra=[])=>isoView([...ids.map(get).map(q=>({...q,paintUnit:null,showLabel:highlight.includes(q.key)})),...extra],{angle,tilt:21,selected:highlight,allLabels:saved.assemblyAllIds,title,footer});
- const card=(left,right)=>{const l=get(left),r=get(right),x=l.x+l.size[0],w=r.x-x;return {key:'J01 card',x,y:l.y,z:l.z+12,size:[w,l.size[1]+2,15],temporary:true,showLabel:true}};
+ const card=(left,right)=>{const l=get(left),r=get(right),x=l.x+l.size[0],w=r.x-x;return {key:'J01 card',x,y:l.y,z:l.z+12,size:[w,5,15],temporary:true,showLabel:true}};
  const front=(ids,title,markEdge=false)=>{
   const X=x=>19+x*2.95,Y=z=>161-z*2.95;
   let art='';
@@ -918,7 +920,7 @@ function prepItems(id){
  }
  for(const [uid,key] of meta.borrow||[]){const v=by(uid).parts.find(v=>v[0]===key);if(v)out.push({key:uid+':'+key,name:'Borrow from '+by(uid).name,w:v[2],h:v[3],t:v[4]??3,group:'Temporary guides · never glue',shape:'rect',note:'Return after use'});}
  const aids=new Set(guides.flatMap(s=>s.aids?.ids||[]));if((p.hinges.doors[id]||[]).length)aids.add('J01');if(id==='W')aids.add('J27');
- for(const v of p.buildGuide.jigs.parts.filter(v=>aids.has(v[0])))out.push({key:v[0],name:v[1]+' · '+(v[0]==='J20'&&id==='R'?1:v[4])+' needed',w:v[2],h:v[3],group:'Temporary guides · never glue',shape:'rect',note:v[0]==='J20'?'Existing blocks; 20 mm height only; no cutting':id==='O'&&v[0]==='J09'?'Fallback only':v[0]==='J01'?'Use card fitting actual gap':'Reuse scrap/card'});
+ for(const v of p.buildGuide.jigs.parts.filter(v=>aids.has(v[0])))out.push({key:v[0],name:v[1]+' · '+(v[0]==='J20'&&id==='R'?1:v[4])+' needed',w:v[0]==='J01'?null:v[2],h:v[0]==='J01'?null:v[3],group:'Temporary guides · never glue',shape:'rect',note:v[0]==='J20'?'Existing blocks; 20 mm height only; no cutting':id==='O'&&v[0]==='J09'?'Fallback only':v[0]==='J01'?'Paper/card only · use existing thickness or fold; no narrow cuts':'Reuse scrap/card'});
  if(id==='S')out.push({key:'Basin-template',name:'Paper opening template',w:30,h:14,group:'Temporary guides · never glue',shape:'rect',note:'Test real tub rim; printer must be calibrated.'});
  return out;
 }
