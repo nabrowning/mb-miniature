@@ -187,3 +187,7 @@ B6 tape is drawn as a continuous flexible strip with its free end lifted before 
 B12 (6 × 20 × 3) and B13 (6 × 19 × 3) form a split center jamb centered behind B7/B8 seam without notching B10. B14–B16, L8, S8/S9, FC1/FC2, OC1 are 8 × 6 × 3 nominal fixed catch blanks. Use the separate 100 × 60 mm scrap plan, not previously marked boards. Fit to real stock and magnet stack, preserving historical cuts. All named hinges have fixed wood IDs and contextual tape/glue views. New work steps precede hinge or catch use, with old progress mapped by identity. The oven's internal catch is optional: G3/glazing/cooktop clearance may require an exterior keeper or omitting the catch. Do not glue to glazing. All geometric checks are nominal; actual adhesive fit, hardware, appliance clearances, basin and wall openings remain physical checks. J09 uses two 9 mm-high supports.
 
 Final consistency pass updates the standalone hinge/catch reference panels to the contextual views and removes stale unresolved-jamb labels. B7/B8 are tested one at a time. The optional oven catch has a fit-only animation rather than a guessed glue map.
+
+
+### Compact assembly player (2026-12-13)
+The current 3D action comes first, with one navigation row and short prompts. Progress, supplies, skip/defer and full written reference remain available below. Geometry, glue contact definitions, cure gates, frame order, step IDs and saved progress are unchanged. Prefer concise action labels and keep detailed reference text available rather than deleting build requirements.
