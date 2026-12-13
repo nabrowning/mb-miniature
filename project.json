@@ -8787,11 +8787,11 @@
             "B13"
           ],
           "scene": "main",
-          "text": "Dry-fit B7/B8 loose with thin seam card; mark seam center on B5/B10 using a straightedge. B12 fits between B5 top and B10 underside; B13 between B10 top and B4 underside. Both 6 mm deep, 3 mm wide, centered behind seam, front ends flush with B2/B3 front edges. Transfer real heights and sand to fit. Glue top and bottom ends only, cure, remove loose doors. Leave both hinge faces bare. Heights are nominal: use the actual gaps; do not force them or lift B10.",
+          "text": "Install B12/B13 BEFORE hanging B7/B8. Face the cabinet: oven left. Dry-fit B7 and B8 closed; mark their shared seam center on the bottom and shelf. Turn each post so its 6 mm dimension runs front-to-back and its 3 mm thickness runs left-to-right. B12 is the LOWER post (B5 top to B10 underside); B13 is the UPPER post (B10 top to B4 underside). Their front ends line up with B2/B3 front edges, behind the doors. Transfer actual heights and sand to fit. Glue ONLY the two end faces of each post. Let cure. Keep the left and right post faces bare for hinges; remove the loose doors.",
           "setup": {
             "tool": "Loose B7/B8 + thin card + shelf + straightedge",
             "glue": "B12 bottom to B5, top to B10; B13 bottom to B10, top to B4. Never glue moving doors.",
-            "check": "Posts vertical, flush and secure; doors close with even seams."
+            "check": "Posts share one vertical centerline behind the seam; both end faces contact stationary wood. Check both doors close flat without binding before glue cures."
           },
           "glue": [
             {
@@ -8822,7 +8822,7 @@
           "parts": [
             "B6"
           ],
-          "text": "Stand facing the front (oven left, B9 fixed right). B6 is the leftmost opening door; hinge its LEFT edge to the inside front corner of fixed B2. Dry-fit B6 closed with a thin card and B7 loose as a seam reference. Mark two tape positions on B2's inside face and matching bare patches on B6's rear. Support B6 open on a flat bench with a removable shim as needed. Glue only the B2 ends of two fabric tabs first; cure. Then glue the free ends to B6's rear; leave the flexible bridge and door edge dry. Cure fully, then gently test the outward swing. If the overlay or tape binds, stop and adjust the actual fit. Use the named stationary landing; complete one door at a time.",
+          "text": "B6 only: hinge LEFT edge to B2's inside front corner. Dry-fit closed with B7 loose. Mark two matching bare landings on B2 and B6 rear. Support open; mock the two fabric tabs with removable tape and test both positions. Glue B2 ends first, cure, then B6 rear ends; keep the bridge dry. Cure fully and test outward swing. Stop if the overlay binds.",
           "scene": "main",
           "setup": {
             "tool": "Two fabric tabs, thin gap card, removable support / clamp",
@@ -8893,12 +8893,12 @@
           "parts": [
             "B7"
           ],
-          "text": "B7: right hinge attaches to left side of B12 lower and B13 upper. Dry-fit closed with seam card, open and support, glue fixed tape ends to jambs, cure, then glue free ends to door rear, cure. Bridge and seam stay dry; never attach to another door. Test swing. Swing B7 alone first, with B8 held closed or removed; test each door for interference at the shared jamb.",
+          "text": "B7: hinge the RIGHT edge to the LEFT faces of B12 (lower tab) and B13 (upper tab). First hold the door closed with a thin card at the seam. Mark the two bare rear landings. Support the door open; mock both fabric tabs with removable tape and test closing and opening. Adjust tab length if needed. Glue the fixed ends to the posts, let cure, then glue the free ends to the rear of B7. Keep the bend and door edge dry. Cure fully before testing. Test with B8 loose or held closed.",
           "scene": "main",
           "setup": {
             "tool": "Two fabric tabs + thin card + removable support",
-            "glue": "B12/B13 fixed ends first, then rear of B7.",
-            "check": "Closes flush and swings without rubbing."
+            "glue": "Lower tab: left face of B12 → rear of B7. Upper tab: left face of B13 → rear of B7. Glue fixed ends first; cure, then door ends. Never glue the bridge.",
+            "check": "Both fixed posts cured; tape folds without binding or peeling; door closes flush, clears neighbor and countertop, and opens outward."
           },
           "aids": {
             "ids": [
@@ -8964,12 +8964,12 @@
           "parts": [
             "B8"
           ],
-          "text": "B8: left hinge attaches to right side of B12 lower and B13 upper. Dry-fit closed with seam card, open and support, glue fixed tape ends to jambs, cure, then glue free ends to door rear, cure. Bridge and seam stay dry; never attach to another door. Test swing. Swing B8 alone first with B7 closed; do not force both doors open together at the shared jamb.",
+          "text": "B8: hinge the LEFT edge to the RIGHT faces of B12 (lower tab) and B13 (upper tab). First hold the door closed with a thin card at the seam. Mark the two bare rear landings. Support the door open; mock both fabric tabs with removable tape and test closing and opening. Adjust tab length if needed. Glue the fixed ends to the posts, let cure, then glue the free ends to the rear of B8. Keep the bend and door edge dry. Cure fully before testing. Test with B7 closed first; check both doors together without forcing.",
           "scene": "main",
           "setup": {
             "tool": "Two fabric tabs + thin card + removable support",
-            "glue": "B12/B13 fixed ends first, then rear of B8.",
-            "check": "Closes flush and swings without rubbing."
+            "glue": "Lower tab: right face of B12 → rear of B8. Upper tab: right face of B13 → rear of B8. Glue fixed ends first; cure, then door ends. Never glue the bridge.",
+            "check": "Both fixed posts cured; tape folds without binding or peeling; door closes flush, clears neighbor and countertop, and opens outward."
           },
           "aids": {
             "ids": [
