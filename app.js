@@ -80,7 +80,7 @@ else {
    if(joint&&!joint.blocked){
     const leaf=lookup.get(joint.part);
     if(joint.side==='bottom'){const py=leaf.y,pz=leaf.z,dy=b-py,dz=z-pz;b=py+dz;z=pz-dy}
-    else{const right=joint.side==='right',px=leaf.x+(right?leaf.size[0]:0),py=leaf.y,dx=a-px,dy=b-py,s=right?-1:1;a=px-s*dy;b=py+s*dx}
+    else{const right=joint.side==='right',px=leaf.x+(right?leaf.size[0]:0),py=leaf.y+(id==='B'?leaf.size[1]:0),dx=a-px,dy=b-py,s=right?-1:1;a=px-s*dy;b=py+s*dx}
    }
    if(id==='D'&&(/^(DX[1-3]-|D[6-8]$)/.test(target)))b+=u.drawer.extension;
   }
@@ -708,12 +708,13 @@ function backCounterLayers(door,stage='closed',phase='fit'){
 function backCounterClosed(door){return backCounterLayers(door);}
 function backCounterJointSection(door,n,still){
  const sh=assemblyShapes('B'),q=sh.find(v=>v.key===door.part),left=door.side==='left',f=sh.find(v=>v.key===door.fixedParts[0]),edge=left?q.x:q.x+q.size[0],fx=left?f.x+f.size[0]:f.x,t=q.size[1],front=q.y+t,ox=left?edge+t:edge-t,sign=left?1:-1;
- const X=x=>180+(x-fx)*13,Y=y=>145-(y-q.y)*13,rect=(x,y,w,d,fill)=>'<rect x="'+X(x)+'" y="'+Y(y+d)+'" width="'+w*13+'" height="'+d*13+'" fill="'+fill+'" stroke="#526754"/>';
+ const X=x=>180+(x-fx)*10,Y=y=>130-(y-q.y)*10,rect=(x,y,w,d,fill)=>'<rect x="'+X(x)+'" y="'+Y(y+d)+'" width="'+w*10+'" height="'+d*10+'" fill="'+fill+'" stroke="#526754"/>';
  const open=true,land=Math.min(3.5,door.tab[0]/3),path=[[fx,q.y-land],[fx,q.y],[ox,front+.4],[ox,front+.4+land]];
  let art=rect(f.x,Math.max(f.y,q.y-6),f.size[0],q.y-Math.max(f.y,q.y-6),'#a6c1ad');
  if(open){art+=rect(left?edge:edge-t,front,t,6,'#e5b46c');if(n===0){for(const [a,b] of [[path[0],path[1]],[path[2],path[3]]])art+='<path d="M'+X(a[0])+' '+Y(a[1])+' L'+X(b[0])+' '+Y(b[1])+'" stroke="#477fa5" stroke-width="3" stroke-dasharray="3 2"/>';}if(n>0){const drawPath=n===2&&!still?[path[0],path[1],[ox+sign*2,front+.4],[ox+sign*2,front+.4+land]]:path;const pts=drawPath.slice(0,n===1?2:4).map(([x,y])=>X(x)+','+Y(y)).join(' ');art+='<polyline points="'+pts+'" fill="none" stroke="#477fa5" stroke-width="5" stroke-linejoin="round"/>';if(n===1)art+='<polyline points="'+[path[1],[ox+sign*2,front+.4],[ox+sign*2,front+.4+land]].map(([x,y])=>X(x)+','+Y(y)).join(' ')+'" fill="none" stroke="#477fa5" stroke-width="3" stroke-dasharray="4 3"/>';if(!still&&n<3){const a=n===1?path[0]:path[2],b=n===1?path[1]:path[3];art+='<path d="M'+X(a[0])+' '+Y(a[1])+' L'+X(b[0])+' '+Y(b[1])+'" stroke="#c43c34" stroke-width="3"/>';}}}
  else {const w=Math.min(8,q.size[0]);art+=rect(left?edge:edge-w,q.y,w,t,'#e5b46c');}
- return '<svg class="visual-svg" viewBox="0 0 360 225" role="img" aria-label="Top section of '+esc(door.part)+' hinge"><text x="180" y="15" text-anchor="middle" font-size="12" fill="#30483a">TOP SECTION · '+(open?'door open outward':'door closed')+'</text>'+art+'<g text-anchor="middle" font-size="11" fill="#30483a"><text x="180" y="210">CABINET INTERIOR ↓</text><text x="180" y="32">↑ KITCHEN / FRONT</text><text x="75" y="190">'+esc(door.fixedParts.join(' / '))+' fixed</text><text x="285" y="190">'+esc(door.part)+' moving</text></g></svg><div class="visual-key">Blue = fabric; red = glue on wood only. Door is shortened in this local section. Test both open and closed with removable tape first.</div>';
+ const fixedLabel=left?78:282,doorLabel=left?282:78,fc=f.x+f.size[0]/2,dc=left?edge+t/2:edge-t/2;
+ return '<svg class="visual-svg" viewBox="0 0 360 225" role="img" aria-label="Top section of '+esc(door.part)+' hinge"><text x="180" y="15" text-anchor="middle" font-size="12" fill="#30483a">TOP SECTION · door open outward</text>'+art+'<g fill="none" stroke="#596c5a" stroke-width="1"><path d="M'+fixedLabel+' 165 L'+X(fc)+' '+Y(q.y-4)+'"/><path d="M'+doorLabel+' 78 L'+X(dc)+' '+Y(front+3)+'"/></g><g text-anchor="middle" font-size="11" fill="#30483a"><text x="180" y="216">CABINET INTERIOR ↓</text><text x="180" y="32">↑ KITCHEN / FRONT</text><text x="'+fixedLabel+'" y="159">'+esc(door.fixedParts.join(' / '))+'</text><text x="'+fixedLabel+'" y="178">fixed wood</text><text x="'+doorLabel+'" y="69">'+esc(door.part)+'</text><text x="'+doorLabel+'" y="91">moving door</text></g></svg><div class="visual-key">Blue = fabric; red = glue on wood only. Door is shortened in this local section. Test both open and closed with removable tape first.</div>';
 }
 function backCounterHinge(n,still=false){
  const sh=assemblyShapes('B'),side=sh.find(q=>q.key==='B2'),leaf=sh.find(q=>q.key==='B6'),edge=leaf.x,front=leaf.y+leaf.size[1],z=leaf.z,h=leaf.size[2],w=leaf.size[0];
