@@ -513,7 +513,7 @@
           6,
           20,
           3,
-          "Grain along height. Transfer actual gap between bottom/shelf/top; sand to fit. Center behind B7/B8 seam; no shelf notch.",
+          "Already cut by builder at 6 × 20 mm. Grain along height. Preserve actual piece; no recut or sanding to match nominal model. Center behind B7/B8 seam; verify actual end contacts before glue.",
           "joinery"
         ],
         [
@@ -522,7 +522,7 @@
           6,
           20,
           3,
-          "20 mm blank, same as B12. Grain along height. Fit actual upper gap; nominal model has 19 mm clearance, so sand only if needed. Center behind B7/B8 seam; no shelf notch.",
+          "Already cut by builder at 6 × 20 mm. Grain along height. Preserve actual piece; no recut or sanding to match nominal model. Center behind B7/B8 seam; verify actual end contacts before glue.",
           "joinery"
         ],
         [
@@ -5562,7 +5562,7 @@
       "jamb": {
         "name": "Center seam + real shelf gaps",
         "why": "A stationary hinge support is needed; a continuous post would intersect B10.",
-        "instead": "Hold B7/B8 closed with the seam card; locate the two split posts behind the seam. Transfer actual heights. Hold posts loose while mocking both hinges with real fabric; establish setback with the fabric itself as a removable gauge. Confirm all end contacts remain sound. Glue only after both doors swing freely."
+        "instead": "Hold B7/B8 closed with the seam card; locate the two split posts behind the seam. Use the already-cut 20 mm posts; check actual end contacts. Hold posts loose while mocking both hinges with real fabric; establish setback with the fabric itself as a removable gauge. Confirm all end contacts remain sound. Glue only after both doors swing freely."
       },
       "catchBlock": {
         "name": "Actual magnet pair as depth gauge",
@@ -8787,7 +8787,7 @@
             "B13"
           ],
           "scene": "main",
-          "text": "Dry-fit B7/B8 closed with seam card. Mark seam center. B12 lower fits B5 to B10 underside; B13 upper fits B10 to B4 underside. Both start as 6 × 20 mm blanks in 3 mm wood. Fit actual heights; the nominal upper gap is 19 mm, but keep B13 at 20 mm if it fits your real cabinet. Before gluing, hold posts loose behind the seam and mock up BOTH fabric hinges on each door. Check closed, halfway and open. Use actual fabric as a removable thickness gauge to set post setback if needed. Nominal flush fronts have ZERO depth clearance; do not glue posts until the real fabric folds freely and both doors close flush. Glue only post ends; cure. Keep side faces bare.",
+          "text": "Dry-fit B7/B8 closed with seam card. Mark seam center. B12 lower fits B5 to B10 underside; B13 upper fits B10 to B4 underside. Both are already cut at 6 × 20 mm. Use those actual pieces. The old nominal model predicts a 19 mm upper gap; this is a model discrepancy, not an instruction to shorten B13. Confirm actual contacts before glue. Before gluing, hold posts loose behind the seam and mock up BOTH fabric hinges on each door. Check closed, halfway and open. Use actual fabric as a removable thickness gauge to set post setback if needed. Nominal flush fronts have ZERO depth clearance; do not glue posts until the real fabric folds freely and both doors close flush. Glue only post ends; cure. Keep side faces bare.",
           "setup": {
             "tool": "Loose B7/B8 + seam card + actual fabric scraps + straightedge",
             "glue": "B12 bottom to B5, top to B10; B13 bottom to B10, top to B4. Never glue moving doors.",
@@ -10959,7 +10959,20 @@
       "All cabinet, drawer, table, outdoor shelf, wall shelf structural glue contacts checked in nominal geometry; actual fit remains required.",
       "J09: two 9 mm-high supports; correct quantity.",
       "No existing cutout dimensions or historical board coordinates changed."
-    ]
+    ],
+    "actualFit": {
+      "B": {
+        "B12": {
+          "height": 20,
+          "status": "builder already cut"
+        },
+        "B13": {
+          "height": 20,
+          "status": "builder already cut"
+        },
+        "note": "Nominal carcass stack predicts 19 mm upper gap. Do not shorten physical post to match model; actual shelf thickness and underside height are not independently confirmed."
+      }
+    }
   },
   "sink": {
     "revision": 1,
