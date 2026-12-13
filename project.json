@@ -5457,7 +5457,7 @@
       "J01": {
         "name": "Gap card / shim",
         "why": "Keeps moving fronts from rubbing and establishes a repeatable seam. A forced shim can make the whole row too wide.",
-        "instead": "Use a folded or single scrap of paper/card that fits the real gap. For doors use the actual thin seam (nominal 0.5 mm); for drawer fronts use the planned 1 mm gap. Never glue the card."
+        "instead": "Use existing paper/card thickness or fold to fit the actual gap; leave a wide grip tab. Nominal door seam 0.5 mm and drawer gap 1 mm describe clearance, not cut width. Never cut a narrow wooden shim or glue the card."
       },
       "J02": {
         "name": "Table overhang gauge",
@@ -10045,15 +10045,15 @@
       }
     },
     "jigs": {
-      "note": "Borrow unbuilt parts first if they are safe, available and geometrically suitable. Never glue borrowed pieces. Use clean removable paper or a thin protective film at glue joints. Dedicated jigs are scrap/card only; do not cut a new furniture sheet. All dimensions are nominal whole-mm marks; actual wood thickness and fitted clearances govern. Oven: the same 9 mm supports sit on E under F, then on F under the runners.",
+      "note": "Borrow unbuilt parts first if they are safe, available and geometrically suitable. Never glue borrowed pieces. Use clean removable paper or a thin protective film at glue joints. Dedicated jigs are scrap/card only; do not cut a new furniture sheet. All dimensions are nominal whole-mm marks; actual wood thickness and fitted clearances govern. Oven: the same 9 mm supports sit on E under F, then on F under the runners. J01 is not a wood cut. No new hand-cut wood dimension may be fractional or narrower than 2 mm; stock thickness and fit clearances are not cut dimensions.",
       "parts": [
         [
           "J01",
-          "Gap shims",
+          "Paper/card gap shim — no wood cuts",
           1,
           15,
           4,
-          "Card or scrap; use same shim for repeated 1 mm gaps."
+          "Use an existing paper/card thickness or fold; leave a wide grip tab. Fit actual gap; never cut narrow wood."
         ],
         [
           "J02",
@@ -10652,7 +10652,7 @@
       }
     ]
   },
-  "hardwareNote": "Non-wood hardware: beads for knobs, bent wire for pulls, thin discs/paint for burners. Starting sizes; test on scrap. Fixed panels L6 and B9 and open furniture have no knobs. H is fixed decorative lower oven front.",
+  "hardwareNote": "Non-wood hardware: beads for knobs, bent wire for pulls, thin discs/paint for burners. Starting sizes; test on scrap. Fixed panels L6 and B9 and open furniture have no knobs. H is fixed decorative lower oven front. Hardware dimensions are illustrative finished sizes; use beads, clay, wire or existing hardware, not fractional or sub-2 mm wood cuts.",
   "magnets": {
     "note": "One small, weak-enough magnet pair per hinged door (18 magnets total). Actual magnet size unknown: start with a pair from your stock, preferably thin enough to surface-mount without changing the door gap. Do not cut recesses in thin balsa. Use a tiny scrap-wood catch if there is no fixed landing; measure after dry-fit, not from an assumed dimension. Keep magnets away from children and pets.",
     "steps": [
