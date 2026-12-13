@@ -14,6 +14,9 @@ This section is mandatory for every future project change, including small UI fi
 - If two explicit requirements genuinely cannot both be satisfied, or a physical/safety constraint prevents one, surface the specific conflict, consequences and preferred resolution to the user. Do not silently override a prior request or treat a newer request as blanket permission to erase it. Continue independent non-conflicting work. For ordinary implementation choices that do not change user requirements, use best judgment without asking for approval.
 - If an older feature is missing or broken, treat it as a regression to repair, not evidence the requirement no longer applies.
 
+
+- **Hard cutting constraint:** Every newly hand-cut wooden part or jig must have whole-mm cut dimensions and a minimum in-plane width of 2 mm. Prefer wider strips when practical. Fractional stock thickness, fit clearances, existing parts and sand-to-fit targets are allowed, but must never be presented as fractional cut instructions. For sub-2 mm spacing use existing paper/card/plastic thickness or folded paper with a wide grip tab, not a narrow wooden cut. Exclude these shims from wood cutting layouts; show their actual placement without misleading cut dimensions. Preserve historical already-cut dimensions; if replacement is necessary specify a whole-mm blank and sand to actual fit. Check all new parts, jigs, diagrams and gathering lists against this rule.
+
 ### Explicit user acceptance register
 
 This initial register consolidates known prior requests; it is not a claim that every historical conversation has been exhaustively reviewed. Existing mandatory rules elsewhere in this file remain in force.
@@ -32,6 +35,7 @@ This initial register consolidates known prior requests; it is not a claim that 
 | BUILD-03 | Fabric-strip hinges must be shown explicitly. | Fixed and door ends, dry bridge, cure and swing steps visible; unverified physical fit clearly flagged. |
 | BUILD-04 | Sink guide must explain basin construction and how it fits into countertop. | Actual pieces, basin material/assembly, opening and attachment shown; dry-fit before cutting. |
 | CUT-01 | Whole-mm hand cuts, grain direction shown; prioritize fit and repeatability, preserve already cut pieces. | No fractional freehand cut requirement; actual-size templates only after calibration; existing layouts/progress not silently changed. |
+| CUT-04 | No fractional-mm hand cuts; no hand-cut wooden strips narrower than 2 mm. | Shims use existing paper/card/plastic thickness; no sub-2 mm wood cut instructions or misleading shim dimensions. |
 | CUT-02 | Prefer small boards/offcuts, avoid wasting large stock, align cuts where practical; account for both grain directions. | Optimize after accuracy and ease of cutting; no forced cross-grain or overly crowded layout. |
 | CUT-03 | Ruler marks must be usable with the short metric ruler; show paint sides. | Transfer marks from named reference points, show finish/bare glue faces and piece IDs. |
 | DATA-01 | Preserve existing construction progress and prior confirmed design choices. | Stable IDs and migration checks; no silent resets or unnecessary recuts. |
