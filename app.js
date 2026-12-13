@@ -530,6 +530,7 @@ function visualFrames(id,index){
   return frames;
  }
  if(jigs.length)add('setup',id==='O'&&step.parts.length===1&&step.parts[0]==='F'?'Position H + two supports':'Place temporary guides',id==='O'&&step.parts.length===1&&step.parts[0]==='F'?'H bottom flush with base · blue stays dry':'Blue · never glue');
+ if(id==='B'&&step.parts.includes('B12'))add('fit','Test both doors before gluing posts','Mock fabric · closed / halfway / open · adjust actual setback');
  if(step.referenceOnly){add('fit',step.title,step.visualNote);return frames}
  if(step.fitCheck){add('fit',step.title,step.visualNote);return frames}
  if(step.catchLanding&&id==='O'){add('catchfit','Check real oven catch clearance','Optional; no glue until full magnet footprint fits');return frames;}
@@ -705,7 +706,7 @@ function backCounterLayers(door,stage='closed',phase='fit'){
  const seam='Center behind B7/B8 seam · front ends flush with sides.';
  const assembled=[...shell,...(active==='B6'?[]:jambs),'B9'];
  if(stage==='jamb'){
-  if(phase==='setup'||phase==='fit')return model([...shell,...fronts],['B7','B8'],'Mark the center seam with doors loose','Blue card = removable gap gauge',-25,[card('B7','B8')])+model([...shell,'B9',...jambs],jambs,'Remove loose doors · fit both posts','One below and one above B10')+labels+'<div class="visual-key">'+seam+' Transfer real heights; sand to fit. Remove card before gluing posts.</div>';
+  if(phase==='setup'||phase==='fit')return model([...shell,...fronts],['B7','B8'],'Mark the center seam with doors loose','Blue card = removable gap gauge',-25,[card('B7','B8')])+model([...shell,'B9',...jambs],jambs,'Remove loose doors · fit both posts','One below and one above B10 · still loose')+labels+'<div class="visual-key">'+seam+' Transfer real heights; sand to fit. Mock both doors with actual fabric BEFORE gluing posts. Set setback using fabric as a removable gauge; remove card before glue.</div>';
   return model([...shell,'B9',...jambs],jambs,'B12 / B13 in their final positions',phase==='cure'?'Hold posts until cured':'Fixed posts, no glue on side faces')+front(['B5','B2','B3','B11','B10','B4','B12','B13'],'Front view · the shelf separates the posts')+labels+'<div class="visual-key">'+seam+'</div>';
  }
  if(stage==='locator')return model(assembled,door.fixedParts||jambs,'Fixed cabinet · doors removed','Find the stationary hinge support',door.side==='left'?28:-28)+front(['B5','B2','B3','B4',...fronts],'Closed front · blue = hinge edge',true)+'<div class="visual-key">'+esc(active+' hinges to '+(door.fixedParts||[]).join(' + '))+'. Other moving doors are not hinge supports.</div>';
