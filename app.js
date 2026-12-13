@@ -225,7 +225,7 @@ function assemblyShapes(id,view='main'){
  }else if(id==='W'){
   const w=get('W1')[2];for(let n=5;n<=8;n++)add('WB'+n,n%2?5:w-5-th('WB'+n),0,n<=6?0:28,'yz',[0,0,-16],'bracket');add('W1',0,0,9,'xy',[0,0,20]);add('W2',0,0,37,'xy',[0,0,20]);
  }
- for(const v of p.joinery?.geometry[id]||[])add(v.key,v.x,v.y,v.z,v.o,[0,20,0]);
+ for(const v of p.joinery?.geometry[id]||[]){add(v.key,v.x,v.y,v.z,v.o,[0,20,0]);if(id==='B'&&v.key==='B13'){const q=sh.at(-1),top=sh.find(q=>q.key==='B4');q.size[2]=Math.min(q.size[2],top.z-q.z);q.fitNote='20 mm blank; installed nominal 19 mm; fit real gap';}}
  for(const item of p.hardware?.[id]||[]){
  const q=sh.find(q=>q.key===item.target);if(!q)continue;
  const [w,dd,h]=q.size,top=item.kind==='burner';
@@ -704,7 +704,7 @@ function backCounterLayers(door,stage='closed',phase='fit'){
   if(active&&markEdge){const q=get(active),x=door.side==='left'?q.x:q.x+q.size[0];art+='<path d="M'+X(x)+' '+Y(q.z)+'V'+Y(q.z+q.size[2])+'" stroke="#477fa5" stroke-width="2.5" stroke-dasharray="4 2"/>';}
   return '<svg class="visual-svg" viewBox="0 0 360 186" role="img" aria-label="'+esc(title)+'"><text x="180" y="13" text-anchor="middle" font-size="12" fill="#30483a">'+esc(title)+'</text>'+art+'<text x="19" y="177" font-size="10" fill="#30483a">OVEN / LEFT</text><text x="341" y="177" text-anchor="end" font-size="10" fill="#30483a">FIXED CORNER / RIGHT</text></svg>';
  };
- const labels='<div class="visual-key">B12 lower: B5 → B10 underside. B13 upper: B10 top → B4 underside. Both are fixed 3 mm-wide × 6 mm-deep posts.</div>';
+ const labels='<div class="visual-key">B12 lower: B5 → B10 underside. B13 upper: B10 top → B4 underside. Both start as 6 × 20 mm blanks in 3 mm wood; fit actual gaps. Nominal upper gap: 19 mm.</div>';
  const seam='Center behind B7/B8 seam · front ends flush with sides.';
  const assembled=[...shell,...(active==='B6'?[]:jambs),'B9'];
  if(stage==='jamb'){
