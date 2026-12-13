@@ -191,3 +191,7 @@ Final consistency pass updates the standalone hinge/catch reference panels to th
 ### Sink basin revision (2026-12-13)
 
 S1–S9 and existing cutting coordinates remain unchanged. SB1–SB5 form a 34 × 18 mm outer tub with 10 mm walls, nominal 1.5 mm stock; sand ends to actual gap. Sixth thin plan is an offcut layout with 3 mm gaps. Verify a 30 × 14 mm opening at (8,8) on existing S4 using paper and real tub before cutting. Seal/paint silver or white; glue upper rim beneath S4, then mount top. Optional bent-wire faucet SF1; actual wire not confirmed. Catch blocks have 1 mm nominal clearance, verify physically. Existing progress migrated; new basin work not assumed complete. No physical test or printer calibration yet.
+
+
+### Compact assembly player (2026-12-13, reviewed)
+Keep the 3D action and one navigation row prominent. Show prerequisite warnings before the action, including in fit-to-screen mode. Supplies, missing pieces, skip/defer and completion controls remain in a reachable expandable panel within the player. Preserve exact guide placement, dry-fit, gentle pressure, cure and spacer reuse reminders, all reference text and frame ordering. Based on the latest sink-basin revision; no change to project.json or progress schema.
