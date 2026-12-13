@@ -713,21 +713,27 @@ function backCounterLayers(door,stage='closed',phase='fit'){
  return model([...shell,...(active==='B6'?[]:jambs),...fronts],[active],dry?'Dry-fit '+active+' closed':active+' · closed position',dry?'Blue card stays loose · no glue':'Gap card removed · check flush closing',door.side==='left'?22:-22,dry?[gap]:[])+front(['B5','B2','B3','B4',...fronts],'Front reference · blue = hinge edge',true);
 }
 function backCounterClosed(door){return backCounterLayers(door);}
+// Place the moving landing beyond the stationary post's closed footprint.
+// Nominal offset is for the drawing only: transfer the real post edge to the door rear.
+function backHingeOffset(leaf,f,left){
+ const edge=left?leaf.x:leaf.x+leaf.size[0],inner=left?f.x+f.size[0]:f.x;
+ return Math.max(.4,(left?inner-edge:edge-inner)+.5);
+}
 // A shared post is behind the door, not between the doors. Show the pinch zone explicitly.
 function backCounterJointSection(door,n,still){
- const sh=assemblyShapes('B'),q=sh.find(v=>v.key===door.part),left=door.side==='left',f=sh.find(v=>v.key===door.fixedParts[0]),edge=left?q.x:q.x+q.size[0],fx=left?f.x+f.size[0]:f.x,t=q.size[1],front=q.y+t,ox=left?edge+t:edge-t,sign=left?1:-1,land=3;
- const X=x=>180+(x-fx)*10,Y=y=>130-(y-q.y)*10,rect=(x,y,w,d,fill)=>'<rect x="'+X(x)+'" y="'+Y(y+d)+'" width="'+w*10+'" height="'+d*10+'" fill="'+fill+'" stroke="#526754"/>';
+ const sh=assemblyShapes('B'),q=sh.find(v=>v.key===door.part),left=door.side==='left',f=sh.find(v=>v.key===door.fixedParts[0]),edge=left?q.x:q.x+q.size[0],fx=left?f.x+f.size[0]:f.x,t=q.size[1],front=q.y+t,ox=left?edge+t:edge-t,sign=left?1:-1,land=3,offset=backHingeOffset(q,f,left);
+ const X=x=>180+(x-fx)*10,Y=y=>145-(y-q.y)*10,rect=(x,y,w,d,fill)=>'<rect x="'+X(x)+'" y="'+Y(y+d)+'" width="'+w*10+'" height="'+d*10+'" fill="'+fill+'" stroke="#526754"/>';
  const line=(pts,color,width,dash='')=>'<polyline points="'+pts.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" '+dash+'/>';
- const fixed=rect(f.x,q.y-6,f.size[0],6,'#a6c1ad'),path=[[fx,q.y-land],[fx,q.y],[ox,front+.4],[ox,front+.4+land]],free=n===1||n===2&&!still;
- let art=fixed+rect(left?edge:edge-t,front,t,6,'#e5b46c');
+ const fixed=rect(f.x,q.y-6,f.size[0],6,'#a6c1ad'),path=[[fx,q.y-land],[fx,q.y],[ox,front+offset],[ox,front+offset+land]],free=n===1||n===2&&!still;
+ let art=fixed+rect(left?edge:edge-t,front,t,Math.max(8,offset+land+.5),'#e5b46c');
  if(n===0){art+=line(path.slice(0,2),'#477fa5',3,'stroke-dasharray="3 2"')+line(path.slice(2),'#477fa5',3,'stroke-dasharray="3 2"');}
- else {const lifted=free?[path[0],path[1],[ox+sign*2,front+.4],[ox+sign*2,front+.4+land]]:path;art+=line(lifted,'#477fa5',4);if(!still&&n<3)art+=line(n===1?path.slice(0,2):path.slice(2),'#c43c34',3);}
+ else {const lifted=free?[path[0],path[1],[ox+sign*2,front+offset],[ox+sign*2,front+offset+land]]:path;art+=line(lifted,'#477fa5',4);if(!still&&n<3)art+=line(n===1?path.slice(0,2):path.slice(2),'#c43c34',3);}
  const fixedLabel=left?78:282,doorLabel=left?282:78;
  const svg=(title,body,footer)=>'<svg class="visual-svg" viewBox="0 0 360 225" role="img" aria-label="'+esc(title)+'"><g font-size="11" fill="#30483a" text-anchor="middle"><text x="180" y="15">'+esc(title)+'</text><text x="180" y="32">↑ KITCHEN / FRONT</text><text x="180" y="216">CABINET INTERIOR ↓</text>'+body+'<text x="180" y="198">'+esc(footer)+'</text></g></svg>';
  const open=svg('TOP SECTION · door open outward',art+'<g fill="none" stroke="#596c5a"><path d="M'+fixedLabel+' 165 L'+X(f.x+f.size[0]/2)+' '+Y(q.y-4)+'"/><path d="M'+doorLabel+' 78 L'+X(left?edge+t/2:edge-t/2)+' '+Y(front+3)+'"/></g><text x="'+fixedLabel+'" y="159">'+esc(door.fixedParts.join(' / '))+' fixed</text><text x="'+doorLabel+'" y="69">'+esc(door.part)+' moving</text>','Blue = fabric · red = glue');
  if(n!==0&&n!==3)return open;
- const w=8,lo=left?edge:edge-w,hi=lo+w,overlapL=Math.max(lo,f.x),overlapR=Math.min(hi,f.x+f.size[0]),closed=fixed+rect(lo,q.y,w,t,'#e5b46c')+(overlapR>overlapL?line([[overlapL,q.y],[overlapR,q.y]],'#c43c34',5):'');
- return open+svg('TOP SECTION · closed clearance check',closed,'Red = potential pinch area, NOT glue')+'<div class="visual-key">The post overlaps the rear of the closed door. Mock up BOTH fabric tabs with removable tape. If the fabric is trapped or makes the door stand proud, stop: adjust the post setback or door fit before permanent glue. Never force the door closed.</div>';
+ const w=8,lo=left?edge:edge-w,hi=lo+w,overlapL=Math.max(lo,f.x),overlapR=Math.min(hi,f.x+f.size[0]),closed=fixed+rect(lo,q.y,w,t,'#e5b46c')+(overlapR>overlapL?line([[overlapL,q.y],[overlapR,q.y]],'#c43c34',5):'')+line([[edge+sign*offset,q.y],[edge+sign*(offset+land),q.y]],'#477fa5',4);
+ return open+svg('TOP SECTION · closed clearance check',closed,'Red = potential pinch area, NOT glue')+'<div class="visual-key">Red = stationary overlap: keep fabric out. Blue = rear landing beyond that overlap. Transfer the real post edge to the door rear, leave a little clearance, and mock up both tabs with removable tape. Trim fabric only after testing open and closed. If it binds, stop.</div>';
 }
 
 // Contextual joinery: actual stationary wood, actual leaf, continuous tape.
@@ -746,13 +752,13 @@ function contextualHinge(id,door,n,still=false){
  if(bottom){const x=leaf.x+leaf.size[0]*(i?.78:.22)-along/2,fy=f.y+f.size[1],fz=f.z+f.size[2],oy=open.y,oz=open.z+open.size[2];
  if(n===1&&!still)patches.push({key:f.key+' fixed end '+(i+1),v:facePatch(f,'z+',[x-f.x,fy-f.y-land,along,land])});if(n===2&&!still)patches.push({key:leaf.key+' rear end '+(i+1),v:facePatch(open,'z+',[x-open.x,.2,along,land])});
  if(n===0){marks.push({p:[x+along/2,fy-land/2,fz+.1]},{p:[x+along/2,oy+land/2,oz+.1]});}else tabs.push(hingeRibbon('Fabric tab '+(i+1),[[fy-land,fz+.06],[fy,fz+.06],[oy+.2,oz+.06+(free?2:0)],[oy+.2+land,oz+.06+(free?2:0)]],x,along,true));
- }else{const z0=leaf.z+leaf.size[2]*(i?.8:.2)-along/2,face=left?'x+':'x-',fx=f.x+(left?f.size[0]:0),ox=open.x+(left?open.size[0]:0),fy=f.y+f.size[1],oy=open.y,sign=left?1:-1;
- if(n===1&&!still)patches.push({key:f.key+' fixed end '+(i+1),v:facePatch(f,face,[fy-f.y-land,z0-f.z,land,along])});if(n===2&&!still)patches.push({key:leaf.key+' rear end '+(i+1),v:facePatch(open,face,[.4,z0-open.z,land,along])});
- if(n===0){marks.push({p:[fx+sign*.1,fy-land/2,z0+along/2]},{p:[ox+sign*.1,oy+.4+land/2,z0+along/2]});}else{const off=free?2:0;tabs.push(hingeRibbon('Fabric tab '+(i+1),[[fx+sign*.06,fy-land],[fx+sign*.06,fy],[ox+sign*(.06+off),oy+.4],[ox+sign*(.06+off),oy+.4+land]],z0,along));}
+ }else{const z0=leaf.z+leaf.size[2]*(i?.8:.2)-along/2,face=left?'x+':'x-',fx=f.x+(left?f.size[0]:0),ox=open.x+(left?open.size[0]:0),fy=f.y+f.size[1],oy=open.y,sign=left?1:-1,offset=id==='B'?backHingeOffset(leaf,f,left):.4;
+ if(n===1&&!still)patches.push({key:f.key+' fixed end '+(i+1),v:facePatch(f,face,[fy-f.y-land,z0-f.z,land,along])});if(n===2&&!still)patches.push({key:leaf.key+' rear end '+(i+1),v:facePatch(open,face,[offset,z0-open.z,land,along])});
+ if(n===0){marks.push({p:[fx+sign*.1,fy-land/2,z0+along/2]},{p:[ox+sign*.1,oy+offset+land/2,z0+along/2]});}else{const off=free?2:0;tabs.push(hingeRibbon('Fabric tab '+(i+1),[[fx+sign*.06,fy-land],[fx+sign*.06,fy],[ox+sign*(.06+off),oy+offset],[ox+sign*(.06+off),oy+offset+land]],z0,along));}
  }}
  const title=[door.part+' · dry-fit open',door.fixedParts.join(' / ')+' · '+(still?'fixed ends cure':'glue fixed ends'),door.part+' · '+(still?'door ends cure':'glue rear ends'),door.part+' · test outward swing'][n];
  const art=isoView([...context,...fixed,open,...parts,...tabs],{angle:bottom?-32:left?42:-42,tilt:bottom?44:25,allLabels:id==='B'?saved.assemblyAllIds:false,selected:[leaf.key],patches,marks,animateTool:n>0&&n<3&&!still,title,footer:n===0?'Support door open · check actual gap':n===1?'Fixed wood only · bridge dry':n===2?'Bare rear only · bridge dry':'Open gently after full cure'});
- return (id==='B'?art+backCounterJointSection(door,n,still)+(n===3?backCounterLayers(door,'swingclosed'):''):n===3?'<div class="door-swing-views">'+visualDoorLocator(id,door,'hinge')+art+'</div>':art)+'<div class="visual-key">Stationary wood: '+esc(door.fixedParts.join(' + '))+' · two tabs '+door.tab.join(' × ')+' mm nominal. '+(bottom?'Support lowered door; keep glazing and H dry. Fit tabs to actual bare rail.':'Keep bridge dry; test real overlay and tape. Open pose is schematic.')+'</div>';
+ return (id==='B'?art+backCounterJointSection(door,n,still)+(n===3?backCounterLayers(door,'swingclosed'):''):n===3?'<div class="door-swing-views">'+visualDoorLocator(id,door,'hinge')+art+'</div>':art)+'<div class="visual-key">Stationary wood: '+esc(door.fixedParts.join(' + '))+' · '+(id==='B'?'Two 4 mm-high tabs; fit their length to the actual joint.': 'Two tabs '+door.tab.join(' × ')+' mm nominal.')+' '+(bottom?'Support lowered door; keep glazing and H dry. Fit tabs to actual bare rail.':'Keep bridge dry; test real overlay and tape. Open pose is schematic.')+'</div>';
 }
 function contextualMagnet(id,door,n,still=false){
  const sh=assemblyShapes(id),block=sh.find(q=>q.key===door.fixedPart),leaf=sh.find(q=>q.key===(id==='O'?'G3':door.part)),fixedId=id==='F'?'C':id==='O'?'D':id+'4',support={...sh.find(q=>q.key===fixedId),ghost:true},x=block.x+block.size[0]/2,z=block.z+block.size[2]/2,y=block.y+block.size[1],part={...leaf,y:leaf.y+10,showLabel:true},b={...block,showLabel:true},size=2,patches=[],marks=[];
