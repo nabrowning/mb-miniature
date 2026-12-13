@@ -32,6 +32,7 @@ This initial register consolidates known prior requests; it is not a claim that 
 | UI-07 | Explain why positioning aids are needed; support missing/skipped steps and what can safely be done now or later. | Dependency-aware workflow, saved skips/missing status, clear independent next actions; no unnecessary blocking. |
 | BUILD-01 | No guesswork on glue or placement. | Name mating pieces, show actual glue surfaces, correct orientation, gauges in place and removal, fit and cure checks. |
 | BUILD-02 | Back counter must be shown from the correct front; install fixed panel then each door individually. | Oven left, B9 fixed right, B6/B7/B8 individually handled; no door-to-door glue; B7/B8 supports visible with exact hinge faces, separate structural/front/hinge layers. |
+| BUILD-05 | B12 and B13 both use 6 × 20 mm cut blanks in 3 mm wood. | Match both cut sizes; verify actual installed clearance, sand only if necessary. |
 | BUILD-03 | Fabric-strip hinges must be shown explicitly. | Fixed and door ends, dry bridge, cure and swing steps visible; unverified physical fit clearly flagged. |
 | BUILD-04 | Sink guide must explain basin construction and how it fits into countertop. | Actual pieces, basin material/assembly, opening and attachment shown; dry-fit before cutting. |
 | CUT-01 | Whole-mm hand cuts, grain direction shown; prioritize fit and repeatability, preserve already cut pieces. | No fractional freehand cut requirement; actual-size templates only after calibration; existing layouts/progress not silently changed. |
