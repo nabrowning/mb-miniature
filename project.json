@@ -7205,7 +7205,8 @@
         "aids": [
           "fit"
         ],
-        "defer": "Optional faucet; installation can proceed."
+        "defer": "Optional faucet; installation can proceed.",
+        "prepOnly": true
       },
       "S:16": {
         "title": "Install in the miniature",
