@@ -225,7 +225,7 @@ function assemblyShapes(id,view='main'){
  }else if(id==='W'){
   const w=get('W1')[2];for(let n=5;n<=8;n++)add('WB'+n,n%2?5:w-5-th('WB'+n),0,n<=6?0:28,'yz',[0,0,-16],'bracket');add('W1',0,0,9,'xy',[0,0,20]);add('W2',0,0,37,'xy',[0,0,20]);
  }
- for(const v of p.joinery?.geometry[id]||[]){add(v.key,v.x,v.y,v.z,v.o,[0,20,0]);if(id==='B'&&v.key==='B13'){const q=sh.at(-1),top=sh.find(q=>q.key==='B4');q.size[2]=Math.min(q.size[2],top.z-q.z);q.fitNote='20 mm blank; installed nominal 19 mm; fit real gap';}}
+ for(const v of p.joinery?.geometry[id]||[]){add(v.key,v.x,v.y,v.z,v.o,[0,20,0]);if(id==='B'&&v.key==='B13'){const q=sh.at(-1),top=sh.find(q=>q.key==='B4');q.size[2]=Math.min(q.size[2],top.z-q.z);q.fitNote='Nominal rendering only; actual B13 already cut 20 mm; do not shorten';}}
  for(const item of p.hardware?.[id]||[]){
  const q=sh.find(q=>q.key===item.target);if(!q)continue;
  const [w,dd,h]=q.size,top=item.kind==='burner';
@@ -310,7 +310,7 @@ function dimLine(a,b,label,center,offset=8,color='#385d70'){
 }
 function isGapShim(q){return q.temporary&&/^(Gap card|Seam card|J01(?:\b|-))/i.test(q.key)}
 function partDimensionLines(q,P,offset=8){
- if(isGapShim(q))return '';
+ if(isGapShim(q)||q.fitNote)return '';
  const o=[q.x,q.y,q.z],s=q.size,center=P(o.map((v,i)=>v+s[i]/2));let art='';
  for(const axis of partAxes(q)){const others=[0,1,2].filter(i=>i!==axis),options=[];
  for(const u of [0,1])for(const v of [0,1]){const a=o.slice();a[others[0]]+=u*s[others[0]];a[others[1]]+=v*s[others[1]];const b=a.slice();b[axis]+=s[axis];const A=P(a),B=P(b),m=[(A[0]+B[0])/2,(A[1]+B[1])/2],L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(L<.1)continue;const dist=Math.abs((m[0]-center[0])*(B[1]-A[1])-(m[1]-center[1])*(B[0]-A[0]))/L;options.push({A,B,score:dist+(axis===partAxes(q)[0]?-m[1]:m[1])*.001});}
@@ -321,7 +321,7 @@ function dimensionThumbnail(q,project){
  const pts=[],faces=[];shapeGeometry(q,(vs,i)=>{const p=vs.map(project);pts.push(...p);const n=(p[1][0]-p[0][0])*(p[2][1]-p[0][1])-(p[1][1]-p[0][1])*(p[2][0]-p[0][0]);if(n>0)faces.push({q:p,c:(q.temporary?['#6997b2','#91bad0','#bdd8e8']:q.ghost?['#779581','#a1b9a4','#c1d1b8']:['#c68a43','#dfad66','#f0cd94'])[i],d:p.reduce((a,v)=>a+v[2],0)/p.length});});
  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),sc=Math.min(72/Math.max(1,maxX-minX),51/Math.max(1,maxY-minY)),ox=65-(minX+maxX)*sc/2,oy=43-(minY+maxY)*sc/2,xy=v=>[ox+v[0]*sc,oy+v[1]*sc],P=v=>xy(project(v));
  const art=depthOrder(faces).map(f=>'<polygon points="'+f.q.map(xy).map(v=>v.join(',')).join(' ')+'" fill="'+f.c+'" stroke="#746b54" stroke-width=".6"/>').join('');
- const label=isGapShim(q)?'Paper/card · fit actual gap':partAxes(q).map(i=>Math.round(q.size[i]*100)/100).join(' × ')+' mm';
+ const label=isGapShim(q)?'Paper/card · fit actual gap':q.fitNote?'Actual cut: 6 × 20 mm':partAxes(q).map(i=>Math.round(q.size[i]*100)/100).join(' × ')+' mm';
  return '<svg class="dimension-key-piece" data-dimension-piece="'+esc(q.key)+'" viewBox="0 0 130 108" role="img" aria-label="'+esc(q.key+' '+label)+'">'+art+partDimensionLines(q,P,7)+'<text x="65" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#30483a">'+esc(q.key)+'</text><text x="65" y="102" text-anchor="middle" font-size="9" fill="#385d70">'+esc(label)+'</text></svg>';
 }
 function dimensionKey(items,project){if(!items.length)return '';return '<details class="dimension-fold"><summary>Piece dimensions · '+items.length+'</summary><div class="dimension-key" aria-label="Piece dimensions in the same orientation">'+items.map(q=>dimensionThumbnail(q,project)).join('')+'</div></details>'}
@@ -704,11 +704,11 @@ function backCounterLayers(door,stage='closed',phase='fit'){
   if(active&&markEdge){const q=get(active),x=door.side==='left'?q.x:q.x+q.size[0];art+='<path d="M'+X(x)+' '+Y(q.z)+'V'+Y(q.z+q.size[2])+'" stroke="#477fa5" stroke-width="2.5" stroke-dasharray="4 2"/>';}
   return '<svg class="visual-svg" viewBox="0 0 360 186" role="img" aria-label="'+esc(title)+'"><text x="180" y="13" text-anchor="middle" font-size="12" fill="#30483a">'+esc(title)+'</text>'+art+'<text x="19" y="177" font-size="10" fill="#30483a">OVEN / LEFT</text><text x="341" y="177" text-anchor="end" font-size="10" fill="#30483a">FIXED CORNER / RIGHT</text></svg>';
  };
- const labels='<div class="visual-key">B12 lower: B5 → B10 underside. B13 upper: B10 top → B4 underside. Both start as 6 × 20 mm blanks in 3 mm wood; fit actual gaps. Nominal upper gap: 19 mm.</div>';
+ const labels='<div class="visual-key">B12 lower: B5 → B10 underside. B13 upper: B10 top → B4 underside. Both already cut: 6 × 20 mm. Upper 19 mm shown in nominal model is a model discrepancy, not a cut instruction.</div>';
  const seam='Center behind B7/B8 seam · front ends flush with sides.';
  const assembled=[...shell,...(active==='B6'?[]:jambs),'B9'];
  if(stage==='jamb'){
-  if(phase==='setup'||phase==='fit')return model([...shell,...fronts],['B7','B8'],'Mark the center seam with doors loose','Blue card = removable gap gauge',-25,[card('B7','B8')])+model([...shell,'B9',...jambs],jambs,'Remove loose doors · fit both posts','One below and one above B10 · still loose')+labels+'<div class="visual-key">'+seam+' Transfer real heights; sand to fit. Mock both doors with actual fabric BEFORE gluing posts. Set setback using fabric as a removable gauge; remove card before glue.</div>';
+  if(phase==='setup'||phase==='fit')return model([...shell,...fronts],['B7','B8'],'Mark the center seam with doors loose','Blue card = removable gap gauge',-25,[card('B7','B8')])+model([...shell,'B9',...jambs],jambs,'Remove loose doors · fit both posts','One below and one above B10 · still loose')+labels+'<div class="visual-key">'+seam+' Use your already-cut 20 mm posts. Mock both doors with actual fabric BEFORE gluing posts. Set setback using fabric as a removable gauge; remove card before glue.</div>';
   return model([...shell,'B9',...jambs],jambs,'B12 / B13 in their final positions',phase==='cure'?'Hold posts until cured':'Fixed posts, no glue on side faces')+front(['B5','B2','B3','B11','B10','B4','B12','B13'],'Front view · the shelf separates the posts')+labels+'<div class="visual-key">'+seam+'</div>';
  }
  if(stage==='locator')return model(assembled,door.fixedParts||jambs,'Fixed cabinet · doors removed','Find the stationary hinge support',door.side==='left'?28:-28)+front(['B5','B2','B3','B4',...fronts],'Closed front · blue = hinge edge',true)+'<div class="visual-key">'+esc(active+' hinges to '+(door.fixedParts||[]).join(' + '))+'. Other moving doors are not hinge supports.</div>';
