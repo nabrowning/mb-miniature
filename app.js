@@ -748,7 +748,7 @@ function contextualHinge(id,door,n,still=false){
  const context=id==='B'?[]:bottom?sh.filter(q=>['A','B','C','H','D'].includes(q.key)).map(q=>({...q,ghost:true})):sh.filter(q=>q.key===(id==='F'?'A':id+'5')).map(q=>({...q,ghost:true}));
  const parts=bottom?sh.filter(q=>/^G[1-5]$/.test(q.key)&&q.key!==leaf.key).map(q=>({...q,y:front+(q.z-leaf.z),z:leaf.z+(q.y-leaf.y),size:[q.size[0],q.size[2],q.size[1]],paintUnit:null,ghost:true})):[];
  for(let i=0;i<2;i++){
- const f=fixed[Math.min(i,fixed.length-1)],along=Math.min(door.tab[1],bottom?leaf.size[0]/5:leaf.size[2]/8),land=bottom?2.5:Math.min(3.5,door.tab[0]/3),free=n===1||n===2&&!still;
+ const f=fixed[Math.min(i,fixed.length-1)],along=Math.min(door.tab[1],bottom?leaf.size[0]/5:leaf.size[2]/8),land=bottom?2.5:id==='B'?3:Math.min(3.5,door.tab[0]/3),free=n===1||n===2&&!still;
  if(bottom){const x=leaf.x+leaf.size[0]*(i?.78:.22)-along/2,fy=f.y+f.size[1],fz=f.z+f.size[2],oy=open.y,oz=open.z+open.size[2];
  if(n===1&&!still)patches.push({key:f.key+' fixed end '+(i+1),v:facePatch(f,'z+',[x-f.x,fy-f.y-land,along,land])});if(n===2&&!still)patches.push({key:leaf.key+' rear end '+(i+1),v:facePatch(open,'z+',[x-open.x,.2,along,land])});
  if(n===0){marks.push({p:[x+along/2,fy-land/2,fz+.1]},{p:[x+along/2,oy+land/2,oz+.1]});}else tabs.push(hingeRibbon('Fabric tab '+(i+1),[[fy-land,fz+.06],[fy,fz+.06],[oy+.2,oz+.06+(free?2:0)],[oy+.2+land,oz+.06+(free?2:0)]],x,along,true));
