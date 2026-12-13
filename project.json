@@ -520,9 +520,9 @@
           "B13",
           "Upper center hinge jamb",
           6,
-          19,
+          20,
           3,
-          "Grain along height. Transfer actual gap between bottom/shelf/top; sand to fit. Center behind B7/B8 seam; no shelf notch.",
+          "20 mm blank, same as B12. Grain along height. Fit actual upper gap; nominal model has 19 mm clearance, so sand only if needed. Center behind B7/B8 seam; no shelf notch.",
           "joinery"
         ],
         [
@@ -8787,7 +8787,7 @@
             "B13"
           ],
           "scene": "main",
-          "text": "Dry-fit B7/B8 closed with seam card. Mark seam center. B12 lower fits B5 to B10 underside; B13 upper fits B10 to B4 underside. Both are 6 mm deep × 3 mm wide. Fit actual heights. Before gluing, hold posts loose behind the seam and mock up BOTH fabric hinges on each door. Check closed, halfway and open. Use actual fabric as a removable thickness gauge to set post setback if needed. Nominal flush fronts have ZERO depth clearance; do not glue posts until the real fabric folds freely and both doors close flush. Glue only post ends; cure. Keep side faces bare.",
+          "text": "Dry-fit B7/B8 closed with seam card. Mark seam center. B12 lower fits B5 to B10 underside; B13 upper fits B10 to B4 underside. Both start as 6 × 20 mm blanks in 3 mm wood. Fit actual heights; the nominal upper gap is 19 mm, but keep B13 at 20 mm if it fits your real cabinet. Before gluing, hold posts loose behind the seam and mock up BOTH fabric hinges on each door. Check closed, halfway and open. Use actual fabric as a removable thickness gauge to set post setback if needed. Nominal flush fronts have ZERO depth clearance; do not glue posts until the real fabric folds freely and both doors close flush. Glue only post ends; cure. Keep side faces bare.",
           "setup": {
             "tool": "Loose B7/B8 + seam card + actual fabric scraps + straightedge",
             "glue": "B12 bottom to B5, top to B10; B13 bottom to B10, top to B4. Never glue moving doors.",
