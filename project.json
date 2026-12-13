@@ -8822,11 +8822,11 @@
           "parts": [
             "B6"
           ],
-          "text": "B6 only: hinge LEFT edge to B2's inside front corner. Dry-fit closed with B7 loose. Mark two matching bare landings on B2 and B6 rear. Support open; mock the two fabric tabs with removable tape and test both positions. Glue B2 ends first, cure, then B6 rear ends; keep the bridge dry. Cure fully and test outward swing. Stop if the overlay binds. Before permanent glue, check that fabric is not trapped between the closed door rear and the stationary wood. If it prevents flush closing, stop and adjust the actual setback or fit; do not force the door or recut blindly.",
+          "text": "B6 only: hinge LEFT edge to B2's inside front corner. Dry-fit closed with B7 loose. Mark two matching bare landings on B2 and B6 rear. Support open; mock the two fabric tabs with removable tape and test both positions. Glue B2 ends first, cure, then B6 rear ends; keep the bridge dry. Cure fully and test outward swing. Stop if the overlay binds. Before permanent glue, check that fabric is not trapped between the closed door rear and the stationary wood. If it prevents flush closing, stop and adjust the actual setback or fit; do not force the door or recut blindly. With the door held closed, transfer the inside edge of the fixed wood onto the rear face. Put the fabric glue landing just beyond that line toward the open bay, not over the fixed wood. Use a longer fabric blank (about 14 × 4 mm) and trim after testing both positions.",
           "scene": "main",
           "setup": {
             "tool": "Two fabric tabs, thin gap card, removable support / clamp",
-            "glue": "B2 inside face first; B6 rear second. No glue on the bridge, the door edge, or B7.",
+            "glue": "B2 inside face first; B6 rear second. No glue on the bridge, the door edge, or B7. Door rear landing must be outside the closed stationary overlap.",
             "check": "B6 closes flush, opens outward without rubbing B2/B7, and tape remains attached. Check fabric clearance at the closed overlay, not just the seam."
           },
           "aids": {
@@ -8893,11 +8893,11 @@
           "parts": [
             "B7"
           ],
-          "text": "B7: hinge the RIGHT edge to the LEFT faces of B12 (lower tab) and B13 (upper tab). First hold the door closed with a thin card at the seam. Mark the two bare rear landings. Support the door open; mock both fabric tabs with removable tape and test closing and opening. Adjust tab length if needed. Glue the fixed ends to the posts, let cure, then glue the free ends to the rear of B7. Keep the bend and door edge dry. Cure fully before testing. Test with B8 loose or held closed. Before permanent glue, check that fabric is not trapped between the closed door rear and the stationary wood. If it prevents flush closing, stop and adjust the actual setback or fit; do not force the door or recut blindly.",
+          "text": "B7: hinge the RIGHT edge to the LEFT faces of B12 (lower tab) and B13 (upper tab). First hold the door closed with a thin card at the seam. Mark the two bare rear landings. Support the door open; mock both fabric tabs with removable tape and test closing and opening. Adjust tab length if needed. Glue the fixed ends to the posts, let cure, then glue the free ends to the rear of B7. Keep the bend and door edge dry. Cure fully before testing. Test with B8 loose or held closed. Before permanent glue, check that fabric is not trapped between the closed door rear and the stationary wood. If it prevents flush closing, stop and adjust the actual setback or fit; do not force the door or recut blindly. With the door held closed, transfer the inside edge of the fixed wood onto the rear face. Put the fabric glue landing just beyond that line toward the open bay, not over the fixed wood. Use a longer fabric blank (about 14 × 4 mm) and trim after testing both positions.",
           "scene": "main",
           "setup": {
             "tool": "Two fabric tabs + thin card + removable support",
-            "glue": "Lower tab: left face of B12 → rear of B7. Upper tab: left face of B13 → rear of B7. Glue fixed ends first; cure, then door ends. Never glue the bridge.",
+            "glue": "Lower tab: left face of B12 → rear of B7. Upper tab: left face of B13 → rear of B7. Glue fixed ends first; cure, then door ends. Never glue the bridge. Door rear landing must be outside the closed stationary overlap.",
             "check": "Both fixed posts cured; tape folds without binding or peeling; door closes flush, clears neighbor and countertop, and opens outward. Check fabric clearance at the closed overlay, not just the seam."
           },
           "aids": {
@@ -8964,11 +8964,11 @@
           "parts": [
             "B8"
           ],
-          "text": "B8: hinge the LEFT edge to the RIGHT faces of B12 (lower tab) and B13 (upper tab). First hold the door closed with a thin card at the seam. Mark the two bare rear landings. Support the door open; mock both fabric tabs with removable tape and test closing and opening. Adjust tab length if needed. Glue the fixed ends to the posts, let cure, then glue the free ends to the rear of B8. Keep the bend and door edge dry. Cure fully before testing. Test with B7 closed first; check both doors together without forcing. Before permanent glue, check that fabric is not trapped between the closed door rear and the stationary wood. If it prevents flush closing, stop and adjust the actual setback or fit; do not force the door or recut blindly.",
+          "text": "B8: hinge the LEFT edge to the RIGHT faces of B12 (lower tab) and B13 (upper tab). First hold the door closed with a thin card at the seam. Mark the two bare rear landings. Support the door open; mock both fabric tabs with removable tape and test closing and opening. Adjust tab length if needed. Glue the fixed ends to the posts, let cure, then glue the free ends to the rear of B8. Keep the bend and door edge dry. Cure fully before testing. Test with B7 closed first; check both doors together without forcing. Before permanent glue, check that fabric is not trapped between the closed door rear and the stationary wood. If it prevents flush closing, stop and adjust the actual setback or fit; do not force the door or recut blindly. With the door held closed, transfer the inside edge of the fixed wood onto the rear face. Put the fabric glue landing just beyond that line toward the open bay, not over the fixed wood. Use a longer fabric blank (about 14 × 4 mm) and trim after testing both positions.",
           "scene": "main",
           "setup": {
             "tool": "Two fabric tabs + thin card + removable support",
-            "glue": "Lower tab: right face of B12 → rear of B8. Upper tab: right face of B13 → rear of B8. Glue fixed ends first; cure, then door ends. Never glue the bridge.",
+            "glue": "Lower tab: right face of B12 → rear of B8. Upper tab: right face of B13 → rear of B8. Glue fixed ends first; cure, then door ends. Never glue the bridge. Door rear landing must be outside the closed stationary overlap.",
             "check": "Both fixed posts cured; tape folds without binding or peeling; door closes flush, clears neighbor and countertop, and opens outward. Check fabric clearance at the closed overlay, not just the seam."
           },
           "aids": {
@@ -10348,9 +10348,9 @@
         {
           "part": "B6",
           "side": "left",
-          "mount": "Inside front corner of B2; fixed ends first, then rear of B6. Dry-fit actual overlay.",
+          "mount": "Inside front corner of B2; fixed ends first, then rear of B6. Dry-fit actual overlay. Start with a longer fabric blank; transfer the stationary wood edge onto the closed door rear, keep the entire glue landing beyond that footprint toward the open bay, and trim only after a successful reversible swing test.",
           "tab": [
-            9,
+            14,
             4
           ],
           "material": "glued fabric bonding tape",
@@ -10361,9 +10361,9 @@
         {
           "part": "B7",
           "side": "right",
-          "mount": "Left side of B12/B13: one tab per stationary jamb, then rear of B7. Never attach to adjacent door.",
+          "mount": "Left side of B12/B13: one tab per stationary jamb, then rear of B7. Never attach to adjacent door. Start with a longer fabric blank; transfer the stationary wood edge onto the closed door rear, keep the entire glue landing beyond that footprint toward the open bay, and trim only after a successful reversible swing test.",
           "tab": [
-            9,
+            14,
             4
           ],
           "material": "glued fabric bonding tape",
@@ -10375,9 +10375,9 @@
         {
           "part": "B8",
           "side": "left",
-          "mount": "Right side of B12/B13: one tab per stationary jamb, then rear of B8. Never attach to adjacent door.",
+          "mount": "Right side of B12/B13: one tab per stationary jamb, then rear of B8. Never attach to adjacent door. Start with a longer fabric blank; transfer the stationary wood edge onto the closed door rear, keep the entire glue landing beyond that footprint toward the open bay, and trim only after a successful reversible swing test.",
           "tab": [
-            9,
+            14,
             4
           ],
           "material": "glued fabric bonding tape",
