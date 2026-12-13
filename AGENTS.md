@@ -4,6 +4,38 @@ Read README.md and project.json first. Use project.json as the shared source of 
 
 Use whole-mm nominal part sizes and manual marks, explicit sand-to-fit notes, and the future-cut spacing standard below; fractional stock thickness is acceptable. Existing 1 mm layouts remain historical/current until deliberately revised, not a standard for new plans. Prefer simple straight rows and long shared guide lines, with critical grain along slender pieces. When stock or geometry changes, check all affected cut layouts and drawer/cabinet fit. Avoid generating decorative images or committing personal photos; use the existing interactive browser app. Ask for or flag uncertain physical measurements rather than making them exact. Keep code, data, docs, and cache version consistent in a single commit. Record changes and test limitations in the response. Browser local changes are not repository changes.
 
+## Durable user requirements and change control (2026-12-13)
+
+This section is mandatory for every future project change, including small UI fixes and refactors. Explicit user requests are persistent acceptance requirements, not disposable implementation suggestions.
+
+- Before changing anything, read this register and relevant existing requirements, project data, and affected code. Treat prior explicit requests as constraints even when the current request does not repeat them.
+- Record each new explicit request in this register (or a linked, version-controlled requirement entry) in the same change that implements it. Include the intended observable behavior and scope, not merely the implementation technique. Keep entries concise, stable and searchable. Record superseded requirements as such with the user's decision; never silently delete them. Distinguish explicit user requests from agent-selected implementation details and provisional physical assumptions.
+- Preserve every unrelated requirement. Review the affected requirements before committing, add or update regression tests where practical, and verify the observable behavior, not merely successful parsing or markup generation. State what was verified and what could not be tested.
+- If two explicit requirements genuinely cannot both be satisfied, or a physical/safety constraint prevents one, surface the specific conflict, consequences and preferred resolution to the user. Do not silently override a prior request or treat a newer request as blanket permission to erase it. Continue independent non-conflicting work. For ordinary implementation choices that do not change user requirements, use best judgment without asking for approval.
+- If an older feature is missing or broken, treat it as a regression to repair, not evidence the requirement no longer applies.
+
+### Explicit user acceptance register
+
+This initial register consolidates known prior requests; it is not a claim that every historical conversation has been exhaustively reviewed. Existing mandatory rules elsewhere in this file remain in force.
+
+| ID | User requirement | Acceptance check |
+| --- | --- | --- |
+| UI-01 | Less is more; concise assembly content without losing core build requirements. | Primary action is short and visual; full necessary details remain available, not deleted. |
+| UI-02 | Next must not move as the builder clicks through instructions. | Repeated Next clicks at the same cursor/touch position work across short/long frames, cure labels, step boundaries, normal and fit-to-screen modes; fixed button footprint and stable location. |
+| UI-03 | All primary construction animations are angled 3D, not flat 2D substitutes. | 3D pieces and assembly action visible; orthographic reference is supplemental. |
+| UI-04 | Show piece IDs, allow all-label toggle, distinguish long/short sides and label joining edge lengths in mm. | Labels and dimensions remain accessible during every applicable assembly action. |
+| UI-05 | Every furniture item has a visual pre-build gathering checklist with shapes and IDs. | All required pieces, hardware and gauges can be collected before starting. |
+| UI-06 | Main miniature items are clickable, with cutting-board locations and construction animations; show build order numbers. | Click item to see correct board pieces and assembly; build order visible. |
+| UI-07 | Explain why positioning aids are needed; support missing/skipped steps and what can safely be done now or later. | Dependency-aware workflow, saved skips/missing status, clear independent next actions; no unnecessary blocking. |
+| BUILD-01 | No guesswork on glue or placement. | Name mating pieces, show actual glue surfaces, correct orientation, gauges in place and removal, fit and cure checks. |
+| BUILD-02 | Back counter must be shown from the correct front; install fixed panel then each door individually. | Oven left, B9 fixed right, B6/B7/B8 individually handled; no door-to-door glue; B7/B8 supports visible with exact hinge faces, separate structural/front/hinge layers. |
+| BUILD-03 | Fabric-strip hinges must be shown explicitly. | Fixed and door ends, dry bridge, cure and swing steps visible; unverified physical fit clearly flagged. |
+| BUILD-04 | Sink guide must explain basin construction and how it fits into countertop. | Actual pieces, basin material/assembly, opening and attachment shown; dry-fit before cutting. |
+| CUT-01 | Whole-mm hand cuts, grain direction shown; prioritize fit and repeatability, preserve already cut pieces. | No fractional freehand cut requirement; actual-size templates only after calibration; existing layouts/progress not silently changed. |
+| CUT-02 | Prefer small boards/offcuts, avoid wasting large stock, align cuts where practical; account for both grain directions. | Optimize after accuracy and ease of cutting; no forced cross-grain or overly crowded layout. |
+| CUT-03 | Ruler marks must be usable with the short metric ruler; show paint sides. | Transfer marks from named reference points, show finish/bare glue faces and piece IDs. |
+| DATA-01 | Preserve existing construction progress and prior confirmed design choices. | Stable IDs and migration checks; no silent resets or unnecessary recuts. |
+
 ## Mandatory assembly design rule: minimize measuring and guesswork
 
 Optimize the physical build, not just the finished model. Every new or revised furniture design, cutting plan, assembly sequence, animation, and hardware installation must minimize independent ruler measurements, eyeballing, and unsupported positioning during gluing. This is a requirement, not an optional suggestion.
