@@ -686,7 +686,7 @@ function visualMagnet(id,door,n,still=false){
 }
 // B6 is an overlay door. Open position is a dry-fit illustration, not a specified rigid hinge axis.
 // Back-counter teaching views: never render a transparent front over the hidden hinge supports.
-function backCounterLayers(door,stage='closed'){
+function backCounterLayers(door,stage='closed',phase='fit'){
  const sh=assemblyShapes('B'),get=k=>sh.find(q=>q.key===k),active=door?.part;
  const shell=['B1','B2','B3','B4','B5','B10','B11'],jambs=['B12','B13'];
  const model=(ids,highlight,title,footer,angle=-25)=>isoView(ids.map(get).map(q=>({...q,showLabel:highlight.includes(q.key)})),{angle,tilt:21,selected:highlight,allLabels:false,title,footer});
@@ -695,14 +695,15 @@ function backCounterLayers(door,stage='closed'){
   let art='';
   for(const k of ids){const q=get(k),[w,d,h]=q.size,hot=k===active||jambs.includes(k),fill=jambs.includes(k)?'#477fa5':hot?'#e5b46c':k==='B9'?'#a6b49c':'#dce4d8';
    art+='<rect x="'+X(q.x)+'" y="'+Y(q.z+h)+'" width="'+w*2.95+'" height="'+h*2.95+'" fill="'+fill+'" stroke="#526754" stroke-width=".8"/>';
-   if(w>10&&h>7)art+='<text x="'+X(q.x+w/2)+'" y="'+(Y(q.z+h/2)+4)+'" text-anchor="middle" font-size="12" fill="#24382a">'+k+'</text>';
+   if(jambs.includes(k)){const cy=Y(q.z+h/2);art+='<path d="M'+X(q.x+w)+' '+cy+'h14" stroke="#315d80"/><text x="'+(X(q.x+w)+17)+'" y="'+(cy+4)+'" font-size="11" fill="#315d80">'+k+'</text>';}else if(w>10&&h>7)art+='<text x="'+X(q.x+w/2)+'" y="'+(Y(q.z+h/2)+4)+'" text-anchor="middle" font-size="12" fill="#24382a">'+k+'</text>';
   }
   if(active){const q=get(active),x=door.side==='left'?q.x:q.x+q.size[0];art+='<path d="M'+X(x)+' '+Y(q.z)+'V'+Y(q.z+q.size[2])+'" stroke="#477fa5" stroke-width="2.5" stroke-dasharray="4 2"/>';}
   return '<svg class="visual-svg" viewBox="0 0 360 186" role="img" aria-label="'+esc(title)+'"><text x="180" y="13" text-anchor="middle" font-size="12" fill="#30483a">'+esc(title)+'</text>'+art+'<text x="19" y="177" font-size="10" fill="#30483a">OVEN / LEFT</text><text x="341" y="177" text-anchor="end" font-size="10" fill="#30483a">FIXED CORNER / RIGHT</text></svg>';
  };
  const labels='<div class="visual-key">B12 lower: B5 → B10 underside. B13 upper: B10 top → B4 underside. Both are fixed 3 mm-wide × 6 mm-deep posts.</div>';
+ if(stage==='jamb'&&phase==='setup')return model(shell,['B5','B10','B4'],'Cabinet before posts','Keep all moving doors loose')+front(['B5','B2','B3','B11','B10','B4','B12','B13'],'Target position · not yet glued')+labels;
  if(stage==='jamb')return model(shell,['B5','B10','B4'],'1 · Cabinet before posts','Front opening unobstructed')+model([...shell,...jambs],jambs,'2 · Install B12 and B13','Two separate posts · shelf between them')+labels+front(['B5','B2','B3','B11','B10','B4','B12','B13'],'3 · Front view · posts behind center seam')+'<div class="visual-key">Center posts behind B7/B8 seam; front ends flush with B2/B3. Glue post ends only. Fit actual heights.</div>';
- return model([...shell,...jambs,'B9'],door.fixedParts||jambs,'1 · Fixed wood · doors removed','Find the stationary hinge support')+front(['B5','B2','B3','B4','B6','B7','B8','B9'],'2 · Closed front · blue = hinge edge')+'<div class="visual-key">'+esc(active+' hinges to '+(door.fixedParts||[]).join(' + '))+'. Other doors are shown only as alignment references.</div>';
+ return model([...shell,...jambs,'B9'],door.fixedParts||jambs,'1 · Fixed wood · doors removed','Find the stationary hinge support',door.side==='left'?28:-28)+front(['B5','B2','B3','B4','B6','B7','B8','B9'],'2 · Closed front · blue = hinge edge')+'<div class="visual-key">'+esc(active+' hinges to '+(door.fixedParts||[]).join(' + '))+'. Other doors are shown only as alignment references.</div>';
 }
 function backCounterClosed(door){return backCounterLayers(door);}
 function backCounterJointSection(door,n,still){
@@ -710,9 +711,9 @@ function backCounterJointSection(door,n,still){
  const X=x=>180+(x-fx)*13,Y=y=>145-(y-q.y)*13,rect=(x,y,w,d,fill)=>'<rect x="'+X(x)+'" y="'+Y(y+d)+'" width="'+w*13+'" height="'+d*13+'" fill="'+fill+'" stroke="#526754"/>';
  const open=true,land=Math.min(3.5,door.tab[0]/3),path=[[fx,q.y-land],[fx,q.y],[ox,front+.4],[ox,front+.4+land]];
  let art=rect(f.x,Math.max(f.y,q.y-6),f.size[0],q.y-Math.max(f.y,q.y-6),'#a6c1ad');
- if(open){art+=rect(left?edge:edge-t,front,t,6,'#e5b46c');if(n===0){for(const [a,b] of [[path[0],path[1]],[path[2],path[3]]])art+='<path d="M'+X(a[0])+' '+Y(a[1])+' L'+X(b[0])+' '+Y(b[1])+'" stroke="#477fa5" stroke-width="3" stroke-dasharray="3 2"/>';}if(n>0){const pts=path.slice(0,n===1?2:4).map(([x,y])=>X(x)+','+Y(y)).join(' ');art+='<polyline points="'+pts+'" fill="none" stroke="#477fa5" stroke-width="5" stroke-linejoin="round"/>';if(n===1)art+='<polyline points="'+[path[1],[ox+sign*2,front+.4],[ox+sign*2,front+.4+land]].map(([x,y])=>X(x)+','+Y(y)).join(' ')+'" fill="none" stroke="#477fa5" stroke-width="3" stroke-dasharray="4 3"/>';if(!still&&n<3){const a=n===1?path[0]:path[2],b=n===1?path[1]:path[3];art+='<path d="M'+X(a[0])+' '+Y(a[1])+' L'+X(b[0])+' '+Y(b[1])+'" stroke="#c43c34" stroke-width="3"/>';}}}
+ if(open){art+=rect(left?edge:edge-t,front,t,6,'#e5b46c');if(n===0){for(const [a,b] of [[path[0],path[1]],[path[2],path[3]]])art+='<path d="M'+X(a[0])+' '+Y(a[1])+' L'+X(b[0])+' '+Y(b[1])+'" stroke="#477fa5" stroke-width="3" stroke-dasharray="3 2"/>';}if(n>0){const drawPath=n===2&&!still?[path[0],path[1],[ox+sign*2,front+.4],[ox+sign*2,front+.4+land]]:path;const pts=drawPath.slice(0,n===1?2:4).map(([x,y])=>X(x)+','+Y(y)).join(' ');art+='<polyline points="'+pts+'" fill="none" stroke="#477fa5" stroke-width="5" stroke-linejoin="round"/>';if(n===1)art+='<polyline points="'+[path[1],[ox+sign*2,front+.4],[ox+sign*2,front+.4+land]].map(([x,y])=>X(x)+','+Y(y)).join(' ')+'" fill="none" stroke="#477fa5" stroke-width="3" stroke-dasharray="4 3"/>';if(!still&&n<3){const a=n===1?path[0]:path[2],b=n===1?path[1]:path[3];art+='<path d="M'+X(a[0])+' '+Y(a[1])+' L'+X(b[0])+' '+Y(b[1])+'" stroke="#c43c34" stroke-width="3"/>';}}}
  else {const w=Math.min(8,q.size[0]);art+=rect(left?edge:edge-w,q.y,w,t,'#e5b46c');}
- return '<svg class="visual-svg" viewBox="0 0 360 225" role="img" aria-label="Top section of '+esc(door.part)+' hinge"><text x="180" y="15" text-anchor="middle" font-size="12" fill="#30483a">TOP SECTION · '+(open?'door open outward':'door closed')+'</text>'+art+'<g text-anchor="middle" font-size="11" fill="#30483a"><text x="180" y="210">CABINET INTERIOR ↓</text><text x="180" y="32">↑ KITCHEN / FRONT</text><text x="75" y="190">'+esc(door.fixedParts.join(' / '))+' fixed</text><text x="285" y="190">'+esc(door.part)+' moving</text></g></svg><div class="visual-key">Blue = fabric; red = glue this landing only. Local section, door shortened; dry-fit actual tape length.</div>';
+ return '<svg class="visual-svg" viewBox="0 0 360 225" role="img" aria-label="Top section of '+esc(door.part)+' hinge"><text x="180" y="15" text-anchor="middle" font-size="12" fill="#30483a">TOP SECTION · '+(open?'door open outward':'door closed')+'</text>'+art+'<g text-anchor="middle" font-size="11" fill="#30483a"><text x="180" y="210">CABINET INTERIOR ↓</text><text x="180" y="32">↑ KITCHEN / FRONT</text><text x="75" y="190">'+esc(door.fixedParts.join(' / '))+' fixed</text><text x="285" y="190">'+esc(door.part)+' moving</text></g></svg><div class="visual-key">Blue = fabric; red = glue on wood only. Door is shortened in this local section. Test both open and closed with removable tape first.</div>';
 }
 function backCounterHinge(n,still=false){
  const sh=assemblyShapes('B'),side=sh.find(q=>q.key==='B2'),leaf=sh.find(q=>q.key==='B6'),edge=leaf.x,front=leaf.y+leaf.size[1],z=leaf.z,h=leaf.size[2],w=leaf.size[0];
@@ -787,7 +788,7 @@ function visualBodyGeometry(id,steps,i,frame){
  if(frame.kind==='blocked')return '<div class="notice">Fixed jamb not confirmed. Leave this door loose. Do not glue to another door.</div>'+(id==='B'?backCounterClosed(frame.door):visualDoorLocator(id,frame.door,'hinge'));
  if(frame.kind==='hinge')return contextualHinge(id,frame.door,frame.n,frame.still);
  if(frame.kind==='magnet')return contextualMagnet(id,frame.door,frame.n,frame.still);
- if(id==='B'&&s.parts.includes('B12')&&['setup','place','cure','finished','fit','remove'].includes(frame.kind))return backCounterLayers(null,'jamb');
+ if(id==='B'&&s.parts.includes('B12')&&['setup','place','cure','finished','fit','remove'].includes(frame.kind))return backCounterLayers(null,'jamb',frame.kind);
  if(frame.kind==='fit')return s.installation?installationDrawing(id):assemblyDrawing(id,steps,i,'cure');
  if(frame.kind==='check')return '<svg class="visual-svg" viewBox="0 0 360 110" role="img" aria-label="Dry fit before cutting"><path d="M155 48l16 16 35 -36" fill="none" stroke="#608567" stroke-width="5" stroke-linecap="round"/><text x="180" y="93" text-anchor="middle" fill="#30483a" font-size="13">Check against actual parts</text></svg>';
  return assemblyDrawing(id,steps,i,frame.kind);
@@ -797,14 +798,14 @@ function assemblyFrontReference(id,step,frame){
  const u=by(id),sh=assemblyShapes(id),fronts=({B:['B6','B7','B8','B9'],L:['L6','L7'],S:['S6','S7'],D:['D6','D7','D8'],F:['D','E'],O:['G1','G2','G3','G4','H'],R:[]})[id];
  if(!fronts||step.scene!=='main'||step.installation)return '';
  const back=({F:'A',O:'A'})[id]||id+'1';
- const info=id==='B'?'Oven on LEFT · drawer counter on RIGHT. B9 is the fixed right corner; B7/B8 attach to split jamb B12/B13.':id==='L'?'Fixed L6 on LEFT · opening L7 on RIGHT.':id==='S'?'Left and right are as seen standing in front of the doors.':id==='R'?'Open shelf faces the kitchen.':id==='D'?'Drawer fronts face the kitchen; D6 bottom, D7 middle, D8 top.':id==='F'?'Freezer E above fridge D.':'Glazed oven door above fixed lower front H.';
+ const info=id==='B'?'Oven on LEFT · drawer counter on RIGHT. B9 is the fixed right corner; B7 right hinge / B8 left hinge → opposite sides of fixed B12/B13.':id==='L'?'Fixed L6 on LEFT · opening L7 on RIGHT.':id==='S'?'Left and right are as seen standing in front of the doors.':id==='R'?'Open shelf faces the kitchen.':id==='D'?'Drawer fronts face the kitchen; D6 bottom, D7 middle, D8 top.':id==='F'?'Freezer E above fridge D.':'Glazed oven door above fixed lower front H.';
  let view='Front-facing view (looking into the furniture)';
  if(['glue','contact','join'].includes(frame.kind)){const face=frame.items?.[0]?.face;if(face==='y-')view='Rear-facing close-up (looking at the back)';else if(face==='x-'||face==='x+')view=(face==='x-'?'Left':'Right')+'-side close-up (front-relative)';else if(face==='z-')view='Underside close-up (looking from below)';else if(face==='z+'||face==='notches')view='Top / contact close-up';}
  if(frame.kind==='doorclosed'||frame.kind==='locator'&&id==='B')view='FRONT — door closed / dry-fit';if(frame.kind==='hinge'||frame.kind==='magnet')view='Inside-joint close-up / schematic (not front elevation)';
  let strip='';
  if(['B','L','S'].includes(id)){
  const panels=fronts.map(k=>sh.find(q=>q.key===k)).sort((a,b)=>a.x-b.x);
- strip='<div class="front-reference-panels" aria-label="Front elevation from left to right">'+panels.map(q=>'<span style="flex:'+q.size[0]+'" class="'+(id==='B'&&['B7','B8'].includes(q.key)?'front-wait':/^(B9|L6)$/.test(q.key)?'front-fixed':'')+'">'+esc(q.key)+(/^(B9|L6)$/.test(q.key)?' fixed':'')+'</span>').join('')+'</div>';
+ strip='<div class="front-reference-panels" aria-label="Front elevation from left to right">'+panels.map(q=>'<span style="flex:'+q.size[0]+'" class="'+(/^(B9|L6)$/.test(q.key)?'front-fixed':'')+'">'+esc(q.key)+(/^(B9|L6)$/.test(q.key)?' fixed':'')+'</span>').join('')+'</div>';
  }
  return '<div class="front-reference"><strong>'+esc(view)+'</strong><span> FRONT = '+esc(id==='R'?'open shelf':'door / handle side')+' · BACK = '+esc(back)+' (wall side).</span>'+strip+'<small>'+esc(info)+'</small></div>';
 }
