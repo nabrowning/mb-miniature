@@ -46,6 +46,8 @@ This initial register consolidates known prior requests; it is not a claim that 
 | CUT-08 | Provide a dedicated selectable reusable spacer cutting board with exact marks, labels and individual progress; exclude existing blocks and paper shims from wood cuts. | Scrap-only layout derived from jig sizes, 1 mm gaps, whole-mm cuts, no furniture stock consumption. |
 | CUT-03 | Ruler marks must be usable with the short metric ruler; show paint sides. | Transfer marks from named reference points, show finish/bare glue faces and piece IDs. |
 | UI-10 | Track actual completed and explicitly unfinished work per furniture unit, with direct checkboxes and reasons for missing/deferred steps. | Progress and furniture detail show the same records, remaining and completed steps, editable piece checks and availability; checking a step never completes other steps; preserve legacy progress and navigation. |
+| UI-11 | Default to remaining physical work, not last watched animation. | Selecting furniture opens a checklist only; Build next/Continue choose an actionable unfinished step; completed animations require explicit Review and are reference-only; marking done returns to checklist. Retain search, guides, safe holds and stable navigation. |
+| UI-12 | Show furniture completion directly on the full miniature. | Labels show derived completion or completed/required step counts, distinguish not started/in progress/complete, retain build numbers and click targets, update from shared physical progress. |
 | DATA-01 | Preserve existing construction progress and prior confirmed design choices. | Stable IDs and migration checks; no silent resets or unnecessary recuts. |
 
 ## Mandatory assembly design rule: minimize measuring and guesswork
