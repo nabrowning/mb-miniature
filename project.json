@@ -10045,6 +10045,7 @@
       }
     },
     "jigs": {
+      "stock": [59, 40],
       "note": "Borrow unbuilt parts first if they are safe, available and geometrically suitable. Never glue borrowed pieces. Use clean removable paper or a thin protective film at glue joints. Dedicated jigs are scrap/card only; do not cut a new furniture sheet. All dimensions are nominal whole-mm marks; actual wood thickness and fitted clearances govern. Oven: the same 9 mm supports sit on E under F, then on F under the runners. J01 is not a wood cut. No new hand-cut wood dimension may be fractional or narrower than 2 mm; stock thickness and fit clearances are not cut dimensions.",
       "parts": [
         [

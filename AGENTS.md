@@ -42,6 +42,7 @@ This initial register consolidates known prior requests; it is not a claim that 
 | UI-08 | Minimize empty canvas space around cutting boards. | Fit the SVG bounds to the actual ruler labels and row captions, with small padding; preserve all marks, full physical board outline, scale and zoom. |
 | CUT-07 | Restore 1 mm spacing between cut lines across new/revised cutting layouts, superseding the earlier larger-gap proposal. | Optimizer, editor, transfers, previews and new plans use 1 mm; preserve existing physical cut/mark records and nominal piece dimensions. |
 | CUT-06 | Allow manual rearrangement of rows and individual pieces with sensible automatic snapping/reflow if automatic optimization is insufficient. | Whole-mm snapping, compatible grain/stock, no overlap, no silent movement of already-cut pieces; update marks and preserve progress. |
+| CUT-08 | Provide a dedicated selectable reusable spacer cutting board with exact marks, labels and individual progress; exclude existing blocks and paper shims from wood cuts. | Scrap-only layout derived from jig sizes, 1 mm gaps, whole-mm cuts, no furniture stock consumption. |
 | CUT-03 | Ruler marks must be usable with the short metric ruler; show paint sides. | Transfer marks from named reference points, show finish/bare glue faces and piece IDs. |
 | DATA-01 | Preserve existing construction progress and prior confirmed design choices. | Stable IDs and migration checks; no silent resets or unnecessary recuts. |
 
