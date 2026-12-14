@@ -45,6 +45,7 @@ This initial register consolidates known prior requests; it is not a claim that 
 | CUT-06 | Allow manual rearrangement of rows and individual pieces with sensible automatic snapping/reflow if automatic optimization is insufficient. | Whole-mm snapping, compatible grain/stock, no overlap, no silent movement of already-cut pieces; update marks and preserve progress. |
 | CUT-08 | Provide a dedicated selectable reusable spacer cutting board with exact marks, labels and individual progress; exclude existing blocks and paper shims from wood cuts. | Scrap-only layout derived from jig sizes, 1 mm gaps, whole-mm cuts, no furniture stock consumption. |
 | CUT-03 | Ruler marks must be usable with the short metric ruler; show paint sides. | Transfer marks from named reference points, show finish/bare glue faces and piece IDs. |
+| UI-10 | Track actual completed and explicitly unfinished work per furniture unit, with direct checkboxes and reasons for missing/deferred steps. | Progress and furniture detail show the same records, remaining and completed steps, editable piece checks and availability; checking a step never completes other steps; preserve legacy progress and navigation. |
 | DATA-01 | Preserve existing construction progress and prior confirmed design choices. | Stable IDs and migration checks; no silent resets or unnecessary recuts. |
 
 ## Mandatory assembly design rule: minimize measuring and guesswork

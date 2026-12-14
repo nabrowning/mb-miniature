@@ -223,3 +223,6 @@ Focus expands the current action. The next suggestion respects recorded holds an
 
 ### Architectural draft
 Choose Walls, openings & façade in Full miniature or search door/window/part ID. Wall board shows opening waste; door/window details use a separate 148 × 98 mm 3 mm scrap. Plastic backing cut separately. Ivory/sage paint-only cottage style proposed; verify actual base support, stained-glass dimensions and hinge landing before cutting. Architecture step checks and deferrals saved locally.
+
+### Per-furniture progress checklist (2026-12-14)
+Progress is a primary navigation action. Each furniture detail and Progress overview uses the same saved physical-step and piece records. Check completed steps directly, uncheck to record not done, or mark unfinished work with a reason; open the exact guide as needed. The unreviewed state is distinct from an explicit not-done record. Completed steps remain editable. Legacy whole-unit completion is expanded into prior step records before a correction, and built status is derived from required assembly steps. Hard-blocked and partial operations retain their restrictions. Cut, sanding, paint, collection, and missing-piece status use existing records. Progress is browser-local; export a backup. No layout or geometry changes.
