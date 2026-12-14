@@ -69,6 +69,14 @@ assert.ok(scene().includes('data-scene-object="kitchenFloor"'));
 assert.ok(progressPage().includes('Architecture & floors'));
 assert.ok(catalogBoards(findItem('M:GF1')).length);
 assert.ok(p.architecture.status.includes('HOLD'));
+assert.equal(architectureIndices('facade')[0],12);
+assert.equal(architectureIndices('facade').at(-1),16);
+assert.equal(new Set(p.architecture.stepOrder).size,p.architecture.steps.length);
+for(const [i,pre] of Object.entries(p.architecture.prerequisites))for(const n of pre)assert.ok(architectureOrderNumber(n)<architectureOrderNumber(+i));
+assert.ok(buildNumber('M:M1')>buildNumber('kitchenFloor'));
+assert.ok(buildNumber('W')>buildNumber('facade'));
+assert.ok(projectBuildOrder().includes('data-order-object="gardenDoor"'));
+assert.ok(architectureOrderWarning(2).includes('Mark shared wall'));
 let frames=0,locations=0;
 for(const [uid,steps] of Object.entries(p.buildGuide.guides)){
  for(const [i,step] of steps.entries()){
