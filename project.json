@@ -32,7 +32,8 @@
     },
     "markingIncrement": 1,
     "thicknessProvisional": true,
-    "structureCount": 6
+    "structureCount": 6,
+    "minimumHandCutWidth": 2
   },
   "floor": {
     "kitchen": [
@@ -1542,7 +1543,8 @@
     "Audit: fixed panels contact carcass, equal grate gaps, spacer placement and glue grouping corrected; hardware cure gates and angled 3D closeups. Historical appliance widths and B7/B8 support still require real fit; no permanent wood cuts changed.",
     "Contextual glue mode: current-step contacts only, ghosted mating pieces, contact links and separate dry-fit/glue actions. Oven A contacts B/C/E only; F and D are later operations, not part of back-panel glue. Cut geometry unchanged.",
     "H gauge and two borrowed 9 mm supports visibly locate F; dimensioned contextual joints and all-label toggle restored. Back panels glue via exposed rear edges. Permanent cuts unchanged.",
-    "Sink basin: 34 × 18 outer, 10 mm walls, 30 × 14 opening at (8,8) on S4; verify real fit. New thin offcut uses 1 mm cutting gaps."
+    "Sink basin: 34 × 18 outer, 10 mm walls, 30 × 14 opening at (8,8) on S4; verify real fit. New thin offcut uses 1 mm cutting gaps.",
+    "Adirondack chair requested 2026-12-14; see plannedFurniture.adirondack. Draft only, not included in active cutting lists. User explicitly confirmed exactly 2 mm minimum in-plane hand-cut width; smaller widths prohibited."
   ],
   "wallParts": [
     [
@@ -10045,7 +10047,10 @@
       }
     },
     "jigs": {
-      "stock": [59, 40],
+      "stock": [
+        59,
+        40
+      ],
       "note": "Borrow unbuilt parts first if they are safe, available and geometrically suitable. Never glue borrowed pieces. Use clean removable paper or a thin protective film at glue joints. Dedicated jigs are scrap/card only; do not cut a new furniture sheet. All dimensions are nominal whole-mm marks; actual wood thickness and fitted clearances govern. Oven: the same 9 mm supports sit on E under F, then on F under the runners. J01 is not a wood cut. No new hand-cut wood dimension may be fractional or narrower than 2 mm; stock thickness and fit clearances are not cut dimensions.",
       "parts": [
         [
@@ -11005,5 +11010,43 @@
       "material": "Optional bent craft wire with small base; actual stock unconfirmed."
     },
     "note": "Draft; test real tub, rim and magnet clearance before cutting. Nominal clearance to catch blocks 1 mm."
+  },
+  "plannedFurniture": {
+    "adirondack": {
+      "name": "Adirondack chair",
+      "status": "draft-not-cut-ready",
+      "scale": 19,
+      "x": 10,
+      "y": 95,
+      "w": 40,
+      "d": 48,
+      "h": 50,
+      "face": "front",
+      "frontSeatHeight": 21,
+      "armrestWidth": 8,
+      "minimumHandCutWidth": 2,
+      "cutGap": 1,
+      "stock": {
+        "structure": 3,
+        "slats": 1.5
+      },
+      "proposedSlats": {
+        "back": {
+          "count": 5,
+          "width": 6,
+          "gap": 1
+        },
+        "seat": {
+          "count": 6,
+          "width": 5
+        }
+      },
+      "verification": {
+        "nominalFootprint": "No intersection with current garden unit bounding boxes; 4 mm clearance to garden bed in x; 7 mm to front boundary.",
+        "physicalPlacement": "Cobblestone boundary and as-built furniture positions unverified.",
+        "assembly": "Pending detailed angled joints, glue surfaces, individual lengths, stability, grain, layouts and 3D guide."
+      },
+      "preserveExistingLayouts": true
+    }
   }
 }
