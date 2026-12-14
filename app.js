@@ -194,7 +194,7 @@ const layoutKey=(b=board,k=sheet)=>b+':'+k;
 const layoutEligible=()=>!['structure','fridge','oven'].includes(board);
 const layoutMarked=k=>Object.entries(saved.protocol||{}).some(([key,v])=>(key===layoutKey(board,k)||key.startsWith(layoutKey(board,k)+':'))&&Object.values(v).some(Boolean));
 const layoutFrozen=(items,k)=>items.some(isCut)||layoutMarked(k)||!!saved.cutLayoutLocks?.[layoutKey(board,k)];
-const layoutGap=items=>items.some(a=>/leg|upright/i.test(a.name)&&Math.min(a.w,a.h)<=4)?4:3;
+const layoutGap=()=>1;
 const layoutSignature=items=>items.map(a=>[a.key,a.w,a.h,a.grainRotated?1:0].join('/')).sort().join('|');
 function parts(){
  const original=rawParts();if(!layoutEligible()&&!(layoutPreview&&page==='cut'))return original;
@@ -202,14 +202,14 @@ function parts(){
  if(board==='thinSmall')for(const a of original.out){const to=saved.cutSheetMoves?.[a.key];if(Number.isInteger(to)&&original.sheets[to]?.grain===original.sheets[a.sheet]?.grain)a.sheet=to;}
  for(let k=0;k<original.sheets.length;k++){
   const items=original.out.filter(a=>a.sheet===k),sh=original.sheets[k],record=saved.cutLayouts?.[layoutKey(board,k)];
-  if(!items.length){original.sheets[k]={...sh,y:0,gap:3,optimized:true,layoutRows:[],layoutSig:''};continue}
+  if(!items.length){original.sheets[k]={...sh,y:0,gap:1,optimized:true,layoutRows:[],layoutSig:''};continue}
   let result=null;
   const sig=layoutSignature(items);
   if(layoutPreview&&page==='cut'){const clean=items.map(a=>({...a,rotated:false,dy:0}));result=packCutRows(clean,bw,bh,layoutGap(clean));}
-  else if(record?.sig===sig&&!record.original)result=packCutRows(items,bw,bh,record.gap,record.rows);
+  else if(record?.sig===sig&&!record.original)result=packCutRows(items,bw,bh,layoutFrozen(items,k)?record.gap:layoutGap(items),record.rows);
   else if(!record&&!layoutFrozen(items,k)&&!items.some(a=>a.rotated))result=packCutRows(items,bw,bh,layoutGap(items));
   if(result){
-   const gap=layoutPreview&&page==='cut'?layoutGap(items):record?.sig===sig?record.gap:layoutGap(items);
+   const gap=layoutPreview&&page==='cut'?layoutGap(items):record?.sig===sig&&layoutFrozen(items,k)?record.gap:layoutGap(items);
    original.sheets[k]={...sh,y:result.y,gap,optimized:true,layoutRows:result.rows.map(rr=>[...rr]),layoutSig:sig};
    out.push(...result.out.map(a=>({...a,sheet:k})));
   }else out.push(...items);
@@ -219,7 +219,7 @@ function parts(){
 function rememberCutLayout(){
  const {sheets}=parts(),sh=sheets[sheet];if(layoutPreview||!sh?.optimized)return;
  saved.cutLayouts??={};const key=layoutKey();
- if(!saved.cutLayouts[key]){saved.cutLayouts[key]={sig:sh.layoutSig,gap:sh.gap,rows:sh.layoutRows};save()}
+ if(!saved.cutLayouts[key]||saved.cutLayouts[key].gap!==sh.gap){saved.cutLayouts[key]={sig:sh.layoutSig,gap:sh.gap,rows:sh.layoutRows};save()}
 }
 function layoutState(){
  const g=parts(),items=g.out.filter(a=>a.sheet===sheet),sh=g.sheets[sheet];
@@ -272,7 +272,7 @@ function consolidateCutSheets(){
   if(!candidates.length)continue;
   const best=candidates[0];for(const a of source.items)moves[a.key]=best.target.i;
   best.target.items=best.items;source.items=[];merged++;
-  records[layoutKey(board,source.i)]={sig:'',gap:3,rows:[]};
+  records[layoutKey(board,source.i)]={sig:'',gap:1,rows:[]};
   records[layoutKey(board,best.target.i)]={sig:layoutSignature(best.items),gap:best.gap,rows:best.packed.rows};
  }
  if(!merged){alert('No complete unmarked sheets can be combined at the safe spacing.');return}
@@ -1372,7 +1372,7 @@ function cutting(){
  const detail=chosen?'<div class="cut-detail"><strong>'+esc(chosen.u.name+' · '+chosen.id+' '+chosen.name)+'</strong><br>'+chosen.w+' × '+chosen.h+' mm · '+chosen.t+' mm thick<br>From left: '+chosen.x+' to '+rnd(chosen.x+chosen.w)+' mm · From top: '+chosen.y+' to '+rnd(chosen.y+chosen.h)+' mm'+'<br><strong>Grain: '+arrowName(chosen)+'</strong> · '+esc(chosen.grain.reason)+(mismatch(chosen)?'<br>Grain mismatch — rotate or switch layouts before marking.':'')+(chosen.note?'<br>'+esc(chosen.note):'')+'<br><strong>Paint:</strong> '+esc(paint(chosen))+'</div>':'';
  const tableRows=sel.map(a=>'<tr class="'+(selectedPart===a.key?'cut-selected':'')+'" data-part="'+esc(a.key)+'"><td><input type="checkbox" aria-label="Mark '+esc(a.id)+' cut" data-cut="'+esc(a.key)+'" '+((isCut(a))?'checked':'')+'></td><td><strong>'+esc(a.id)+'</strong> '+esc(a.name)+(reworkKeys.has(a.key)&&!isCut(a)?' <strong class="grain-mismatch">Remake</strong>':'')+(a.grainRotated?' <small>↻ rotated</small>':'')+'<br><small>'+esc(a.u.name)+'</small>'+(a.note?'<br><small>'+esc(a.note)+'</small>':'')+'<br><small><strong>Paint:</strong> '+esc(paint(a))+'</small></td><td>'+a.w+' × '+a.h+'</td><td>'+a.t+' mm</td><td class="'+(mismatch(a)?'grain-mismatch':'')+'">'+arrowName(a)+'<br><small>'+esc(a.grain.priority)+(mismatch(a)?' · mismatch':'')+'</small></td><td>'+a.x+'–'+rnd(a.x+a.w)+'</td><td>'+a.y+'–'+rnd(a.y+a.h)+'</td></tr>').join('');
  const materialText=board==='joinery'?'3 mm scrap · example layout; fit to real stock':board==='rework'?'3 mm · grain vertical':board==='thinSmall'||board==='thinLarge'?'~1.5 mm':'~3 mm';
- const warning=unfit.length?'Does not fit: '+unfit.map(a=>a.id).join(', '):board==='rework'?'Grain must run along the legs. Cut the short ends first.'+(sheets[sheet].optimized?'':' Historical 1 mm-gap scrap plan: the 15 × 96 mm scrap is too small for the new 4 mm fragile-strip spacing. Use a larger verified offcut (at least 24 × 99 mm for two rows of four) before new cutting.'):board==='structure'?'Original sheet cut. Use the scrap plan for replacements.':board==='joinery'?'Use sound 3 mm offcuts; measure actual shelf gaps and magnets before cutting.':historical?'':fixedThin?'':sheetAxis==='unknown'?'Check your sheet grain before cutting.':critical?critical+' critical grain mismatches — resolve before cutting.':board==='thinLarge'&&sheets.length>p.material.thinBalsa.largeCount?'Not enough recorded large thin stock.':board==='thinSmall'&&sheets.length>p.material.thinBalsa.smallCount?'Not enough recorded small thin stock.':'';
+ const warning=unfit.length?'Does not fit: '+unfit.map(a=>a.id).join(', '):board==='rework'?'Grain must run along the legs. Cut the short ends first.':board==='structure'?'Original sheet cut. Use the scrap plan for replacements.':board==='joinery'?'Use sound 3 mm offcuts; measure actual shelf gaps and magnets before cutting.':historical?'':fixedThin?'':sheetAxis==='unknown'?'Check your sheet grain before cutting.':critical?critical+' critical grain mismatches — resolve before cutting.':board==='thinLarge'&&sheets.length>p.material.thinBalsa.largeCount?'Not enough recorded large thin stock.':board==='thinSmall'&&sheets.length>p.material.thinBalsa.smallCount?'Not enough recorded small thin stock.':'';
  const settings='<details class="cut-fold" data-fold="settings"><summary>View & layout settings</summary>'+buttons([['names','Names + sizes'],['sizes','IDs + sizes'],['ids','IDs only'],['none','No labels']],'cutLabel',cutLabel)+'<label><input id="showGrain" type="checkbox" '+(showGrain?'checked':'')+'> Grain arrows</label><label><input id="cutGuides" type="checkbox" '+(cutGuides?'checked':'')+'> Guide lines</label>'+(!fixedThin&&!historical&&!['structure','rework'].includes(board)?buttons([['straight','Straight cuts'],['aligned','Grain-aligned']],'grainLayout',aligned?'aligned':'straight')+'<small>Switching layout changes ruler marks. Choose before marking.</small>':'')+'<p class="muted">Brown = preferred grain mismatch. Red = critical mismatch. Screen zoom is not a physical ruler.</p>'+buttons([['all','All furniture'],...relevant],'unit',unit)+'</details>';
  return '<h2>Cutting plans</h2>'+(sceneSelection?'<button data-object-back>← Back to miniature</button>':'')+planChooser()+jigKit()+'<button data-key="page" data-value="distress">Distress & sort visible pieces →</button><h3 class="selected-plan-heading">'+esc(boardTypes.find(([id])=>id===board)[1])+'</h3>'+(unit!=='all'?'<div class="object-filter"><strong>'+esc(sceneObject(unit).name)+'</strong> · '+sel.length+' highlighted <button data-key="unit" data-value="all">Show all pieces</button></div>':'')+'<p class="sheet-meta">'+materialText+' · '+bw+' × '+bh+' mm · '+ps.filter(isCut).length+'/'+ps.length+' cut</p>'+(warning?'<p class="notice compact-notice">'+esc(warning)+'</p>':'')+(fixedThin?'<p class="sheet-meta"><strong>Use '+(sheetAxis==='x'?'horizontal ↔':'vertical ↕')+' grain stock.</strong> '+esc(sheets[sheet].name)+' · dry-fit before cutting.</p>'+(sheet===1&&!sheets[sheet].optimized?'<p class="cut-hint"><strong>Rows 3–5:</strong> repeat X marks 0 · 28 · 29 · 57 · 58 · 84 · 85 · 111 mm.</p>':'')+'':!historical&&!['structure','rework'].includes(board)?'<div class="grain-quick"><strong>Sheet grain</strong>'+buttons([['unknown','Not checked'],['x','↔ Horizontal'],['y','↕ Vertical']],'grainAxis',sheetAxis)+'</div>':'')+(sheets.length>1?buttons(sheets.map((sh,i)=>[i,fixedThin?(i+1)+' · '+(out.some(a=>a.sheet===i)?sh.name:'Unused sheet')+' '+(sh.grain==='x'?'↔':'↕'):'Sheet '+(i+1)+' of '+sheets.length]),'sheet',sheet):'')+buttons([['all','Whole sheet'],...rs.map(r=>[r,'Row '+(r+1)])],'row',row)+
  layoutToolbar()+'<div class="cut-toolbar"><button data-key="cutFit" data-value="fit" class="'+(cutFit?'active':'')+'">Fit</button><button data-key="cutStep" data-value="-1" aria-label="Zoom out">−</button><label>Zoom <input id="cutZoom" type="range" min=".5" max="14" step=".1" value="'+cutZoom+'"></label><button data-key="cutStep" data-value="1" aria-label="Zoom in">+</button><strong id="cutZoomRead">'+(cutFit?'Fit':Math.round(cutZoom/5*100)+'%')+'</strong></div>'+detail+
