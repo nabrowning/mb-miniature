@@ -1751,7 +1751,7 @@ function resultPreview(id,i){
 }
 function progressMeter(id){
  const st=sceneProgress(id),total=st.total||0;
- return total?'<div class="unit-meter"><progress value="'+st.count+'" max="'+total+'" aria-label="'+esc(by(id).name+' required build progress')+'"></progress><span>'+Math.round(100*st.count/total)+'%</span></div>':'';
+ return total?'<div class="unit-meter"><progress value="'+st.count+'" max="'+total+'" aria-label="'+esc(sceneObject(id).name+' required build progress')+'"></progress><span>'+Math.round(100*st.count/total)+'%</span></div>':'';
 }
 function stepChecklistRow(id,i){
  const key=id+':'+i,st=workStatus(key),rec=st.r,done=workDone(key);
