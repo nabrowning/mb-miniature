@@ -111,8 +111,8 @@ if(wall==='back'){s+=rect(win.start,H-win.sill-win.height,win.width,win.height,'
 if(wall==='left'){s+=rect(150-o.door.start-o.door.width,H-o.door.height,o.door.width,o.door.height,'#a8c2ae')+rect(150-o.bird.start-o.bird.width,H-o.bird.sill-o.bird.height,o.bird.width,o.bird.height,'#d1e6eb')+circ(150-o.bird.start-o.bird.width/2,H-o.bird.sill-o.bird.height/2,9,'#54b3cb')}
 let gardenX=0;for(const id of group){const u=by(id);let x=wall==='back'?u.x-200:wall==='right'?u.y:wall==='left'?150-u.y-u.d:wall==='garden'?gardenX:0;s+=cab(u,x)+txt(x+fw(u)/2,H+8,u.name,4.8)+txt(x+fw(u)/2,H+15,fw(u)+' mm',4.5);gardenX+=fw(u)}return svg('-8 -8 '+(W+16)+' '+(H+30),marblePattern('marble-elev')+s)}
 const rnd=n=>Math.round(n*100)/100;
-const boardTypes=[['spacers','Reusable scrap spacer kit'],['structure','~3 mm furniture'],['rework','~3 mm — remake legs/uprights'],['joinery','~3 mm — new hinge & catch supports'],['thinSmall','2 · Small thin sheets (~1.5 mm)'],['chairThick','Adirondack · 3 mm offcut'],['chairThin','Adirondack · thin sheet'],['walls','~3 mm walls'],['fridge','Fridge — already cut'],['oven','Oven — already cut']];
-function stock(){return p.chair?.boards[board]?.size|| (board==='spacers'?p.buildGuide.jigs.stock:board==='joinery'?p.joinery.stock:board==='rework'?p.cutReports.structure.replacementStock.size:board==='thinSmall'?p.material.thinBalsa.small:board==='thinLarge'?p.material.thinBalsa.large:p.material.board)}
+const boardTypes=[['spacers','Reusable scrap spacer kit'],['structure','~3 mm furniture'],['rework','~3 mm — remake legs/uprights'],['joinery','~3 mm — new hinge & catch supports'],['thinSmall','2 · Small thin sheets (~1.5 mm)'],['chairThick','Adirondack · 3 mm offcut'],['chairThin','Adirondack · thin sheet'],['walls','~3 mm walls'],['wallTrim','~3 mm door & window details'],['fridge','Fridge — already cut'],['oven','Oven — already cut']];
+function stock(){return (board==='wallTrim'?p.architecture.stock:null)||p.chair?.boards[board]?.size|| (board==='spacers'?p.buildGuide.jigs.stock:board==='joinery'?p.joinery.stock:board==='rework'?p.cutReports.structure.replacementStock.size:board==='thinSmall'?p.material.thinBalsa.small:board==='thinLarge'?p.material.thinBalsa.large:p.material.board)}
 function rawParts(){
  if(board==='spacers'){
   const u={id:'J',name:'Reusable spacers',x:200},items=p.buildGuide.jigs.parts.filter(v=>!['J01','J20'].includes(v[0])).flatMap(([id,name,w,h,count,note])=>Array.from({length:count},(_,i)=>({key:'J:'+id+'-'+(i+1),id:id+(count>1?'-'+(i+1):''),name,w,h,t:'any',note,u,originalW:w,originalH:h,grain:{axis:h>=w?'y':'x',priority:Math.min(w,h)<=5?'critical':'preferred',reason:'For wood, align along the longer dimension; card is also suitable.'}})));
@@ -121,8 +121,8 @@ function rawParts(){
   if(!packed)throw Error('Spacer board dimensions do not fit');
   return {out:packed.out.map(v=>({...v,sheet:0})),sheets:[{y:packed.y,gap:1}],unfit:[]};
  }
- const [bw,bh]=stock(),wallUnit={id:'M',name:'Wall blanks',x:200};
- const list=board==='walls'?[{...wallUnit,parts:p.wallParts}]:board==='fridge'?[by('F')]:board==='oven'?[by('O')]:board==='joinery'?p.units:p.units.filter(u=>!['F','P'].includes(u.id)&&u.status!=='existing'&&!u.partsHistorical);
+ const [bw,bh]=stock(),wallUnit={id:'M',name:'Walls & openings',x:200};
+ const list=['walls','wallTrim'].includes(board)?[{...wallUnit,parts:p.wallParts}]:board==='fridge'?[by('F')]:board==='oven'?[by('O')]:board==='joinery'?p.units:p.units.filter(u=>!['F','P'].includes(u.id)&&u.status!=='existing'&&!u.partsHistorical);
  let items=list.flatMap(u=>u.parts.filter(a=>(board==='fridge'||board==='oven')?!a[6]:(board==='rework'?reworkKeys.has(u.id+':'+a[0]):a[6]===board)).map(([id,name,w,h,t,note])=>({key:u.id+':'+id,id,name,w,h,t:t??'?',note,u})));
  if(p.chair?.boards[board]){
  const spec=p.chair.boards[board];items=items.map(a=>({...a,grain:p.grain[a.key],originalW:a.w,originalH:a.h}));
@@ -386,17 +386,18 @@ const isCut=a=>reworkKeys.has(a.key)?!!saved.rework[a.key]:saved.cut[a.key]??(re
 saved.protocol??={};
 // Derive all board references from the current cutting layout, never a duplicate list.
 const sceneExtras={
+ facade:{name:'Walls, openings & façade',filter:'M'},
  'M:M1':{name:'Shared garden / kitchen wall',filter:'M:M1'},
  'M:M2':{name:'Kitchen back wall',filter:'M:M2'},
  'M:M3':{name:'Kitchen right wall',filter:'M:M3'},
- kitchenWindow:{name:'Kitchen window',filter:'M:M2',note:'Window opening and trim cuts are deferred. This is the related wall blank, not a finished window cut list.'},
- birdWindow:{name:'Stained-glass bird window',filter:'M:M1',note:'Glass, opening and trim cuts are deferred. This is the related wall blank.'},
- gardenDoor:{name:'Garden door',filter:'M:M1',note:'Door and trim cuts are deferred. This is the related wall blank.'},
+ kitchenWindow:{name:'Kitchen window',filter:'kitchenWindow'},
+ birdWindow:{name:'Stained-glass bird window',filter:'birdWindow'},
+ gardenDoor:{name:'Garden door',filter:'gardenDoor'},
  gardenFloor:{name:'Garden floor / cobblestones',note:'No cutting-board pieces assigned to the floor or cobblestones.'},
  kitchenFloor:{name:'Kitchen floor',note:'No cutting-board pieces assigned to the floor.'}
 };
 function sceneObject(id){const u=by(id);return sceneExtras[id]||{name:u?.name||(id==='M'?'Wall blanks':'Object'),filter:id,note:u?.status==='existing'?'Already built — no new cutting plan.':u?.parts?.length?'': 'No cutting-board pieces assigned.'}}
-function unitMatches(a,id){return id==='all'||a.u.id===id||a.key===id}
+function unitMatches(a,id){return id==='all'||a.u.id===id||a.key===id||(a.u.id==='M'&&p.architecture.groups[id]?.includes(a.id))}
 function objectBoards(id){
  const obj=sceneObject(id),original=board,groups=[];
  if(!obj.filter)return groups;
@@ -1077,7 +1078,7 @@ function toggleAnimationFocus(){animationFocus=!animationFocus;rememberPlace();c
 // Canonical part lookup, with read-only assembly previews.
 let catalogQuery='',catalogUnit='all',catalogKey='',catalogStep=-1,catalogAction=0,catalogAngle=-32;
 function catalogItems(){
- return p.units.flatMap(u=>u.parts.map(v=>({uid:u.id,unit:u.name,status:u.status,v}))).concat(p.wallParts.map(v=>({uid:'M',unit:'Walls',status:'deferred',v}))).map(a=>{const [id,name,w,h,t,note,stock]=a.v;return {...a,id,name,w,h,t:t??3,note,stock,key:a.uid+':'+id,retired:/superseded/i.test(name)}});
+ return p.units.flatMap(u=>u.parts.map(v=>({uid:u.id,unit:u.name,status:u.status,v}))).concat(p.wallParts.map(v=>({uid:'M',unit:'Walls',status:'draft',v}))).map(a=>{const [id,name,w,h,t,note,stock]=a.v;return {...a,id,name,w,h,t:t??3,note,stock,key:a.uid+':'+id,retired:/superseded/i.test(name)}});
 }
 function catalogMatches(items,query,uid){
  const q=query.toLowerCase().trim(),terms=q.split(/\s+/).filter(Boolean),rank=a=>a.key.toLowerCase()===q?0:a.id.toLowerCase()===q?1:q&&a.id.toLowerCase().startsWith(q)?2:3;
@@ -1094,6 +1095,7 @@ function catalogProjection(deg){
 }
 function catalogGeometry(a){return !a.retired&&p.buildGuide.guides[a.uid]?assemblyShapes(a.uid).find(q=>q.key===a.id):null}
 function catalogContext(a){
+ if(a.uid==='M')return architectureDrawing(architectureObject(a.id),a.id);
  if(a.retired)return '<p class="notice">Superseded — not installed in the current model.</p>';
  if(a.uid==='G')return '<p>Already-built garden bed. '+esc(a.name)+' is a historical draft piece; individual installed geometry is not verified. Do not dismantle or recut.</p>';
  if(a.uid==='M'){const lines=[['M1',200,0,200,150],['M2',200,0,400,0],['M3',400,0,400,150]];return '<svg class="catalog-context" viewBox="-18 -18 436 194" role="img" aria-label="'+esc(a.name)+' location"><rect width="200" height="150" fill="#d9e5c9"/><rect x="200" width="200" height="150" fill="#e4d2b7"/>'+lines.map(([k,x,y,X,Y])=>'<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+(k===a.id?'#b56a24':'#918a7b')+'" stroke-width="'+(k===a.id?7:3)+'"/>').join('')+txt(100,75,'Garden',13)+txt(300,75,'Kitchen',13)+txt(200,166,'Open front',11)+'</svg><p class="muted">Amber = selected wall blank. Openings and trim are deferred.</p>'}
@@ -1121,11 +1123,13 @@ function catalogBoardCards(a){
  }).join('')+'</div>';
 }
 function catalogRelated(a){
+ if(a.uid==='M')return [];
  if(a.retired)return [];
  const steps=p.buildGuide.guides[a.uid]||[],door=a.uid==='O'&&/^G[1-5]$/.test(a.id)?'G4':a.id;
  return steps.map((s,i)=>({s,i,primary:s.parts.includes(a.id),catchStep:!!s.magnets&&(!s.doorPart||s.doorPart===door)&&!!p.magnets?.doors[a.uid]?.some(v=>v.part===door)})).filter(({s,primary,catchStep})=>primary||catchStep||(s.doorPart&&p.hinges.doors[a.uid]?.find(v=>v.part===s.doorPart)?.fixedParts?.includes(a.id))||(s.magnets&&p.magnets.doors[a.uid]?.some(v=>(!s.doorPart||s.doorPart===v.part)&&v.fixedPart===a.id))||(s.glue||[]).some(v=>v.piece===a.id)||(a.uid==='O'&&a.id==='H'&&s.parts.includes('F'))||(a.uid==='S'&&a.id==='S4'&&/sink opening/i.test(s.title)));
 }
 function catalogAssembly(a){
+ if(a.uid==='M')return '<button data-architecture-open="'+esc(architectureObject(a.id))+'">Open wall / opening build guide →</button>';
  const related=catalogRelated(a),steps=p.buildGuide.guides[a.uid]||[];
  if(!related.length)return '<p>'+esc(a.retired?'Not used in current assembly.':a.status==='existing'?'Already assembled; no step-by-step guide recorded.':a.uid==='M'?'Wall assembly is deferred.':'No matching assembly step recorded.')+'</p>';
  if(!related.some(v=>v.i===catalogStep)){catalogStep=(related.find(v=>v.primary)||related[0]).i;catalogAction=0}
@@ -1137,7 +1141,7 @@ function catalogAssembly(a){
 }
 function catalogDetail(){
  const a=catalogItems().find(v=>v.key===catalogKey);if(!a)return '<p class="muted">Select a result to see exactly where it goes.</p>';
- const grain=p.grain?.[a.key],finish=p.finishes?.distressActions?.pieces[a.key],exposure=p.finishes?.faceSorting?.pieces[a.key],labels={distress:'DISTRESS',check:'CHECK FIT FIRST',optional:'OPTIONAL PAINT WEAR',later:'LATER',skip:'NO DISTRESS'},status=a.retired?'Superseded — do not use':a.status==='existing'?'Already built':a.stock==='plastic'?'Clear plastic':reworkKeys.has(a.key)?'Use sound replacement only':a.stock==='joinery'?'New 3 mm scrap support':a.status==='partial'?'Fridge partly assembled — inspect first':a.uid==='M'?'Deferred wall blank':'Balsa';
+ const grain=p.grain?.[a.key],finish=p.finishes?.distressActions?.pieces[a.key],exposure=p.finishes?.faceSorting?.pieces[a.key],labels={distress:'DISTRESS',check:'CHECK FIT FIRST',optional:'OPTIONAL PAINT WEAR',later:'LATER',skip:'NO DISTRESS'},status=a.retired?'Superseded — do not use':a.status==='existing'?'Already built':a.stock==='plastic'?'Clear plastic':reworkKeys.has(a.key)?'Use sound replacement only':a.stock==='joinery'?'New 3 mm scrap support':a.status==='partial'?'Fridge partly assembled — inspect first':a.uid==='M'?'Architecture · dry-fit first':'Balsa';
  const q=catalogGeometry(a)||{key:a.id,x:0,y:0,z:0,size:[a.w,a.h,a.t],shape:'box'};
  return '<div class="catalog-detail-card">'+pieceButton(a)+'<h3>'+esc(a.unit+' · '+a.id)+'</h3>'+(!a.retired?'<label class="catalog-availability">Availability <select data-work-availability="'+esc(a.key)+'">'+[['present','Have it'],['missing','Missing'],['unknown','Not checked']].map(([k,t])=>'<option value="'+k+'" '+(workAvailability(a.key)===k?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+'<div class="catalog-overview">'+dimensionThumbnail(q,catalogProjection(-32))+'<div><strong>'+esc(a.name)+'</strong><p>'+a.w+' × '+a.h+' × '+a.t+' mm · '+esc(status)+'</p>'+(grain?'<p><strong>Grain:</strong> '+esc(grain.axis==='x'?'along first dimension ('+a.w+' mm)':'along second dimension ('+a.h+' mm)')+' · '+esc(grain.priority)+'</p>':'')+(a.note?'<small>'+esc(a.note)+'</small>':'')+'</div></div><h3>Where it goes</h3><div id="catalogContext">'+catalogContext(a)+'</div><h3>How it attaches</h3><div id="catalogAssembly">'+catalogAssembly(a)+'</div><h3>Where to find the cutout</h3>'+catalogBoardCards(a)+'<details class="cut-fold" open><summary>Distress, exposed faces &amp; paint</summary>'+(finish?'<p><strong>'+esc(labels[finish.action])+'</strong> · '+esc(finish.note)+'</p>':'')+(exposure?'<p><strong>'+esc(exposure.faces===2?'Both faces / four long faces exposed':exposure.faces===1?'One broad face exposed':'Neither broad face exposed')+'</strong> · '+esc(exposure.note)+'</p>':'')+'<p>'+esc(p.finishes?.paintFaces?.[a.key]||'Check actual exposed faces.')+'</p></details></div>';
 }
@@ -1151,11 +1155,11 @@ function selectCatalogPiece(key){catalogKey=key;catalogStep=-1;catalogAction=0;c
 let distressFilter='distress';
 function distressGuide(){
  const plan=p.finishes?.faceSorting,actionPlan=p.finishes?.distressActions;if(!plan||!actionPlan)return '<h2>Distress & sort</h2><p>No surface sorting plan available.</p>';
- const items=p.units.flatMap(u=>u.parts.map(v=>({uid:u.id,unit:u.name,status:u.status,v}))).concat(p.wallParts.map(v=>({uid:'M',unit:'Walls',status:'deferred',v}))).map(a=>{const key=a.uid+':'+a.v[0],f=plan.pieces[key],d=actionPlan.pieces[key];return {...a,key,faces:f?.faces,exposure:f?.note,action:d?.action,distress:d?.note}});
+ const items=p.units.flatMap(u=>u.parts.map(v=>({uid:u.id,unit:u.name,status:u.status,v}))).concat(p.wallParts.map(v=>({uid:'M',unit:'Walls',status:'draft',v}))).map(a=>{const key=a.uid+':'+a.v[0],f=plan.pieces[key],d=actionPlan.pieces[key];return {...a,key,faces:f?.faces,exposure:f?.note,action:d?.action,distress:d?.note}});
  const names={distress:'DISTRESS',check:'CHECK FIT FIRST',optional:'OPTIONAL PAINT WEAR',later:'LATER',skip:'NO DISTRESS'};
  const filters=[['distress','Needs distressing'],['check','Check fit first'],['optional','Appliance wear'],['later','Walls later'],['skip','No distress'],['all','All pieces']];
  const shown=items.filter(a=>distressFilter==='all'||a.action===distressFilter);
- const renderItem=a=>{const [id,name,w,h,t]=a.v,retired=/superseded/i.test(name),plastic=a.v[6]==='plastic',marble=hasMarble({id:a.uid})&&id===a.uid+'4',status=retired?'Superseded — do not use':plastic?'Plastic':marble?'Marble':a.status==='existing'?'Already built':a.status==='deferred'?'Deferred wall blank':reworkKeys.has(a.key)?'Use sound replacement only':'';
+ const renderItem=a=>{const [id,name,w,h,t]=a.v,retired=/superseded/i.test(name),plastic=a.v[6]==='plastic',marble=hasMarble({id:a.uid})&&id===a.uid+'4',status=retired?'Superseded — do not use':plastic?'Plastic':marble?'Marble':a.status==='existing'?'Already built':a.status==='deferred'?'Architecture · dry-fit first':reworkKeys.has(a.key)?'Use sound replacement only':'';
  return '<label class="distress-piece"><input type="checkbox" data-distress-sort="'+esc(a.key)+'" '+(saved.distressSorted[a.key]?'checked':'')+'><span><strong class="distress-action '+esc(a.action||'skip')+'">'+esc(names[a.action]||'UNCLASSIFIED')+'</strong><strong data-card-link="'+esc(a.key)+'">'+esc(id)+' · '+esc(name)+' ↗</strong><small>'+w+' × '+h+' × '+(t??3)+' mm'+(status?' · '+esc(status):'')+'</small><span>'+esc(a.distress||'Check project data')+'</span><small>Exposure: '+esc(a.exposure||'Unknown')+'</small></span></label>'};
  const sub=(n,title)=>{const subset=shown.filter(a=>a.faces===n),units=[...new Set(subset.map(a=>a.unit))];if(!subset.length)return '';
  return '<section class="face-subgroup"><h3>'+esc(title)+' · '+subset.length+' pieces</h3>'+units.map(name=>'<h4>'+esc(name)+'</h4><div class="distress-grid">'+subset.filter(a=>a.unit===name).map(renderItem).join('')+'</div>').join('')+'</section>'};
@@ -1283,6 +1287,8 @@ function workComplete(key,retrospective=false){
 function workFurnitureDone(id){return p.buildGuide.guides[id].every((s,i)=>workRule(id+':'+i).prepOnly||workDone(id+':'+i))}
 
 function assemblyGuide(id){
+ if(p.architecture.groups[id])return architectureGuide(id);
+ if(!by(id))return '';
  const steps=p.buildGuide?.guides[id];if(!steps)return prepGuide(id,true);
  const i=guideIndex(id),step=steps[i],frames=visualFrames(id,i),n=visualIndex(id,i),f=frames[n],last=i===steps.length-1&&n===frames.length-1;
  const map=new Map([...by(id).parts,...(p.hardware?.[id]||[]).map(v=>[v.id,v.name,v.w,v.h])].map(v=>[v[0],v]));
@@ -1317,10 +1323,10 @@ function planChooser(){
  const original=board,stats={};
  // The packing function uses the selected material; restore it before rendering.
  try{for(const [id] of boardTypes){board=id;const g=parts();stats[id]={sheets:new Set(g.out.map(a=>a.sheet)).size,total:g.out.length,cut:g.out.filter(isCut).length,unfit:g.unfit.length}}}finally{board=original}
- const full=['structure','thinSmall','walls'],names={chairThick:'Scrap · Adirondack chair',chairThin:'Thin · Adirondack chair',spacers:'Scrap · Reusable spacers',structure:'1 · Thick furniture',thinSmall:'2 · Small thin',walls:'3 · Walls',rework:'Scrap · Remake legs',joinery:'Scrap · Hinge & catch supports',fridge:'Fridge',oven:'Oven'};
+ const full=['structure','thinSmall','walls'],names={wallTrim:'Scrap · Door & window details',chairThick:'Scrap · Adirondack chair',chairThin:'Thin · Adirondack chair',spacers:'Scrap · Reusable spacers',structure:'1 · Thick furniture',thinSmall:'2 · Small thin',walls:'3 · Walls',rework:'Scrap · Remake legs',joinery:'Scrap · Hinge & catch supports',fridge:'Fridge',oven:'Oven'};
  const physical=full.reduce((n,id)=>n+stats[id].sheets,0),remaining=full.filter(id=>id!=='structure').reduce((n,id)=>n+(stats[id].cut===stats[id].total?0:stats[id].sheets),0),remake=stats.rework.total-stats.rework.cut;
  function card(id){const s=stats[id],active=board===id,status=id==='structure'?'Original cut':id==='rework'?remake+' left':s.cut===s.total?'Cut':(s.total-s.cut)+' pieces left';return '<button class="plan-card '+(active?'active':'')+'" data-key="board" data-value="'+id+'" aria-pressed="'+active+'"><strong>'+esc(names[id])+'</strong><small>'+esc(status)+(s.sheets>1?' · '+s.sheets+' sheets':'')+'</small></button>'}
- return '<div class="plan-overview"><p class="plan-count-line"><strong>'+physical+' full sheets</strong> · '+remaining+' left to cut · '+remake+' replacement pieces<br><small>12 × 8 thin sheet reserved — no cuts.</small></p><div class="plan-grid">'+[...full,'rework','joinery','spacers','chairThick','chairThin'].map(card).join('')+'</div><details data-fold="historical" '+(['fridge','oven'].includes(board)?'open':'')+'><summary>Already-cut appliances</summary><div class="plan-grid">'+['fridge','oven'].map(card).join('')+'</div></details></div>';
+ return '<div class="plan-overview"><p class="plan-count-line"><strong>'+physical+' full sheets</strong> · '+remaining+' left to cut · '+remake+' replacement pieces<br><small>12 × 8 thin sheet reserved — no cuts.</small></p><div class="plan-grid">'+[...full,'rework','joinery','spacers','chairThick','chairThin','wallTrim'].map(card).join('')+'</div><details data-fold="historical" '+(['fridge','oven'].includes(board)?'open':'')+'><summary>Already-cut appliances</summary><div class="plan-grid">'+['fridge','oven'].map(card).join('')+'</div></details></div>';
 }
 function stockSummary(){return '<div class="cut-detail"><strong>Stock inventory</strong><br>6 large sheets · ~3 mm planning thickness (assumed 12 × 12 in; verify size)<br>'+esc(p.material.thinBalsa.smallAvailability)+' (148 × 98 mm conservative working area)<br>Separate 12 × 8 in thin sheet · reserved for future projects.<br>Furniture and wall boards share the same six large sheets. Historical appliance cuts and the already-built garden bed are excluded from new stock requirements; check remaining uncut stock and offcuts.</div>'}
 function cutting(){
@@ -1345,7 +1351,11 @@ function cutting(){
   const title=esc(a.id+' — '+a.name+(a.grainRotated?' (rotated)':'')+' · '+a.w+' × '+a.h+' mm · '+a.t+' mm thick · grain '+arrowName(a)+' · '+a.grain.reason),dims=a.w+' × '+a.h;
   const cy=a.y+a.h/2,cx=a.x+a.w/2;
   art+='<g role="button" tabindex="0" aria-label="'+title+'" data-part="'+esc(a.key)+'" opacity="'+(active?1:.22)+'" style="cursor:'+(layoutEditing?'grab':'pointer')+'"><title>'+title+'</title><rect x="'+a.x+'" y="'+a.y+'" width="'+a.w+'" height="'+a.h+'" fill="'+(checked?'#dce4d6':active&&unit!=='all'?'#90d9ce':color(a.u))+'" stroke="'+(picked?'#00736e':showGrain&&mismatch(a)?(a.grain.priority==='critical'?'#ad3f28':'#9a6a25'):'#465c50')+'" stroke-width="'+(picked?.7:showGrain&&mismatch(a)?.65:unit!=='all'&&active?.7:.25)+'"/>';
-  const bracketBlank=a.u.id==='W'&&/^WB[5-8]$/.test(a.id);
+  if(a.u.id==='M'&&p.architecture.openings[a.id])for(const h of p.architecture.openings[a.id]){
+ const rotated=a.grainRotated||a.rotated,xx=rotated?a.x+a.originalH-h.y-h.h:a.x+h.x,yy=rotated?a.y+h.x:a.y+h.y;
+ art+='<rect x="'+xx+'" y="'+yy+'" width="'+(rotated?h.h:h.w)+'" height="'+(rotated?h.w:h.h)+'" fill="#f8d8ca" stroke="#a94a32" stroke-width=".65" stroke-dasharray="2 1" pointer-events="none"/>';
+ }
+ const bracketBlank=a.u.id==='W'&&/^WB[5-8]$/.test(a.id);
   if(bracketBlank)art+='<path data-trim-cut="'+esc(a.key)+'" d="M'+a.x+' '+(a.y+a.h)+' L'+(a.x+a.w)+' '+a.y+'" stroke="#75431d" stroke-width=".42" stroke-dasharray="1.2 .7" fill="none" pointer-events="none"/>';
   // Keep labels inside the physical part; turn narrow vertical sticks to read along their length.
   if(cutLabel!=='none'){
@@ -1414,7 +1424,7 @@ function cutting(){
  const rowGuide=row!=='all'&&mixed?'Row '+(Number(row)+1)+': draw R5 separately from the stick block. Keep all horizontal stick cuts to the right of R5. Use the exact X/Y block markings below; the long direction of each stick must follow the wood grain.':row==='all'?'Choose a row to isolate its exact ruler marks. In whole-sheet view, the top ruler combines X marks from all rows; do not draw vertical lines across the entire sheet. Short-piece bottom lines stop at the piece edges.':'Row '+(Number(row)+1)+': from top edge mark '+start+' and '+rnd(end)+' mm. From the original left edge mark '+guideX.join(' · ')+' mm. Draw verticals only between these two horizontal lines. For shorter pieces, cut their bottom edge only between their own X marks; see the piece table.';
 
  const paint=a=>board==='spacers'?'None — temporary guide, never glue.':p.finishes?.paintFaces?.[a.key]||'Check exposed surfaces after dry fitting.';
- const detail=chosen?'<div class="cut-detail"><strong>'+esc(chosen.u.name+' · '+chosen.id+' '+chosen.name)+'</strong><br>'+chosen.w+' × '+chosen.h+' mm · '+(board==='spacers'?'any suitable thickness':chosen.t+' mm thick')+'<br>From left: '+chosen.x+' to '+rnd(chosen.x+chosen.w)+' mm · From top: '+chosen.y+' to '+rnd(chosen.y+chosen.h)+' mm'+'<br><strong>Grain: '+arrowName(chosen)+'</strong> · '+esc(chosen.grain.reason)+(mismatch(chosen)?'<br>Grain mismatch — rotate or switch layouts before marking.':'')+(chosen.note?'<br>'+esc(chosen.note):'')+'<br><strong>Paint:</strong> '+esc(paint(chosen))+'</div>':'';
+ const detail=chosen?'<div class="cut-detail"><strong>'+esc(chosen.u.name+' · '+chosen.id+' '+chosen.name)+'</strong><br>'+chosen.w+' × '+chosen.h+' mm · '+(board==='spacers'?'any suitable thickness':chosen.t+' mm thick')+'<br>From left: '+chosen.x+' to '+rnd(chosen.x+chosen.w)+' mm · From top: '+chosen.y+' to '+rnd(chosen.y+chosen.h)+' mm'+'<br><strong>Grain: '+arrowName(chosen)+'</strong> · '+esc(chosen.grain.reason)+(mismatch(chosen)?'<br>Grain mismatch — rotate or switch layouts before marking.':'')+(chosen.note?'<br>'+esc(chosen.note):'')+'<br><strong>Paint:</strong> '+esc(paint(chosen))+'</div>'+ (chosen.u.id==='M'?architectureMarks(chosen.id):''):'';
  const tableRows=sel.filter(a=>unit==='all'||saved.showFinishedCuts||!isCut(a)||a.key===selectedPart||layoutEditing).map(a=>'<tr class="'+(selectedPart===a.key?'cut-selected':'')+'" data-part="'+esc(a.key)+'"><td><input type="checkbox" aria-label="Mark '+esc(a.id)+' cut" data-cut="'+esc(a.key)+'" '+((isCut(a))?'checked':'')+'></td><td><strong>'+esc(a.id)+'</strong> '+esc(a.name)+(reworkKeys.has(a.key)&&!isCut(a)?' <strong class="grain-mismatch">Remake</strong>':'')+(a.grainRotated?' <small>↻ rotated</small>':'')+'<br><small>'+esc(a.u.name)+'</small>'+(a.note?'<br><small>'+esc(a.note)+'</small>':'')+'<br><small><strong>Paint:</strong> '+esc(paint(a))+'</small></td><td>'+a.w+' × '+a.h+'</td><td>'+(board==='spacers'?'Any suitable':a.t+' mm')+'</td><td class="'+(mismatch(a)?'grain-mismatch':'')+'">'+arrowName(a)+'<br><small>'+esc(a.grain.priority)+(mismatch(a)?' · mismatch':'')+'</small></td><td>'+a.x+'–'+rnd(a.x+a.w)+'</td><td>'+a.y+'–'+rnd(a.y+a.h)+'</td></tr>').join('');
  const materialText=board==='chairThin'?'~1.5 mm · chair only':board==='chairThick'?'3 mm · chair offcut only':board==='spacers'?'Scrap wood or stiff card · no new furniture sheet':board==='joinery'?'3 mm scrap · example layout; fit to real stock':board==='rework'?'3 mm · grain vertical':board==='thinSmall'||board==='thinLarge'?'~1.5 mm':'~3 mm';
  const warning=board==='spacers'?'J01: existing paper/card shims; J20: existing 20 mm blocks. Neither requires a wood cut. Check scrap size and fit before cutting.':unfit.length?'Does not fit: '+unfit.map(a=>a.id).join(', '):board==='rework'?'Grain must run along the legs. Cut the short ends first.':board==='structure'?'Original sheet cut. Use the scrap plan for replacements.':board==='joinery'?'Use sound 3 mm offcuts; measure actual shelf gaps and magnets before cutting.':historical?'':fixedThin?'':sheetAxis==='unknown'?'Check your sheet grain before cutting.':critical?critical+' critical grain mismatches — resolve before cutting.':board==='thinLarge'&&sheets.length>p.material.thinBalsa.largeCount?'Not enough recorded large thin stock.':board==='thinSmall'&&sheets.length>p.material.thinBalsa.smallCount?'Not enough recorded small thin stock.':'';
@@ -1488,14 +1498,14 @@ function listMatches(scope=''){
  const pieces=catalogMatches(catalogItems(),q,scope||'all');
  const rows=pieces.map(a=>hit('data-inspect="'+esc(a.key)+'"',a.id+' · '+a.name,[a.unit,a.w+' × '+a.h+' mm',summaryFor(a)].filter(Boolean).join(' · ')));
  const exact=pieces.findIndex(a=>[a.id,a.key].some(k=>k.toLowerCase()===q));
- const furniture=units().filter(u=>scope?u.id===scope:matches(u.name)).map(u=>hit('data-furniture="'+u.id+'"',u.name,'View in miniature & resume guide'));
+ const architectureHits=scope&&scope!=='M'?[]:Object.keys(p.architecture.groups).filter(id=>matches(sceneObject(id).name)).map(id=>hit('data-furniture="'+esc(id)+'"',sceneObject(id).name,'Wall / opening build guide')); const furniture=units().filter(u=>scope?u.id===scope:matches(u.name)).map(u=>hit('data-furniture="'+u.id+'"',u.name,'View in miniature & resume guide'));
  const steps=[];
  if(q)for(const [uid,guide] of Object.entries(p.buildGuide.guides))guide.forEach((s,i)=>{
  const hw=(p.hardware[uid]||[]).filter(h=>s.parts.includes(h.id));
  if(matches([by(uid).name,s.title,...s.parts,...hw.map(h=>h.name),s.doorPart,s.magnets?'magnets':'',s.doorPart&&!s.magnets?'hinges':''].join(' ')))steps.push(stepHit(uid,i));
  });
  const views=scope?[]:tabs.filter(([,name])=>matches(name)).map(([k,name])=>hit('data-view="'+k+'"',name));
- results.innerHTML=[exact>=0?rows.splice(exact,1)[0]:'',...furniture,...views,...steps,...rows].join('')||'<p>No match. Try a piece ID or furniture name.</p>';
+ results.innerHTML=[exact>=0?rows.splice(exact,1)[0]:'',...furniture,...architectureHits,...views,...steps,...rows].join('')||'<p>No match. Try a piece ID or furniture name.</p>';
  finder.scrollTop=0;
 }
 function inspect(a){
@@ -1506,7 +1516,7 @@ function inspect(a){
  const check=(k,label,on)=>'<label><input type="checkbox" data-track="'+k+'" '+(on?'checked':'')+'> '+label+'</label>';
  const steps=installed(a);
  results.innerHTML='<button data-browse="'+uid+'">← '+esc(a.unit)+'</button><h3>'+esc(id+' · '+a.name)+'</h3>'+
- esc(a.w+' × '+a.h+' × '+a.t+' mm · '+(a.retired?'Superseded — do not use':a.stock==='plastic'?'Clear plastic':a.uid==='M'?'Deferred wall blank':'Balsa'))+
+ esc(a.w+' × '+a.h+' × '+a.t+' mm · '+(a.retired?'Superseded — do not use':a.stock==='plastic'?'Clear plastic':a.uid==='M'?'Architecture · dry-fit first':'Balsa'))+
  (a.note?'<p>'+esc(a.note)+'</p>':'')+
  (a.retired?'':'<div class="links" data-record="'+esc(key)+'">'+quickChecks(a,boards.length)+
  (face?check('sorted','Sorted',saved.distressSorted[key]):'')+
@@ -1516,7 +1526,7 @@ function inspect(a){
  [...new Set([...related.map(r=>r.i),...knobs.map(h=>p.buildGuide.guides[uid].findIndex(s=>s.parts.includes(h.id)))])].sort((a,b)=>a-b).map(i=>stepHit(uid,i)).join('')+
  (hinge||mag?'<details><summary>Hardware & mounting</summary>'+[hinge?.material,hinge?.mount,mag?.landing,...knobs.map(h=>h.id+' · '+h.name)].filter(Boolean).map(t=>'<p>'+esc(t)+'</p>').join('')+'<div class="links">'+[...(hinge?.fixedParts||[]),mag?.fixedPart].map(k=>pieceButton(findItem(uid+':'+k))).join('')+'</div></details>':'')+
  '<details><summary>Paint & distress</summary>'+[finish?.action,finish?.note,face?.note,p.finishes.paintFaces[key]].filter(Boolean).map(t=>'<p>'+esc(t)+'</p>').join('')+(catalogGeometry(a)?paintOrientationPanel(uid,{parts:[id]},{}):'')+'</details>'+
- '<details open><summary>Where it goes</summary>'+catalogContext(a)+'</details>';
+ (uid==='M'?'<button data-furniture="'+esc(architectureObject(id))+'">Open wall / opening build guide →</button>':'')+'<details open><summary>Where it goes</summary>'+catalogContext(a)+'</details>';
  finder.scrollTop=0;
 }
 
@@ -1652,7 +1662,7 @@ function resume(){
 }
 function primaryNav(){
  const v=resumePoint;
- const label=v?.page==='cut'?boardTypes.find(([b])=>b===v.board)[1]+' · '+(v.sheet+1):v?by(v.id).name:'';
+ const label=v?.page==='cut'?boardTypes.find(([b])=>b===v.board)[1]+' · '+(v.sheet+1):v?sceneObject(v.id).name:'';
  return '<button data-home>Miniature</button>'+(v?'<button class="active" data-continue>Continue · '+esc(label)+'</button>':'')+
  '<details><summary>Tools</summary>'+buttons(tabs.slice(1),'page',page)+'</details>';
 }
@@ -1724,3 +1734,30 @@ window.addEventListener('pagehide',rememberPlace);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberPlace()});
 resumePoint=readPoint();
 if(resumePoint)resume();else render();
+
+function architectureObject(k){return k.startsWith('MB')?'birdWindow':k.startsWith('MK')?'kitchenWindow':k.startsWith('MD')?'gardenDoor':'M:'+k}
+function architectureMarks(k){
+ const part=p.wallParts.find(v=>v[0]===k),holes=p.architecture.openings[k];if(!holes?.length)return '';
+ const [,,w,h]=part;return '<div class="cut-detail"><b>Opening cuts · '+k+'</b><p>X from named left edge; Y from TOP. Pink = waste.</p>'+svg('-15 -15 '+(w+30)+' '+(h+30),rect(0,0,w,h,'#f3e6ce')+holes.map(v=>rect(v.x,v.y,v.w,v.h,'#f3c5b6')+txt(v.x+v.w/2,v.y+v.h/2,v.w+' × '+v.h,6)).join('')+txt(w/2,-4,w+' mm',7)+txt(w/2,h+9,'BOTTOM / FLOOR',7))+holes.map(v=>'<p><b>'+esc(sceneObject(v.id).name)+'</b> · X '+v.x+'–'+(v.x+v.w)+' · Y '+v.y+'–'+(v.y+v.h)+' mm.</p>').join('')+'</div>';
+}
+function architectureDrawing(id,highlight='',cut=false){
+ const A=p.architecture,C=A.palette,objects=[];
+ const add=(key,x,y,z,w,d,h,kind='wall')=>{if(Math.min(w,d,h)>0){const c=C[kind]||C.wall;objects.push({key,x,y,z,size:[w,d,h],shape:'box',palette:[c,c,c]})}};
+ const wall=(key,X,Y,back)=>{const W=key==='M2'?200:150,H=135,holes=A.openings[key],xs=[0,W,...holes.flatMap(q=>[q.x,q.x+q.w])].sort((a,b)=>a-b);
+ const box=(k,u,z,w,h,kind='wall',depth=3,offset=0)=>back?add(k,X+u,Y+offset,z,w,depth,h,kind):add(k,X+offset,Y+u,z,depth,w,h,kind);
+ for(let i=0;i<xs.length-1;i++){const x=xs[i],w=xs[i+1]-x;if(!w)continue;const q=holes.find(v=>x>=v.x&&x+w<=v.x+v.w);if(!q)box(key,x,0,w,H);else{const z=H-q.y-q.h;box(key,x,0,w,z);box(key,x,z+q.h,w,H-z-q.h)}}
+ if(cut)return;
+ for(const q of holes){const z=H-q.y-q.h,door=q.id==='gardenDoor',prefix=door?'MD':q.id==='birdWindow'?'MB':'MK';
+ box(prefix+(door?'2':'1'),q.x,z,2,q.h,'trim');box(prefix+(door?'3':'2'),q.x+q.w-2,z,2,q.h,'trim');box(prefix+(door?'4':'3'),q.x+2,z+q.h-2,q.w-4,2,'trim');if(!door)box(prefix+'4',q.x+2,z,q.w-4,2,'trim');
+ if(door)box('MD1',q.x+3,z+1,q.w-6,q.h-4,'door');else box(prefix+'5',q.x-2,z-2,q.w+4,q.h+4,'glass',.3,back?-.3:3);
+ }};
+ if(id==='facade'){wall('M1',-3,0,false);wall('M2',0,-3,true);wall('M3',200,0,false);add('Floor',0,0,-3,200,150,3)}else if(id==='M:M2'||id==='kitchenWindow')wall('M2',0,0,true);else if(id==='M:M3')wall('M3',0,0,true);else wall('M1',0,0,true);
+ return isoView(objects,{angle:id==='facade'?-35:-12,tilt:24,title:sceneObject(id).name,footer:cut?'Cut openings before adding lining':'Nominal fit · verify actual parts',selected:highlight?[highlight]:[],moves:highlight?{[highlight]:[0,-15,10]}:{},allLabels:false});
+}
+function architectureGuide(id){
+ const A=p.architecture,steps=A.steps,def=id==='facade'?0:Math.max(0,steps.findIndex(s=>s.object===id)),i=Math.min(steps.length-1,saved.architectureStep?.[id]??def),s=steps[i],g=A.groups[id];
+ const nav='<div class="assembly-controls stable-nav"><button data-arch-step="-1" '+(i===0?'disabled':'')+'>← Back</button><button data-arch-replay>Replay</button><button data-arch-reset>Start over</button><button class="active" data-arch-step="1" '+(i===steps.length-1?'disabled':'')+'>Next →</button></div>';
+ return '<div class="assembly-guide" id="assemblyGuide"><p class="notice">'+esc(A.status)+'</p><p>'+esc(A.style)+'</p>'+nav+'<details class="prep-guide"><summary>Gather pieces</summary><div class="prep-grid">'+p.wallParts.filter(v=>g.includes(v[0])).map(v=>'<label class="prep-piece"><input type="checkbox" data-arch-gather="'+v[0]+'" '+(saved.collected['M:'+v[0]]?'checked':'')+'>'+svg('0 0 '+v[2]+' '+v[3],rect(0,0,v[2],v[3],v[6]==='plastic'?'#b8dce0':'#e4d2b7'))+'<strong>'+v[0]+'</strong><span>'+esc(v[1])+'</span><small>'+v[2]+' × '+v[3]+' mm</small></label>').join('')+'</div><p>Also: fabric tape, paper shims, L-square, plastic-compatible glue, optional bead knob.</p></details><div class="visual-player"><div class="visual-prompt"><strong>'+(i+1)+' / '+steps.length+' · '+esc(s.title)+'</strong></div>'+architectureDrawing(s.object,s.parts.length===1?s.parts[0]:'',i>=1&&i<=3)+(i>=1&&i<=3?architectureMarks(s.parts[0]):'')+'<p class="cut-detail">'+esc(s.action)+'</p><p class="cut-detail"><b>Check:</b> '+esc(s.check)+'</p></div><div class="links">'+s.parts.map(k=>'<button data-inspect="M:'+k+'">'+k+' · details</button>').join('')+'</div><label><input type="checkbox" data-arch-done="'+i+'" '+(saved.architectureDone?.[i]?'checked':'')+'> Physically finished / cured</label><label><input type="checkbox" data-arch-skip="'+i+'" '+(saved.architectureSkip?.[i]?'checked':'')+'> Defer / missing piece</label><details class="cut-fold"><summary>All architecture steps</summary>'+steps.map((v,n)=>'<button data-arch-jump="'+n+'">'+(saved.architectureDone?.[n]?'✓ ':'')+(n+1)+' · '+esc(v.title)+'</button>').join('')+'</details></div>';
+}
+$('panel').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.architectureOpen){page='full';selectScene(d.architectureOpen);return}if(!p.architecture.groups[sceneSelection])return;if(d.archStep!==undefined||d.archReset!==undefined||d.archJump!==undefined||d.archReplay!==undefined){const id=sceneSelection,def=id==='facade'?0:Math.max(0,p.architecture.steps.findIndex(s=>s.object===id));saved.architectureStep??={};const old=saved.architectureStep[id]??def,y=$('assemblyGuide')?.querySelector('[data-arch-step="1"]')?.getBoundingClientRect().top;saved.architectureStep[id]=Math.max(0,Math.min(p.architecture.steps.length-1,d.archJump!==undefined?+d.archJump:d.archReset!==undefined?def:old+Number(d.archStep||0)));save();refreshAssembly();const next=$('assemblyGuide')?.querySelector('[data-arch-step="1"]');if(next&&Number.isFinite(y))window.scrollBy(0,next.getBoundingClientRect().top-y);}});
+$('panel').addEventListener('change',e=>{const d=e.target.dataset;if(d.archGather){saved.collected['M:'+d.archGather]=e.target.checked;save()}if(d.archDone!==undefined){(saved.architectureDone??={})[d.archDone]=e.target.checked;if(e.target.checked)(saved.architectureSkip??={})[d.archDone]=false;save();refreshAssembly()}if(d.archSkip!==undefined){(saved.architectureSkip??={})[d.archSkip]=e.target.checked;save()}});

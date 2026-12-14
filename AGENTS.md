@@ -132,3 +132,6 @@ Next session: confirm printer media, run calibration and adhesive test, then cut
 ## Simplified workspace requirements (2026-12-14)
 
 UI-10 through UI-19, in order. Resume the last physical task across visits. Keep cutting, finishing, gathering and assembly together by furniture. Recommend one eligible task considering missing parts and curing. Collapse completed work with a reveal option. Highlight outstanding cuts without rearranging stock. Use consistent status colors and text. Offer quick cut, sand, paint and collection checks independent of physical assembly. Keep a focused player with stable controls. Link unmet prerequisites and offer independent work. Keep the home view centered on the miniature, Continue, Find and Tools. New features should remove an action, resolve uncertainty or stay hidden until relevant.
+
+
+- **ARCH-01 (2026-12-14):** Add wall, door and window cutouts, visual building instructions and simple elegant façade in the existing workspace. Keep open front, whole mm, minimum wood width 2 mm, 1 mm stock gaps, existing opening positions and physical fit gates. Colors provisional.

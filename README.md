@@ -219,3 +219,7 @@ Select **Adirondack chair** in Full miniature or global search. The separate 3 m
 Miniature returns home. Tools keeps the reference views available. Continue reopens the last board or furniture guide on this browser. The last task resumes on reload. Editing mode stays off on reopen. Select furniture for quick piece checks and links to gathering, cutting boards and the player. Completed assembly entries can be expanded. A filtered board dims completed cuts and hides them in the table unless selected. Turn off Dim completed cuts to review them. Teal indicates selection, green indicates completion, blue identifies temporary guides, amber signals checks and red identifies glue contacts in assembly.
 
 Focus expands the current action. The next suggestion respects recorded holds and dependencies. Use the step status controls to defer while glue cures and resume manually. Sorting, sanding, painting, collecting and assembly are separate records. Browser storage stays local.
+
+
+### Architectural draft
+Choose Walls, openings & façade in Full miniature or search door/window/part ID. Wall board shows opening waste; door/window details use a separate 148 × 98 mm 3 mm scrap. Plastic backing cut separately. Ivory/sage paint-only cottage style proposed; verify actual base support, stained-glass dimensions and hinge landing before cutting. Architecture step checks and deferrals saved locally.

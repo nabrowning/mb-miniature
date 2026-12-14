@@ -1827,7 +1827,7 @@
       150,
       135,
       3,
-      "Bird and door openings deferred",
+      "Bird X24–84, Y20–70; door X99–144, Y20–135. X from back edge, Y from top.",
       "walls"
     ],
     [
@@ -1836,7 +1836,7 @@
       200,
       135,
       3,
-      "Window opening deferred",
+      "Window X95–142, Y20–70; X from shared-wall end, Y from top.",
       "walls"
     ],
     [
@@ -1845,8 +1845,134 @@
       150,
       135,
       3,
-      "Mount outside clear floor footprint",
+      "Solid wall; dry-fit outside clear kitchen footprint.",
       "walls"
+    ],
+    [
+      "MD1",
+      "Garden door leaf",
+      111,
+      39,
+      3,
+      "Grain along long dimension. Rotate for installation; sand to actual fit.",
+      "wallTrim"
+    ],
+    [
+      "MD2",
+      "Garden door back jamb",
+      115,
+      2,
+      3,
+      "Grain along long dimension. Rotate for installation; sand to actual fit.",
+      "wallTrim"
+    ],
+    [
+      "MD3",
+      "Garden door front jamb",
+      115,
+      2,
+      3,
+      "Grain along long dimension. Rotate for installation; sand to actual fit.",
+      "wallTrim"
+    ],
+    [
+      "MD4",
+      "Garden door header",
+      41,
+      2,
+      3,
+      "Grain along long dimension. Rotate for installation; sand to actual fit.",
+      "wallTrim"
+    ],
+    [
+      "MB1",
+      "Bird window left jamb",
+      50,
+      2,
+      3,
+      "Grain along long dimension. Rotate for installation; sand to actual fit.",
+      "wallTrim"
+    ],
+    [
+      "MB2",
+      "Bird window right jamb",
+      50,
+      2,
+      3,
+      "Grain along long dimension. Rotate for installation; sand to actual fit.",
+      "wallTrim"
+    ],
+    [
+      "MB3",
+      "Bird window top rail",
+      56,
+      2,
+      3,
+      "Grain along long dimension. Rotate for installation; sand to actual fit.",
+      "wallTrim"
+    ],
+    [
+      "MB4",
+      "Bird window bottom rail",
+      56,
+      2,
+      3,
+      "Grain along long dimension. Rotate for installation; sand to actual fit.",
+      "wallTrim"
+    ],
+    [
+      "MK1",
+      "Kitchen window left jamb",
+      50,
+      2,
+      3,
+      "Grain along long dimension. Rotate for installation; sand to actual fit.",
+      "wallTrim"
+    ],
+    [
+      "MK2",
+      "Kitchen window right jamb",
+      50,
+      2,
+      3,
+      "Grain along long dimension. Rotate for installation; sand to actual fit.",
+      "wallTrim"
+    ],
+    [
+      "MK3",
+      "Kitchen window top rail",
+      43,
+      2,
+      3,
+      "Grain along long dimension. Rotate for installation; sand to actual fit.",
+      "wallTrim"
+    ],
+    [
+      "MK4",
+      "Kitchen window bottom rail",
+      43,
+      2,
+      3,
+      "Grain along long dimension. Rotate for installation; sand to actual fit.",
+      "wallTrim"
+    ],
+    [
+      "MB5",
+      "Bird window clear backing",
+      64,
+      54,
+      0.3,
+      "Clear plastic; 2 mm overlap; thickness provisional.",
+      "plastic"
+    ],
+    [
+      "MK5",
+      "Kitchen window clear backing",
+      51,
+      54,
+      0.3,
+      "Clear plastic; 2 mm overlap; thickness provisional.",
+      "plastic"
     ]
   ],
   "grain": {
@@ -2709,6 +2835,66 @@
       "axis": "x",
       "priority": "critical",
       "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "M:MD1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along long dimension."
+    },
+    "M:MD2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along long dimension."
+    },
+    "M:MD3": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along long dimension."
+    },
+    "M:MD4": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along long dimension."
+    },
+    "M:MB1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along long dimension."
+    },
+    "M:MB2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along long dimension."
+    },
+    "M:MB3": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along long dimension."
+    },
+    "M:MB4": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along long dimension."
+    },
+    "M:MK1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along long dimension."
+    },
+    "M:MK2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along long dimension."
+    },
+    "M:MK3": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along long dimension."
+    },
+    "M:MK4": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along long dimension."
     }
   },
   "workflow": [
@@ -4557,7 +4743,21 @@
       "S:SB2": "Seal and paint silver or glossy white after assembly; leave upper rim and glue contacts bare.",
       "S:SB3": "Seal and paint silver or glossy white after assembly; leave upper rim and glue contacts bare.",
       "S:SB4": "Seal and paint silver or glossy white after assembly; leave upper rim and glue contacts bare.",
-      "S:SB5": "Seal and paint silver or glossy white after assembly; leave upper rim and glue contacts bare."
+      "S:SB5": "Seal and paint silver or glossy white after assembly; leave upper rim and glue contacts bare.",
+      "M:MD1": "Visible faces sage; keep glue and hinge contacts bare.",
+      "M:MD2": "Visible faces sage; keep glue and hinge contacts bare.",
+      "M:MD3": "Visible faces sage; keep glue and hinge contacts bare.",
+      "M:MD4": "Visible faces sage; keep glue and hinge contacts bare.",
+      "M:MB1": "Visible faces sage; keep glue and hinge contacts bare.",
+      "M:MB2": "Visible faces sage; keep glue and hinge contacts bare.",
+      "M:MB3": "Visible faces sage; keep glue and hinge contacts bare.",
+      "M:MB4": "Visible faces sage; keep glue and hinge contacts bare.",
+      "M:MK1": "Visible faces sage; keep glue and hinge contacts bare.",
+      "M:MK2": "Visible faces sage; keep glue and hinge contacts bare.",
+      "M:MK3": "Visible faces sage; keep glue and hinge contacts bare.",
+      "M:MK4": "Visible faces sage; keep glue and hinge contacts bare.",
+      "M:MB5": "Clear; no paint.",
+      "M:MK5": "Clear; no paint."
     },
     "distressActions": {
       "definition": "Suggested rustic wood distressing, not a paint schedule. Distress now = exposed wood worth marking. Check fit = only if still exposed in final placement. Optional = painted appliance wear, not carved marks. Later = deferred walls. Skip = no façade distress needed.",
@@ -5233,6 +5433,62 @@
         "AC:AC-BR2": {
           "action": "distress",
           "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "M:MD1": {
+          "action": "skip",
+          "note": "Clean finish; no heavy distress."
+        },
+        "M:MD2": {
+          "action": "skip",
+          "note": "Clean finish; no heavy distress."
+        },
+        "M:MD3": {
+          "action": "skip",
+          "note": "Clean finish; no heavy distress."
+        },
+        "M:MD4": {
+          "action": "skip",
+          "note": "Clean finish; no heavy distress."
+        },
+        "M:MB1": {
+          "action": "skip",
+          "note": "Clean finish; no heavy distress."
+        },
+        "M:MB2": {
+          "action": "skip",
+          "note": "Clean finish; no heavy distress."
+        },
+        "M:MB3": {
+          "action": "skip",
+          "note": "Clean finish; no heavy distress."
+        },
+        "M:MB4": {
+          "action": "skip",
+          "note": "Clean finish; no heavy distress."
+        },
+        "M:MK1": {
+          "action": "skip",
+          "note": "Clean finish; no heavy distress."
+        },
+        "M:MK2": {
+          "action": "skip",
+          "note": "Clean finish; no heavy distress."
+        },
+        "M:MK3": {
+          "action": "skip",
+          "note": "Clean finish; no heavy distress."
+        },
+        "M:MK4": {
+          "action": "skip",
+          "note": "Clean finish; no heavy distress."
+        },
+        "M:MB5": {
+          "action": "skip",
+          "note": "Clean finish; no heavy distress."
+        },
+        "M:MK5": {
+          "action": "skip",
+          "note": "Clean finish; no heavy distress."
         }
       }
     },
@@ -5741,7 +5997,7 @@
         },
         "M:M1": {
           "faces": 2,
-          "note": "Both kitchen- and garden-facing broad faces; openings deferred."
+          "note": "Both broad faces visible; leave joints bare."
         },
         "M:M2": {
           "faces": 1,
@@ -5910,6 +6166,62 @@
         "AC:AC-BR2": {
           "faces": 2,
           "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "M:MD1": {
+          "faces": 2,
+          "note": "Both sides potentially visible; leave contacts bare."
+        },
+        "M:MD2": {
+          "faces": 2,
+          "note": "Both sides potentially visible; leave contacts bare."
+        },
+        "M:MD3": {
+          "faces": 2,
+          "note": "Both sides potentially visible; leave contacts bare."
+        },
+        "M:MD4": {
+          "faces": 2,
+          "note": "Both sides potentially visible; leave contacts bare."
+        },
+        "M:MB1": {
+          "faces": 2,
+          "note": "Both sides potentially visible; leave contacts bare."
+        },
+        "M:MB2": {
+          "faces": 2,
+          "note": "Both sides potentially visible; leave contacts bare."
+        },
+        "M:MB3": {
+          "faces": 2,
+          "note": "Both sides potentially visible; leave contacts bare."
+        },
+        "M:MB4": {
+          "faces": 2,
+          "note": "Both sides potentially visible; leave contacts bare."
+        },
+        "M:MK1": {
+          "faces": 2,
+          "note": "Both sides potentially visible; leave contacts bare."
+        },
+        "M:MK2": {
+          "faces": 2,
+          "note": "Both sides potentially visible; leave contacts bare."
+        },
+        "M:MK3": {
+          "faces": 2,
+          "note": "Both sides potentially visible; leave contacts bare."
+        },
+        "M:MK4": {
+          "faces": 2,
+          "note": "Both sides potentially visible; leave contacts bare."
+        },
+        "M:MB5": {
+          "faces": 0,
+          "note": "Transparent; no finish."
+        },
+        "M:MK5": {
+          "faces": 0,
+          "note": "Transparent; no finish."
         }
       }
     },
@@ -8400,7 +8712,7 @@
       "W",
       "AC"
     ],
-    "rationale": "Finish the already-started appliances first to confirm their actual fit. Start with the simple open cabinet before the more complex cabinets; build the free-standing garden furniture before mounting wall shelves. Dry-fit every unit before gluing it into the room. Wall blanks/openings are a separate deferred prerequisite for mounting shelves.",
+    "rationale": "Finish the already-started appliances first to confirm their actual fit. Start with the simple open cabinet before the more complex cabinets; build the free-standing garden furniture before mounting wall shelves. Dry-fit every unit before gluing it into the room. Complete the architectural guide and confirm wall support before mounting shelves.",
     "guides": {
       "F": [
         {
@@ -16579,5 +16891,239 @@
       ]
     ],
     "verification": "All 29 rectangular pieces, no volume overlaps, connected explicit glue graph. Stock thickness and actual floor fit remain provisional. Side template has 7:24 slope; calibrate printing before use."
+  },
+  "architecture": {
+    "status": "Draft — verify physical fit before cutting",
+    "stock": [
+      148,
+      98
+    ],
+    "palette": {
+      "wall": "#eee8d9",
+      "trim": "#8ca591",
+      "door": "#738e7b",
+      "glass": "#b8dce0"
+    },
+    "style": "Simple cottage: warm ivory walls, sage door and reveals, muted brass knob, stained-glass bird focal point. Open front; no roof, ornate mouldings or extra cladding. Proposed paint-only façade.",
+    "openings": {
+      "M1": [
+        {
+          "id": "birdWindow",
+          "x": 24,
+          "y": 20,
+          "w": 60,
+          "h": 50
+        },
+        {
+          "id": "gardenDoor",
+          "x": 99,
+          "y": 20,
+          "w": 45,
+          "h": 115
+        }
+      ],
+      "M2": [
+        {
+          "id": "kitchenWindow",
+          "x": 95,
+          "y": 20,
+          "w": 47,
+          "h": 50
+        }
+      ],
+      "M3": []
+    },
+    "groups": {
+      "M:M1": [
+        "M1",
+        "MB1",
+        "MB2",
+        "MB3",
+        "MB4",
+        "MB5",
+        "MD1",
+        "MD2",
+        "MD3",
+        "MD4"
+      ],
+      "M:M2": [
+        "M2",
+        "MK1",
+        "MK2",
+        "MK3",
+        "MK4",
+        "MK5"
+      ],
+      "M:M3": [
+        "M3"
+      ],
+      "birdWindow": [
+        "M1",
+        "MB1",
+        "MB2",
+        "MB3",
+        "MB4",
+        "MB5"
+      ],
+      "kitchenWindow": [
+        "M2",
+        "MK1",
+        "MK2",
+        "MK3",
+        "MK4",
+        "MK5"
+      ],
+      "gardenDoor": [
+        "M1",
+        "MD1",
+        "MD2",
+        "MD3",
+        "MD4"
+      ],
+      "facade": [
+        "M1",
+        "M2",
+        "M3",
+        "MD1",
+        "MD2",
+        "MD3",
+        "MD4",
+        "MB1",
+        "MB2",
+        "MB3",
+        "MB4",
+        "MK1",
+        "MK2",
+        "MK3",
+        "MK4",
+        "MB5",
+        "MK5"
+      ]
+    },
+    "steps": [
+      {
+        "title": "Dry-fit walls",
+        "object": "facade",
+        "parts": [
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "action": "Stand M1 along shared edge, M2 behind kitchen and M3 outside right edge. Use L-square. No glue.",
+        "check": "Retain 200 × 150 kitchen clearance; confirm base supports outside walls."
+      },
+      {
+        "title": "Mark shared wall",
+        "object": "M:M1",
+        "parts": [
+          "M1"
+        ],
+        "action": "Back edge left, top up. Mark X24/84 and X99/144; Y20/70 for bird and Y20/135 for door. Shade waste.",
+        "check": "Verify sink and door clearance first."
+      },
+      {
+        "title": "Cut shared wall",
+        "object": "M:M1",
+        "parts": [
+          "M1"
+        ],
+        "action": "Score bird rectangle in light passes; cut doorway from bottom. Support the 6 mm front pier. Save offcuts.",
+        "check": "60 × 50 bird opening; 45 × 115 door notch. No glue."
+      },
+      {
+        "title": "Cut kitchen window",
+        "object": "M:M2",
+        "parts": [
+          "M2"
+        ],
+        "action": "Mark X95/142 from shared-wall end and Y20/70 from top. Score on waste side; support blank.",
+        "check": "47 × 50 opening; check shelves first."
+      },
+      {
+        "title": "Fit bird lining",
+        "object": "birdWindow",
+        "parts": [
+          "MB1",
+          "MB2",
+          "MB3",
+          "MB4"
+        ],
+        "action": "50 mm jambs against reveals, 56 mm rails between. Glue outside edges to M1 and rail ends to jambs. Keep shims dry.",
+        "check": "56 × 46 clear opening; cure flat."
+      },
+      {
+        "title": "Fit bird glazing",
+        "object": "birdWindow",
+        "parts": [
+          "MB5"
+        ],
+        "action": "Test bird artwork against clear opening. Center 64 × 54 backing on kitchen face; glue only 2 mm overlap with plastic-compatible glue.",
+        "check": "Do not trim artwork until checked."
+      },
+      {
+        "title": "Fit kitchen lining",
+        "object": "kitchenWindow",
+        "parts": [
+          "MK1",
+          "MK2",
+          "MK3",
+          "MK4"
+        ],
+        "action": "50 mm jambs against reveals, 43 mm rails between. Glue outside edges to M2 and rail ends to jambs.",
+        "check": "43 × 46 clear opening; cure flat."
+      },
+      {
+        "title": "Fit kitchen glazing",
+        "object": "kitchenWindow",
+        "parts": [
+          "MK5"
+        ],
+        "action": "Center 51 × 54 backing on exterior face. Glue only 2 mm overlap to M2 with plastic-compatible glue.",
+        "check": "Clear center stays glue-free."
+      },
+      {
+        "title": "Fit doorway lining",
+        "object": "gardenDoor",
+        "parts": [
+          "MD2",
+          "MD3",
+          "MD4"
+        ],
+        "action": "115 mm jambs against reveals, 41 mm header between at top. Glue outside edges to M1 and header ends to jambs. No threshold.",
+        "check": "41 × 113 clear doorway; cure flat."
+      },
+      {
+        "title": "Hang garden door",
+        "object": "gardenDoor",
+        "parts": [
+          "MD1"
+        ],
+        "action": "Dry-fit 39 × 111 leaf flush with garden face, paper shims for nominal 1 mm gaps. Test fabric tabs bridging back-side jamb to fixed M1 and leaf. Glue fixed ends, cure, then leaf ends; bridge dry.",
+        "check": "Swings gardenward; check actual hinge landing before bonding."
+      },
+      {
+        "title": "Paint façade",
+        "object": "facade",
+        "parts": [
+          "M1",
+          "M2",
+          "M3",
+          "MD1"
+        ],
+        "action": "Ivory walls, sage lining and door. Protect glass, joints and hinges. Optional brass bead knob at free edge.",
+        "check": "No extra front wall; colors proposed."
+      },
+      {
+        "title": "Install walls",
+        "object": "facade",
+        "parts": [
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "action": "Square against actual floor. Glue only supported bottom edges and actual touching corner edges; brace until cured. Stop if base lacks support.",
+        "check": "Door swings freely and furniture fits. Mount shelves after walls cured."
+      }
+    ]
   }
 }
