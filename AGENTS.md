@@ -15,7 +15,7 @@ This section is mandatory for every future project change, including small UI fi
 - If an older feature is missing or broken, treat it as a regression to repair, not evidence the requirement no longer applies.
 
 
-- **Hard cutting constraint:** Every newly hand-cut wooden part or jig must have whole-mm cut dimensions and a minimum in-plane width of 2 mm. Prefer wider strips when practical. Fractional stock thickness, fit clearances, existing parts and sand-to-fit targets are allowed, but must never be presented as fractional cut instructions. For sub-2 mm spacing use existing paper/card/plastic thickness or folded paper with a wide grip tab, not a narrow wooden cut. Exclude these shims from wood cutting layouts; show their actual placement without misleading cut dimensions. Preserve historical already-cut dimensions; if replacement is necessary specify a whole-mm blank and sand to actual fit. Check all new parts, jigs, diagrams and gathering lists against this rule.
+- **Hard cutting constraint:** Every newly hand-cut wooden part or jig must have whole-mm cut dimensions and a minimum in-plane width of 2 mm. Exactly 2 mm is permitted; the user confirmed on 2026-12-14 that they can cut widths down to and including 2 mm, but nothing smaller. Prefer wider strips when practical. Fractional stock thickness, fit clearances, existing parts and sand-to-fit targets are allowed, but must never be presented as fractional cut instructions. For sub-2 mm spacing use existing paper/card/plastic thickness or folded paper with a wide grip tab, not a narrow wooden cut. Exclude these shims from wood cutting layouts; show their actual placement without misleading cut dimensions. Preserve historical already-cut dimensions; if replacement is necessary specify a whole-mm blank and sand to actual fit. Check all new parts, jigs, diagrams and gathering lists against this rule.
 
 ### Explicit user acceptance register
 
@@ -112,7 +112,7 @@ Every named gauge must appear at its real position with visual alignment and rem
 ### Future app implementation checklist (not yet implemented by this note)
 - [ ] Add measured craft-stick inventory and reusable tools/jigs, distinguishing measured from assumed sizes.
 - [ ] Add print mode with physical media dimensions, margins, actual-size export, separate X/Y calibration, calibration page and verification; avoid dependence on browser zoom. Support per-furniture/group templates with grain, IDs, waste hatching and optional tiled alignment marks.
-- [ ] Repack only new/uncut or explicitly approved replacement layouts using 3 mm default gap; validate bounds, non-overlap, grain, stock capacity, whole-mm sizes and stable IDs. Preserve old layouts and cut/progress records, avoid accidentally resetting existing work.
+- [ ] Repack only new/uncut or explicitly approved replacement layouts using 1 mm required gap; validate bounds, non-overlap, grain, stock capacity, whole-mm sizes and stable IDs. Preserve old layouts and cut/progress records, avoid accidentally resetting existing work.
 - [ ] Add pre-assembly inspection, dimension checks, matching-piece and dry-fit gates, plus repair/remake status. Allow missing/skipped/deferred steps with dependency-aware next steps; keep the UI simple, extra information collapsible.
 - [ ] Add reusable jig/stop/spacer inventory and visually demonstrate physical placement, glue avoidance, removal and reuse. Use existing tools before adding new purchases.
 - [ ] Validate one real-world print/cut/sand/assemble trial before rolling out to the rest of the project.
@@ -120,3 +120,9 @@ Every named gauge must appear at its real position with visual alignment and rem
 Next session: confirm printer media, run calibration and adhesive test, then cut and inspect a small matched test set. Do not buy a marking-hole ruler or revise every cut list until this test establishes whether printed templates work. No confirmed printer accuracy, adhesive behavior, craft-stick dimensions or revised sheet counts yet.
 
 **1 mm layout migration:** Saved layouts with larger gaps are archived locally in `historicalCutLayouts`; displayed optimized layouts use 1 mm even when previously locked or cut. Existing physical cut marks and cut-completion records must not be interpreted as moved; do not apply revised coordinates to previously marked wood. Undo/redo must not restore larger active gaps.
+
+## Adirondack chair addition (2026-12-14)
+
+- User requested an outdoor Adirondack chair. Add it at 1:19 scale with separate new cutting stock; do not move existing furniture or alter previously cut layouts. Track draft geometry in project.json; do not expose unverified cuts as approved.
+- Proposed envelope: 40 × 48 × 50 mm (width × depth × height), front seat height 21 mm, armrests 8 mm wide. Proposed garden position x=10, y=95, facing front; nominal footprint fits, but physical cobblestone boundary remains unmeasured.
+- Before implementation approval, verify angled seat/back supports, full glue contacts, stable stance, all individual piece dimensions and grain, 1 mm layout gaps, 2 mm inclusive minimum width, assembly aids and complete visual guide. Integrate with global search, clickable garden model, cutting boards, gathering, finish and progress workflows. Sage green is an optional agent suggestion, not a user requirement.
