@@ -146,3 +146,5 @@ UI-10 through UI-19, in order. Resume the last physical task across visits. Keep
 - **ARCH-02:** Show numbered, clickable unified furniture/architecture build order, with dependency-aware architectural step ordering. Preserve stable physical progress IDs; allow independent bench work and preserve physical fit holds.
 
 - **ARCH-03:** Common structural base carrying both equal existing floor inserts and inner wall, then standing box for loose placement before finishing furniture/decorations. Base-first order; reserve and fit gates; no floor recut; preserve progress IDs.
+
+- **UI-15:** Every numbered build component must be findable by its explicit build number even when the model is crowded or occluded. Numbered picker above the scene, explicit numbers in clickable order, non-overlapping scene labels where possible. No silent renumbering.

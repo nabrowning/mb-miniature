@@ -81,6 +81,11 @@ assert.ok(architectureOrderNumber(11)<architectureOrderNumber(5));
 assert.ok(architectureOrderNumber(20)<architectureOrderNumber(11));
 assert.ok(projectBuildOrder().includes('data-order-object="gardenDoor"'));
 assert.ok(architectureOrderWarning(2).includes('Mark shared wall'));
+assert.equal(buildNumber('R'),10);
+assert.ok(objectPicker().includes('10 · Open shelf counter'));
+assert.ok(projectBuildOrder().includes('#10 · Open shelf counter'));
+for(const m of ['cutaway','full','none']){mode=m;assert.ok(scene().includes('data-scene-object="R" data-build-number="10"'));}
+mode='cutaway';
 let frames=0,locations=0;
 for(const [uid,steps] of Object.entries(p.buildGuide.guides)){
  for(const [i,step] of steps.entries()){

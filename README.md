@@ -241,3 +241,6 @@ Numbered scene labels and the clickable Build order list use projectOrder for al
 
 ### Base-first shell (2026-12-14)
 Builder confirmed equal existing kitchen and garden inserts. Mount on one rigid substrate with actual divider gap; 420 × 165 × nominal 6 mm BASE1 is an example, not approved cut or confirmed stock. Separate board plan; 12-inch balsa cannot span it. Reserve outside kitchen for fit. Cut openings before standing shell; keep right wall removable if clearance unresolved. Begin loose furniture placement before decoration. GF1 superseded, historical progress retained. Old step IDs unchanged; new base and placement steps appended. Garden left and front stay open; no roof or new garden wall selected.
+
+### Numbered component finder
+The main miniature's picker sits above the scene and lists all components in build order, with explicit numbers. #10 is R (Open shelf counter). The clickable order also shows explicit numbers, and moved scene labels use leaders and expanded bounds at normal zoom. Zoomed views may intentionally crop; the picker remains available.
