@@ -247,3 +247,6 @@ The main miniature's picker sits above the scene and lists all components in bui
 
 ### Thin laminated base (2026-12-14)
 17 × 6½ in common base: BASE1 12 × 6½ in and BASE2 5 × 6½ in from existing 3 mm balsa, butt seam on thick cardstock; stagger any backing joints, press flat and test stiffness. Photo estimates garden 203 × 150 and kitchen 202 × 150 mm, with 3 mm divider BETWEEN them; retain both inserts, exterior walls outside. Nominal wall blanks include 3 mm floor thickness; trace real height/fit before final cuts. Supersedes older separate 420 × 165 × 6 mm rigid-stock example. Preserve furniture dimensions and step IDs. No personal photo committed.
+
+### Cardstock reinforcement (2026-12-14)
+Base cuts stay 12 × 6½ in and 5 × 6½ in. Main base guide now explains full cardstock backing, staggered joins, flat pressing and an optional 40–50 mm underside seam strip or craft-stick braces if the base bends. Check before gluing the finished floors. Wall guide shows 20 mm folded card at the confirmed rear corner, 10 mm on each wall; repeat at the right corner only after M3 is fixed. Use exposed ledges only for wall-bottom flaps. Card thickness and physical glue strength are untested. No new wooden cuts, geometry or saved progress IDs changed.

@@ -1849,14 +1849,18 @@ function architectureDrawing(id,highlight='',cut=false,stage=-1){
  const drawBase=()=>{add('Cardstock backing',bg.x,bg.y,-4.5,baseW,baseD,1.5,'trim');add('BASE1',bg.x,bg.y,-3,304,baseD,3,'base');add('BASE2',bg.x+304,bg.y,-3,128,baseD,3,'base')};
  if(id==='mainBase'){drawBase();if(stage!==19){add('Garden insert',bg.gardenX,0,0,bg.gardenW,150,3,'trim');add('Kitchen insert',200,0,0,bg.kitchenW,150,3,'door');if(stage===13||stage===18||stage===20)add('Dry divider gauge',197,0,0,3,150,10,'glass')}}else if(id==='kitchenFloor'||id==='gardenFloor'){const kitchen=id==='kitchenFloor',W=kitchen?bg.kitchenW:bg.gardenW,D=150;add(kitchen?'Existing floor':'GF1',0,0,-3,W,D,3,'wall');if(kitchen){for(let x=0;x<W;x+=7)for(let y=0;y<D;y+=30)add('Planks',x,y,0,Math.min(6.8,W-x),Math.min(29.8,D-y),.2,'door');if(stage===14)add('Extension (measure)',W,0,-3,20,D,3,'trim')}else if(stage<0||A.steps[stage].title==='Lay garden path'){for(let x=120;x<W;x+=9)for(let y=3;y<D;y+=9)if(x>112+80*Math.pow(1-y/D,2.4))add('Path',x,y,0,8,8,.5,'trim')}}
  else if(id==='facade'){drawBase();add('Garden insert',bg.gardenX,0,0,bg.gardenW,150,3,'trim');add('Kitchen insert',200,0,0,bg.kitchenW,150,3,'door');wall('M1',197,0,false);wall('M2',197,-3,true);wall('M3',402,0,false)}else if(id==='M:M2'||id==='kitchenWindow')wall('M2',0,0,true);else if(id==='M:M3')wall('M3',0,0,true);else wall('M1',0,0,true);
+ // Cardstock is schematic, not a new wood part. Show only the confirmed rear corner; M3 may stay loose.
+ if(id==='facade'&&stage===11){const w=A.reinforcement.walls.foldAtMm,h=100,t=.6;add('Card onto M1',200,0,3,t,w,h,'glass');add('Card onto M2',200,0,3,w,t,h,'glass')}
  const stageParts=stage>=0?A.steps[stage].parts:[],selected=highlight?[highlight]:stageParts.filter(k=>!/^M[123]$/.test(k));
  const permitted=stage>=4&&stage<=9?new Set(A.steps.slice(0,stage+1).flatMap(q=>q.parts)):null,visible=permitted?objects.filter(q=>permitted.has(q.key)):objects;
  const move=Object.fromEntries(selected.map(k=>[k,[0,-12,8]]));if(id==='mainBase'&&stage!==19)for(const k of selected)delete move[k];
  const patches=[];
  function contact(q,face,rect){const [a,b]=faceAxes[face];patches.push({key:q.key,v:facePatch(q,face,rect||[0,0,q.size[a],q.size[b]])})}
+ if(stage===19){const card=visible.find(q=>q.key==='Cardstock backing');if(card)contact(card,'z+')}
+ if(stage===11){for(const q of visible){if(q.key==='Card onto M1')contact(q,'x-');if(q.key==='Card onto M2')contact(q,'y-')}}
  if([4,6,8].includes(stage))for(const q of visible.filter(q=>selected.includes(q.key))){const k=q.key,door=k.startsWith('MD'),n=Number(k.at(-1));if(n===(door?2:1))contact(q,'x-');else if(n===(door?3:2))contact(q,'x+');else{contact(q,n===(door?4:3)?'z+':'z-');contact(q,'x-');contact(q,'x+')}}
  if([5,7].includes(stage))for(const q of visible.filter(q=>selected.includes(q.key))){const w=q.size[0],h=q.size[2],f=stage===5?'y-':'y+';for(const r of [[0,0,w,2],[0,h-2,w,2],[0,2,2,h-4],[w-2,2,2,h-4]])contact(q,f,r)}
- return isoView(visible,{angle:id==='facade'?-35:-12,tilt:24,title:sceneObject(id).name,footer:patches.length?'Red = where to put glue':cut?'Cut the holes before adding the frames':'Planned fit · check the real pieces',selected,moves:patches.length?{}:move,patches,allLabels:!!saved.assemblyAllIds});
+ return isoView(visible,{angle:id==='facade'?-35:-12,tilt:24,title:sceneObject(id).name,footer:patches.length?'Red = where to put glue':cut?'Cut the holes before adding the frames':'Planned fit · check the real pieces',selected,moves:stage===19?move:patches.length?{}:move,patches,allLabels:!!saved.assemblyAllIds});
 }
 
 function architectureIndices(id){

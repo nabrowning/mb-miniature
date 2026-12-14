@@ -1821,7 +1821,8 @@
     "Adirondack chair: independent 3 mm offcut and small thin sheet; 29 pieces; planned geometry and places to put glue checked. No existing cut marks moved. Actual stock and ground fit still require test the fit without glue; optional sage green. 2 mm minimum hand-cut width inclusive; 1 mm waste gap.",
     "2026-12-14: Actual finished kitchen floor approximately 197 × 150 mm; candidate 215–220 × 155–160 mm unconfirmed. Keep model planned until actual clearance measured. Never cut architecture from draft dimensions.",
     "2026-12-14: existing kitchen and garden floor inserts same size; mount on common base with divider gap. Box first, furniture loose; base example not approved cut.",
-    "2026-12-14: selected 17 × 6½ in thin balsa/cardstock base; garden ~203 × 150, kitchen ~202 × 150 from cutting mat. Shared 3 mm wall BETWEEN floors; exterior walls outside. Older 420 × 165 × 6 mm separate stock example superseded."
+    "2026-12-14: selected 17 × 6½ in thin balsa/cardstock base; garden ~203 × 150, kitchen ~202 × 150 from cutting mat. Shared 3 mm wall BETWEEN floors; exterior walls outside. Older 420 × 165 × 6 mm separate stock example superseded.",
+    "2026-12-14: Base cutting is underway. Keep BASE1/BASE2 unchanged. Thick cardstock backing and folded 20 mm wall-corner strips; optional underside seam reinforcement and craft-stick fallback after stiffness check. No new wood cuts."
   ],
   "wallParts": [
     [
@@ -17024,7 +17025,7 @@
     "verification": "All 29 rectangular pieces, no volume overlaps, connected explicit glue graph. Stock thickness and actual floor fit remain provisional. Side template has 7:24 slope; calibrate printing before use."
   },
   "architecture": {
-    "status": "BASE-FIRST: 17 × 6½ in thin laminated base using existing 12 × 12 in balsa and thick cardstock. Garden ~203 × 150 mm, kitchen ~202 × 150 mm, from cutting mat. 3 mm shared wall BETWEEN floors; exterior walls outside. All wall bottoms sit on common base.",
+    "status": "Build the base first: 17 × 6½ in, 3 mm balsa on thick cardstock. Keep the 3 mm shared wall between the floors. Strengthen glued wall corners with folded card.",
     "stock": [
       148,
       98
@@ -17254,15 +17255,15 @@
         "check": "Do not add a front wall. These paint colors are suggestions."
       },
       {
-        "title": "Stand up and glue the walls",
+        "title": "Glue and strengthen the walls",
         "object": "facade",
         "parts": [
           "M1",
           "M2",
           "M3"
         ],
-        "action": "Glue the bottom of M1 to the base in the 3 mm gap. Put M2 outside the back edge, across both wall ends. Glue the touching corner edges. Use a square or block to hold the walls at right angles. Test M3 outside the right edge without glue; glue it only when the fridge fits.",
-        "check": "Walls must not sit on top of the floor pieces. Every wall bottom must be supported. Check that the doorway clears the floors."
+        "action": "Glue the bottom edge of M1 to the base in the 3 mm gap. Glue M2 to the base and to the touching edge of M1. Hold them square with a block until the glue sets. Cut a 20 mm wide cardstock strip, score down the middle with a blunt tool and fold it into an L. Trim its length to fit the solid back corner. Put a thin layer of glue on both outer faces of the folded card and press 10 mm onto each wall inside the corner. Keep the window and door clear. Test M3 without glue; only glue and strengthen its back corner when the fridge fits.",
+        "check": "The walls should stand straight, with no wiggle. At the wall bottoms, add folded card only where it can touch both bare wall and exposed base without covering finished floor, door or furniture space. Cut the base-side flap to the real ledge; skip if there is too little room. Do not use card to hold a loose M3. Hide corner strips with paint or trim later."
       },
       {
         "title": "Check both finished floors",
@@ -17316,17 +17317,17 @@
           "BASE2"
         ],
         "action": "Mark a total size of 17 × 6½ in. BASE1 is 12 × 6½ in and uses the full 12 in length of the sheet. BASE2 is 5 × 6½ in. Use your 12 × 12 in balsa.",
-        "check": "Trace the floors, the divider scrap and the spots for the walls before cutting."
+        "check": "Keep the two sizes above. If you have started cutting, finish those same pieces. Put the floors and a 3 mm divider scrap on top without glue to check room for the walls."
       },
       {
-        "title": "Join the two base pieces",
+        "title": "Glue the base onto cardstock",
         "object": "mainBase",
         "parts": [
           "BASE1",
           "BASE2"
         ],
-        "action": "Cut 12 × 6½ in and 5 × 6½ in balsa. Push their edges together with no gap. Glue both bottoms to one layer of thick cardstock. If you need to join cardstock pieces, keep that join away from the wood join. Press everything flat until the glue sets.",
-        "check": "Aim for about 4–5 mm total thickness, depending on the cardstock. Check that the base is stiff and flat before adding the floors."
+        "action": "Put BASE1 and BASE2 face down on a flat table. Push their short edges together with no gap. Cut thick cardstock to cover the whole bottom (17 × 6½ in). If using several sheets, keep the paper joins away from the wood join. Test your glue on a scrap first. Spread a thin, even layer on the cardstock where both wood pieces touch. Put the wood on the card, align the edges and press flat under a flat board and evenly spread weights until the glue sets.",
+        "check": "After the glue sets, lift with both hands near the ends. If the wood join bends or opens, add a 40–50 mm wide strip of thick card across the join underneath, with half on each wood piece; press flat again. If it still bends, glue flat craft sticks across the join underneath, then add matching feet or strips so the base does not wobble. Do not glue the finished floors until the base is flat and firm. Card thickness is not yet known."
       },
       {
         "title": "Glue both finished floors to the base",
@@ -17335,7 +17336,7 @@
           "BASE1",
           "BASE2"
         ],
-        "action": "Once the base glue has set, place both floors on it without glue, with a real 3 mm balsa scrap between them. Trace their edges, lift them off and glue their bottoms. Put them back with their back edges lined up and the dry divider scrap between them. Remove the scrap before the glue sets.",
+        "action": "Only after the base is flat and firm, place both floors on it without glue, with a real 3 mm balsa scrap between them. Trace their edges, lift them off and glue their bottoms. Put them back with their back edges lined up and the dry divider scrap between them. Remove the scrap before the glue sets.",
         "check": "Keep glue off the top of the floors and the spots for the walls. Walls go beside the floors, not on top of them."
       },
       {
@@ -17343,7 +17344,7 @@
         "object": "facade",
         "parts": [],
         "action": "Wait until the base and supported walls are firmly glued. Place the furniture inside without glue. Check that fridge doors and drawers open. Wait to attach wall shelves until their walls are supported. Move furniture around freely.",
-        "check": "You can use the box now. Window glass, trim, paint and garden details can come later."
+        "check": "The base must be flat and firm. The glued walls and card corner supports must be dry and steady. Keep M3 loose if its fit is uncertain. Window glass, trim, paint and garden details can come later."
       }
     ],
     "floorFit": {
@@ -17462,7 +17463,7 @@
         304.8,
         304.8
       ],
-      "status": "17 × 6½ in laminated balsa/cardstock base; dry-fit first",
+      "status": "17 × 6½ in balsa on thick cardstock; check that it stays flat and firm before adding floors",
       "geometry": {
         "x": -16,
         "y": -7,
@@ -17477,6 +17478,23 @@
         "backWallW": 208,
         "depth": 150,
         "floorThickness": 3
+      }
+    },
+    "reinforcement": {
+      "material": "Existing thick cardstock; exact thickness and stiffness unknown",
+      "base": {
+        "backing": "Full underside, 17 × 6½ in; stagger paper joins away from wood join",
+        "extraSeamWidthMm": [
+          40,
+          50
+        ],
+        "fallback": "Flat craft sticks across underside seam only if needed; level the base"
+      },
+      "walls": {
+        "stripWidthMm": 20,
+        "foldAtMm": 10,
+        "position": "Inside solid back corners; base flaps only on bare exposed ledges; never bridge openings or loose M3",
+        "note": "Test glue on scrap; trim to actual fit. Card is not a wooden cutout."
       }
     }
   }
