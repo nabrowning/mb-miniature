@@ -1542,7 +1542,7 @@
     "Audit: fixed panels contact carcass, equal grate gaps, spacer placement and glue grouping corrected; hardware cure gates and angled 3D closeups. Historical appliance widths and B7/B8 support still require real fit; no permanent wood cuts changed.",
     "Contextual glue mode: current-step contacts only, ghosted mating pieces, contact links and separate dry-fit/glue actions. Oven A contacts B/C/E only; F and D are later operations, not part of back-panel glue. Cut geometry unchanged.",
     "H gauge and two borrowed 9 mm supports visibly locate F; dimensioned contextual joints and all-label toggle restored. Back panels glue via exposed rear edges. Permanent cuts unchanged.",
-    "Sink basin: 34 × 18 outer, 10 mm walls, 30 × 14 opening at (8,8) on S4; verify real fit. New thin offcut uses 3 mm gaps."
+    "Sink basin: 34 × 18 outer, 10 mm walls, 30 × 14 opening at (8,8) on S4; verify real fit. New thin offcut uses 1 mm cutting gaps."
   ],
   "wallParts": [
     [
@@ -5437,7 +5437,7 @@
     {
       "name": "Sink basin — thin offcut",
       "grain": "x",
-      "gap": 3,
+      "gap": 1,
       "rows": [
         [
           "S:SB1"
