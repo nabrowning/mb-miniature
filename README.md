@@ -204,3 +204,9 @@ Unmarked sheets use a deterministic row-packing search with verified factory-edg
 ### Reusable spacer cutting board (2026-12-14)
 
 Cutting plans → Scrap · Reusable spacers is a dedicated 59 × 40 mm example scrap layout for the 12 cuttable guides, with normal ruler marks, row controls and cut checkboxes. J01 uses existing paper/card and J20 uses existing blocks; neither is included as a wood cut. Check actual scrap size before marking. No furniture stock is allocated.
+
+## Connected workspace
+
+Use Find or Cmd/Ctrl+K from any view. Try B7, select its board or a numbered step, then use Return to resume the previous view. Click a board piece outside layout editing, a labeled piece in the player, or an ID marked ↗ to open its card. Select Pieces & progress on furniture to browse that unit. Secondary views are under More tools.
+
+Cut and Sorted use the original browser records. Painted is a separate local check. Assembly reflects completed primary guide steps. Gathering remains independent. Return history lasts for the session in the current page. Run `node tests/workspace.mjs` from the repository root for rendering and state checks.
