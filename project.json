@@ -1819,7 +1819,8 @@
     "H gauge and two borrowed 9 mm supports visibly locate F; dimensioned contextual joints and all-label toggle restored. Back panels glue via exposed rear edges. Permanent cuts unchanged.",
     "Sink basin: 34 × 18 outer, 10 mm walls, 30 × 14 opening at (8,8) on S4; verify real fit. New thin offcut uses 1 mm cutting gaps.",
     "Adirondack chair: independent 3 mm offcut and small thin sheet; 29 pieces; nominal geometry and glue contacts checked. No existing cut marks moved. Actual stock and ground fit still require dry-fit; optional sage green. 2 mm minimum hand-cut width inclusive; 1 mm waste gap.",
-    "2026-12-14: Actual finished kitchen floor approximately 197 × 150 mm; candidate 215–220 × 155–160 mm unconfirmed. Keep model nominal until actual clearance measured. Never cut architecture from draft dimensions."
+    "2026-12-14: Actual finished kitchen floor approximately 197 × 150 mm; candidate 215–220 × 155–160 mm unconfirmed. Keep model nominal until actual clearance measured. Never cut architecture from draft dimensions.",
+    "2026-12-14: existing kitchen and garden floor inserts same size; mount on common base with divider gap. Box first, furniture loose; base example not approved cut."
   ],
   "wallParts": [
     [
@@ -1977,12 +1978,21 @@
     ],
     [
       "GF1",
-      "Garden floor base — provisional",
+      "Garden floor base — superseded by existing insert",
       200,
       150,
       3,
-      "Optional new base only if existing garden support is unsuitable. Check actual garden footprint and edge support first; do not recut existing floor.",
-      "walls"
+      "Existing garden floor confirmed same size as kitchen; do not recut.",
+      "existing"
+    ],
+    [
+      "BASE1",
+      "Main structural base — example blank",
+      420,
+      165,
+      6,
+      "Separate rigid flat board, e.g. nominal 6 mm plywood. Trace both actual inserts with divider gap, rear/right wall landings and reserve. Example only; confirm before buying/cutting.",
+      "baseBoard"
     ]
   ],
   "grain": {
@@ -2910,6 +2920,11 @@
       "axis": "x",
       "priority": "preferred",
       "reason": "Along base span; support flat to prevent bending."
+    },
+    "M:BASE1": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Rigid substrate; keep long span supported."
     }
   },
   "workflow": [
@@ -8727,7 +8742,7 @@
       "W",
       "AC"
     ],
-    "rationale": "Finish the already-started appliances first to confirm their actual fit. Start with the simple open cabinet before the more complex cabinets; build the free-standing garden furniture before mounting wall shelves. Dry-fit every unit before gluing it into the room. Complete the architectural guide and confirm wall support before mounting shelves.",
+    "rationale": "Base and shell first; place furniture loose. Independent furniture and decorative work can follow. Verify real footprint and door clearances.",
     "guides": {
       "F": [
         {
@@ -12219,84 +12234,88 @@
     },
     "projectOrder": [
       {
-        "id": "F",
-        "note": "Finish on the bench; dry-fit and leave removable."
-      },
-      {
-        "id": "O",
-        "note": "Finish on the bench; dry-fit and leave removable."
-      },
-      {
-        "id": "R",
-        "note": "Finish on the bench; dry-fit and leave removable."
-      },
-      {
-        "id": "L",
-        "note": "Finish on the bench; dry-fit and leave removable."
-      },
-      {
-        "id": "S",
-        "note": "Finish on the bench; dry-fit and leave removable."
-      },
-      {
-        "id": "B",
-        "note": "Finish on the bench; dry-fit and leave removable."
-      },
-      {
-        "id": "D",
-        "note": "Finish on the bench; dry-fit and leave removable."
+        "id": "mainBase",
+        "note": "Trace real floors, obtain common base, mount both."
       },
       {
         "id": "kitchenFloor",
-        "note": "Test the actual furniture and fridge swing; confirm whether an extension is needed."
+        "note": "Keep finished insert; extension only if needed."
       },
       {
         "id": "gardenFloor",
-        "note": "Check base support now; finish the path after walls and dry-fitting garden furniture."
+        "note": "Existing equal-size insert; path can wait."
       },
       {
         "id": "M:M3",
-        "note": "Dry-fit all walls; verify the solid right wall and fridge clearance before cutting any wall blank."
+        "note": "Dry-fit wall positions; keep right wall removable if necessary."
       },
       {
         "id": "M:M1",
-        "note": "Mark and cut the bird window and doorway."
+        "note": "Cut openings before gluing divider."
       },
       {
         "id": "M:M2",
-        "note": "Mark and cut the kitchen window after footprint and shelf fit are confirmed."
-      },
-      {
-        "id": "birdWindow",
-        "note": "Fit lining and glazing while the wall is flat."
-      },
-      {
-        "id": "kitchenWindow",
-        "note": "Fit lining and glazing while the wall is flat."
-      },
-      {
-        "id": "gardenDoor",
-        "note": "Fit jambs and hang the door; test swing."
+        "note": "Cut window before gluing back wall."
       },
       {
         "id": "facade",
-        "note": "Paint, square and install supported walls. Finish the path after furniture dry-fit."
+        "note": "Stand shell; begin loose furniture placement before decorative work."
+      },
+      {
+        "id": "F",
+        "note": "Independent bench work; place loose in shell."
+      },
+      {
+        "id": "O",
+        "note": "Independent bench work; place loose in shell."
+      },
+      {
+        "id": "R",
+        "note": "Independent bench work; place loose in shell."
+      },
+      {
+        "id": "L",
+        "note": "Independent bench work; place loose in shell."
+      },
+      {
+        "id": "S",
+        "note": "Independent bench work; place loose in shell."
+      },
+      {
+        "id": "B",
+        "note": "Independent bench work; place loose in shell."
+      },
+      {
+        "id": "D",
+        "note": "Independent bench work; place loose in shell."
       },
       {
         "id": "T",
-        "note": "Can build independently now; dry-fit outdoors before fixing the path."
+        "note": "Independent bench work; place loose in shell."
       },
       {
         "id": "E",
-        "note": "Can build independently now; dry-fit outdoors before fixing the path."
-      },
-      {
-        "id": "W",
-        "note": "Mount only after walls are installed and cured."
+        "note": "Independent bench work; place loose in shell."
       },
       {
         "id": "AC",
-        "note": "Can build independently now; dry-fit outdoors before fixing the path."
+        "note": "Independent bench work; place loose in shell."
+      },
+      {
+        "id": "birdWindow",
+        "note": "Fit trim/glazing while accessible."
+      },
+      {
+        "id": "kitchenWindow",
+        "note": "Fit trim/glazing while accessible."
+      },
+      {
+        "id": "gardenDoor",
+        "note": "Fit jambs and hinge; test swing."
+      },
+      {
+        "id": "W",
+        "note": "Mount after walls cured and supported."
       }
     ]
   },
@@ -16990,7 +17009,7 @@
     "verification": "All 29 rectangular pieces, no volume overlaps, connected explicit glue graph. Stock thickness and actual floor fit remain provisional. Side template has 7:24 slope; calibrate printing before use."
   },
   "architecture": {
-    "status": "DRAFT / HOLD permanent cuts: built kitchen floor is approximately 197 × 150 mm; 215–220 × 155–160 mm is a candidate only. Verify actual furniture, door swing and supported wall joints first. The scene retains the original 200 × 150 mm nominal footprint until confirmed.",
+    "status": "BASE-FIRST: Mount both existing equal-size floors on one rigid board. Example base 420 × 165 mm is provisional; trace the actual floors with a divider gap and wall landings before cutting. Keep right-wall position flexible until fridge clearance is confirmed.",
     "stock": [
       148,
       98
@@ -16999,7 +17018,8 @@
       "wall": "#eee8d9",
       "trim": "#8ca591",
       "door": "#738e7b",
-      "glass": "#b8dce0"
+      "glass": "#b8dce0",
+      "base": "#ad9578"
     },
     "style": "Simple cottage: warm ivory walls, sage door and reveals, muted brass knob, stained-glass bird focal point. Open front; no roof, ornate mouldings or extra cladding. Proposed paint-only façade.",
     "openings": {
@@ -17094,24 +17114,26 @@
         "MK3",
         "MK4",
         "MB5",
-        "MK5"
+        "MK5",
+        "BASE1"
       ],
       "kitchenFloor": [],
-      "gardenFloor": [
-        "GF1"
+      "gardenFloor": [],
+      "mainBase": [
+        "BASE1"
       ]
     },
     "steps": [
       {
-        "title": "Dry-fit walls",
+        "title": "Dry-fit walls on common base",
         "object": "facade",
         "parts": [
           "M1",
           "M2",
           "M3"
         ],
-        "action": "Stand M1 along shared edge, M2 behind kitchen and M3 outside right edge. Use L-square. No glue.",
-        "check": "Confirm actual clear kitchen footprint and base support; 200 × 150 is an old nominal reference, not cut approval."
+        "action": "Stand paper wall templates on common base: M1 in divider gap, M2 behind kitchen, M3 on right reserve. Use L-square and actual floor thickness to locate doorway and wall height. No glue.",
+        "check": "Supported wall bottoms; door opening aligns with finished floor. Front and garden left open."
       },
       {
         "title": "Mark shared wall",
@@ -17211,65 +17233,97 @@
           "M3",
           "MD1"
         ],
-        "action": "Ivory walls, sage lining and door. Protect glass, joints and hinges. Optional brass bead knob at free edge.",
+        "action": "Paint accessible wall faces ivory and trim/door sage. Paint flat before assembly if easier; mask glass, glue joints and hinge surfaces.",
         "check": "No extra front wall; colors proposed."
       },
       {
-        "title": "Install walls",
+        "title": "Stand and install the structural shell",
         "object": "facade",
         "parts": [
           "M1",
           "M2",
           "M3"
         ],
-        "action": "Square against actual floor. Glue only supported bottom edges and actual touching corner edges; brace until cured. Stop if base lacks support.",
-        "check": "Kitchen and garden bases supported; door swings freely and furniture fits. Mount shelves after walls cured."
+        "action": "Dry-fit cut M1 and M2 with L-square. Glue supported bottom edges to base and actual touching corner edges; brace until cured. Account for actual floor thickness so door notch reaches finished floor. Dry-fit M3; fix only if fridge clearance confirmed. No furniture glue.",
+        "check": "Shell square and supported; door opening clear. Trim, glazing and door can follow."
       },
       {
-        "title": "Check existing kitchen floor",
+        "title": "Measure both existing floors",
         "object": "kitchenFloor",
         "parts": [],
-        "action": "Keep your finished plank floor. Place the real furniture, fridge last along the right wall toward the back. Test both doors with scrap wall mockups. Measure actual width and depth.",
-        "check": "Record actual footprint and needed clearance; do not cut walls or extension yet."
+        "action": "Place the existing kitchen and garden floors side by side. Confirm equal dimensions and thicknesses; finished faces up. Dry-fit real furniture and fridge doors to see if extra room is needed.",
+        "check": "Record actual widths, depths, thicknesses and desired clearance; no need to finish all furniture."
       },
       {
-        "title": "Dry-fit floor extension",
+        "title": "Mock up divider and reserve",
         "object": "kitchenFloor",
         "parts": [],
-        "action": "Lay a paper strip along the edge that needs extra room. Width of strip = confirmed new width minus existing width; depth extension = confirmed new depth minus existing depth. Match plank direction and support the seam underneath.",
-        "check": "No fixed cut size yet. Confirm fridge doors and furniture sit fully supported."
+        "action": "Use paper or scrap to mock up divider, rear/right wall landings and any extra floor strip needed for the fridge. Align rear edges; leave reserve exposed outside kitchen.",
+        "check": "Decide reserve allowance, not a permanent extension cut."
       },
       {
-        "title": "Join and finish floor extension",
+        "title": "Finish optional kitchen floor extension",
         "object": "kitchenFloor",
         "parts": [],
-        "action": "Once measured, cut matching whole-mm planks and a rigid backing to actual fit. Dry-fit flush; glue mating plank edges and underside to supported backing. Keep visible top glue-free. Clamp flat.",
-        "check": "No ridge or flex at the seam; leave furniture removable until walls are fitted."
+        "action": "Only if fit requires extension, add matching planks over reserved base strip. Fit flush, glue underside to base and mating edge. If not needed, record this check complete without cutting.",
+        "check": "No ridge or unnecessary replacement; can wait until shell dry-fit."
       },
       {
-        "title": "Check garden base",
+        "title": "Check existing garden floor",
         "object": "gardenFloor",
-        "parts": [
-          "GF1"
-        ],
-        "action": "Use the existing garden floor if sound. If a new base is needed, verify 200 × 150 mm nominal size against the kitchen shared edge and wall support before cutting GF1.",
-        "check": "No unnecessary replacement of existing base or garden bed."
+        "parts": [],
+        "action": "Keep the existing garden floor, same size as kitchen. Check thickness and flatness; use broad backing shims if necessary to level walking surfaces.",
+        "check": "Both inserts supported; no GF1 recut."
       },
       {
         "title": "Lay garden path",
         "object": "gardenFloor",
         "parts": [],
-        "action": "Dry-fit table, bed, shelving and chair. Trace the walking route to the door. Place cobblestones from door outward; glue only their undersides to the base once arrangement works.",
+        "action": "Dry-fit garden furniture on mounted insert. Trace route from door; glue stone undersides only once layout works.",
         "check": "Door swings clear; keep furniture removable and the planting area open."
       },
       {
-        "title": "Verify right wall",
+        "title": "Verify right wall and fridge clearance",
         "object": "M:M3",
         "parts": [
           "M3"
         ],
-        "action": "After footprint is confirmed, hold the right wall against the actual base with the L-square. Check fridge doors, knobs and drawer pull-out before marking or cutting.",
-        "check": "No glue yet; no overhang without a supported base."
+        "action": "Mock up M3 on reserve strip; test fridge doors and drawers. Mark actual landing; leave M3 removable if fit is not resolved.",
+        "check": "No overhang or collision; do not permanently fix M3 until confirmed."
+      },
+      {
+        "title": "Mark the common base board",
+        "object": "mainBase",
+        "parts": [
+          "BASE1"
+        ],
+        "action": "Lay both floors side by side with scrap of actual wall thickness between them. Align rear edges with straightedge; add rear/right wall landing and outside kitchen reserve. Trace onto rigid board. Example 420 × 165 mm; adjust to actual layout.",
+        "check": "One continuous flat support. Existing 12-inch balsa cannot span this width."
+      },
+      {
+        "title": "Cut or obtain the main base",
+        "object": "mainBase",
+        "parts": [
+          "BASE1"
+        ],
+        "action": "Obtain one rigid board cut to verified outline (nominal 6 mm plywood is an option). Sand edges square. Do not force a craft knife through thick plywood.",
+        "check": "Flat and supported across full span; confirm size before cutting."
+      },
+      {
+        "title": "Mount both finished floor inserts",
+        "object": "mainBase",
+        "parts": [
+          "BASE1"
+        ],
+        "action": "Dry-fit both floors with divider scrap between. Trace footprints; remove scrap. Spread thin compatible adhesive on each floor underside or traced base footprint. Set garden against rear reference, then kitchen using dry divider gauge. Remove gauge before cure; weight gently and flat.",
+        "check": "Both inserts supported and aligned; no glue on finished faces, divider gap or reserve."
+      },
+      {
+        "title": "Start placing furniture in the box",
+        "object": "facade",
+        "parts": [],
+        "action": "After base and supported walls cure, place already-built furniture without glue. Keep fridge and drawers operable; wall shelves wait for wall support. Move pieces freely.",
+        "check": "Usable placement tray now; trim, glazing, paint and garden details can follow."
       }
     ],
     "floorFit": {
@@ -17286,18 +17340,23 @@
         160
       ],
       "status": "unconfirmed",
-      "note": "Preserve actual kitchen floor; no fixed extension cut before physical dry fit."
+      "note": "Both existing floor inserts same size per builder. Base-first; extend kitchen only if fit requires it."
     },
     "stepOrder": [
       12,
-      13,
       15,
+      13,
+      18,
+      19,
+      20,
       0,
-      14,
       17,
       1,
       2,
       3,
+      11,
+      21,
+      14,
       4,
       5,
       6,
@@ -17305,22 +17364,21 @@
       8,
       9,
       10,
-      11,
       16
     ],
     "prerequisites": {
       "0": [
-        12,
-        13,
-        15
+        20
       ],
       "1": [
+        0,
         17
       ],
       "2": [
         1
       ],
       "3": [
+        0,
         17
       ],
       "4": [
@@ -17342,29 +17400,53 @@
         8
       ],
       "10": [
-        5,
-        7,
-        9
+        2,
+        3
       ],
       "11": [
-        10,
+        2,
+        3,
         17,
-        14,
-        15
+        20
       ],
       "13": [
-        12
+        12,
+        15
       ],
       "14": [
-        0
+        20
       ],
       "16": [
         11
       ],
       "17": [
-        14,
-        15
+        0
+      ],
+      "18": [
+        13
+      ],
+      "19": [
+        18
+      ],
+      "20": [
+        19
+      ],
+      "21": [
+        11
       ]
+    },
+    "base": {
+      "part": "BASE1",
+      "example": [
+        420,
+        165,
+        6
+      ],
+      "stock": [
+        420,
+        165
+      ],
+      "status": "provisional separate rigid stock, not existing 12-inch balsa"
     }
   }
 }

@@ -238,3 +238,6 @@ Click floor, wall, opening, façade or its scene label; use the object picker fo
 
 ### Unified build order (2026-12-14)
 Numbered scene labels and the clickable Build order list use projectOrder for all furniture and architectural groups. Architecture guides use stepOrder (not storage indices); prerequisites display before cutting/gluing and Build next skips deferred or blocked operations. Existing step IDs and completion records remain unchanged. Floor/base and wall dry-fit precede permanent cuts; fit windows/door flat; install supported walls before mounting wall shelves. Physical footprint remains on hold. Bench work is independent where possible.
+
+### Base-first shell (2026-12-14)
+Builder confirmed equal existing kitchen and garden inserts. Mount on one rigid substrate with actual divider gap; 420 × 165 × nominal 6 mm BASE1 is an example, not approved cut or confirmed stock. Separate board plan; 12-inch balsa cannot span it. Reserve outside kitchen for fit. Cut openings before standing shell; keep right wall removable if clearance unresolved. Begin loose furniture placement before decoration. GF1 superseded, historical progress retained. Old step IDs unchanged; new base and placement steps appended. Garden left and front stay open; no roof or new garden wall selected.

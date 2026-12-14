@@ -144,3 +144,5 @@ UI-10 through UI-19, in order. Resume the last physical task across visits. Keep
 - **ARCH-01 (2026-12-14):** Walls, floors, windows, doors and façade must be clickable in the main model, with their own cutouts, step-by-step visual guides, checklists, progress, search and linked board locations where applicable. Preserve actual built kitchen floor; architecture cuts are on hold until the actual footprint, hinge swing and support are verified. No guessed extension size or recuts.
 
 - **ARCH-02:** Show numbered, clickable unified furniture/architecture build order, with dependency-aware architectural step ordering. Preserve stable physical progress IDs; allow independent bench work and preserve physical fit holds.
+
+- **ARCH-03:** Common structural base carrying both equal existing floor inserts and inner wall, then standing box for loose placement before finishing furniture/decorations. Base-first order; reserve and fit gates; no floor recut; preserve progress IDs.
