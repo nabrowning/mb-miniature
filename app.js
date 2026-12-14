@@ -189,7 +189,7 @@ function packCutRows(items,bw,bh,gap,requested){
  }
  return best;
 }
-let layoutEditing=false,layoutDrag=null,layoutSuppressClick=0;
+let layoutPreview=false,layoutEditing=false,layoutDrag=null,layoutSuppressClick=0;
 const layoutKey=(b=board,k=sheet)=>b+':'+k;
 const layoutEligible=()=>!['structure','fridge','oven'].includes(board);
 const layoutMarked=k=>Object.entries(saved.protocol||{}).some(([key,v])=>(key===layoutKey(board,k)||key.startsWith(layoutKey(board,k)+':'))&&Object.values(v).some(Boolean));
@@ -197,7 +197,7 @@ const layoutFrozen=(items,k)=>items.some(isCut)||layoutMarked(k)||!!saved.cutLay
 const layoutGap=items=>items.some(a=>/leg|upright/i.test(a.name)&&Math.min(a.w,a.h)<=4)?4:3;
 const layoutSignature=items=>items.map(a=>[a.key,a.w,a.h,a.grainRotated?1:0].join('/')).sort().join('|');
 function parts(){
- const original=rawParts();if(!layoutEligible())return original;
+ const original=rawParts();if(!layoutEligible()&&!(layoutPreview&&page==='cut'))return original;
  const [bw,bh]=stock();let out=[];
  if(board==='thinSmall')for(const a of original.out){const to=saved.cutSheetMoves?.[a.key];if(Number.isInteger(to)&&original.sheets[to]?.grain===original.sheets[a.sheet]?.grain)a.sheet=to;}
  for(let k=0;k<original.sheets.length;k++){
@@ -205,10 +205,11 @@ function parts(){
   if(!items.length){original.sheets[k]={...sh,y:0,gap:3,optimized:true,layoutRows:[],layoutSig:''};continue}
   let result=null;
   const sig=layoutSignature(items);
-  if(record?.sig===sig&&!record.original)result=packCutRows(items,bw,bh,record.gap,record.rows);
+  if(layoutPreview&&page==='cut'){const clean=items.map(a=>({...a,rotated:false,dy:0}));result=packCutRows(clean,bw,bh,layoutGap(clean));}
+  else if(record?.sig===sig&&!record.original)result=packCutRows(items,bw,bh,record.gap,record.rows);
   else if(!record&&!layoutFrozen(items,k)&&!items.some(a=>a.rotated))result=packCutRows(items,bw,bh,layoutGap(items));
   if(result){
-   const gap=record?.sig===sig?record.gap:layoutGap(items);
+   const gap=layoutPreview&&page==='cut'?layoutGap(items):record?.sig===sig?record.gap:layoutGap(items);
    original.sheets[k]={...sh,y:result.y,gap,optimized:true,layoutRows:result.rows.map(rr=>[...rr]),layoutSig:sig};
    out.push(...result.out.map(a=>({...a,sheet:k})));
   }else out.push(...items);
@@ -216,13 +217,13 @@ function parts(){
  return {...original,out};
 }
 function rememberCutLayout(){
- const {sheets}=parts(),sh=sheets[sheet];if(!sh?.optimized)return;
+ const {sheets}=parts(),sh=sheets[sheet];if(layoutPreview||!sh?.optimized)return;
  saved.cutLayouts??={};const key=layoutKey();
  if(!saved.cutLayouts[key]){saved.cutLayouts[key]={sig:sh.layoutSig,gap:sh.gap,rows:sh.layoutRows};save()}
 }
 function layoutState(){
  const g=parts(),items=g.out.filter(a=>a.sheet===sheet),sh=g.sheets[sheet];
- return {items,sh,editable:layoutEligible()&&!!sh?.optimized&&!layoutFrozen(items,sheet)};
+ return {items,sh,editable:!layoutPreview&&layoutEligible()&&!!sh?.optimized&&!layoutFrozen(items,sheet)};
 }
 
 const cloneLayout=v=>JSON.parse(JSON.stringify(v));
@@ -286,12 +287,14 @@ function wrapCutRows(rows,items,bw,gap){
 }
 
 function layoutToolbar(){
- if(!layoutEligible())return '';
+ const preview='<button data-layout-action="preview">'+(layoutPreview?'Return to actual cut records':'Preview optimized layout (including cut pieces)')+'</button>';
+ if(layoutPreview)return preview+'<p class="notice">Reference only — does not change your actual cut records or authorize recutting. '+(parts().sheets[sheet]?.optimized?'Optimized preview.':'No safe repack fits this stock; original arrangement shown.')+'</p>';
+ if(!layoutEligible())return preview;
  const {items,sh,editable}=layoutState(),key=layoutKey(),locked=!!saved.cutLayoutLocks?.[key];
- if(!editable&&!locked)return '<p class="cut-hint">Layout protected: cut or marked pieces, or original layout retained.</p>'+(!layoutFrozen(items,sheet)&&saved.cutLayouts?.[key]?.original?'<button data-layout-action="auto-original">Optimize unmarked sheet</button>':'');
- if(locked)return '<p class="cut-hint">Layout locked.</p><button data-layout-action="unlock">Unlock layout</button>';
+ if(!editable&&!locked)return preview+'<p class="cut-hint">Layout protected: cut or marked pieces, or original layout retained.</p>'+(!layoutFrozen(items,sheet)&&saved.cutLayouts?.[key]?.original?'<button data-layout-action="auto-original">Optimize unmarked sheet</button>':'');
+ if(locked)return preview+'<p class="cut-hint">Layout locked.</p><button data-layout-action="unlock">Unlock layout</button>';
  const h=saved.cutLayoutHistory?.[board],targets=transferTargets(),picked=items.find(a=>a.key===selectedPart);
- return '<div class="cut-toolbar"><button data-layout-action="edit" class="'+(layoutEditing?'active':'')+'">'+(layoutEditing?'Done editing':'Edit layout')+'</button><button data-layout-action="auto">Optimize layout</button>'+(board==='thinSmall'?'<button data-layout-action="consolidate">Combine unmarked sheets</button>':'')+'<button data-layout-action="undo" '+(!h?.undo.length?'disabled':'')+'>Undo</button><button data-layout-action="redo" '+(!h?.redo.length?'disabled':'')+'>Redo</button><button data-layout-action="lock">Lock layout</button></div><p class="cut-hint">'+(layoutEditing?'Drag a row label to reorder. Drag a piece onto a row or empty space; pieces snap and wrap automatically.':'Optimized for verified board edges and shared measurements. '+sh.gap+' mm waste gaps. Review before marking.')+'</p>'+(layoutEditing?'<div class="cut-toolbar">'+(picked&&targets.length?'<label>Move '+esc(picked.id)+' to <select id="layoutDestination">'+targets.map(({sh,i})=>'<option value="'+i+'">Sheet '+(i+1)+' · '+esc(sh.name)+'</option>').join('')+'</select></label><button data-layout-action="transfer">Move piece</button>':'<small>Tap a piece to select it for transfer to a compatible unmarked sheet.</small>')+(!Object.keys(saved.cutSheetMoves||{}).length?'<button data-layout-action="original">Keep original marks</button>':'')+'</div>':'');
+ return preview+'<div class="cut-toolbar"><button data-layout-action="edit" class="'+(layoutEditing?'active':'')+'">'+(layoutEditing?'Done editing':'Edit layout')+'</button><button data-layout-action="auto">Optimize layout</button>'+(board==='thinSmall'?'<button data-layout-action="consolidate">Combine unmarked sheets</button>':'')+'<button data-layout-action="undo" '+(!h?.undo.length?'disabled':'')+'>Undo</button><button data-layout-action="redo" '+(!h?.redo.length?'disabled':'')+'>Redo</button><button data-layout-action="lock">Lock layout</button></div><p class="cut-hint">'+(layoutEditing?'Drag a row label to reorder. Drag a piece onto a row or empty space; pieces snap and wrap automatically.':'Optimized for verified board edges and shared measurements. '+sh.gap+' mm waste gaps. Review before marking.')+'</p>'+(layoutEditing?'<div class="cut-toolbar">'+(picked&&targets.length?'<label>Move '+esc(picked.id)+' to <select id="layoutDestination">'+targets.map(({sh,i})=>'<option value="'+i+'">Sheet '+(i+1)+' · '+esc(sh.name)+'</option>').join('')+'</select></label><button data-layout-action="transfer">Move piece</button>':'<small>Tap a piece to select it for transfer to a compatible unmarked sheet.</small>')+(!Object.keys(saved.cutSheetMoves||{}).length?'<button data-layout-action="original">Keep original marks</button>':'')+'</div>':'');
 }
 function commitCutRows(rows){
  const {items,sh,editable}=layoutState();if(!editable)return false;
@@ -326,6 +329,7 @@ function installCutEditor(){
   const btn=e.target.closest('[data-layout-action]');if(!btn)return;
   e.stopImmediatePropagation();const {items,sh,editable}=layoutState();
   const action=btn.dataset.layoutAction,key=layoutKey();
+  if(action==='preview'){layoutPreview=!layoutPreview;layoutEditing=false;row='all';render();return}
   if(action==='unlock'){delete saved.cutLayoutLocks[key];save();render();return}
   if(action==='auto-original'&&!layoutFrozen(items,sheet)){layoutCheckpoint();delete saved.cutLayouts[key];save();render();return}
   if(!editable)return;
@@ -337,7 +341,7 @@ function installCutEditor(){
   if(action==='auto'){const [bw,bh]=stock(),result=packCutRows(items,bw,bh,sh.gap);if(result)commitCutRows(result.rows);return}
   if(action==='undo'||action==='redo')restoreLayoutHistory(action);
  },true);
- panel.addEventListener('change',e=>{if(e.target.dataset.cut||e.target.dataset.protocol!==undefined)rememberCutLayout()},true);
+ panel.addEventListener('change',e=>{if(e.target.dataset.cut||e.target.dataset.protocol!==undefined){if(layoutPreview){e.stopImmediatePropagation();render();return}rememberCutLayout()}},true);
  panel.addEventListener('pointerdown',e=>{
   if(!layoutEditing||page!=='cut'||!e.isPrimary||e.button!==0||!e.target.closest('#cutBoard')||!layoutState().editable)return;
   const part=e.target.closest('[data-part]'),label=e.target.closest('[data-layout-row]');
