@@ -58,6 +58,17 @@ workDefer(suggestion,'cure');
 assert.notEqual(workNext('home:-1'),suggestion);
 assert.ok(blockers(workStatus(suggestion)).includes('Waiting for glue'));
 assert.ok(furnitureDesk('AC',objectBoards('AC')).includes('data-gather'));
+for(const id of Object.keys(p.architecture.groups)){
+ assert.ok(architectureIndices(id).length,id);
+ assert.ok(architectureGuide(id).includes('data-arch-done'),id);
+ assert.ok(sceneProgress(id).total>0,id);
+}
+assert.equal(architectureObject('GF1'),'gardenFloor');
+assert.ok(architectureDrawing('kitchenFloor').includes('<svg'));
+assert.ok(scene().includes('data-scene-object="kitchenFloor"'));
+assert.ok(progressPage().includes('Architecture & floors'));
+assert.ok(catalogBoards(findItem('M:GF1')).length);
+assert.ok(p.architecture.status.includes('HOLD'));
 let frames=0,locations=0;
 for(const [uid,steps] of Object.entries(p.buildGuide.guides)){
  for(const [i,step] of steps.entries()){

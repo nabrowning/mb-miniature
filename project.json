@@ -1818,7 +1818,8 @@
     "Contextual glue mode: current-step contacts only, ghosted mating pieces, contact links and separate dry-fit/glue actions. Oven A contacts B/C/E only; F and D are later operations, not part of back-panel glue. Cut geometry unchanged.",
     "H gauge and two borrowed 9 mm supports visibly locate F; dimensioned contextual joints and all-label toggle restored. Back panels glue via exposed rear edges. Permanent cuts unchanged.",
     "Sink basin: 34 × 18 outer, 10 mm walls, 30 × 14 opening at (8,8) on S4; verify real fit. New thin offcut uses 1 mm cutting gaps.",
-    "Adirondack chair: independent 3 mm offcut and small thin sheet; 29 pieces; nominal geometry and glue contacts checked. No existing cut marks moved. Actual stock and ground fit still require dry-fit; optional sage green. 2 mm minimum hand-cut width inclusive; 1 mm waste gap."
+    "Adirondack chair: independent 3 mm offcut and small thin sheet; 29 pieces; nominal geometry and glue contacts checked. No existing cut marks moved. Actual stock and ground fit still require dry-fit; optional sage green. 2 mm minimum hand-cut width inclusive; 1 mm waste gap.",
+    "2026-12-14: Actual finished kitchen floor approximately 197 × 150 mm; candidate 215–220 × 155–160 mm unconfirmed. Keep model nominal until actual clearance measured. Never cut architecture from draft dimensions."
   ],
   "wallParts": [
     [
@@ -1973,6 +1974,15 @@
       0.3,
       "Clear plastic; 2 mm overlap; thickness provisional.",
       "plastic"
+    ],
+    [
+      "GF1",
+      "Garden floor base — provisional",
+      200,
+      150,
+      3,
+      "Optional new base only if existing garden support is unsuitable. Check actual garden footprint and edge support first; do not recut existing floor.",
+      "walls"
     ]
   ],
   "grain": {
@@ -2895,6 +2905,11 @@
       "axis": "x",
       "priority": "critical",
       "reason": "Grain along long dimension."
+    },
+    "M:GF1": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along base span; support flat to prevent bending."
     }
   },
   "workflow": [
@@ -16893,7 +16908,7 @@
     "verification": "All 29 rectangular pieces, no volume overlaps, connected explicit glue graph. Stock thickness and actual floor fit remain provisional. Side template has 7:24 slope; calibrate printing before use."
   },
   "architecture": {
-    "status": "Draft — verify physical fit before cutting",
+    "status": "DRAFT / HOLD permanent cuts: built kitchen floor is approximately 197 × 150 mm; 215–220 × 155–160 mm is a candidate only. Verify actual furniture, door swing and supported wall joints first. The scene retains the original 200 × 150 mm nominal footprint until confirmed.",
     "stock": [
       148,
       98
@@ -16998,6 +17013,10 @@
         "MK4",
         "MB5",
         "MK5"
+      ],
+      "kitchenFloor": [],
+      "gardenFloor": [
+        "GF1"
       ]
     },
     "steps": [
@@ -17010,7 +17029,7 @@
           "M3"
         ],
         "action": "Stand M1 along shared edge, M2 behind kitchen and M3 outside right edge. Use L-square. No glue.",
-        "check": "Retain 200 × 150 kitchen clearance; confirm base supports outside walls."
+        "check": "Confirm actual clear kitchen footprint and base support; 200 × 150 is an old nominal reference, not cut approval."
       },
       {
         "title": "Mark shared wall",
@@ -17122,8 +17141,70 @@
           "M3"
         ],
         "action": "Square against actual floor. Glue only supported bottom edges and actual touching corner edges; brace until cured. Stop if base lacks support.",
-        "check": "Door swings freely and furniture fits. Mount shelves after walls cured."
+        "check": "Kitchen and garden bases supported; door swings freely and furniture fits. Mount shelves after walls cured."
+      },
+      {
+        "title": "Check existing kitchen floor",
+        "object": "kitchenFloor",
+        "parts": [],
+        "action": "Keep your finished plank floor. Place the real furniture, fridge last along the right wall toward the back. Test both doors with scrap wall mockups. Measure actual width and depth.",
+        "check": "Record actual footprint and needed clearance; do not cut walls or extension yet."
+      },
+      {
+        "title": "Dry-fit floor extension",
+        "object": "kitchenFloor",
+        "parts": [],
+        "action": "Lay a paper strip along the edge that needs extra room. Width of strip = confirmed new width minus existing width; depth extension = confirmed new depth minus existing depth. Match plank direction and support the seam underneath.",
+        "check": "No fixed cut size yet. Confirm fridge doors and furniture sit fully supported."
+      },
+      {
+        "title": "Join and finish floor extension",
+        "object": "kitchenFloor",
+        "parts": [],
+        "action": "Once measured, cut matching whole-mm planks and a rigid backing to actual fit. Dry-fit flush; glue mating plank edges and underside to supported backing. Keep visible top glue-free. Clamp flat.",
+        "check": "No ridge or flex at the seam; leave furniture removable until walls are fitted."
+      },
+      {
+        "title": "Check garden base",
+        "object": "gardenFloor",
+        "parts": [
+          "GF1"
+        ],
+        "action": "Use the existing garden floor if sound. If a new base is needed, verify 200 × 150 mm nominal size against the kitchen shared edge and wall support before cutting GF1.",
+        "check": "No unnecessary replacement of existing base or garden bed."
+      },
+      {
+        "title": "Lay garden path",
+        "object": "gardenFloor",
+        "parts": [],
+        "action": "Dry-fit table, bed, shelving and chair. Trace the walking route to the door. Place cobblestones from door outward; glue only their undersides to the base once arrangement works.",
+        "check": "Door swings clear; keep furniture removable and the planting area open."
+      },
+      {
+        "title": "Verify right wall",
+        "object": "M:M3",
+        "parts": [
+          "M3"
+        ],
+        "action": "After footprint is confirmed, hold the right wall against the actual base with the L-square. Check fridge doors, knobs and drawer pull-out before marking or cutting.",
+        "check": "No glue yet; no overhang without a supported base."
       }
-    ]
+    ],
+    "floorFit": {
+      "existingApprox": [
+        197,
+        150
+      ],
+      "candidateWidth": [
+        215,
+        220
+      ],
+      "candidateDepth": [
+        155,
+        160
+      ],
+      "status": "unconfirmed",
+      "note": "Preserve actual kitchen floor; no fixed extension cut before physical dry fit."
+    }
   }
 }

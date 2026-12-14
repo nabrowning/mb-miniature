@@ -140,3 +140,5 @@ UI-10 through UI-19, in order. Resume the last physical task across visits. Keep
 
 
 - **ARCH-01 (2026-12-14):** Add wall, door and window cutouts, visual building instructions and simple elegant façade in the existing workspace. Keep open front, whole mm, minimum wood width 2 mm, 1 mm stock gaps, existing opening positions and physical fit gates. Colors provisional.
+
+- **ARCH-01 (2026-12-14):** Walls, floors, windows, doors and façade must be clickable in the main model, with their own cutouts, step-by-step visual guides, checklists, progress, search and linked board locations where applicable. Preserve actual built kitchen floor; architecture cuts are on hold until the actual footprint, hinge swing and support are verified. No guessed extension size or recuts.
