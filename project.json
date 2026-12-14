@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "title": "MB Miniature",
   "scale": 19,
   "material": {
@@ -1820,34 +1820,35 @@
     "Sink basin: 34 × 18 outer, 10 mm walls, 30 × 14 opening at (8,8) on S4; verify real fit. New thin offcut uses 1 mm cutting gaps.",
     "Adirondack chair: independent 3 mm offcut and small thin sheet; 29 pieces; nominal geometry and glue contacts checked. No existing cut marks moved. Actual stock and ground fit still require dry-fit; optional sage green. 2 mm minimum hand-cut width inclusive; 1 mm waste gap.",
     "2026-12-14: Actual finished kitchen floor approximately 197 × 150 mm; candidate 215–220 × 155–160 mm unconfirmed. Keep model nominal until actual clearance measured. Never cut architecture from draft dimensions.",
-    "2026-12-14: existing kitchen and garden floor inserts same size; mount on common base with divider gap. Box first, furniture loose; base example not approved cut."
+    "2026-12-14: existing kitchen and garden floor inserts same size; mount on common base with divider gap. Box first, furniture loose; base example not approved cut.",
+    "2026-12-14: selected 17 × 6½ in thin balsa/cardstock base; garden ~203 × 150, kitchen ~202 × 150 from cutting mat. Shared 3 mm wall BETWEEN floors; exterior walls outside. Older 420 × 165 × 6 mm separate stock example superseded."
   ],
   "wallParts": [
     [
       "M1",
       "Shared garden/kitchen wall blank",
       150,
-      135,
+      138,
       3,
-      "Bird X24–84, Y20–70; door X99–144, Y20–135. X from back edge, Y from top.",
+      "Between floors, directly on base. Nominal 135 mm above floor + 3 mm floor thickness. Bird X24–84, Y20–70; door X99–144, Y20 to bottom. Trace actual floor thickness and fit before cutting.",
       "walls"
     ],
     [
       "M2",
       "Kitchen back wall blank",
-      200,
-      135,
+      208,
+      138,
       3,
-      "Window X95–142, Y20–70; X from shared-wall end, Y from top.",
+      "Outside rear floor edge, spans both wall ends. ~8 3/16 × 5 7/16 in; window X98–145, Y20–70. Trace actual floor thickness and fit before cutting.",
       "walls"
     ],
     [
       "M3",
       "Kitchen right wall blank",
       150,
-      135,
+      138,
       3,
-      "Solid wall; dry-fit outside clear kitchen footprint.",
+      "Outside right floor edge; butt to back wall. Verify fridge clearance. Trace actual floor thickness and fit before cutting.",
       "walls"
     ],
     [
@@ -1987,11 +1988,20 @@
     ],
     [
       "BASE1",
-      "Main structural base — example blank",
-      420,
+      "Main base — long balsa panel",
+      304,
       165,
-      6,
-      "Separate rigid flat board, e.g. nominal 6 mm plywood. Trace both actual inserts with divider gap, rear/right wall landings and reserve. Example only; confirm before buying/cutting.",
+      3,
+      "Keep factory 12-inch edge; cut 6½ in depth. Whole-mm diagram is conservative. Butt to BASE2 on cardstock without gap.",
+      "baseBoard"
+    ],
+    [
+      "BASE2",
+      "Main base — short balsa panel",
+      128,
+      165,
+      3,
+      "Cut 5 × 6½ in. Diagram rounds to whole mm. Reinforce seam beneath with thick cardstock.",
       "baseBoard"
     ]
   ],
@@ -2922,6 +2932,11 @@
       "reason": "Along base span; support flat to prevent bending."
     },
     "M:BASE1": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Rigid substrate; keep long span supported."
+    },
+    "M:BASE2": {
       "axis": "x",
       "priority": "preferred",
       "reason": "Rigid substrate; keep long span supported."
@@ -12235,7 +12250,7 @@
     "projectOrder": [
       {
         "id": "mainBase",
-        "note": "Trace real floors, obtain common base, mount both."
+        "note": "Laminate two balsa panels on thick cardstock, mount existing inserts with divider gap."
       },
       {
         "id": "kitchenFloor",
@@ -17009,7 +17024,7 @@
     "verification": "All 29 rectangular pieces, no volume overlaps, connected explicit glue graph. Stock thickness and actual floor fit remain provisional. Side template has 7:24 slope; calibrate printing before use."
   },
   "architecture": {
-    "status": "BASE-FIRST: Mount both existing equal-size floors on one rigid board. Example base 420 × 165 mm is provisional; trace the actual floors with a divider gap and wall landings before cutting. Keep right-wall position flexible until fridge clearance is confirmed.",
+    "status": "BASE-FIRST: 17 × 6½ in thin laminated base using existing 12 × 12 in balsa and thick cardstock. Garden ~203 × 150 mm, kitchen ~202 × 150 mm, from cutting mat. 3 mm shared wall BETWEEN floors; exterior walls outside. All wall bottoms sit on common base.",
     "stock": [
       148,
       98
@@ -17036,13 +17051,13 @@
           "x": 99,
           "y": 20,
           "w": 45,
-          "h": 115
+          "h": 118
         }
       ],
       "M2": [
         {
           "id": "kitchenWindow",
-          "x": 95,
+          "x": 98,
           "y": 20,
           "w": 47,
           "h": 50
@@ -17115,12 +17130,14 @@
         "MK4",
         "MB5",
         "MK5",
-        "BASE1"
+        "BASE1",
+        "BASE2"
       ],
       "kitchenFloor": [],
       "gardenFloor": [],
       "mainBase": [
-        "BASE1"
+        "BASE1",
+        "BASE2"
       ]
     },
     "steps": [
@@ -17132,8 +17149,8 @@
           "M2",
           "M3"
         ],
-        "action": "Stand paper wall templates on common base: M1 in divider gap, M2 behind kitchen, M3 on right reserve. Use L-square and actual floor thickness to locate doorway and wall height. No glue.",
-        "check": "Supported wall bottoms; door opening aligns with finished floor. Front and garden left open."
+        "action": "Stand paper templates: M1 in 3 mm divider gap, M2 outside rear edge and M3 outside right edge; all bottom edges reach base. Mock up before cutting.",
+        "check": "Nominal wall height 135 mm above floor; blank height includes actual floor thickness. Front and garden left open."
       },
       {
         "title": "Mark shared wall",
@@ -17141,8 +17158,8 @@
         "parts": [
           "M1"
         ],
-        "action": "Back edge left, top up. Mark X24/84 and X99/144; Y20/70 for bird and Y20/135 for door. Shade waste.",
-        "check": "Verify sink and door clearance first."
+        "action": "Back edge left, top up. Nominal M1 150 × 138 mm: mark X24/84 and X99/144, Y20/70 for bird and Y20 to bottom for door. Trace actual floor thickness.",
+        "check": "Door notch reaches base; lining and leaf start at finished floor level. Verify swing."
       },
       {
         "title": "Cut shared wall",
@@ -17150,8 +17167,8 @@
         "parts": [
           "M1"
         ],
-        "action": "Score bird rectangle in light passes; cut doorway from bottom. Support the 6 mm front pier. Save offcuts.",
-        "check": "60 × 50 bird opening; 45 × 115 door notch. No glue."
+        "action": "Score bird opening; cut doorway all the way through bottom edge. Support 6 mm front pier.",
+        "check": "60 × 50 bird opening; nominal 45 × 118 door notch includes 3 mm below floor."
       },
       {
         "title": "Cut kitchen window",
@@ -17159,8 +17176,8 @@
         "parts": [
           "M2"
         ],
-        "action": "Mark X95/142 from shared-wall end and Y20/70 from top. Score on waste side; support blank.",
-        "check": "47 × 50 opening; check shelves first."
+        "action": "Nominal M2 208 × 138 mm (~8 3/16 × 5 7/16 in): mark X98/145 from outer shared-wall edge, Y20/70 from top.",
+        "check": "47 × 50 opening retains original kitchen position; verify shelf and corner fit."
       },
       {
         "title": "Fit bird lining",
@@ -17212,8 +17229,8 @@
           "MD3",
           "MD4"
         ],
-        "action": "115 mm jambs against reveals, 41 mm header between at top. Glue outside edges to M1 and header ends to jambs. No threshold.",
-        "check": "41 × 113 clear doorway; cure flat."
+        "action": "Fit 115 mm jambs starting at finished floor level, not base bottom; 41 mm header between at top. Glue outside edges and header ends; no threshold.",
+        "check": "41 × 113 clear doorway above finished floor."
       },
       {
         "title": "Hang garden door",
@@ -17244,22 +17261,22 @@
           "M2",
           "M3"
         ],
-        "action": "Dry-fit cut M1 and M2 with L-square. Glue supported bottom edges to base and actual touching corner edges; brace until cured. Account for actual floor thickness so door notch reaches finished floor. Dry-fit M3; fix only if fridge clearance confirmed. No furniture glue.",
-        "check": "Shell square and supported; door opening clear. Trim, glazing and door can follow."
+        "action": "Glue M1 bottom to base in 3 mm gap, M2 outside rear edge across both wall ends; glue touching corner edges. Brace square. Dry-fit M3 outside right edge and fix only after fridge fit confirmed.",
+        "check": "No floor overlap; all bottoms supported; doorway clears floors."
       },
       {
         "title": "Measure both existing floors",
         "object": "kitchenFloor",
         "parts": [],
-        "action": "Place the existing kitchen and garden floors side by side. Confirm equal dimensions and thicknesses; finished faces up. Dry-fit real furniture and fridge doors to see if extra room is needed.",
-        "check": "Record actual widths, depths, thicknesses and desired clearance; no need to finish all furniture."
+        "action": "Use cutting-mat photo estimates: garden ~203 × 150, kitchen ~202 × 150 mm. Keep both original inserts; align rear edges face up. Test floor thickness and fridge fit during dry-fit.",
+        "check": "No repeat ruler measurement needed for planning; trace real edges before cutting."
       },
       {
         "title": "Mock up divider and reserve",
         "object": "kitchenFloor",
         "parts": [],
-        "action": "Use paper or scrap to mock up divider, rear/right wall landings and any extra floor strip needed for the fridge. Align rear edges; leave reserve exposed outside kitchen.",
-        "check": "Decide reserve allowance, not a permanent extension cut."
+        "action": "Place actual 3 mm balsa scrap BETWEEN short floor edges. Mock up rear and right wall landings OUTSIDE kitchen floor.",
+        "check": "Nominal 408 × 150 mm floors plus divider; no overlap."
       },
       {
         "title": "Finish optional kitchen floor extension",
@@ -17272,7 +17289,7 @@
         "title": "Check existing garden floor",
         "object": "gardenFloor",
         "parts": [],
-        "action": "Keep the existing garden floor, same size as kitchen. Check thickness and flatness; use broad backing shims if necessary to level walking surfaces.",
+        "action": "Keep the existing garden floor and curved cobblestone area. Check flatness; use broad cardstock shims if needed.",
         "check": "Both inserts supported; no GF1 recut."
       },
       {
@@ -17295,28 +17312,31 @@
         "title": "Mark the common base board",
         "object": "mainBase",
         "parts": [
-          "BASE1"
+          "BASE1",
+          "BASE2"
         ],
-        "action": "Lay both floors side by side with scrap of actual wall thickness between them. Align rear edges with straightedge; add rear/right wall landing and outside kitchen reserve. Trace onto rigid board. Example 420 × 165 mm; adjust to actual layout.",
-        "check": "One continuous flat support. Existing 12-inch balsa cannot span this width."
+        "action": "Mark 17 × 6½ in overall. BASE1 keeps factory 12 in length, BASE2 is 5 in; both 6½ in deep. Use existing 12 × 12 in balsa.",
+        "check": "Trace floors with divider scrap and wall landings before cutting."
       },
       {
-        "title": "Cut or obtain the main base",
+        "title": "Laminate the two balsa base panels",
         "object": "mainBase",
         "parts": [
-          "BASE1"
+          "BASE1",
+          "BASE2"
         ],
-        "action": "Obtain one rigid board cut to verified outline (nominal 6 mm plywood is an option). Sand edges square. Do not force a craft knife through thick plywood.",
-        "check": "Flat and supported across full span; confirm size before cutting."
+        "action": "Cut 12 × 6½ in and 5 × 6½ in balsa. Butt edges with no gap; glue undersides to continuous thick cardstock. If cardstock is joined, stagger seams away from balsa seam. Press flat until cured.",
+        "check": "Target ~4–5 mm total depending on cardstock; test stiffness and flatness before mounting."
       },
       {
         "title": "Mount both finished floor inserts",
         "object": "mainBase",
         "parts": [
-          "BASE1"
+          "BASE1",
+          "BASE2"
         ],
-        "action": "Dry-fit both floors with divider scrap between. Trace footprints; remove scrap. Spread thin compatible adhesive on each floor underside or traced base footprint. Set garden against rear reference, then kitchen using dry divider gauge. Remove gauge before cure; weight gently and flat.",
-        "check": "Both inserts supported and aligned; no glue on finished faces, divider gap or reserve."
+        "action": "Dry-fit both inserts on cured base using actual 3 mm divider scrap between. Trace, remove inserts, glue their undersides, place against rear reference and dry divider gauge. Remove gauge before cure.",
+        "check": "No glue on faces or wall landings. Walls never sit on top of finished flooring."
       },
       {
         "title": "Start placing furniture in the box",
@@ -17328,19 +17348,15 @@
     ],
     "floorFit": {
       "existingApprox": [
-        197,
+        202,
         150
       ],
-      "candidateWidth": [
-        215,
-        220
+      "gardenApprox": [
+        203,
+        150
       ],
-      "candidateDepth": [
-        155,
-        160
-      ],
-      "status": "unconfirmed",
-      "note": "Both existing floor inserts same size per builder. Base-first; extend kitchen only if fit requires it."
+      "status": "Photo against cm cutting mat",
+      "note": "405 mm floor length + 3 mm divider = 408 mm. Keep both inserts; dry-fit before final cuts."
     },
     "stepOrder": [
       12,
@@ -17438,15 +17454,30 @@
     "base": {
       "part": "BASE1",
       "example": [
-        420,
+        432,
         165,
-        6
+        4.5
       ],
       "stock": [
-        420,
-        165
+        304.8,
+        304.8
       ],
-      "status": "provisional separate rigid stock, not existing 12-inch balsa"
+      "status": "17 × 6½ in laminated balsa/cardstock base; dry-fit first",
+      "geometry": {
+        "x": -16,
+        "y": -7,
+        "gardenX": -6,
+        "gardenW": 203,
+        "kitchenX": 200,
+        "kitchenW": 202,
+        "dividerX": 197,
+        "divider": 3,
+        "rightWallX": 402,
+        "backWallX": 197,
+        "backWallW": 208,
+        "depth": 150,
+        "floorThickness": 3
+      }
     }
   }
 }

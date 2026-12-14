@@ -244,3 +244,6 @@ Builder confirmed equal existing kitchen and garden inserts. Mount on one rigid 
 
 ### Numbered component finder
 The main miniature's picker sits above the scene and lists all components in build order, with explicit numbers. #10 is R (Open shelf counter). The clickable order also shows explicit numbers, and moved scene labels use leaders and expanded bounds at normal zoom. Zoomed views may intentionally crop; the picker remains available.
+
+### Thin laminated base (2026-12-14)
+17 × 6½ in common base: BASE1 12 × 6½ in and BASE2 5 × 6½ in from existing 3 mm balsa, butt seam on thick cardstock; stagger any backing joints, press flat and test stiffness. Photo estimates garden 203 × 150 and kitchen 202 × 150 mm, with 3 mm divider BETWEEN them; retain both inserts, exterior walls outside. Nominal wall blanks include 3 mm floor thickness; trace real height/fit before final cuts. Supersedes older separate 420 × 165 × 6 mm rigid-stock example. Preserve furniture dimensions and step IDs. No personal photo committed.
