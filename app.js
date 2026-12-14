@@ -162,7 +162,7 @@ function packCutRows(items,bw,bh,gap,requested){
   const xs=new Set(out.flatMap(a=>[a.x,a.x+a.w]).filter(x=>x!==0&&x!==bw));
   const ys=new Set(out.flatMap(a=>[a.y,a.y+a.h]).filter(y=>y!==0&&y!==bh));
   const top=out.filter(a=>a.y===0).reduce((n,a)=>n+a.w,0);
-  return {out,rows,y:Math.max(0,y-gap),score:[-top,xs.size+ys.size+out.filter(a=>a.h<Math.max(...out.filter(v=>v.r===a.r).map(v=>v.h))).length,Math.max(0,y-gap),width]};
+  return {out,rows,y:Math.max(0,y-gap),score:[xs.size+ys.size+rows.length*2+out.filter(a=>a.h<Math.max(...out.filter(v=>v.r===a.r).map(v=>v.h))).length,-top,Math.max(0,y-gap),width]};
  };
  if(requested)return pack(requested);
  let best=null;
@@ -193,18 +193,19 @@ let layoutEditing=false,layoutDrag=null,layoutSuppressClick=0;
 const layoutKey=(b=board,k=sheet)=>b+':'+k;
 const layoutEligible=()=>!['structure','fridge','oven'].includes(board);
 const layoutMarked=k=>Object.entries(saved.protocol||{}).some(([key,v])=>(key===layoutKey(board,k)||key.startsWith(layoutKey(board,k)+':'))&&Object.values(v).some(Boolean));
-const layoutFrozen=(items,k)=>items.some(isCut)||layoutMarked(k);
+const layoutFrozen=(items,k)=>items.some(isCut)||layoutMarked(k)||!!saved.cutLayoutLocks?.[layoutKey(board,k)];
 const layoutGap=items=>items.some(a=>/leg|upright/i.test(a.name)&&Math.min(a.w,a.h)<=4)?4:3;
 const layoutSignature=items=>items.map(a=>[a.key,a.w,a.h,a.grainRotated?1:0].join('/')).sort().join('|');
 function parts(){
  const original=rawParts();if(!layoutEligible())return original;
  const [bw,bh]=stock();let out=[];
+ if(board==='thinSmall')for(const a of original.out){const to=saved.cutSheetMoves?.[a.key];if(Number.isInteger(to)&&original.sheets[to]?.grain===original.sheets[a.sheet]?.grain)a.sheet=to;}
  for(let k=0;k<original.sheets.length;k++){
   const items=original.out.filter(a=>a.sheet===k),sh=original.sheets[k],record=saved.cutLayouts?.[layoutKey(board,k)];
-  if(!items.length){continue}
+  if(!items.length){original.sheets[k]={...sh,y:0,gap:3,optimized:true,layoutRows:[],layoutSig:''};continue}
   let result=null;
   const sig=layoutSignature(items);
-  if(record?.sig===sig)result=packCutRows(items,bw,bh,record.gap,record.rows);
+  if(record?.sig===sig&&!record.original)result=packCutRows(items,bw,bh,record.gap,record.rows);
   else if(!record&&!layoutFrozen(items,k)&&!items.some(a=>a.rotated))result=packCutRows(items,bw,bh,layoutGap(items));
   if(result){
    const gap=record?.sig===sig?record.gap:layoutGap(items);
@@ -223,18 +224,58 @@ function layoutState(){
  const g=parts(),items=g.out.filter(a=>a.sheet===sheet),sh=g.sheets[sheet];
  return {items,sh,editable:layoutEligible()&&!!sh?.optimized&&!layoutFrozen(items,sheet)};
 }
+
+const cloneLayout=v=>JSON.parse(JSON.stringify(v));
+function layoutSnapshot(){
+ const g=parts(),records={};for(let i=0;i<g.sheets.length;i++){const sh=g.sheets[i],k=layoutKey(board,i);if(sh.optimized)records[k]={sig:sh.layoutSig,gap:sh.gap,rows:sh.layoutRows};else if(saved.cutLayouts?.[k])records[k]=saved.cutLayouts[k];}
+ return cloneLayout({records,moves:board==='thinSmall'?saved.cutSheetMoves||{}:{}});
+}
+function layoutHistory(){
+ saved.cutLayoutHistory??={};return saved.cutLayoutHistory[board]??={undo:[],redo:[]};
+}
+function layoutCheckpoint(){const h=layoutHistory();h.undo.push(layoutSnapshot());if(h.undo.length>30)h.undo.shift();h.redo=[];}
+function restoreLayoutHistory(which){
+ const h=layoutHistory(),prev=h[which].at(-1);if(!prev)return;
+ const current=layoutSnapshot(),g=parts();
+ for(let i=0;i<g.sheets.length;i++){const key=layoutKey(board,i);if(JSON.stringify(prev.records[key])!==JSON.stringify(current.records[key])&&layoutFrozen(g.out.filter(a=>a.sheet===i),i)){alert('Undo/redo would move a protected sheet. No changes made.');return}}
+ h[which].pop();h[which==='undo'?'redo':'undo'].push(current);
+ saved.cutLayouts??={};for(const k of Object.keys(saved.cutLayouts))if(k.startsWith(board+':'))delete saved.cutLayouts[k];
+ Object.assign(saved.cutLayouts,prev.records);if(board==='thinSmall')saved.cutSheetMoves=prev.moves;
+ save();row='all';render();
+}
+function transferTargets(g=parts()){
+ if(board!=='thinSmall')return [];
+ return g.sheets.map((sh,i)=>({sh,i})).filter(({sh,i})=>i!==sheet&&sh.grain===g.sheets[sheet]?.grain&&sh.optimized&&!layoutFrozen(g.out.filter(a=>a.sheet===i),i));
+}
+function moveCutPiece(to){
+ const g=parts(),from=g.sheets[sheet],dest=g.sheets[to],a=g.out.find(v=>v.sheet===sheet&&v.key===selectedPart);
+ if(!a||!layoutState().editable||!transferTargets(g).some(v=>v.i===to))return;
+ const [bw,bh]=stock(),sourceItems=g.out.filter(v=>v.sheet===sheet&&v.key!==a.key),destItems=[...g.out.filter(v=>v.sheet===to),a];
+ const source=packCutRows(sourceItems,bw,bh,layoutGap(sourceItems)),target=packCutRows(destItems,bw,bh,layoutGap(destItems));
+ if(!source||!target){alert('The selected piece cannot fit on that sheet with safe gaps. Nothing moved.');return}
+ layoutCheckpoint();saved.cutLayouts??={};saved.cutSheetMoves??={};saved.cutSheetMoves[a.key]=to;
+ for(const [i,items,packed] of [[sheet,sourceItems,source],[to,destItems,target]])saved.cutLayouts[layoutKey(board,i)]={sig:layoutSignature(items),gap:layoutGap(items),rows:packed.rows};
+ sheet=to;row='all';save();render();
+}
+function wrapCutRows(rows,items,bw,gap){
+ const map=new Map(items.map(a=>[a.key,a])),out=[];
+ for(const rr of rows){let next=[],w=0;for(const k of rr){const a=map.get(k);if(!a)return rows;if(next.length&&w+gap+a.w>bw){out.push(next);next=[];w=0}w+=a.w+(next.length?gap:0);next.push(k)}if(next.length)out.push(next)}
+ return out;
+}
+
 function layoutToolbar(){
  if(!layoutEligible())return '';
- const {items,sh,editable}=layoutState();
- if(!editable)return '<p class="cut-hint">Layout protected: cut or marked pieces, or no compatible rearrangement.</p>';
- return '<div class="cut-toolbar"><button data-layout-action="edit" class="'+(layoutEditing?'active':'')+'">'+(layoutEditing?'Done editing':'Edit layout')+'</button><button data-layout-action="auto">Optimize layout</button><button data-layout-action="undo" '+(!saved.cutLayoutUndo?.[layoutKey()]?'disabled':'')+'>Undo</button></div><p class="cut-hint">'+(layoutEditing?'Drag a row label to reorder it. Drag a piece onto another piece or row; pieces snap together along their top edges. Drop into empty space to create a row.':'Optimized for verified board edges and shared measurements. '+sh.gap+' mm waste gaps. Review before marking.')+'</p>';
+ const {items,sh,editable}=layoutState(),key=layoutKey(),locked=!!saved.cutLayoutLocks?.[key];
+ if(!editable&&!locked)return '<p class="cut-hint">Layout protected: cut or marked pieces, or original layout retained.</p>'+(!layoutFrozen(items,sheet)&&saved.cutLayouts?.[key]?.original?'<button data-layout-action="auto-original">Optimize unmarked sheet</button>':'');
+ if(locked)return '<p class="cut-hint">Layout locked.</p><button data-layout-action="unlock">Unlock layout</button>';
+ const h=saved.cutLayoutHistory?.[board],targets=transferTargets(),picked=items.find(a=>a.key===selectedPart);
+ return '<div class="cut-toolbar"><button data-layout-action="edit" class="'+(layoutEditing?'active':'')+'">'+(layoutEditing?'Done editing':'Edit layout')+'</button><button data-layout-action="auto">Optimize layout</button><button data-layout-action="undo" '+(!h?.undo.length?'disabled':'')+'>Undo</button><button data-layout-action="redo" '+(!h?.redo.length?'disabled':'')+'>Redo</button><button data-layout-action="lock">Lock layout</button></div><p class="cut-hint">'+(layoutEditing?'Drag a row label to reorder. Drag a piece onto a row or empty space; pieces snap and wrap automatically.':'Optimized for verified board edges and shared measurements. '+sh.gap+' mm waste gaps. Review before marking.')+'</p>'+(layoutEditing?'<div class="cut-toolbar">'+(picked&&targets.length?'<label>Move '+esc(picked.id)+' to <select id="layoutDestination">'+targets.map(({sh,i})=>'<option value="'+i+'">Sheet '+(i+1)+' · '+esc(sh.name)+'</option>').join('')+'</select></label><button data-layout-action="transfer">Move piece</button>':'<small>Tap a piece to select it for transfer to a compatible unmarked sheet.</small>')+(!Object.keys(saved.cutSheetMoves||{}).length?'<button data-layout-action="original">Keep original marks</button>':'')+'</div>':'');
 }
 function commitCutRows(rows){
  const {items,sh,editable}=layoutState();if(!editable)return false;
- const [bw,bh]=stock(),result=packCutRows(items,bw,bh,sh.gap,rows);
+ const [bw,bh]=stock(),result=packCutRows(items,bw,bh,sh.gap,wrapCutRows(rows,items,bw,sh.gap));
  if(!result){alert('That arrangement does not fit on this board. No pieces were moved.');return false}
- saved.cutLayouts??={};saved.cutLayoutUndo??={};const key=layoutKey();
- saved.cutLayoutUndo[key]={sig:sh.layoutSig,gap:sh.gap,rows:sh.layoutRows};
+ layoutCheckpoint();saved.cutLayouts??={};const key=layoutKey();
  saved.cutLayouts[key]={sig:sh.layoutSig,gap:sh.gap,rows:result.rows};
  save();row='all';render();return true;
 }
@@ -261,11 +302,17 @@ function installCutEditor(){
  panel.addEventListener('click',e=>{
   if(Date.now()<layoutSuppressClick&&e.target.closest('#cutBoard')){e.stopImmediatePropagation();e.preventDefault();return}
   const btn=e.target.closest('[data-layout-action]');if(!btn)return;
-  e.stopImmediatePropagation();const {items,sh,editable}=layoutState();if(!editable)return;
+  e.stopImmediatePropagation();const {items,sh,editable}=layoutState();
   const action=btn.dataset.layoutAction,key=layoutKey();
+  if(action==='unlock'){delete saved.cutLayoutLocks[key];save();render();return}
+  if(action==='auto-original'&&!layoutFrozen(items,sheet)){layoutCheckpoint();delete saved.cutLayouts[key];save();render();return}
+  if(!editable)return;
+  if(action==='lock'){rememberCutLayout();saved.cutLayoutLocks??={};saved.cutLayoutLocks[key]=true;layoutEditing=false;save();render();return}
+  if(action==='original'){if(confirm('Restore the original row marks? Only do this if you have not used the new layout.')){layoutCheckpoint();saved.cutLayouts??={};saved.cutLayouts[key]={sig:sh.layoutSig,original:true};layoutEditing=false;save();render()}return}
+  if(action==='transfer'){moveCutPiece(Number($('layoutDestination').value));return}
   if(action==='edit'){layoutEditing=!layoutEditing;row='all';render();return}
   if(action==='auto'){const [bw,bh]=stock(),result=packCutRows(items,bw,bh,sh.gap);if(result)commitCutRows(result.rows);return}
-  if(action==='undo'){const prev=saved.cutLayoutUndo?.[key];if(prev){commitCutRows(prev.rows)}}
+  if(action==='undo'||action==='redo')restoreLayoutHistory(action);
  },true);
  panel.addEventListener('change',e=>{if(e.target.dataset.cut||e.target.dataset.protocol!==undefined)rememberCutLayout()},true);
  panel.addEventListener('pointerdown',e=>{
@@ -279,7 +326,7 @@ function installCutEditor(){
  panel.addEventListener('pointerup',e=>{
   if(layoutDrag?.pointer!==e.pointerId)return;
   const d=layoutDrag;layoutDrag=null;panel.style.cursor='';$('cutBoard')?.querySelector('[data-drop-guide]')?.remove();
-  if(!d.moved){if(!d.row){selectedPart=d.key;render()}return}
+  if(!d.moved){if(!d.row){layoutSuppressClick=Date.now()+300;selectedPart=d.key;render()}return}
   layoutSuppressClick=Date.now()+300;
   const svg=$('cutBoard'),m=svg?.getScreenCTM();if(!m)return;
   const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
@@ -1285,7 +1332,7 @@ function cutting(){
   }
  }
  art+=axisLabels(guideX,'x',pickedX)+axisLabels(guideY,'y',pickedY);
- if(cutLabel!=='none')for(const r of rs){const rr=visible.filter(a=>a.r===r);if(!rr.length)continue;const y0=Math.min(...rr.map(a=>a.y)),y1=Math.max(...rr.map(a=>a.y+a.h)),ym=(y0+y1)/2;art+=line(bw,ym,bw+2,ym,'#536f5c',.3)+'<text x="'+(bw+3)+'" y="'+(ym+1.1)+'" font-size="3.2" font-weight="700" fill="#34483d" data-layout-row="'+r+'" style="cursor:'+(layoutEditing?'grab':'default')+'">Row '+(r+1)+'</text>'}
+ if(cutLabel!=='none'||layoutEditing)for(const r of rs){const rr=visible.filter(a=>a.r===r);if(!rr.length)continue;const y0=Math.min(...rr.map(a=>a.y)),y1=Math.max(...rr.map(a=>a.y+a.h)),ym=(y0+y1)/2;art+=line(bw,ym,bw+2,ym,'#536f5c',.3)+'<text x="'+(bw+3)+'" y="'+(ym+1.1)+'" font-size="3.2" font-weight="700" fill="#34483d" data-layout-row="'+r+'" style="cursor:'+(layoutEditing?'grab':'default')+'">Row '+(r+1)+'</text>'}
 
  if(chosen&&cutGuides&&!chosen.rotated){art+=line(chosen.x,start,chosen.x,chosen.y,'#b54f26',.27)+line(chosen.x+chosen.w,start,chosen.x+chosen.w,chosen.y,'#b54f26',.27)+line(0,chosen.y,chosen.x,chosen.y,'#b54f26',.27)+line(0,chosen.y+chosen.h,chosen.x,chosen.y+chosen.h,'#b54f26',.27)}
  const protocolSteps=['Confirm estimated sheet thickness, actual sheet width / height, and visible wood grain.','Use an intact, user-verified straight and square factory edge as the datum.','Choose the reference corner: X=0 at left, Y=0 at top. Keep this orientation throughout.','Use a metric ruler or verified metric story stick for distances; the inch L-ruler is for squareness only.','Mark all horizontal row boundaries from the original top edge. Draw these lines lightly first.','Select one row and mark its X coordinates from the original left edge, never from the previous cut.','Square the vertical lines through that row only. Keep the paired lines '+(sheets[sheet].gap??1)+' mm apart.','Verify grain arrows, opposite side lengths and both diagonals; use whole-mm marks and fit by comparison.','Write each piece ID and thickness on the wood; confirm against the piece list.','Cut in the waste gaps, using light passes with a sharp blade and a cutting mat. Keep fingers clear of the blade.','Sand gently to the pencil line; dry-fit each joint before gluing.'];
