@@ -210,3 +210,6 @@ Cutting plans → Scrap · Reusable spacers is a dedicated 59 × 40 mm example s
 Use Find or Cmd/Ctrl+K from any view. Try B7, select its board or a numbered step, then use Return to resume the previous view. Click a board piece outside layout editing, a labeled piece in the player, or an ID marked ↗ to open its card. Select Pieces & progress on furniture to browse that unit. Secondary views are under More tools.
 
 Cut and Sorted use the original browser records. Painted is a separate local check. Assembly reflects completed primary guide steps. Gathering remains independent. Return history lasts for the session in the current page. Run `node tests/workspace.mjs` from the repository root for rendering and state checks.
+
+### Adirondack chair
+Select **Adirondack chair** in Full miniature or global search. The separate 3 mm offcut and small thin sheet contain all 29 new pieces; old boards are unchanged. Use the side-profile paper guide and removable card shims. Nominal geometry and joint connectivity are checked; dry-fit actual stock and garden ground before permanent glue. Leave the chair freestanding.

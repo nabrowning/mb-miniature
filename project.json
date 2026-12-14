@@ -1490,6 +1490,280 @@
           "thinSmall"
         ]
       ]
+    },
+    {
+      "id": "AC",
+      "name": "Adirondack chair",
+      "x": 10,
+      "y": 95,
+      "w": 40,
+      "d": 48,
+      "h": 50,
+      "face": "front",
+      "status": "draft — nominal geometry verified; dry-fit",
+      "parts": [
+        [
+          "AC-F1",
+          "Front leg 1",
+          27,
+          6,
+          3,
+          "Grain along 27 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-K1",
+          "Rear foot 1",
+          19,
+          3,
+          3,
+          "Grain along 19 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-R1",
+          "Rear leg 1",
+          24,
+          6,
+          3,
+          "Grain along 24 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-M1",
+          "Back mounting block 1",
+          12,
+          8,
+          3,
+          "Grain along 12 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-A1",
+          "Armrest 1",
+          32,
+          8,
+          3,
+          "Grain along 32 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-F2",
+          "Front leg 2",
+          27,
+          6,
+          3,
+          "Grain along 27 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-K2",
+          "Rear foot 2",
+          19,
+          3,
+          3,
+          "Grain along 19 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-R2",
+          "Rear leg 2",
+          24,
+          6,
+          3,
+          "Grain along 24 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-M2",
+          "Back mounting block 2",
+          12,
+          8,
+          3,
+          "Grain along 12 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-A2",
+          "Armrest 2",
+          32,
+          8,
+          3,
+          "Grain along 32 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-C1",
+          "Front cross brace",
+          28,
+          4,
+          3,
+          "Grain along 28 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-C2",
+          "Rear cross brace",
+          28,
+          3,
+          3,
+          "Grain along 28 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-SR1",
+          "Sloping seat rail 1",
+          35,
+          4,
+          3,
+          "Grain along 35 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-BU1",
+          "Backrest upright 1",
+          20,
+          3,
+          3,
+          "Grain along 20 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-SR2",
+          "Sloping seat rail 2",
+          35,
+          4,
+          3,
+          "Grain along 35 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-BU2",
+          "Backrest upright 2",
+          20,
+          3,
+          3,
+          "Grain along 20 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-S1",
+          "Seat slat 1",
+          28,
+          5,
+          1.5,
+          "Grain along 28 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThin"
+        ],
+        [
+          "AC-S2",
+          "Seat slat 2",
+          28,
+          5,
+          1.5,
+          "Grain along 28 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThin"
+        ],
+        [
+          "AC-S3",
+          "Seat slat 3",
+          28,
+          5,
+          1.5,
+          "Grain along 28 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThin"
+        ],
+        [
+          "AC-S4",
+          "Seat slat 4",
+          28,
+          5,
+          1.5,
+          "Grain along 28 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThin"
+        ],
+        [
+          "AC-S5",
+          "Seat slat 5",
+          28,
+          5,
+          1.5,
+          "Grain along 28 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThin"
+        ],
+        [
+          "AC-S6",
+          "Seat slat 6",
+          28,
+          5,
+          1.5,
+          "Grain along 28 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThin"
+        ],
+        [
+          "AC-B1",
+          "Backrest slat 1",
+          34,
+          4,
+          1.5,
+          "Grain along 34 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThin"
+        ],
+        [
+          "AC-B2",
+          "Backrest slat 2",
+          37,
+          5,
+          1.5,
+          "Grain along 37 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThin"
+        ],
+        [
+          "AC-B3",
+          "Backrest slat 3",
+          39,
+          6,
+          1.5,
+          "Grain along 39 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThin"
+        ],
+        [
+          "AC-B4",
+          "Backrest slat 4",
+          37,
+          5,
+          1.5,
+          "Grain along 37 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThin"
+        ],
+        [
+          "AC-B5",
+          "Backrest slat 5",
+          34,
+          4,
+          1.5,
+          "Grain along 34 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThin"
+        ],
+        [
+          "AC-BR1",
+          "Backrest cross rail 1",
+          28,
+          4,
+          3,
+          "Grain along 28 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ],
+        [
+          "AC-BR2",
+          "Backrest cross rail 2",
+          28,
+          4,
+          3,
+          "Grain along 28 mm length. Match paired pieces; dry-fit to actual stock.",
+          "chairThick"
+        ]
+      ]
     }
   ],
   "openings": {
@@ -1544,7 +1818,7 @@
     "Contextual glue mode: current-step contacts only, ghosted mating pieces, contact links and separate dry-fit/glue actions. Oven A contacts B/C/E only; F and D are later operations, not part of back-panel glue. Cut geometry unchanged.",
     "H gauge and two borrowed 9 mm supports visibly locate F; dimensioned contextual joints and all-label toggle restored. Back panels glue via exposed rear edges. Permanent cuts unchanged.",
     "Sink basin: 34 × 18 outer, 10 mm walls, 30 × 14 opening at (8,8) on S4; verify real fit. New thin offcut uses 1 mm cutting gaps.",
-    "Adirondack chair requested 2026-12-14; see plannedFurniture.adirondack. Draft only, not included in active cutting lists. User explicitly confirmed exactly 2 mm minimum in-plane hand-cut width; smaller widths prohibited."
+    "Adirondack chair: independent 3 mm offcut and small thin sheet; 29 pieces; nominal geometry and glue contacts checked. No existing cut marks moved. Actual stock and ground fit still require dry-fit; optional sage green. 2 mm minimum hand-cut width inclusive; 1 mm waste gap."
   ],
   "wallParts": [
     [
@@ -2290,6 +2564,151 @@
       "axis": "x",
       "priority": "preferred",
       "reason": "Along long edge; sand matching pieces together."
+    },
+    "AC:AC-F1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-K1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-R1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-M1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-A1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-F2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-K2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-R2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-M2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-A2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-C1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-C2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-SR1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-BU1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-SR2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-BU2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-S1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-S2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-S3": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-S4": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-S5": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-S6": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-B1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-B2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-B3": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-B4": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-B5": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-BR1": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
+    },
+    "AC:AC-BR2": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Grain along the long cut dimension; horizontal grain on the dedicated sheet."
     }
   },
   "workflow": [
@@ -3643,6 +4062,354 @@
             "z-"
           ],
           "extra": "Paint basin interior after assembly; leave upper rim bare."
+        },
+        "AC:AC-F1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-K1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-R1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-M1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-A1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-F2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-K2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-R2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-M2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-A2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-C1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-C2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-SR1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-BU1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-SR2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-BU2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-S1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-S2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-S3": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-S4": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-S5": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-S6": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-B1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-B2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-B3": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-B4": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-B5": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-BR1": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "AC:AC-BR2": {
+          "finished": [
+            "x-",
+            "x+",
+            "y-",
+            "y+",
+            "z-",
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
         }
       }
     },
@@ -4350,6 +5117,122 @@
         "O:OC1": {
           "action": "skip",
           "note": "Functional support; no distress. Keep contact surfaces smooth."
+        },
+        "AC:AC-F1": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-K1": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-R1": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-M1": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-A1": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-F2": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-K2": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-R2": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-M2": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-A2": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-C1": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-C2": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-SR1": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-BU1": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-SR2": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-BU2": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-S1": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-S2": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-S3": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-S4": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-S5": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-S6": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-B1": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-B2": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-B3": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-B4": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-B5": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-BR1": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
+        },
+        "AC:AC-BR2": {
+          "action": "distress",
+          "note": "Light wear only on exposed faces/edges; avoid joint areas. Optional sage green."
         }
       }
     },
@@ -4911,6 +5794,122 @@
         "O:OC1": {
           "faces": 1,
           "note": "Interior catch; no façade."
+        },
+        "AC:AC-F1": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-K1": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-R1": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-M1": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-A1": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-F2": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-K2": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-R2": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-M2": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-A2": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-C1": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-C2": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-SR1": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-BU1": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-SR2": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-BU2": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-S1": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-S2": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-S3": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-S4": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-S5": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-S6": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-B1": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-B2": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-B3": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-B4": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-B5": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-BR1": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
+        },
+        "AC:AC-BR2": {
+          "faces": 2,
+          "note": "Exposed outdoor wood; some glue footprints hidden after assembly."
         }
       }
     },
@@ -5570,6 +6569,11 @@
         "name": "Actual magnet pair as depth gauge",
         "why": "Unknown magnet thickness can hold the door ajar; a dedicated stationary block provides landing.",
         "instead": "Temporarily tape attracted pair to rear free edge, close door flush, fit loose block behind pair and mark fixed-wood contact. Remove magnets, glue block and cure; then install magnets. Existing suitable fixed landing may be used instead."
+      },
+      "chairTemplate": {
+        "name": "Chair side-profile paper guide + removable card",
+        "why": "Makes the two side frames identical and gives both angled joints the same 7:24 reference.",
+        "instead": "Use the on-screen profile to transfer whole-mm baseline marks to card, or print at verified actual size. Reuse the same template mirrored for the second frame. Use a 1 mm card shim for slats; never glue the guides."
       }
     },
     "rules": {
@@ -7220,6 +8224,164 @@
           "fit"
         ],
         "defer": "Dry-place only."
+      },
+      "AC:0": {
+        "title": "Match the rear feet",
+        "requires": [],
+        "pieces": [
+          "AC:AC-K1",
+          "AC:AC-K2"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Keep loose until prerequisites are cured and actual fit is checked."
+      },
+      "AC:1": {
+        "title": "Attach the rear legs",
+        "requires": [
+          "AC:0"
+        ],
+        "pieces": [
+          "AC:AC-R1",
+          "AC:AC-R2"
+        ],
+        "aids": [
+          "chairTemplate"
+        ],
+        "defer": "Keep loose until prerequisites are cured and actual fit is checked."
+      },
+      "AC:2": {
+        "title": "Attach the back mounting blocks",
+        "requires": [
+          "AC:1"
+        ],
+        "pieces": [
+          "AC:AC-M1",
+          "AC:AC-M2"
+        ],
+        "aids": [
+          "chairTemplate"
+        ],
+        "defer": "Keep loose until prerequisites are cured and actual fit is checked."
+      },
+      "AC:3": {
+        "title": "Build the two sloping side frames",
+        "requires": [
+          "AC:2"
+        ],
+        "pieces": [
+          "AC:AC-F1",
+          "AC:AC-F2",
+          "AC:AC-SR1",
+          "AC:AC-SR2"
+        ],
+        "aids": [
+          "chairTemplate"
+        ],
+        "defer": "Keep loose until prerequisites are cured and actual fit is checked."
+      },
+      "AC:4": {
+        "title": "Join the two side frames",
+        "requires": [
+          "AC:3"
+        ],
+        "pieces": [
+          "AC:AC-C1",
+          "AC:AC-C2"
+        ],
+        "aids": [
+          "square"
+        ],
+        "defer": "Keep loose until prerequisites are cured and actual fit is checked."
+      },
+      "AC:5": {
+        "title": "Attach the reclining uprights",
+        "requires": [
+          "AC:4"
+        ],
+        "pieces": [
+          "AC:AC-BU1",
+          "AC:AC-BU2"
+        ],
+        "aids": [
+          "chairTemplate"
+        ],
+        "defer": "Keep loose until prerequisites are cured and actual fit is checked."
+      },
+      "AC:6": {
+        "title": "Install two backrest cross rails",
+        "requires": [
+          "AC:5"
+        ],
+        "pieces": [
+          "AC:AC-BR1",
+          "AC:AC-BR2"
+        ],
+        "aids": [
+          "chairTemplate"
+        ],
+        "defer": "Keep loose until prerequisites are cured and actual fit is checked."
+      },
+      "AC:7": {
+        "title": "Install five backrest slats",
+        "requires": [
+          "AC:6"
+        ],
+        "pieces": [
+          "AC:AC-B1",
+          "AC:AC-B2",
+          "AC:AC-B3",
+          "AC:AC-B4",
+          "AC:AC-B5"
+        ],
+        "aids": [
+          "chairTemplate"
+        ],
+        "defer": "Keep loose until prerequisites are cured and actual fit is checked."
+      },
+      "AC:8": {
+        "title": "Install six seat slats",
+        "requires": [
+          "AC:7"
+        ],
+        "pieces": [
+          "AC:AC-S1",
+          "AC:AC-S2",
+          "AC:AC-S3",
+          "AC:AC-S4",
+          "AC:AC-S5",
+          "AC:AC-S6"
+        ],
+        "aids": [
+          "chairTemplate"
+        ],
+        "defer": "Keep loose until prerequisites are cured and actual fit is checked."
+      },
+      "AC:9": {
+        "title": "Attach the wide armrests",
+        "requires": [
+          "AC:8"
+        ],
+        "pieces": [
+          "AC:AC-A1",
+          "AC:AC-A2"
+        ],
+        "aids": [
+          "clamp"
+        ],
+        "defer": "Keep loose until prerequisites are cured and actual fit is checked."
+      },
+      "AC:10": {
+        "title": "Place the chair in the garden",
+        "requires": [
+          "AC:9"
+        ],
+        "pieces": [],
+        "aids": [
+          "fit"
+        ],
+        "defer": "Check the real ground and leave movable."
       }
     }
   },
@@ -7235,7 +8397,8 @@
       "D",
       "T",
       "E",
-      "W"
+      "W",
+      "AC"
     ],
     "rationale": "Finish the already-started appliances first to confirm their actual fit. Start with the simple open cabinet before the more complex cabinets; build the free-standing garden furniture before mounting wall shelves. Dry-fit every unit before gluing it into the room. Wall blanks/openings are a separate deferred prerequisite for mounting shelves.",
     "guides": {
@@ -9949,6 +11112,460 @@
             }
           ]
         }
+      ],
+      "AC": [
+        {
+          "title": "Match the rear feet",
+          "parts": [
+            "AC-K1",
+            "AC-K2"
+          ],
+          "scene": "main",
+          "text": "Lay both 19 × 3 mm feet on the same flat reference. Rear ends aligned; grain along length.",
+          "visualNote": "Lay both 19 × 3 mm feet on the same flat reference. Rear ends aligned; grain along length.",
+          "glue": [],
+          "glueInstruction": "No glue."
+        },
+        {
+          "title": "Attach the rear legs",
+          "parts": [
+            "AC-R1",
+            "AC-R2"
+          ],
+          "scene": "main",
+          "text": "Glue each rear leg onto the front 6 mm of its foot. Front ends flush. Cure flat against the paper profile.",
+          "visualNote": "Glue each rear leg onto the front 6 mm of its foot. Front ends flush. Cure flat against the paper profile.",
+          "glue": [
+            {
+              "piece": "AC-R1",
+              "face": "z-",
+              "mates": [
+                "AC-K1"
+              ],
+              "where": "Only the red contact footprint with AC-K1. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-R2",
+              "face": "z-",
+              "mates": [
+                "AC-K2"
+              ],
+              "where": "Only the red contact footprint with AC-K2. Keep all other surfaces dry."
+            }
+          ],
+          "glueInstruction": "Apply a thin film to the red contact regions only.",
+          "aids": {
+            "ids": [
+              "chairTemplate"
+            ]
+          },
+          "setup": {
+            "tool": "Matching paper side-profile template; square and flat surface",
+            "glue": "Only the red mating faces",
+            "check": "Check the actual pieces against the same profile; no force."
+          }
+        },
+        {
+          "title": "Attach the back mounting blocks",
+          "parts": [
+            "AC-M1",
+            "AC-M2"
+          ],
+          "scene": "main",
+          "text": "Glue the 8 mm-high block to the rear of each leg with top edges flush. Keep the inner face bare for the backrest.",
+          "visualNote": "Glue the 8 mm-high block to the rear of each leg with top edges flush. Keep the inner face bare for the backrest.",
+          "glue": [
+            {
+              "piece": "AC-M1",
+              "face": "y+",
+              "mates": [
+                "AC-R1"
+              ],
+              "where": "Only the red contact footprint with AC-R1. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-M2",
+              "face": "y+",
+              "mates": [
+                "AC-R2"
+              ],
+              "where": "Only the red contact footprint with AC-R2. Keep all other surfaces dry."
+            }
+          ],
+          "glueInstruction": "Apply a thin film to the red contact regions only.",
+          "aids": {
+            "ids": [
+              "chairTemplate"
+            ]
+          },
+          "setup": {
+            "tool": "Matching paper side-profile template; square and flat surface",
+            "glue": "Only the red mating faces",
+            "check": "Check the actual pieces against the same profile; no force."
+          }
+        },
+        {
+          "title": "Build the two sloping side frames",
+          "parts": [
+            "AC-F1",
+            "AC-F2",
+            "AC-SR1",
+            "AC-SR2"
+          ],
+          "scene": "main",
+          "text": "Lay each mirrored frame on the same paper profile, feet on the baseline. Match the 7:24 slope; glue each rail broad face to its two legs. Keep both frames flat until cured.",
+          "visualNote": "Lay each mirrored frame on the same paper profile, feet on the baseline. Match the 7:24 slope; glue each rail broad face to its two legs. Keep both frames flat until cured.",
+          "glue": [
+            {
+              "piece": "AC-SR1",
+              "face": "x-",
+              "mates": [
+                "AC-F1",
+                "AC-R1"
+              ],
+              "where": "Only the red contact footprint with AC-F1 and AC-R1. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-SR2",
+              "face": "x+",
+              "mates": [
+                "AC-F2",
+                "AC-R2"
+              ],
+              "where": "Only the red contact footprint with AC-F2 and AC-R2. Keep all other surfaces dry."
+            }
+          ],
+          "glueInstruction": "Apply a thin film to the red contact regions only.",
+          "aids": {
+            "ids": [
+              "chairTemplate"
+            ]
+          },
+          "setup": {
+            "tool": "Matching paper side-profile template; square and flat surface",
+            "glue": "Only the red mating faces",
+            "check": "Check the actual pieces against the same profile; no force."
+          }
+        },
+        {
+          "title": "Join the two side frames",
+          "parts": [
+            "AC-C1",
+            "AC-C2"
+          ],
+          "scene": "main",
+          "text": "Use both 28 mm cross braces to establish the inner gap. Rear brace sits on the foot tops; front brace bottom 6 mm above floor. Use a 6 mm card mark once, then reuse it. Square the frame and cure.",
+          "visualNote": "Use both 28 mm cross braces to establish the inner gap. Rear brace sits on the foot tops; front brace bottom 6 mm above floor. Use a 6 mm card mark once, then reuse it. Square the frame and cure.",
+          "glue": [
+            {
+              "piece": "AC-C1",
+              "face": "x-",
+              "mates": [
+                "AC-F1"
+              ],
+              "where": "Only the red contact footprint with AC-F1. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-C1",
+              "face": "x+",
+              "mates": [
+                "AC-F2"
+              ],
+              "where": "Only the red contact footprint with AC-F2. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-C2",
+              "face": "x-",
+              "mates": [
+                "AC-R1"
+              ],
+              "where": "Only the red contact footprint with AC-R1. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-C2",
+              "face": "x+",
+              "mates": [
+                "AC-R2"
+              ],
+              "where": "Only the red contact footprint with AC-R2. Keep all other surfaces dry."
+            }
+          ],
+          "glueInstruction": "Apply a thin film to the red contact regions only."
+        },
+        {
+          "title": "Attach the reclining uprights",
+          "parts": [
+            "AC-BU1",
+            "AC-BU2"
+          ],
+          "scene": "main",
+          "text": "Use the same side profile to locate both 20 mm uprights, leaning rearward. Glue their outer broad faces to the inner faces of the mounting blocks. Cure before adding rails.",
+          "visualNote": "Use the same side profile to locate both 20 mm uprights, leaning rearward. Glue their outer broad faces to the inner faces of the mounting blocks. Cure before adding rails.",
+          "glue": [
+            {
+              "piece": "AC-BU1",
+              "face": "x-",
+              "mates": [
+                "AC-M1"
+              ],
+              "where": "Only the red contact footprint with AC-M1. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-BU2",
+              "face": "x+",
+              "mates": [
+                "AC-M2"
+              ],
+              "where": "Only the red contact footprint with AC-M2. Keep all other surfaces dry."
+            }
+          ],
+          "glueInstruction": "Apply a thin film to the red contact regions only.",
+          "aids": {
+            "ids": [
+              "chairTemplate"
+            ]
+          },
+          "setup": {
+            "tool": "Matching paper side-profile template; square and flat surface",
+            "glue": "Only the red mating faces",
+            "check": "Check the actual pieces against the same profile; no force."
+          }
+        },
+        {
+          "title": "Install two backrest cross rails",
+          "parts": [
+            "AC-BR1",
+            "AC-BR2"
+          ],
+          "scene": "main",
+          "text": "Rest both rails across the front faces of the uprights, lower rail flush with upright bottoms and upper rail flush with tops. Keep rails parallel.",
+          "visualNote": "Rest both rails across the front faces of the uprights, lower rail flush with upright bottoms and upper rail flush with tops. Keep rails parallel.",
+          "glue": [
+            {
+              "piece": "AC-BR1",
+              "face": "y-",
+              "mates": [
+                "AC-BU1",
+                "AC-BU2"
+              ],
+              "where": "Only the red contact footprint with AC-BU1 and AC-BU2. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-BR2",
+              "face": "y-",
+              "mates": [
+                "AC-BU1",
+                "AC-BU2"
+              ],
+              "where": "Only the red contact footprint with AC-BU1 and AC-BU2. Keep all other surfaces dry."
+            }
+          ],
+          "glueInstruction": "Apply a thin film to the red contact regions only.",
+          "aids": {
+            "ids": [
+              "chairTemplate"
+            ]
+          },
+          "setup": {
+            "tool": "Matching paper side-profile template; square and flat surface",
+            "glue": "Only the red mating faces",
+            "check": "Check the actual pieces against the same profile; no force."
+          }
+        },
+        {
+          "title": "Install five backrest slats",
+          "parts": [
+            "AC-B1",
+            "AC-B2",
+            "AC-B3",
+            "AC-B4",
+            "AC-B5"
+          ],
+          "scene": "main",
+          "text": "Align the slat bottoms to the paper profile and the outer ends to the 28 mm rail span. Work center outward: B3, B2/B4, B1/B5. Use a removable 1 mm card shim, not a 1 mm wood strip.",
+          "visualNote": "Align the slat bottoms to the paper profile and the outer ends to the 28 mm rail span. Work center outward: B3, B2/B4, B1/B5. Use a removable 1 mm card shim, not a 1 mm wood strip.",
+          "glue": [
+            {
+              "piece": "AC-B1",
+              "face": "y-",
+              "mates": [
+                "AC-BR1",
+                "AC-BR2"
+              ],
+              "where": "Only the red contact footprint with AC-BR1 and AC-BR2. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-B2",
+              "face": "y-",
+              "mates": [
+                "AC-BR1",
+                "AC-BR2"
+              ],
+              "where": "Only the red contact footprint with AC-BR1 and AC-BR2. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-B3",
+              "face": "y-",
+              "mates": [
+                "AC-BR1",
+                "AC-BR2"
+              ],
+              "where": "Only the red contact footprint with AC-BR1 and AC-BR2. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-B4",
+              "face": "y-",
+              "mates": [
+                "AC-BR1",
+                "AC-BR2"
+              ],
+              "where": "Only the red contact footprint with AC-BR1 and AC-BR2. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-B5",
+              "face": "y-",
+              "mates": [
+                "AC-BR1",
+                "AC-BR2"
+              ],
+              "where": "Only the red contact footprint with AC-BR1 and AC-BR2. Keep all other surfaces dry."
+            }
+          ],
+          "glueInstruction": "Apply a thin film to the red contact regions only.",
+          "aids": {
+            "ids": [
+              "chairTemplate"
+            ]
+          },
+          "setup": {
+            "tool": "Matching paper side-profile template; square and flat surface",
+            "glue": "Only the red mating faces",
+            "check": "Check the actual pieces against the same profile; no force."
+          }
+        },
+        {
+          "title": "Install six seat slats",
+          "parts": [
+            "AC-S1",
+            "AC-S2",
+            "AC-S3",
+            "AC-S4",
+            "AC-S5",
+            "AC-S6"
+          ],
+          "scene": "main",
+          "text": "Start at the rear ends of the seat rails. Place the six slats across both rails with five 1 mm card gaps; final slat ends flush with rail fronts. Keep card dry.",
+          "visualNote": "Start at the rear ends of the seat rails. Place the six slats across both rails with five 1 mm card gaps; final slat ends flush with rail fronts. Keep card dry.",
+          "glue": [
+            {
+              "piece": "AC-S1",
+              "face": "z-",
+              "mates": [
+                "AC-SR1",
+                "AC-SR2"
+              ],
+              "where": "Only the red contact footprint with AC-SR1 and AC-SR2. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-S2",
+              "face": "z-",
+              "mates": [
+                "AC-SR1",
+                "AC-SR2"
+              ],
+              "where": "Only the red contact footprint with AC-SR1 and AC-SR2. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-S3",
+              "face": "z-",
+              "mates": [
+                "AC-SR1",
+                "AC-SR2"
+              ],
+              "where": "Only the red contact footprint with AC-SR1 and AC-SR2. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-S4",
+              "face": "z-",
+              "mates": [
+                "AC-SR1",
+                "AC-SR2"
+              ],
+              "where": "Only the red contact footprint with AC-SR1 and AC-SR2. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-S5",
+              "face": "z-",
+              "mates": [
+                "AC-SR1",
+                "AC-SR2"
+              ],
+              "where": "Only the red contact footprint with AC-SR1 and AC-SR2. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-S6",
+              "face": "z-",
+              "mates": [
+                "AC-SR1",
+                "AC-SR2"
+              ],
+              "where": "Only the red contact footprint with AC-SR1 and AC-SR2. Keep all other surfaces dry."
+            }
+          ],
+          "glueInstruction": "Apply a thin film to the red contact regions only.",
+          "aids": {
+            "ids": [
+              "chairTemplate"
+            ]
+          },
+          "setup": {
+            "tool": "Matching paper side-profile template; square and flat surface",
+            "glue": "Only the red mating faces",
+            "check": "Check the actual pieces against the same profile; no force."
+          }
+        },
+        {
+          "title": "Attach the wide armrests",
+          "parts": [
+            "AC-A1",
+            "AC-A2"
+          ],
+          "scene": "main",
+          "text": "Rest armrests on the level leg tops. Align both front ends to the paper profile and leave the same outer overhang. Cure and check four-foot contact.",
+          "visualNote": "Rest armrests on the level leg tops. Align both front ends to the paper profile and leave the same outer overhang. Cure and check four-foot contact.",
+          "glue": [
+            {
+              "piece": "AC-A1",
+              "face": "z-",
+              "mates": [
+                "AC-F1",
+                "AC-R1",
+                "AC-M1"
+              ],
+              "where": "Only the red contact footprint with AC-F1 and AC-R1 and AC-M1. Keep all other surfaces dry."
+            },
+            {
+              "piece": "AC-A2",
+              "face": "z-",
+              "mates": [
+                "AC-F2",
+                "AC-R2",
+                "AC-M2"
+              ],
+              "where": "Only the red contact footprint with AC-F2 and AC-R2 and AC-M2. Keep all other surfaces dry."
+            }
+          ],
+          "glueInstruction": "Apply a thin film to the red contact regions only."
+        },
+        {
+          "title": "Place the chair in the garden",
+          "parts": [],
+          "scene": "main",
+          "installation": true,
+          "text": "Place near the front-left garden, facing the open front. Test the real ground and leave freestanding.",
+          "glue": [],
+          "glueInstruction": "No glue to floor."
+        }
       ]
     },
     "bench": "Use a flat protected surface, L-ruler/corner clamps, removable paper/card gap shims and scrap wood. Cut a matching pair of spacer blocks at once where needed. Label each gauge with its reference edge; never glue a temporary spacer. Dry-fit the real pieces first; if they don't seat, stop and sand/test rather than forcing a nominal measurement.",
@@ -10044,6 +11661,16 @@
         "location": "Back wall, above back counter and right of the kitchen window.",
         "align": "Wait for wall and window. Use window edge and back counter as references. Use a single level mark for lower shelf; repeat with J27 plus a shim adjusted to actual shelf thickness for upper shelf (nominal undersides 72 and 100 mm).",
         "check": "Both rear bracket edges sit flat on wall; glue only rear contacts, not counter."
+      },
+      "AC": {
+        "neighbors": [
+          "P",
+          "G",
+          "T"
+        ],
+        "location": "Front-left garden, facing the open front; grass in nominal model.",
+        "align": "Place on a level spot; move as needed to suit actual cobblestones or grass.",
+        "check": "Check all feet contact, garden bed clearance and door path; leave freestanding."
       }
     },
     "jigs": {
@@ -10255,6 +11882,11 @@
       "P": {
         "extras": [
           "Tree has no planned wood cutting pieces."
+        ]
+      },
+      "AC": {
+        "extras": [
+          "Two matching paper side-profile guides (shown in the assembly player); verify 24 mm horizontal and 7 mm rise if transferring manually. Use existing paper/card for 1 mm gaps. Do not cut a narrow wooden spacer."
         ]
       }
     }
@@ -11011,42 +12643,3941 @@
     },
     "note": "Draft; test real tub, rim and magnet clearance before cutting. Nominal clearance to catch blocks 1 mm."
   },
-  "plannedFurniture": {
-    "adirondack": {
-      "name": "Adirondack chair",
-      "status": "draft-not-cut-ready",
-      "scale": 19,
-      "x": 10,
-      "y": 95,
-      "w": 40,
-      "d": 48,
-      "h": 50,
-      "face": "front",
-      "frontSeatHeight": 21,
-      "armrestWidth": 8,
-      "minimumHandCutWidth": 2,
-      "cutGap": 1,
-      "stock": {
-        "structure": 3,
-        "slats": 1.5
+  "plannedFurniture": {},
+  "chair": {
+    "geometry": [
+      {
+        "key": "AC-F1",
+        "x": 3,
+        "y": 38,
+        "z": 0,
+        "size": [
+          3,
+          6,
+          27
+        ],
+        "rotation": null
       },
-      "proposedSlats": {
-        "back": {
-          "count": 5,
-          "width": 6,
-          "gap": 1
-        },
-        "seat": {
-          "count": 6,
-          "width": 5
+      {
+        "key": "AC-K1",
+        "x": 3,
+        "y": 2,
+        "z": 0,
+        "size": [
+          3,
+          19,
+          3
+        ],
+        "rotation": null
+      },
+      {
+        "key": "AC-R1",
+        "x": 3,
+        "y": 15,
+        "z": 3,
+        "size": [
+          3,
+          6,
+          24
+        ],
+        "rotation": null
+      },
+      {
+        "key": "AC-M1",
+        "x": 3,
+        "y": 3,
+        "z": 19,
+        "size": [
+          3,
+          12,
+          8
+        ],
+        "rotation": null
+      },
+      {
+        "key": "AC-A1",
+        "x": 0,
+        "y": 14,
+        "z": 27,
+        "size": [
+          8,
+          32,
+          3
+        ],
+        "rotation": null
+      },
+      {
+        "key": "AC-F2",
+        "x": 34,
+        "y": 38,
+        "z": 0,
+        "size": [
+          3,
+          6,
+          27
+        ],
+        "rotation": null
+      },
+      {
+        "key": "AC-K2",
+        "x": 34,
+        "y": 2,
+        "z": 0,
+        "size": [
+          3,
+          19,
+          3
+        ],
+        "rotation": null
+      },
+      {
+        "key": "AC-R2",
+        "x": 34,
+        "y": 15,
+        "z": 3,
+        "size": [
+          3,
+          6,
+          24
+        ],
+        "rotation": null
+      },
+      {
+        "key": "AC-M2",
+        "x": 34,
+        "y": 3,
+        "z": 19,
+        "size": [
+          3,
+          12,
+          8
+        ],
+        "rotation": null
+      },
+      {
+        "key": "AC-A2",
+        "x": 32,
+        "y": 14,
+        "z": 27,
+        "size": [
+          8,
+          32,
+          3
+        ],
+        "rotation": null
+      },
+      {
+        "key": "AC-C1",
+        "x": 6,
+        "y": 39,
+        "z": 6,
+        "size": [
+          28,
+          3,
+          4
+        ],
+        "rotation": null
+      },
+      {
+        "key": "AC-C2",
+        "x": 6,
+        "y": 16,
+        "z": 3,
+        "size": [
+          28,
+          3,
+          3
+        ],
+        "rotation": null
+      },
+      {
+        "key": "AC-SR1",
+        "x": 6,
+        "y": 14,
+        "z": 6,
+        "size": [
+          3,
+          35,
+          4
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-BU1",
+        "x": 6,
+        "y": 6.4,
+        "z": 13.2,
+        "size": [
+          3,
+          3,
+          20
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-SR2",
+        "x": 31,
+        "y": 14,
+        "z": 6,
+        "size": [
+          3,
+          35,
+          4
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-BU2",
+        "x": 31,
+        "y": 6.4,
+        "z": 13.2,
+        "size": [
+          3,
+          3,
+          20
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-S1",
+        "x": 6,
+        "y": 12.879999999999999,
+        "z": 9.84,
+        "size": [
+          28,
+          5,
+          1.5
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-S2",
+        "x": 6,
+        "y": 18.639999999999997,
+        "z": 11.52,
+        "size": [
+          28,
+          5,
+          1.5
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-S3",
+        "x": 6,
+        "y": 24.4,
+        "z": 13.2,
+        "size": [
+          28,
+          5,
+          1.5
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-S4",
+        "x": 6,
+        "y": 30.16,
+        "z": 14.88,
+        "size": [
+          28,
+          5,
+          1.5
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-S5",
+        "x": 6,
+        "y": 35.92,
+        "z": 16.560000000000002,
+        "size": [
+          28,
+          5,
+          1.5
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-S6",
+        "x": 6,
+        "y": 41.68,
+        "z": 18.240000000000002,
+        "size": [
+          28,
+          5,
+          1.5
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-B1",
+        "x": 6,
+        "y": 13,
+        "z": 12,
+        "size": [
+          4,
+          1.5,
+          34
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-B2",
+        "x": 11,
+        "y": 13,
+        "z": 12,
+        "size": [
+          5,
+          1.5,
+          37
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-B3",
+        "x": 17,
+        "y": 13,
+        "z": 12,
+        "size": [
+          6,
+          1.5,
+          39
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-B4",
+        "x": 24,
+        "y": 13,
+        "z": 12,
+        "size": [
+          5,
+          1.5,
+          37
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-B5",
+        "x": 30,
+        "y": 13,
+        "z": 12,
+        "size": [
+          4,
+          1.5,
+          34
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-BR1",
+        "x": 6,
+        "y": 9.280000000000001,
+        "z": 14.04,
+        "size": [
+          28,
+          3,
+          4
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "key": "AC-BR2",
+        "x": 6,
+        "y": 4.800000000000001,
+        "z": 29.4,
+        "size": [
+          28,
+          3,
+          4
+        ],
+        "rotation": [
+          0.96,
+          0.28
+        ]
+      }
+    ],
+    "contacts": {
+      "AC-F1:z+": [
+        {
+          "mate": "AC-A1",
+          "area": 18,
+          "size": [
+            3,
+            6
+          ],
+          "vertices": [
+            [
+              3,
+              38,
+              27
+            ],
+            [
+              6,
+              38,
+              27
+            ],
+            [
+              6,
+              44,
+              27
+            ],
+            [
+              3,
+              44,
+              27
+            ]
+          ]
         }
+      ],
+      "AC-F1:x+": [
+        {
+          "mate": "AC-C1",
+          "area": 12,
+          "size": [
+            3,
+            4
+          ],
+          "vertices": [
+            [
+              6,
+              39,
+              6
+            ],
+            [
+              6,
+              42,
+              6
+            ],
+            [
+              6,
+              42,
+              10
+            ],
+            [
+              6,
+              39,
+              10
+            ]
+          ]
+        },
+        {
+          "mate": "AC-SR1",
+          "area": 25,
+          "size": [
+            6,
+            5.916667
+          ],
+          "vertices": [
+            [
+              6,
+              38,
+              13
+            ],
+            [
+              6,
+              44,
+              14.75
+            ],
+            [
+              6,
+              44,
+              18.916667
+            ],
+            [
+              6,
+              38,
+              17.166667
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S5",
+          "area": 3.921875,
+          "size": [
+            2.72,
+            2.233333
+          ],
+          "vertices": [
+            [
+              6,
+              38,
+              17.166667
+            ],
+            [
+              6,
+              40.72,
+              17.96
+            ],
+            [
+              6,
+              40.3,
+              19.4
+            ],
+            [
+              6,
+              38,
+              18.729167
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S6",
+          "area": 3.953125,
+          "size": [
+            2.74,
+            2.239167
+          ],
+          "vertices": [
+            [
+              6,
+              41.68,
+              18.24
+            ],
+            [
+              6,
+              44,
+              18.916667
+            ],
+            [
+              6,
+              44,
+              20.479167
+            ],
+            [
+              6,
+              41.26,
+              19.68
+            ]
+          ]
+        }
+      ],
+      "AC-K1:z+": [
+        {
+          "mate": "AC-R1",
+          "area": 18,
+          "size": [
+            3,
+            6
+          ],
+          "vertices": [
+            [
+              3,
+              15,
+              3
+            ],
+            [
+              6,
+              15,
+              3
+            ],
+            [
+              6,
+              21,
+              3
+            ],
+            [
+              3,
+              21,
+              3
+            ]
+          ]
+        }
+      ],
+      "AC-R1:z-": [
+        {
+          "mate": "AC-K1",
+          "area": 18,
+          "size": [
+            3,
+            6
+          ],
+          "vertices": [
+            [
+              6,
+              15,
+              3
+            ],
+            [
+              6,
+              21,
+              3
+            ],
+            [
+              3,
+              21,
+              3
+            ],
+            [
+              3,
+              15,
+              3
+            ]
+          ]
+        }
+      ],
+      "AC-R1:y-": [
+        {
+          "mate": "AC-M1",
+          "area": 24,
+          "size": [
+            3,
+            8
+          ],
+          "vertices": [
+            [
+              3,
+              15,
+              19
+            ],
+            [
+              6,
+              15,
+              19
+            ],
+            [
+              6,
+              15,
+              27
+            ],
+            [
+              3,
+              15,
+              27
+            ]
+          ]
+        }
+      ],
+      "AC-R1:z+": [
+        {
+          "mate": "AC-A1",
+          "area": 18,
+          "size": [
+            3,
+            6
+          ],
+          "vertices": [
+            [
+              3,
+              15,
+              27
+            ],
+            [
+              6,
+              15,
+              27
+            ],
+            [
+              6,
+              21,
+              27
+            ],
+            [
+              3,
+              21,
+              27
+            ]
+          ]
+        }
+      ],
+      "AC-R1:x+": [
+        {
+          "mate": "AC-C2",
+          "area": 9,
+          "size": [
+            3,
+            3
+          ],
+          "vertices": [
+            [
+              6,
+              16,
+              3
+            ],
+            [
+              6,
+              19,
+              3
+            ],
+            [
+              6,
+              19,
+              6
+            ],
+            [
+              6,
+              16,
+              6
+            ]
+          ]
+        },
+        {
+          "mate": "AC-SR1",
+          "area": 25,
+          "size": [
+            6,
+            5.916667
+          ],
+          "vertices": [
+            [
+              6,
+              15,
+              6.291667
+            ],
+            [
+              6,
+              21,
+              8.041667
+            ],
+            [
+              6,
+              21,
+              12.208333
+            ],
+            [
+              6,
+              15,
+              10.458333
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S1",
+          "area": 3.859375,
+          "size": [
+            2.68,
+            2.221667
+          ],
+          "vertices": [
+            [
+              6,
+              15,
+              10.458333
+            ],
+            [
+              6,
+              17.68,
+              11.24
+            ],
+            [
+              6,
+              17.26,
+              12.68
+            ],
+            [
+              6,
+              15,
+              12.020833
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S2",
+          "area": 4.015625,
+          "size": [
+            2.78,
+            2.250833
+          ],
+          "vertices": [
+            [
+              6,
+              18.64,
+              11.52
+            ],
+            [
+              6,
+              21,
+              12.208333
+            ],
+            [
+              6,
+              21,
+              13.770833
+            ],
+            [
+              6,
+              18.22,
+              12.96
+            ]
+          ]
+        }
+      ],
+      "AC-M1:y+": [
+        {
+          "mate": "AC-R1",
+          "area": 24,
+          "size": [
+            3,
+            8
+          ],
+          "vertices": [
+            [
+              6,
+              15,
+              19
+            ],
+            [
+              6,
+              15,
+              27
+            ],
+            [
+              3,
+              15,
+              27
+            ],
+            [
+              3,
+              15,
+              19
+            ]
+          ]
+        }
+      ],
+      "AC-M1:z+": [
+        {
+          "mate": "AC-A1",
+          "area": 3,
+          "size": [
+            3,
+            1
+          ],
+          "vertices": [
+            [
+              3,
+              14,
+              27
+            ],
+            [
+              6,
+              14,
+              27
+            ],
+            [
+              6,
+              15,
+              27
+            ],
+            [
+              3,
+              15,
+              27
+            ]
+          ]
+        }
+      ],
+      "AC-M1:x+": [
+        {
+          "mate": "AC-BU1",
+          "area": 24.330357,
+          "size": [
+            4.833333,
+            8
+          ],
+          "vertices": [
+            [
+              6,
+              7.833333,
+              19
+            ],
+            [
+              6,
+              5.5,
+              27
+            ],
+            [
+              6,
+              3,
+              27
+            ],
+            [
+              6,
+              3,
+              24.857143
+            ],
+            [
+              6,
+              4.708333,
+              19
+            ]
+          ]
+        },
+        {
+          "mate": "AC-B1",
+          "area": 12.5,
+          "size": [
+            3.895833,
+            8
+          ],
+          "vertices": [
+            [
+              6,
+              12.520833,
+              19
+            ],
+            [
+              6,
+              10.1875,
+              27
+            ],
+            [
+              6,
+              8.625,
+              27
+            ],
+            [
+              6,
+              10.958333,
+              19
+            ]
+          ]
+        }
+      ],
+      "AC-A1:z-": [
+        {
+          "mate": "AC-F1",
+          "area": 18,
+          "size": [
+            3,
+            6
+          ],
+          "vertices": [
+            [
+              3,
+              38,
+              27
+            ],
+            [
+              6,
+              38,
+              27
+            ],
+            [
+              6,
+              44,
+              27
+            ],
+            [
+              3,
+              44,
+              27
+            ]
+          ]
+        },
+        {
+          "mate": "AC-R1",
+          "area": 18,
+          "size": [
+            3,
+            6
+          ],
+          "vertices": [
+            [
+              3,
+              15,
+              27
+            ],
+            [
+              6,
+              15,
+              27
+            ],
+            [
+              6,
+              21,
+              27
+            ],
+            [
+              3,
+              21,
+              27
+            ]
+          ]
+        },
+        {
+          "mate": "AC-M1",
+          "area": 3,
+          "size": [
+            3,
+            1
+          ],
+          "vertices": [
+            [
+              6,
+              14,
+              27
+            ],
+            [
+              6,
+              15,
+              27
+            ],
+            [
+              3,
+              15,
+              27
+            ],
+            [
+              3,
+              14,
+              27
+            ]
+          ]
+        }
+      ],
+      "AC-F2:z+": [
+        {
+          "mate": "AC-A2",
+          "area": 18,
+          "size": [
+            3,
+            6
+          ],
+          "vertices": [
+            [
+              34,
+              38,
+              27
+            ],
+            [
+              37,
+              38,
+              27
+            ],
+            [
+              37,
+              44,
+              27
+            ],
+            [
+              34,
+              44,
+              27
+            ]
+          ]
+        }
+      ],
+      "AC-F2:x-": [
+        {
+          "mate": "AC-C1",
+          "area": 12,
+          "size": [
+            3,
+            4
+          ],
+          "vertices": [
+            [
+              34,
+              39,
+              6
+            ],
+            [
+              34,
+              42,
+              6
+            ],
+            [
+              34,
+              42,
+              10
+            ],
+            [
+              34,
+              39,
+              10
+            ]
+          ]
+        },
+        {
+          "mate": "AC-SR2",
+          "area": 25,
+          "size": [
+            6,
+            5.916667
+          ],
+          "vertices": [
+            [
+              34,
+              38,
+              13
+            ],
+            [
+              34,
+              44,
+              14.75
+            ],
+            [
+              34,
+              44,
+              18.916667
+            ],
+            [
+              34,
+              38,
+              17.166667
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S5",
+          "area": 3.921875,
+          "size": [
+            2.72,
+            2.233333
+          ],
+          "vertices": [
+            [
+              34,
+              38,
+              17.166667
+            ],
+            [
+              34,
+              40.72,
+              17.96
+            ],
+            [
+              34,
+              40.3,
+              19.4
+            ],
+            [
+              34,
+              38,
+              18.729167
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S6",
+          "area": 3.953125,
+          "size": [
+            2.74,
+            2.239167
+          ],
+          "vertices": [
+            [
+              34,
+              41.68,
+              18.24
+            ],
+            [
+              34,
+              44,
+              18.916667
+            ],
+            [
+              34,
+              44,
+              20.479167
+            ],
+            [
+              34,
+              41.26,
+              19.68
+            ]
+          ]
+        }
+      ],
+      "AC-K2:z+": [
+        {
+          "mate": "AC-R2",
+          "area": 18,
+          "size": [
+            3,
+            6
+          ],
+          "vertices": [
+            [
+              34,
+              15,
+              3
+            ],
+            [
+              37,
+              15,
+              3
+            ],
+            [
+              37,
+              21,
+              3
+            ],
+            [
+              34,
+              21,
+              3
+            ]
+          ]
+        }
+      ],
+      "AC-R2:z-": [
+        {
+          "mate": "AC-K2",
+          "area": 18,
+          "size": [
+            3,
+            6
+          ],
+          "vertices": [
+            [
+              37,
+              15,
+              3
+            ],
+            [
+              37,
+              21,
+              3
+            ],
+            [
+              34,
+              21,
+              3
+            ],
+            [
+              34,
+              15,
+              3
+            ]
+          ]
+        }
+      ],
+      "AC-R2:y-": [
+        {
+          "mate": "AC-M2",
+          "area": 24,
+          "size": [
+            3,
+            8
+          ],
+          "vertices": [
+            [
+              34,
+              15,
+              19
+            ],
+            [
+              37,
+              15,
+              19
+            ],
+            [
+              37,
+              15,
+              27
+            ],
+            [
+              34,
+              15,
+              27
+            ]
+          ]
+        }
+      ],
+      "AC-R2:z+": [
+        {
+          "mate": "AC-A2",
+          "area": 18,
+          "size": [
+            3,
+            6
+          ],
+          "vertices": [
+            [
+              34,
+              15,
+              27
+            ],
+            [
+              37,
+              15,
+              27
+            ],
+            [
+              37,
+              21,
+              27
+            ],
+            [
+              34,
+              21,
+              27
+            ]
+          ]
+        }
+      ],
+      "AC-R2:x-": [
+        {
+          "mate": "AC-C2",
+          "area": 9,
+          "size": [
+            3,
+            3
+          ],
+          "vertices": [
+            [
+              34,
+              16,
+              3
+            ],
+            [
+              34,
+              19,
+              3
+            ],
+            [
+              34,
+              19,
+              6
+            ],
+            [
+              34,
+              16,
+              6
+            ]
+          ]
+        },
+        {
+          "mate": "AC-SR2",
+          "area": 25,
+          "size": [
+            6,
+            5.916667
+          ],
+          "vertices": [
+            [
+              34,
+              15,
+              6.291667
+            ],
+            [
+              34,
+              21,
+              8.041667
+            ],
+            [
+              34,
+              21,
+              12.208333
+            ],
+            [
+              34,
+              15,
+              10.458333
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S1",
+          "area": 3.859375,
+          "size": [
+            2.68,
+            2.221667
+          ],
+          "vertices": [
+            [
+              34,
+              15,
+              10.458333
+            ],
+            [
+              34,
+              17.68,
+              11.24
+            ],
+            [
+              34,
+              17.26,
+              12.68
+            ],
+            [
+              34,
+              15,
+              12.020833
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S2",
+          "area": 4.015625,
+          "size": [
+            2.78,
+            2.250833
+          ],
+          "vertices": [
+            [
+              34,
+              18.64,
+              11.52
+            ],
+            [
+              34,
+              21,
+              12.208333
+            ],
+            [
+              34,
+              21,
+              13.770833
+            ],
+            [
+              34,
+              18.22,
+              12.96
+            ]
+          ]
+        }
+      ],
+      "AC-M2:y+": [
+        {
+          "mate": "AC-R2",
+          "area": 24,
+          "size": [
+            3,
+            8
+          ],
+          "vertices": [
+            [
+              37,
+              15,
+              19
+            ],
+            [
+              37,
+              15,
+              27
+            ],
+            [
+              34,
+              15,
+              27
+            ],
+            [
+              34,
+              15,
+              19
+            ]
+          ]
+        }
+      ],
+      "AC-M2:z+": [
+        {
+          "mate": "AC-A2",
+          "area": 3,
+          "size": [
+            3,
+            1
+          ],
+          "vertices": [
+            [
+              34,
+              14,
+              27
+            ],
+            [
+              37,
+              14,
+              27
+            ],
+            [
+              37,
+              15,
+              27
+            ],
+            [
+              34,
+              15,
+              27
+            ]
+          ]
+        }
+      ],
+      "AC-M2:x-": [
+        {
+          "mate": "AC-BU2",
+          "area": 24.330357,
+          "size": [
+            4.833333,
+            8
+          ],
+          "vertices": [
+            [
+              34,
+              7.833333,
+              19
+            ],
+            [
+              34,
+              5.5,
+              27
+            ],
+            [
+              34,
+              3,
+              27
+            ],
+            [
+              34,
+              3,
+              24.857143
+            ],
+            [
+              34,
+              4.708333,
+              19
+            ]
+          ]
+        },
+        {
+          "mate": "AC-B5",
+          "area": 12.5,
+          "size": [
+            3.895833,
+            8
+          ],
+          "vertices": [
+            [
+              34,
+              12.520833,
+              19
+            ],
+            [
+              34,
+              10.1875,
+              27
+            ],
+            [
+              34,
+              8.625,
+              27
+            ],
+            [
+              34,
+              10.958333,
+              19
+            ]
+          ]
+        }
+      ],
+      "AC-A2:z-": [
+        {
+          "mate": "AC-F2",
+          "area": 18,
+          "size": [
+            3,
+            6
+          ],
+          "vertices": [
+            [
+              34,
+              38,
+              27
+            ],
+            [
+              37,
+              38,
+              27
+            ],
+            [
+              37,
+              44,
+              27
+            ],
+            [
+              34,
+              44,
+              27
+            ]
+          ]
+        },
+        {
+          "mate": "AC-R2",
+          "area": 18,
+          "size": [
+            3,
+            6
+          ],
+          "vertices": [
+            [
+              34,
+              15,
+              27
+            ],
+            [
+              37,
+              15,
+              27
+            ],
+            [
+              37,
+              21,
+              27
+            ],
+            [
+              34,
+              21,
+              27
+            ]
+          ]
+        },
+        {
+          "mate": "AC-M2",
+          "area": 3,
+          "size": [
+            3,
+            1
+          ],
+          "vertices": [
+            [
+              37,
+              14,
+              27
+            ],
+            [
+              37,
+              15,
+              27
+            ],
+            [
+              34,
+              15,
+              27
+            ],
+            [
+              34,
+              14,
+              27
+            ]
+          ]
+        }
+      ],
+      "AC-C1:x-": [
+        {
+          "mate": "AC-F1",
+          "area": 12,
+          "size": [
+            3,
+            4
+          ],
+          "vertices": [
+            [
+              6,
+              39,
+              6
+            ],
+            [
+              6,
+              42,
+              6
+            ],
+            [
+              6,
+              42,
+              10
+            ],
+            [
+              6,
+              39,
+              10
+            ]
+          ]
+        }
+      ],
+      "AC-C1:x+": [
+        {
+          "mate": "AC-F2",
+          "area": 12,
+          "size": [
+            3,
+            4
+          ],
+          "vertices": [
+            [
+              34,
+              39,
+              6
+            ],
+            [
+              34,
+              42,
+              6
+            ],
+            [
+              34,
+              42,
+              10
+            ],
+            [
+              34,
+              39,
+              10
+            ]
+          ]
+        }
+      ],
+      "AC-C2:x-": [
+        {
+          "mate": "AC-R1",
+          "area": 9,
+          "size": [
+            3,
+            3
+          ],
+          "vertices": [
+            [
+              6,
+              16,
+              3
+            ],
+            [
+              6,
+              19,
+              3
+            ],
+            [
+              6,
+              19,
+              6
+            ],
+            [
+              6,
+              16,
+              6
+            ]
+          ]
+        }
+      ],
+      "AC-C2:x+": [
+        {
+          "mate": "AC-R2",
+          "area": 9,
+          "size": [
+            3,
+            3
+          ],
+          "vertices": [
+            [
+              34,
+              16,
+              3
+            ],
+            [
+              34,
+              19,
+              3
+            ],
+            [
+              34,
+              19,
+              6
+            ],
+            [
+              34,
+              16,
+              6
+            ]
+          ]
+        }
+      ],
+      "AC-SR1:x-": [
+        {
+          "mate": "AC-F1",
+          "area": 25,
+          "size": [
+            7.416667,
+            4
+          ],
+          "vertices": [
+            [
+              6,
+              44,
+              14.75
+            ],
+            [
+              6,
+              44,
+              18.916667
+            ],
+            [
+              6,
+              38,
+              17.166667
+            ],
+            [
+              6,
+              38,
+              13
+            ]
+          ]
+        },
+        {
+          "mate": "AC-R1",
+          "area": 25,
+          "size": [
+            7.416667,
+            4
+          ],
+          "vertices": [
+            [
+              6,
+              21,
+              8.041667
+            ],
+            [
+              6,
+              21,
+              12.208333
+            ],
+            [
+              6,
+              15,
+              10.458333
+            ],
+            [
+              6,
+              15,
+              6.291667
+            ]
+          ]
+        }
+      ],
+      "AC-SR1:z+": [
+        {
+          "mate": "AC-S1",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              6,
+              12.88,
+              9.84
+            ],
+            [
+              9,
+              12.88,
+              9.84
+            ],
+            [
+              9,
+              17.68,
+              11.24
+            ],
+            [
+              6,
+              17.68,
+              11.24
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S2",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              6,
+              18.64,
+              11.52
+            ],
+            [
+              9,
+              18.64,
+              11.52
+            ],
+            [
+              9,
+              23.44,
+              12.92
+            ],
+            [
+              6,
+              23.44,
+              12.92
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S3",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              6,
+              24.4,
+              13.2
+            ],
+            [
+              9,
+              24.4,
+              13.2
+            ],
+            [
+              9,
+              29.2,
+              14.6
+            ],
+            [
+              6,
+              29.2,
+              14.6
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S4",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              6,
+              30.16,
+              14.88
+            ],
+            [
+              9,
+              30.16,
+              14.88
+            ],
+            [
+              9,
+              34.96,
+              16.28
+            ],
+            [
+              6,
+              34.96,
+              16.28
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S5",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              6,
+              35.92,
+              16.56
+            ],
+            [
+              9,
+              35.92,
+              16.56
+            ],
+            [
+              9,
+              40.72,
+              17.96
+            ],
+            [
+              6,
+              40.72,
+              17.96
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S6",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              6,
+              41.68,
+              18.24
+            ],
+            [
+              9,
+              41.68,
+              18.24
+            ],
+            [
+              9,
+              46.48,
+              19.64
+            ],
+            [
+              6,
+              46.48,
+              19.64
+            ]
+          ]
+        }
+      ],
+      "AC-BU1:x-": [
+        {
+          "mate": "AC-M1",
+          "area": 24.330357,
+          "size": [
+            3,
+            9.033333
+          ],
+          "vertices": [
+            [
+              6,
+              4.708333,
+              19
+            ],
+            [
+              6,
+              7.833333,
+              19
+            ],
+            [
+              6,
+              5.5,
+              27
+            ],
+            [
+              6,
+              3,
+              27
+            ],
+            [
+              6,
+              3,
+              24.857143
+            ]
+          ]
+        }
+      ],
+      "AC-BU1:y+": [
+        {
+          "mate": "AC-BR1",
+          "area": 12,
+          "size": [
+            3,
+            4
+          ],
+          "vertices": [
+            [
+              6,
+              9.28,
+              14.04
+            ],
+            [
+              9,
+              9.28,
+              14.04
+            ],
+            [
+              9,
+              8.16,
+              17.88
+            ],
+            [
+              6,
+              8.16,
+              17.88
+            ]
+          ]
+        },
+        {
+          "mate": "AC-BR2",
+          "area": 12,
+          "size": [
+            3,
+            4
+          ],
+          "vertices": [
+            [
+              6,
+              4.8,
+              29.4
+            ],
+            [
+              9,
+              4.8,
+              29.4
+            ],
+            [
+              9,
+              3.68,
+              33.24
+            ],
+            [
+              6,
+              3.68,
+              33.24
+            ]
+          ]
+        }
+      ],
+      "AC-SR2:x+": [
+        {
+          "mate": "AC-F2",
+          "area": 25,
+          "size": [
+            7.416667,
+            4
+          ],
+          "vertices": [
+            [
+              34,
+              44,
+              14.75
+            ],
+            [
+              34,
+              44,
+              18.916667
+            ],
+            [
+              34,
+              38,
+              17.166667
+            ],
+            [
+              34,
+              38,
+              13
+            ]
+          ]
+        },
+        {
+          "mate": "AC-R2",
+          "area": 25,
+          "size": [
+            7.416667,
+            4
+          ],
+          "vertices": [
+            [
+              34,
+              21,
+              8.041667
+            ],
+            [
+              34,
+              21,
+              12.208333
+            ],
+            [
+              34,
+              15,
+              10.458333
+            ],
+            [
+              34,
+              15,
+              6.291667
+            ]
+          ]
+        }
+      ],
+      "AC-SR2:z+": [
+        {
+          "mate": "AC-S1",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              31,
+              12.88,
+              9.84
+            ],
+            [
+              34,
+              12.88,
+              9.84
+            ],
+            [
+              34,
+              17.68,
+              11.24
+            ],
+            [
+              31,
+              17.68,
+              11.24
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S2",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              31,
+              18.64,
+              11.52
+            ],
+            [
+              34,
+              18.64,
+              11.52
+            ],
+            [
+              34,
+              23.44,
+              12.92
+            ],
+            [
+              31,
+              23.44,
+              12.92
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S3",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              31,
+              24.4,
+              13.2
+            ],
+            [
+              34,
+              24.4,
+              13.2
+            ],
+            [
+              34,
+              29.2,
+              14.6
+            ],
+            [
+              31,
+              29.2,
+              14.6
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S4",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              31,
+              30.16,
+              14.88
+            ],
+            [
+              34,
+              30.16,
+              14.88
+            ],
+            [
+              34,
+              34.96,
+              16.28
+            ],
+            [
+              31,
+              34.96,
+              16.28
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S5",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              31,
+              35.92,
+              16.56
+            ],
+            [
+              34,
+              35.92,
+              16.56
+            ],
+            [
+              34,
+              40.72,
+              17.96
+            ],
+            [
+              31,
+              40.72,
+              17.96
+            ]
+          ]
+        },
+        {
+          "mate": "AC-S6",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              31,
+              41.68,
+              18.24
+            ],
+            [
+              34,
+              41.68,
+              18.24
+            ],
+            [
+              34,
+              46.48,
+              19.64
+            ],
+            [
+              31,
+              46.48,
+              19.64
+            ]
+          ]
+        }
+      ],
+      "AC-BU2:x+": [
+        {
+          "mate": "AC-M2",
+          "area": 24.330357,
+          "size": [
+            3,
+            9.033333
+          ],
+          "vertices": [
+            [
+              34,
+              4.708333,
+              19
+            ],
+            [
+              34,
+              7.833333,
+              19
+            ],
+            [
+              34,
+              5.5,
+              27
+            ],
+            [
+              34,
+              3,
+              27
+            ],
+            [
+              34,
+              3,
+              24.857143
+            ]
+          ]
+        }
+      ],
+      "AC-BU2:y+": [
+        {
+          "mate": "AC-BR1",
+          "area": 12,
+          "size": [
+            3,
+            4
+          ],
+          "vertices": [
+            [
+              31,
+              9.28,
+              14.04
+            ],
+            [
+              34,
+              9.28,
+              14.04
+            ],
+            [
+              34,
+              8.16,
+              17.88
+            ],
+            [
+              31,
+              8.16,
+              17.88
+            ]
+          ]
+        },
+        {
+          "mate": "AC-BR2",
+          "area": 12,
+          "size": [
+            3,
+            4
+          ],
+          "vertices": [
+            [
+              31,
+              4.8,
+              29.4
+            ],
+            [
+              34,
+              4.8,
+              29.4
+            ],
+            [
+              34,
+              3.68,
+              33.24
+            ],
+            [
+              31,
+              3.68,
+              33.24
+            ]
+          ]
+        }
+      ],
+      "AC-S1:x-": [
+        {
+          "mate": "AC-R1",
+          "area": 3.859375,
+          "size": [
+            2.791667,
+            1.5
+          ],
+          "vertices": [
+            [
+              6,
+              15,
+              12.020833
+            ],
+            [
+              6,
+              15,
+              10.458333
+            ],
+            [
+              6,
+              17.68,
+              11.24
+            ],
+            [
+              6,
+              17.26,
+              12.68
+            ]
+          ]
+        }
+      ],
+      "AC-S1:x+": [
+        {
+          "mate": "AC-R2",
+          "area": 3.859375,
+          "size": [
+            2.791667,
+            1.5
+          ],
+          "vertices": [
+            [
+              34,
+              15,
+              12.020833
+            ],
+            [
+              34,
+              15,
+              10.458333
+            ],
+            [
+              34,
+              17.68,
+              11.24
+            ],
+            [
+              34,
+              17.26,
+              12.68
+            ]
+          ]
+        }
+      ],
+      "AC-S1:z-": [
+        {
+          "mate": "AC-SR1",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              6,
+              12.88,
+              9.84
+            ],
+            [
+              9,
+              12.88,
+              9.84
+            ],
+            [
+              9,
+              17.68,
+              11.24
+            ],
+            [
+              6,
+              17.68,
+              11.24
+            ]
+          ]
+        },
+        {
+          "mate": "AC-SR2",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              31,
+              12.88,
+              9.84
+            ],
+            [
+              34,
+              12.88,
+              9.84
+            ],
+            [
+              34,
+              17.68,
+              11.24
+            ],
+            [
+              31,
+              17.68,
+              11.24
+            ]
+          ]
+        }
+      ],
+      "AC-S2:x-": [
+        {
+          "mate": "AC-R1",
+          "area": 4.015625,
+          "size": [
+            2.895833,
+            1.5
+          ],
+          "vertices": [
+            [
+              6,
+              21,
+              12.208333
+            ],
+            [
+              6,
+              21,
+              13.770833
+            ],
+            [
+              6,
+              18.22,
+              12.96
+            ],
+            [
+              6,
+              18.64,
+              11.52
+            ]
+          ]
+        }
+      ],
+      "AC-S2:x+": [
+        {
+          "mate": "AC-R2",
+          "area": 4.015625,
+          "size": [
+            2.895833,
+            1.5
+          ],
+          "vertices": [
+            [
+              34,
+              21,
+              12.208333
+            ],
+            [
+              34,
+              21,
+              13.770833
+            ],
+            [
+              34,
+              18.22,
+              12.96
+            ],
+            [
+              34,
+              18.64,
+              11.52
+            ]
+          ]
+        }
+      ],
+      "AC-S2:z-": [
+        {
+          "mate": "AC-SR1",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              9,
+              18.64,
+              11.52
+            ],
+            [
+              9,
+              23.44,
+              12.92
+            ],
+            [
+              6,
+              23.44,
+              12.92
+            ],
+            [
+              6,
+              18.64,
+              11.52
+            ]
+          ]
+        },
+        {
+          "mate": "AC-SR2",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              34,
+              18.64,
+              11.52
+            ],
+            [
+              34,
+              23.44,
+              12.92
+            ],
+            [
+              31,
+              23.44,
+              12.92
+            ],
+            [
+              31,
+              18.64,
+              11.52
+            ]
+          ]
+        }
+      ],
+      "AC-S3:z-": [
+        {
+          "mate": "AC-SR1",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              9,
+              24.4,
+              13.2
+            ],
+            [
+              9,
+              29.2,
+              14.6
+            ],
+            [
+              6,
+              29.2,
+              14.6
+            ],
+            [
+              6,
+              24.4,
+              13.2
+            ]
+          ]
+        },
+        {
+          "mate": "AC-SR2",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              34,
+              24.4,
+              13.2
+            ],
+            [
+              34,
+              29.2,
+              14.6
+            ],
+            [
+              31,
+              29.2,
+              14.6
+            ],
+            [
+              31,
+              24.4,
+              13.2
+            ]
+          ]
+        }
+      ],
+      "AC-S4:z-": [
+        {
+          "mate": "AC-SR1",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              9,
+              30.16,
+              14.88
+            ],
+            [
+              9,
+              34.96,
+              16.28
+            ],
+            [
+              6,
+              34.96,
+              16.28
+            ],
+            [
+              6,
+              30.16,
+              14.88
+            ]
+          ]
+        },
+        {
+          "mate": "AC-SR2",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              34,
+              30.16,
+              14.88
+            ],
+            [
+              34,
+              34.96,
+              16.28
+            ],
+            [
+              31,
+              34.96,
+              16.28
+            ],
+            [
+              31,
+              30.16,
+              14.88
+            ]
+          ]
+        }
+      ],
+      "AC-S5:x-": [
+        {
+          "mate": "AC-F1",
+          "area": 3.921875,
+          "size": [
+            2.833333,
+            1.5
+          ],
+          "vertices": [
+            [
+              6,
+              38,
+              18.729167
+            ],
+            [
+              6,
+              38,
+              17.166667
+            ],
+            [
+              6,
+              40.72,
+              17.96
+            ],
+            [
+              6,
+              40.3,
+              19.4
+            ]
+          ]
+        }
+      ],
+      "AC-S5:x+": [
+        {
+          "mate": "AC-F2",
+          "area": 3.921875,
+          "size": [
+            2.833333,
+            1.5
+          ],
+          "vertices": [
+            [
+              34,
+              38,
+              18.729167
+            ],
+            [
+              34,
+              38,
+              17.166667
+            ],
+            [
+              34,
+              40.72,
+              17.96
+            ],
+            [
+              34,
+              40.3,
+              19.4
+            ]
+          ]
+        }
+      ],
+      "AC-S5:z-": [
+        {
+          "mate": "AC-SR1",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              9,
+              35.92,
+              16.56
+            ],
+            [
+              9,
+              40.72,
+              17.96
+            ],
+            [
+              6,
+              40.72,
+              17.96
+            ],
+            [
+              6,
+              35.92,
+              16.56
+            ]
+          ]
+        },
+        {
+          "mate": "AC-SR2",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              34,
+              35.92,
+              16.56
+            ],
+            [
+              34,
+              40.72,
+              17.96
+            ],
+            [
+              31,
+              40.72,
+              17.96
+            ],
+            [
+              31,
+              35.92,
+              16.56
+            ]
+          ]
+        }
+      ],
+      "AC-S6:x-": [
+        {
+          "mate": "AC-F1",
+          "area": 3.953125,
+          "size": [
+            2.854167,
+            1.5
+          ],
+          "vertices": [
+            [
+              6,
+              44,
+              18.916667
+            ],
+            [
+              6,
+              44,
+              20.479167
+            ],
+            [
+              6,
+              41.26,
+              19.68
+            ],
+            [
+              6,
+              41.68,
+              18.24
+            ]
+          ]
+        }
+      ],
+      "AC-S6:x+": [
+        {
+          "mate": "AC-F2",
+          "area": 3.953125,
+          "size": [
+            2.854167,
+            1.5
+          ],
+          "vertices": [
+            [
+              34,
+              44,
+              18.916667
+            ],
+            [
+              34,
+              44,
+              20.479167
+            ],
+            [
+              34,
+              41.26,
+              19.68
+            ],
+            [
+              34,
+              41.68,
+              18.24
+            ]
+          ]
+        }
+      ],
+      "AC-S6:z-": [
+        {
+          "mate": "AC-SR1",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              9,
+              41.68,
+              18.24
+            ],
+            [
+              9,
+              46.48,
+              19.64
+            ],
+            [
+              6,
+              46.48,
+              19.64
+            ],
+            [
+              6,
+              41.68,
+              18.24
+            ]
+          ]
+        },
+        {
+          "mate": "AC-SR2",
+          "area": 15,
+          "size": [
+            3,
+            5
+          ],
+          "vertices": [
+            [
+              34,
+              41.68,
+              18.24
+            ],
+            [
+              34,
+              46.48,
+              19.64
+            ],
+            [
+              31,
+              46.48,
+              19.64
+            ],
+            [
+              31,
+              41.68,
+              18.24
+            ]
+          ]
+        }
+      ],
+      "AC-B1:x-": [
+        {
+          "mate": "AC-M1",
+          "area": 12.5,
+          "size": [
+            1.5,
+            8.770833
+          ],
+          "vertices": [
+            [
+              6,
+              10.958333,
+              19
+            ],
+            [
+              6,
+              12.520833,
+              19
+            ],
+            [
+              6,
+              10.1875,
+              27
+            ],
+            [
+              6,
+              8.625,
+              27
+            ]
+          ]
+        }
+      ],
+      "AC-B1:y-": [
+        {
+          "mate": "AC-BR1",
+          "area": 16,
+          "size": [
+            4,
+            4
+          ],
+          "vertices": [
+            [
+              6,
+              12.16,
+              14.88
+            ],
+            [
+              10,
+              12.16,
+              14.88
+            ],
+            [
+              10,
+              11.04,
+              18.72
+            ],
+            [
+              6,
+              11.04,
+              18.72
+            ]
+          ]
+        },
+        {
+          "mate": "AC-BR2",
+          "area": 16,
+          "size": [
+            4,
+            4
+          ],
+          "vertices": [
+            [
+              6,
+              7.68,
+              30.24
+            ],
+            [
+              10,
+              7.68,
+              30.24
+            ],
+            [
+              10,
+              6.56,
+              34.08
+            ],
+            [
+              6,
+              6.56,
+              34.08
+            ]
+          ]
+        }
+      ],
+      "AC-B2:y-": [
+        {
+          "mate": "AC-BR1",
+          "area": 20,
+          "size": [
+            5,
+            4
+          ],
+          "vertices": [
+            [
+              11,
+              12.16,
+              14.88
+            ],
+            [
+              16,
+              12.16,
+              14.88
+            ],
+            [
+              16,
+              11.04,
+              18.72
+            ],
+            [
+              11,
+              11.04,
+              18.72
+            ]
+          ]
+        },
+        {
+          "mate": "AC-BR2",
+          "area": 20,
+          "size": [
+            5,
+            4
+          ],
+          "vertices": [
+            [
+              11,
+              7.68,
+              30.24
+            ],
+            [
+              16,
+              7.68,
+              30.24
+            ],
+            [
+              16,
+              6.56,
+              34.08
+            ],
+            [
+              11,
+              6.56,
+              34.08
+            ]
+          ]
+        }
+      ],
+      "AC-B3:y-": [
+        {
+          "mate": "AC-BR1",
+          "area": 24,
+          "size": [
+            6,
+            4
+          ],
+          "vertices": [
+            [
+              17,
+              12.16,
+              14.88
+            ],
+            [
+              23,
+              12.16,
+              14.88
+            ],
+            [
+              23,
+              11.04,
+              18.72
+            ],
+            [
+              17,
+              11.04,
+              18.72
+            ]
+          ]
+        },
+        {
+          "mate": "AC-BR2",
+          "area": 24,
+          "size": [
+            6,
+            4
+          ],
+          "vertices": [
+            [
+              17,
+              7.68,
+              30.24
+            ],
+            [
+              23,
+              7.68,
+              30.24
+            ],
+            [
+              23,
+              6.56,
+              34.08
+            ],
+            [
+              17,
+              6.56,
+              34.08
+            ]
+          ]
+        }
+      ],
+      "AC-B4:y-": [
+        {
+          "mate": "AC-BR1",
+          "area": 20,
+          "size": [
+            5,
+            4
+          ],
+          "vertices": [
+            [
+              24,
+              12.16,
+              14.88
+            ],
+            [
+              29,
+              12.16,
+              14.88
+            ],
+            [
+              29,
+              11.04,
+              18.72
+            ],
+            [
+              24,
+              11.04,
+              18.72
+            ]
+          ]
+        },
+        {
+          "mate": "AC-BR2",
+          "area": 20,
+          "size": [
+            5,
+            4
+          ],
+          "vertices": [
+            [
+              24,
+              7.68,
+              30.24
+            ],
+            [
+              29,
+              7.68,
+              30.24
+            ],
+            [
+              29,
+              6.56,
+              34.08
+            ],
+            [
+              24,
+              6.56,
+              34.08
+            ]
+          ]
+        }
+      ],
+      "AC-B5:x+": [
+        {
+          "mate": "AC-M2",
+          "area": 12.5,
+          "size": [
+            1.5,
+            8.770833
+          ],
+          "vertices": [
+            [
+              34,
+              10.958333,
+              19
+            ],
+            [
+              34,
+              12.520833,
+              19
+            ],
+            [
+              34,
+              10.1875,
+              27
+            ],
+            [
+              34,
+              8.625,
+              27
+            ]
+          ]
+        }
+      ],
+      "AC-B5:y-": [
+        {
+          "mate": "AC-BR1",
+          "area": 16,
+          "size": [
+            4,
+            4
+          ],
+          "vertices": [
+            [
+              30,
+              12.16,
+              14.88
+            ],
+            [
+              34,
+              12.16,
+              14.88
+            ],
+            [
+              34,
+              11.04,
+              18.72
+            ],
+            [
+              30,
+              11.04,
+              18.72
+            ]
+          ]
+        },
+        {
+          "mate": "AC-BR2",
+          "area": 16,
+          "size": [
+            4,
+            4
+          ],
+          "vertices": [
+            [
+              30,
+              7.68,
+              30.24
+            ],
+            [
+              34,
+              7.68,
+              30.24
+            ],
+            [
+              34,
+              6.56,
+              34.08
+            ],
+            [
+              30,
+              6.56,
+              34.08
+            ]
+          ]
+        }
+      ],
+      "AC-BR1:y-": [
+        {
+          "mate": "AC-BU1",
+          "area": 12,
+          "size": [
+            3,
+            4
+          ],
+          "vertices": [
+            [
+              6,
+              9.28,
+              14.04
+            ],
+            [
+              9,
+              9.28,
+              14.04
+            ],
+            [
+              9,
+              8.16,
+              17.88
+            ],
+            [
+              6,
+              8.16,
+              17.88
+            ]
+          ]
+        },
+        {
+          "mate": "AC-BU2",
+          "area": 12,
+          "size": [
+            3,
+            4
+          ],
+          "vertices": [
+            [
+              31,
+              9.28,
+              14.04
+            ],
+            [
+              34,
+              9.28,
+              14.04
+            ],
+            [
+              34,
+              8.16,
+              17.88
+            ],
+            [
+              31,
+              8.16,
+              17.88
+            ]
+          ]
+        }
+      ],
+      "AC-BR1:y+": [
+        {
+          "mate": "AC-B1",
+          "area": 16,
+          "size": [
+            4,
+            4
+          ],
+          "vertices": [
+            [
+              10,
+              12.16,
+              14.88
+            ],
+            [
+              10,
+              11.04,
+              18.72
+            ],
+            [
+              6,
+              11.04,
+              18.72
+            ],
+            [
+              6,
+              12.16,
+              14.88
+            ]
+          ]
+        },
+        {
+          "mate": "AC-B2",
+          "area": 20,
+          "size": [
+            5,
+            4
+          ],
+          "vertices": [
+            [
+              16,
+              12.16,
+              14.88
+            ],
+            [
+              16,
+              11.04,
+              18.72
+            ],
+            [
+              11,
+              11.04,
+              18.72
+            ],
+            [
+              11,
+              12.16,
+              14.88
+            ]
+          ]
+        },
+        {
+          "mate": "AC-B3",
+          "area": 24,
+          "size": [
+            6,
+            4
+          ],
+          "vertices": [
+            [
+              23,
+              12.16,
+              14.88
+            ],
+            [
+              23,
+              11.04,
+              18.72
+            ],
+            [
+              17,
+              11.04,
+              18.72
+            ],
+            [
+              17,
+              12.16,
+              14.88
+            ]
+          ]
+        },
+        {
+          "mate": "AC-B4",
+          "area": 20,
+          "size": [
+            5,
+            4
+          ],
+          "vertices": [
+            [
+              29,
+              12.16,
+              14.88
+            ],
+            [
+              29,
+              11.04,
+              18.72
+            ],
+            [
+              24,
+              11.04,
+              18.72
+            ],
+            [
+              24,
+              12.16,
+              14.88
+            ]
+          ]
+        },
+        {
+          "mate": "AC-B5",
+          "area": 16,
+          "size": [
+            4,
+            4
+          ],
+          "vertices": [
+            [
+              34,
+              12.16,
+              14.88
+            ],
+            [
+              34,
+              11.04,
+              18.72
+            ],
+            [
+              30,
+              11.04,
+              18.72
+            ],
+            [
+              30,
+              12.16,
+              14.88
+            ]
+          ]
+        }
+      ],
+      "AC-BR2:y-": [
+        {
+          "mate": "AC-BU1",
+          "area": 12,
+          "size": [
+            3,
+            4
+          ],
+          "vertices": [
+            [
+              9,
+              4.8,
+              29.4
+            ],
+            [
+              9,
+              3.68,
+              33.24
+            ],
+            [
+              6,
+              3.68,
+              33.24
+            ],
+            [
+              6,
+              4.8,
+              29.4
+            ]
+          ]
+        },
+        {
+          "mate": "AC-BU2",
+          "area": 12,
+          "size": [
+            3,
+            4
+          ],
+          "vertices": [
+            [
+              34,
+              4.8,
+              29.4
+            ],
+            [
+              34,
+              3.68,
+              33.24
+            ],
+            [
+              31,
+              3.68,
+              33.24
+            ],
+            [
+              31,
+              4.8,
+              29.4
+            ]
+          ]
+        }
+      ],
+      "AC-BR2:y+": [
+        {
+          "mate": "AC-B1",
+          "area": 16,
+          "size": [
+            4,
+            4
+          ],
+          "vertices": [
+            [
+              10,
+              7.68,
+              30.24
+            ],
+            [
+              10,
+              6.56,
+              34.08
+            ],
+            [
+              6,
+              6.56,
+              34.08
+            ],
+            [
+              6,
+              7.68,
+              30.24
+            ]
+          ]
+        },
+        {
+          "mate": "AC-B2",
+          "area": 20,
+          "size": [
+            5,
+            4
+          ],
+          "vertices": [
+            [
+              16,
+              7.68,
+              30.24
+            ],
+            [
+              16,
+              6.56,
+              34.08
+            ],
+            [
+              11,
+              6.56,
+              34.08
+            ],
+            [
+              11,
+              7.68,
+              30.24
+            ]
+          ]
+        },
+        {
+          "mate": "AC-B3",
+          "area": 24,
+          "size": [
+            6,
+            4
+          ],
+          "vertices": [
+            [
+              23,
+              7.68,
+              30.24
+            ],
+            [
+              23,
+              6.56,
+              34.08
+            ],
+            [
+              17,
+              6.56,
+              34.08
+            ],
+            [
+              17,
+              7.68,
+              30.24
+            ]
+          ]
+        },
+        {
+          "mate": "AC-B4",
+          "area": 20,
+          "size": [
+            5,
+            4
+          ],
+          "vertices": [
+            [
+              29,
+              7.68,
+              30.24
+            ],
+            [
+              29,
+              6.56,
+              34.08
+            ],
+            [
+              24,
+              6.56,
+              34.08
+            ],
+            [
+              24,
+              7.68,
+              30.24
+            ]
+          ]
+        },
+        {
+          "mate": "AC-B5",
+          "area": 16,
+          "size": [
+            4,
+            4
+          ],
+          "vertices": [
+            [
+              34,
+              7.68,
+              30.24
+            ],
+            [
+              34,
+              6.56,
+              34.08
+            ],
+            [
+              30,
+              6.56,
+              34.08
+            ],
+            [
+              30,
+              7.68,
+              30.24
+            ]
+          ]
+        }
+      ]
+    },
+    "boards": {
+      "chairThick": {
+        "size": [
+          100,
+          60
+        ],
+        "name": "Chair · 3 mm offcut",
+        "grain": "x"
       },
-      "verification": {
-        "nominalFootprint": "No intersection with current garden unit bounding boxes; 4 mm clearance to garden bed in x; 7 mm to front boundary.",
-        "physicalPlacement": "Cobblestone boundary and as-built furniture positions unverified.",
-        "assembly": "Pending detailed angled joints, glue surfaces, individual lengths, stability, grain, layouts and 3D guide."
-      },
-      "preserveExistingLayouts": true
-    }
+      "chairThin": {
+        "size": [
+          148,
+          98
+        ],
+        "name": "Chair · small thin sheet",
+        "grain": "x"
+      }
+    },
+    "nominalBounds": [
+      [
+        0,
+        40
+      ],
+      [
+        0.7999999999999998,
+        47.6
+      ],
+      [
+        0,
+        49.86
+      ]
+    ],
+    "verification": "All 29 rectangular pieces, no volume overlaps, connected explicit glue graph. Stock thickness and actual floor fit remain provisional. Side template has 7:24 slope; calibrate printing before use."
   }
 }
