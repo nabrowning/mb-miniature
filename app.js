@@ -195,6 +195,10 @@ const layoutEligible=()=>!['structure','fridge','oven'].includes(board);
 const layoutMarked=k=>Object.entries(saved.protocol||{}).some(([key,v])=>(key===layoutKey(board,k)||key.startsWith(layoutKey(board,k)+':'))&&Object.values(v).some(Boolean));
 const layoutFrozen=(items,k)=>items.some(isCut)||layoutMarked(k)||!!saved.cutLayoutLocks?.[layoutKey(board,k)];
 const layoutGap=()=>1;
+// Preserve physical history separately; the displayed plan always uses the current cutting standard.
+saved.historicalCutLayouts??={};
+for(const [key,record] of Object.entries(saved.cutLayouts||{})){if(record.gap>1){saved.historicalCutLayouts[key]??=JSON.parse(JSON.stringify(record));record.gap=1;}}
+save();
 const layoutSignature=items=>items.map(a=>[a.key,a.w,a.h,a.grainRotated?1:0].join('/')).sort().join('|');
 function parts(){
  const original=rawParts();if(!layoutEligible()&&!(layoutPreview&&page==='cut'))return original;
@@ -206,10 +210,10 @@ function parts(){
   let result=null;
   const sig=layoutSignature(items);
   if(layoutPreview&&page==='cut'){const clean=items.map(a=>({...a,rotated:false,dy:0}));result=packCutRows(clean,bw,bh,layoutGap(clean));}
-  else if(record?.sig===sig&&!record.original)result=packCutRows(items,bw,bh,layoutFrozen(items,k)?record.gap:layoutGap(items),record.rows);
+  else if(record?.sig===sig&&!record.original)result=packCutRows(items,bw,bh,layoutGap(items),record.rows);
   else if(!record&&!layoutFrozen(items,k)&&!items.some(a=>a.rotated))result=packCutRows(items,bw,bh,layoutGap(items));
   if(result){
-   const gap=layoutPreview&&page==='cut'?layoutGap(items):record?.sig===sig&&layoutFrozen(items,k)?record.gap:layoutGap(items);
+   const gap=layoutGap(items);
    original.sheets[k]={...sh,y:result.y,gap,optimized:true,layoutRows:result.rows.map(rr=>[...rr]),layoutSig:sig};
    out.push(...result.out.map(a=>({...a,sheet:k})));
   }else out.push(...items);
@@ -291,7 +295,7 @@ function layoutToolbar(){
  if(layoutPreview)return preview+'<p class="notice">Reference only — does not change your actual cut records or authorize recutting. '+(parts().sheets[sheet]?.optimized?'Optimized preview.':'No safe repack fits this stock; original arrangement shown.')+'</p>';
  if(!layoutEligible())return preview;
  const {items,sh,editable}=layoutState(),key=layoutKey(),locked=!!saved.cutLayoutLocks?.[key];
- if(!editable&&!locked)return preview+'<p class="cut-hint">Layout protected: cut or marked pieces, or original layout retained.</p>'+(!layoutFrozen(items,sheet)&&saved.cutLayouts?.[key]?.original?'<button data-layout-action="auto-original">Optimize unmarked sheet</button>':'');
+ if(!editable&&!locked)return preview+'<p class="cut-hint">Layout protected: cut or marked pieces, or original layout retained. Optimized coordinates use 1 mm gaps; do not reuse them on previously marked wood.</p>'+(!layoutFrozen(items,sheet)&&saved.cutLayouts?.[key]?.original?'<button data-layout-action="auto-original">Optimize unmarked sheet</button>':'');
  if(locked)return preview+'<p class="cut-hint">Layout locked.</p><button data-layout-action="unlock">Unlock layout</button>';
  const h=saved.cutLayoutHistory?.[board],targets=transferTargets(),picked=items.find(a=>a.key===selectedPart);
  return preview+'<div class="cut-toolbar"><button data-layout-action="edit" class="'+(layoutEditing?'active':'')+'">'+(layoutEditing?'Done editing':'Edit layout')+'</button><button data-layout-action="auto">Optimize layout</button>'+(board==='thinSmall'?'<button data-layout-action="consolidate">Combine unmarked sheets</button>':'')+'<button data-layout-action="undo" '+(!h?.undo.length?'disabled':'')+'>Undo</button><button data-layout-action="redo" '+(!h?.redo.length?'disabled':'')+'>Redo</button><button data-layout-action="lock">Lock layout</button></div><p class="cut-hint">'+(layoutEditing?'Drag a row label to reorder. Drag a piece onto a row or empty space; pieces snap and wrap automatically.':'Optimized for verified board edges and shared measurements. '+sh.gap+' mm waste gaps. Review before marking.')+'</p>'+(layoutEditing?'<div class="cut-toolbar">'+(picked&&targets.length?'<label>Move '+esc(picked.id)+' to <select id="layoutDestination">'+targets.map(({sh,i})=>'<option value="'+i+'">Sheet '+(i+1)+' · '+esc(sh.name)+'</option>').join('')+'</select></label><button data-layout-action="transfer">Move piece</button>':'<small>Tap a piece to select it for transfer to a compatible unmarked sheet.</small>')+(!Object.keys(saved.cutSheetMoves||{}).length?'<button data-layout-action="original">Keep original marks</button>':'')+'</div>':'');
