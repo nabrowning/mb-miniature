@@ -213,3 +213,9 @@ Cut and Sorted use the original browser records. Painted is a separate local che
 
 ### Adirondack chair
 Select **Adirondack chair** in Full miniature or global search. The separate 3 mm offcut and small thin sheet contain all 29 new pieces; old boards are unchanged. Use the side-profile paper guide and removable card shims. Nominal geometry and joint connectivity are checked; dry-fit actual stock and garden ground before permanent glue. Leave the chair freestanding.
+
+## Simplified home and furniture workspace
+
+Miniature returns home. Tools keeps the reference views available. Continue reopens the last board or furniture guide on this browser. The last task resumes on reload. Editing mode stays off on reopen. Select furniture for quick piece checks and links to gathering, cutting boards and the player. Completed assembly entries can be expanded. A filtered board dims completed cuts and hides them in the table unless selected. Turn off Dim completed cuts to review them. Teal indicates selection, green indicates completion, blue identifies temporary guides, amber signals checks and red identifies glue contacts in assembly.
+
+Focus expands the current action. The next suggestion respects recorded holds and dependencies. Use the step status controls to defer while glue cures and resume manually. Sorting, sanding, painting, collecting and assembly are separate records. Browser storage stays local.

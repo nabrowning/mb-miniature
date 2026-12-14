@@ -128,3 +128,7 @@ Next session: confirm printer media, run calibration and adhesive test, then cut
 - Before implementation approval, verify angled seat/back supports, full glue contacts, stable stance, all individual piece dimensions and grain, 1 mm layout gaps, 2 mm inclusive minimum width, assembly aids and complete visual guide. Integrate with global search, clickable garden model, cutting boards, gathering, finish and progress workflows. Sage green is an optional agent suggestion, not a user requirement.
 
 **Chair implementation:** AC is a dedicated 29-piece model with isolated cutting boards, analytic contact polygons and paper alignment profile. No historical layout version bump. Whole-mm dimensions and 2 mm inclusive minimum remain mandatory. Actual fit and stock thickness are not verified.
+
+## Simplified workspace requirements (2026-12-14)
+
+UI-10 through UI-19, in order. Resume the last physical task across visits. Keep cutting, finishing, gathering and assembly together by furniture. Recommend one eligible task considering missing parts and curing. Collapse completed work with a reveal option. Highlight outstanding cuts without rearranging stock. Use consistent status colors and text. Offer quick cut, sand, paint and collection checks independent of physical assembly. Keep a focused player with stable controls. Link unmet prerequisites and offer independent work. Keep the home view centered on the miniature, Continue, Find and Tools. New features should remove an action, resolve uncertainty or stay hidden until relevant.

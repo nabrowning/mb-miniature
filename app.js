@@ -1071,8 +1071,8 @@ function assemblyFrontReference(id,step,frame){
 }
 function visualBody(id,steps,i,frame){const s=steps[i],panel=paintOrientationPanel(id,s,frame);return (id==='AC'&&s.aids?.ids.includes('chairTemplate')?chairProfile():'')+assemblyFrontReference(id,s,frame)+(s.installation?'':paintLegend())+'<div class="animation-body '+(panel?'has-paint':'')+'"><div class="animation-main">'+visualBodyGeometry(id,steps,i,frame)+'</div>'+panel+'</div>';}
 let animationFocus=false;
-function animationStage(title,controls=''){return '<div class="animation-stage '+(animationFocus?'is-focused':'')+'">'+controls+'<div class="animation-stage-head"><strong>'+esc(title)+'</strong><button data-animation-focus aria-pressed="'+animationFocus+'">'+(animationFocus?'Exit fit-to-screen':'Fit to screen')+'</button></div>';}
-function toggleAnimationFocus(){animationFocus=!animationFocus;const el=$('panel').querySelector('.animation-stage');if(el){el.classList.toggle('is-focused',animationFocus);const b=el.querySelector('[data-animation-focus]');b.textContent=animationFocus?'Exit fit-to-screen':'Fit to screen';b.setAttribute('aria-pressed',String(animationFocus));}}
+function animationStage(title,controls=''){return '<div class="animation-stage '+(animationFocus?'is-focused':'')+'">'+controls+'<div class="animation-stage-head"><strong>'+esc(title)+'</strong><button data-animation-focus aria-pressed="'+animationFocus+'">'+(animationFocus?'Exit focus':'Focus · Fit to screen')+'</button></div>';}
+function toggleAnimationFocus(){animationFocus=!animationFocus;rememberPlace();const el=$('panel').querySelector('.animation-stage');if(el){el.classList.toggle('is-focused',animationFocus);const b=el.querySelector('[data-animation-focus]');b.textContent=animationFocus?'Exit focus':'Focus · Fit to screen';b.setAttribute('aria-pressed',String(animationFocus));}}
 
 // Canonical part lookup, with read-only assembly previews.
 let catalogQuery='',catalogUnit='all',catalogKey='',catalogStep=-1,catalogAction=0,catalogAngle=-32;
@@ -1272,6 +1272,7 @@ function workOpen(key){
  const [uid,i]=key.split(':');sceneSelection=uid;page='full';animationFocus=false;saved.assemblySteps[uid]=Number(i);saved.visualPhase[uid]={step:Number(i),phase:0};save();render();$('assemblyGuide')?.scrollIntoView?.({block:'start'});
 }
 function workRefresh(){
+ if(page==='full'&&sceneSelection)syncDesk();
  if(page==='full'&&sceneSelection){const prior=$('assemblyGuide'),open=new Map([...(prior?.querySelectorAll('[data-work-section]')||[])].map(e=>[e.dataset.workSection,e.open]));refreshAssembly();for(const el of $('assemblyGuide')?.querySelectorAll('[data-work-section]')||[]){if(open.has(el.dataset.workSection))el.open=open.get(el.dataset.workSection);}}else if(page==='pieces'){const el=$('catalogDetail');if(el)el.innerHTML=catalogDetail()}else render();
 }
 function workDefer(key,reason){const r=workRecordEdit(key);r.deferred=reason;save()}
@@ -1288,7 +1289,7 @@ function assemblyGuide(id){
  const shortPieces=step.parts.map(k=>{const v=map.get(k);return '<span><b>'+esc(k)+'</b> '+v[2]+' × '+v[3]+' mm</span>'}).join('');
  const status=workStatus(id+':'+i), warning=status.base==='done'?'':status.rule.partial?'<p class="work-warning">'+esc(status.rule.partial)+'</p>':status.base==='blocked'||status.base==='check'||status.r.deferred?'<p class="work-warning">Do not glue yet · check supplies and prerequisites below.</p>':'';
  const controls='<div class="assembly-controls stable-nav"><button data-visual-step="-1" '+(i===0&&n===0?'disabled':'')+'>← Back</button><button data-assembly-replay>↻ Replay</button><button data-assembly-restart title="Return to the first step of this furniture guide">Start over</button><button class="active" data-visual-step="1" '+(last?'disabled':'')+'>'+((f.kind==='cure'||f.still)?'Cured · Next →':'Next →')+'</button></div>';
- return '<div class="assembly-guide" id="assemblyGuide"><div class="assembly-header"><strong>Build '+buildNumber(id)+' · '+(i+1)+' / '+steps.length+'</strong><small>Action '+(n+1)+' / '+frames.length+'</small></div><progress value="'+(i+n/frames.length)+'" max="'+steps.length+'"></progress>'+prepGuide(id,false)+animationStage(by(id).name+' · '+step.title,controls)+pieceLinks(id,step)+warning+'<div class="visual-player" data-phase="'+esc(f.kind)+'"><div class="visual-prompt"><strong>'+esc(f.title)+'</strong><small>'+esc(f.sub)+'</small></div>'+visualBody(id,steps,i,f)+(f.kind==='glue'?'<div class="visual-key"><span class="key-red"></span> Glue only red</div>':f.kind==='setup'||f.kind==='remove'||f.kind==='place'||f.kind==='cure'?'<div class="visual-key"><span class="key-blue"></span> Temporary guide · <span class="key-amber"></span> New label / outline · <span class="key-green"></span> Built label</div>':'')+'</div><label class="visual-label-toggle"><input type="checkbox" id="assemblyAllIds" '+(saved.assemblyAllIds?'checked':'')+'> Show all piece labels</label><details class="cut-fold" data-work-section="step-work"><summary>Supplies, step status &amp; skip options</summary>'+workPanel(id,i)+'</details></div><div class="visual-dots">'+frames.map((v,k)=>'<button data-visual-jump="'+k+'" aria-label="'+esc(v.title)+'" title="'+esc(v.title)+'" class="'+(k===n?'active':'')+'">'+(k+1)+'</button>').join('')+'</div><details class="cut-fold"><summary>Written reference, sizes &amp; glue details</summary><p>'+esc(step.text)+'</p>'+glueGuide(id,step)+setupGuide(step)+aidGuide(step)+gluePracticeGuide()+'<div class="assembly-pieces">'+shortPieces+'</div><details class="cut-fold"><summary>Reusable bench setup</summary><p>'+esc(p.buildGuide.bench)+'</p></details>'+hingeGuide(id,false)+magnetGuide(id,false)+'</details><div class="assembly-controls"><button data-assembly-complete '+(!workFurnitureDone(id)&&!saved.done[id]?'disabled':'')+'>'+(saved.done[id]?'Mark not built':'Mark furniture built ✓')+'</button>'+(saved.done[id]&&nextBuild()?'<button data-start-build>Go to next build →</button>':'')+'</div></div>';
+ return '<div class="assembly-guide" id="assemblyGuide"><div class="assembly-header"><strong>Build '+buildNumber(id)+' · '+(i+1)+' / '+steps.length+'</strong><small>Action '+(n+1)+' / '+frames.length+'</small></div><progress value="'+(i+n/frames.length)+'" max="'+steps.length+'"></progress>'+prepGuide(id,false)+animationStage(by(id).name+' · '+step.title,controls)+pieceLinks(id,step)+warning+blockers(status)+'<div class="visual-player" data-phase="'+esc(f.kind)+'"><div class="visual-prompt"><strong>'+esc(f.title)+'</strong><small>'+esc(f.sub)+'</small></div>'+visualBody(id,steps,i,f)+(f.kind==='glue'?'<div class="visual-key"><span class="key-red"></span> Glue only red</div>':f.kind==='setup'||f.kind==='remove'||f.kind==='place'||f.kind==='cure'?'<div class="visual-key"><span class="key-blue"></span> Temporary guide · <span class="key-amber"></span> New label / outline · <span class="key-green"></span> Built label</div>':'')+'</div><label class="visual-label-toggle"><input type="checkbox" id="assemblyAllIds" '+(saved.assemblyAllIds?'checked':'')+'> Show all piece labels</label><details class="cut-fold" data-work-section="step-work"><summary>Supplies, step status &amp; skip options</summary>'+workPanel(id,i)+'</details></div><div class="visual-dots">'+frames.map((v,k)=>'<button data-visual-jump="'+k+'" aria-label="'+esc(v.title)+'" title="'+esc(v.title)+'" class="'+(k===n?'active':'')+'">'+(k+1)+'</button>').join('')+'</div><details class="cut-fold"><summary>Written reference, sizes &amp; glue details</summary><p>'+esc(step.text)+'</p>'+glueGuide(id,step)+setupGuide(step)+aidGuide(step)+gluePracticeGuide()+'<div class="assembly-pieces">'+shortPieces+'</div><details class="cut-fold"><summary>Reusable bench setup</summary><p>'+esc(p.buildGuide.bench)+'</p></details>'+hingeGuide(id,false)+magnetGuide(id,false)+'</details><div class="assembly-controls"><button data-assembly-complete '+(!workFurnitureDone(id)&&!saved.done[id]?'disabled':'')+'>'+(saved.done[id]?'Mark not built':'Mark furniture built ✓')+'</button>'+(saved.done[id]&&nextBuild()?'<button data-start-build>Go to next build →</button>':'')+'</div></div>';
 }
 function restartAssembly(id){if(!p.buildGuide.guides[id]?.length)return; saved.assemblySteps[id]=0;saved.visualPhase[id]={step:0,phase:0};save();refreshAssembly();}
 function refreshAssembly(keepNav=false){
@@ -1305,13 +1306,13 @@ function refreshAssembly(keepNav=false){
 function objectDetails(){
  if(!sceneSelection)return '';
  const obj=sceneObject(sceneSelection),groups=objectBoards(sceneSelection);
- return '<div class="object-detail" id="objectDetails">'+(by(sceneSelection)?'<button data-browse="'+sceneSelection+'">Pieces & progress</button>':'')+'<div class="object-title"><h3>'+esc(obj.name)+'</h3><button data-scene-clear aria-label="Clear selection">×</button></div>'+(p.buildGuide.installation?.[sceneSelection]?'<details class="cut-fold" open><summary>Where this furniture goes</summary>'+placementMap(sceneSelection)+'</details>':'')+assemblyGuide(sceneSelection)+(obj.note?'<p class="cut-hint">'+esc(obj.note)+'</p>':'')+(groups.length?'<p class="cut-hint">Green pieces belong to this object. Choose a board to see exact measurements.</p><div class="object-boards">'+groups.map(g=>{
+ return '<div class="object-detail" id="objectDetails">'+(by(sceneSelection)&&!p.buildGuide.guides[sceneSelection]?'<button data-browse="'+sceneSelection+'">Pieces & progress</button>':'')+'<div class="object-title"><h3>'+esc(obj.name)+'</h3><button data-scene-clear aria-label="Clear selection">×</button></div>'+furnitureDesk(sceneSelection,groups)+(p.buildGuide.installation?.[sceneSelection]?'<details class="cut-fold"><summary>Where this furniture goes</summary>'+placementMap(sceneSelection)+'</details>':'')+assemblyGuide(sceneSelection)+(obj.note?'<p class="cut-hint">'+esc(obj.note)+'</p>':'')+(groups.length?'<p class="cut-hint">Teal highlights pieces left to cut. Green marks completed cuts.</p><div class="object-boards">'+groups.map(g=>{
  const keys=new Set(g.hit.map(a=>a.key)),[w,h]=g.size;
- const art='<rect width="'+w+'" height="'+h+'" fill="#f3e6ce" stroke="#94836b" stroke-width=".6"/>'+g.all.map(a=>'<rect x="'+a.x+'" y="'+a.y+'" width="'+a.w+'" height="'+a.h+'" fill="'+(keys.has(a.key)?'#8fb99e':'#e6e1d6')+'" stroke="'+(keys.has(a.key)?'#275b40':'#b9b4a8')+'" stroke-width="'+(keys.has(a.key)?.8:.3)+'"/>').join('');
+ const art='<rect width="'+w+'" height="'+h+'" fill="#f3e6ce" stroke="#94836b" stroke-width=".6"/>'+g.all.map(a=>'<rect x="'+a.x+'" y="'+a.y+'" width="'+a.w+'" height="'+a.h+'" fill="'+(keys.has(a.key)?isCut(a)?'#dce4d6':'#5abdb6':'#e6e1d6')+'" stroke="'+(keys.has(a.key)?'#275b40':'#b9b4a8')+'" stroke-width="'+(keys.has(a.key)?.8:.3)+'"/>').join('');
  return '<button class="object-board" data-object-board="'+esc(g.board)+'" data-object-sheet="'+g.sheet+'" data-object-filter="'+esc(g.filter)+'"><svg viewBox="-2 -2 '+(w+4)+' '+(h+4)+'" aria-hidden="true">'+art+'</svg><span><strong>'+esc(g.title)+'</strong><small>'+g.hit.length+' pieces · '+g.hit.filter(isCut).length+' cut</small><small>'+esc(g.hit.map(a=>a.id).join(' · '))+'</small><span class="object-open">Open cutting plan →</span></span></button>';
  }).join('')+'</div>':(!obj.note?'<p>No active cutting-board pieces.</p>':'') )+'</div>';
 }
-function selectScene(id){sceneSelection=id;render();if(id)$('objectDetails')?.scrollIntoView?.({block:'nearest'});}
+function selectScene(id){sceneSelection=id;render();if(id)$('objectDetails')?.scrollIntoView?.({block:'start'});}
 function planChooser(){
  const original=board,stats={};
  // The packing function uses the selected material; restore it before rendering.
@@ -1339,10 +1340,11 @@ function cutting(){
  let leftPad=5,topPad=5;const rightPad=17,bottomPad=2;
  let art=rect(0,start,bw,end-start,'#f3e6ce');
  for(const a of visible){
-  const active=sel.includes(a),checked=isCut(a),picked=selectedPart===a.key;
+  const checked=isCut(a),picked=selectedPart===a.key;
+  const active=picked||layoutEditing||sel.includes(a)&&(!checked||saved.showFinishedCuts||unit==='all');
   const title=esc(a.id+' — '+a.name+(a.grainRotated?' (rotated)':'')+' · '+a.w+' × '+a.h+' mm · '+a.t+' mm thick · grain '+arrowName(a)+' · '+a.grain.reason),dims=a.w+' × '+a.h;
   const cy=a.y+a.h/2,cx=a.x+a.w/2;
-  art+='<g role="button" tabindex="0" aria-label="'+title+'" data-part="'+esc(a.key)+'" opacity="'+(active?1:.22)+'" style="cursor:'+(layoutEditing?'grab':'pointer')+'"><title>'+title+'</title><rect x="'+a.x+'" y="'+a.y+'" width="'+a.w+'" height="'+a.h+'" fill="'+(checked?'#dce4d6':color(a.u))+'" stroke="'+(picked?'#175f43':showGrain&&mismatch(a)?(a.grain.priority==='critical'?'#ad3f28':'#9a6a25'):'#465c50')+'" stroke-width="'+(picked?.7:showGrain&&mismatch(a)?.65:unit!=='all'&&active?.7:.25)+'"/>';
+  art+='<g role="button" tabindex="0" aria-label="'+title+'" data-part="'+esc(a.key)+'" opacity="'+(active?1:.22)+'" style="cursor:'+(layoutEditing?'grab':'pointer')+'"><title>'+title+'</title><rect x="'+a.x+'" y="'+a.y+'" width="'+a.w+'" height="'+a.h+'" fill="'+(checked?'#dce4d6':active&&unit!=='all'?'#90d9ce':color(a.u))+'" stroke="'+(picked?'#00736e':showGrain&&mismatch(a)?(a.grain.priority==='critical'?'#ad3f28':'#9a6a25'):'#465c50')+'" stroke-width="'+(picked?.7:showGrain&&mismatch(a)?.65:unit!=='all'&&active?.7:.25)+'"/>';
   const bracketBlank=a.u.id==='W'&&/^WB[5-8]$/.test(a.id);
   if(bracketBlank)art+='<path data-trim-cut="'+esc(a.key)+'" d="M'+a.x+' '+(a.y+a.h)+' L'+(a.x+a.w)+' '+a.y+'" stroke="#75431d" stroke-width=".42" stroke-dasharray="1.2 .7" fill="none" pointer-events="none"/>';
   // Keep labels inside the physical part; turn narrow vertical sticks to read along their length.
@@ -1358,7 +1360,7 @@ function cutting(){
    const dx=grainAtEnd?Math.min(9,wide*.27)/2:showGrain&&!slender&&axisOf(a)==='y'?Math.min(4,a.w*.18)/2:0;
    const dy=showGrain&&!slender&&axisOf(a)==='x'?Math.min(4,a.h*.22)/2:0;
    art+='<g data-piece-label="'+esc(a.key)+'" pointer-events="none" transform="translate('+cx+' '+cy+')'+(turn?' rotate(90)':'')+'">';
-   lines.forEach((t,i)=>{art+='<text x="'+dx+'" y="'+(dy+(i-(lines.length-1)/2)*fs*1.18+fs*.32)+'" text-anchor="middle" font-size="'+fs+'" font-weight="'+(i===0?700:500)+'" fill="#203c31"'+(bracketBlank?' paint-order="stroke" stroke="'+(checked?'#dce4d6':color(a.u))+'" stroke-width=".38" stroke-linejoin="round"':'')+'>'+esc(t)+'</text>'});
+   lines.forEach((t,i)=>{art+='<text x="'+dx+'" y="'+(dy+(i-(lines.length-1)/2)*fs*1.18+fs*.32)+'" text-anchor="middle" font-size="'+fs+'" font-weight="'+(i===0?700:500)+'" fill="#203c31"'+(bracketBlank?' paint-order="stroke" stroke="'+(checked?'#dce4d6':active&&unit!=='all'?'#90d9ce':color(a.u))+'" stroke-width=".38" stroke-linejoin="round"':'')+'>'+esc(t)+'</text>'});
    art+='</g>';
   }
   if(showGrain){
@@ -1413,11 +1415,11 @@ function cutting(){
 
  const paint=a=>board==='spacers'?'None — temporary guide, never glue.':p.finishes?.paintFaces?.[a.key]||'Check exposed surfaces after dry fitting.';
  const detail=chosen?'<div class="cut-detail"><strong>'+esc(chosen.u.name+' · '+chosen.id+' '+chosen.name)+'</strong><br>'+chosen.w+' × '+chosen.h+' mm · '+(board==='spacers'?'any suitable thickness':chosen.t+' mm thick')+'<br>From left: '+chosen.x+' to '+rnd(chosen.x+chosen.w)+' mm · From top: '+chosen.y+' to '+rnd(chosen.y+chosen.h)+' mm'+'<br><strong>Grain: '+arrowName(chosen)+'</strong> · '+esc(chosen.grain.reason)+(mismatch(chosen)?'<br>Grain mismatch — rotate or switch layouts before marking.':'')+(chosen.note?'<br>'+esc(chosen.note):'')+'<br><strong>Paint:</strong> '+esc(paint(chosen))+'</div>':'';
- const tableRows=sel.map(a=>'<tr class="'+(selectedPart===a.key?'cut-selected':'')+'" data-part="'+esc(a.key)+'"><td><input type="checkbox" aria-label="Mark '+esc(a.id)+' cut" data-cut="'+esc(a.key)+'" '+((isCut(a))?'checked':'')+'></td><td><strong>'+esc(a.id)+'</strong> '+esc(a.name)+(reworkKeys.has(a.key)&&!isCut(a)?' <strong class="grain-mismatch">Remake</strong>':'')+(a.grainRotated?' <small>↻ rotated</small>':'')+'<br><small>'+esc(a.u.name)+'</small>'+(a.note?'<br><small>'+esc(a.note)+'</small>':'')+'<br><small><strong>Paint:</strong> '+esc(paint(a))+'</small></td><td>'+a.w+' × '+a.h+'</td><td>'+(board==='spacers'?'Any suitable':a.t+' mm')+'</td><td class="'+(mismatch(a)?'grain-mismatch':'')+'">'+arrowName(a)+'<br><small>'+esc(a.grain.priority)+(mismatch(a)?' · mismatch':'')+'</small></td><td>'+a.x+'–'+rnd(a.x+a.w)+'</td><td>'+a.y+'–'+rnd(a.y+a.h)+'</td></tr>').join('');
+ const tableRows=sel.filter(a=>unit==='all'||saved.showFinishedCuts||!isCut(a)||a.key===selectedPart||layoutEditing).map(a=>'<tr class="'+(selectedPart===a.key?'cut-selected':'')+'" data-part="'+esc(a.key)+'"><td><input type="checkbox" aria-label="Mark '+esc(a.id)+' cut" data-cut="'+esc(a.key)+'" '+((isCut(a))?'checked':'')+'></td><td><strong>'+esc(a.id)+'</strong> '+esc(a.name)+(reworkKeys.has(a.key)&&!isCut(a)?' <strong class="grain-mismatch">Remake</strong>':'')+(a.grainRotated?' <small>↻ rotated</small>':'')+'<br><small>'+esc(a.u.name)+'</small>'+(a.note?'<br><small>'+esc(a.note)+'</small>':'')+'<br><small><strong>Paint:</strong> '+esc(paint(a))+'</small></td><td>'+a.w+' × '+a.h+'</td><td>'+(board==='spacers'?'Any suitable':a.t+' mm')+'</td><td class="'+(mismatch(a)?'grain-mismatch':'')+'">'+arrowName(a)+'<br><small>'+esc(a.grain.priority)+(mismatch(a)?' · mismatch':'')+'</small></td><td>'+a.x+'–'+rnd(a.x+a.w)+'</td><td>'+a.y+'–'+rnd(a.y+a.h)+'</td></tr>').join('');
  const materialText=board==='chairThin'?'~1.5 mm · chair only':board==='chairThick'?'3 mm · chair offcut only':board==='spacers'?'Scrap wood or stiff card · no new furniture sheet':board==='joinery'?'3 mm scrap · example layout; fit to real stock':board==='rework'?'3 mm · grain vertical':board==='thinSmall'||board==='thinLarge'?'~1.5 mm':'~3 mm';
  const warning=board==='spacers'?'J01: existing paper/card shims; J20: existing 20 mm blocks. Neither requires a wood cut. Check scrap size and fit before cutting.':unfit.length?'Does not fit: '+unfit.map(a=>a.id).join(', '):board==='rework'?'Grain must run along the legs. Cut the short ends first.':board==='structure'?'Original sheet cut. Use the scrap plan for replacements.':board==='joinery'?'Use sound 3 mm offcuts; measure actual shelf gaps and magnets before cutting.':historical?'':fixedThin?'':sheetAxis==='unknown'?'Check your sheet grain before cutting.':critical?critical+' critical grain mismatches — resolve before cutting.':board==='thinLarge'&&sheets.length>p.material.thinBalsa.largeCount?'Not enough recorded large thin stock.':board==='thinSmall'&&sheets.length>p.material.thinBalsa.smallCount?'Not enough recorded small thin stock.':'';
  const settings='<details class="cut-fold" data-fold="settings"><summary>View & layout settings</summary>'+buttons([['names','Names + sizes'],['sizes','IDs + sizes'],['ids','IDs only'],['none','No labels']],'cutLabel',cutLabel)+'<label><input id="showGrain" type="checkbox" '+(showGrain?'checked':'')+'> Grain arrows</label><label><input id="cutGuides" type="checkbox" '+(cutGuides?'checked':'')+'> Guide lines</label>'+(!fixedThin&&!historical&&!['structure','rework'].includes(board)?buttons([['straight','Straight cuts'],['aligned','Grain-aligned']],'grainLayout',aligned?'aligned':'straight')+'<small>Switching layout changes ruler marks. Choose before marking.</small>':'')+'<p class="muted">Brown = preferred grain mismatch. Red = critical mismatch. Screen zoom is not a physical ruler.</p>'+buttons([['all','All furniture'],...relevant],'unit',unit)+'</details>';
- return '<h2>Cutting plans</h2>'+pieceButton(findItem(selectedPart))+(sceneSelection?'<button data-object-back>← Back to miniature</button>':'')+planChooser()+(board==='spacers'?'<p>Use the board below to mark and cut the reusable guides.</p>':jigKit())+'<button data-key="page" data-value="distress">Distress & sort visible pieces →</button><h3 class="selected-plan-heading">'+esc(boardTypes.find(([id])=>id===board)[1])+'</h3>'+(unit!=='all'?'<div class="object-filter"><strong>'+esc(sceneObject(unit).name)+'</strong> · '+sel.length+' highlighted <button data-key="unit" data-value="all">Show all pieces</button></div>':'')+'<p class="sheet-meta">'+materialText+' · '+bw+' × '+bh+' mm · '+ps.filter(isCut).length+'/'+ps.length+' cut</p>'+(warning?'<p class="notice compact-notice">'+esc(warning)+'</p>':'')+(fixedThin?'<p class="sheet-meta"><strong>Use '+(sheetAxis==='x'?'horizontal ↔':'vertical ↕')+' grain stock.</strong> '+esc(sheets[sheet].name)+' · dry-fit before cutting.</p>'+(sheet===1&&!sheets[sheet].optimized?'<p class="cut-hint"><strong>Rows 3–5:</strong> repeat X marks 0 · 28 · 29 · 57 · 58 · 84 · 85 · 111 mm.</p>':'')+'':!historical&&!['structure','rework'].includes(board)?'<div class="grain-quick"><strong>Sheet grain</strong>'+buttons([['unknown','Not checked'],['x','↔ Horizontal'],['y','↕ Vertical']],'grainAxis',sheetAxis)+'</div>':'')+(sheets.length>1?buttons(sheets.map((sh,i)=>[i,fixedThin?(i+1)+' · '+(out.some(a=>a.sheet===i)?sh.name:'Unused sheet')+' '+(sh.grain==='x'?'↔':'↕'):'Sheet '+(i+1)+' of '+sheets.length]),'sheet',sheet):'')+buttons([['all','Whole sheet'],...rs.map(r=>[r,'Row '+(r+1)])],'row',row)+
+ return '<h2>Cutting plans</h2>'+pieceButton(findItem(selectedPart))+(sceneSelection?'<button data-object-back>← Back to miniature</button>':'')+planChooser()+(board==='spacers'?'<p>Use the board below to mark and cut the reusable guides.</p>':jigKit())+'<button data-key="page" data-value="distress">Distress & sort visible pieces →</button><h3 class="selected-plan-heading">'+esc(boardTypes.find(([id])=>id===board)[1])+'</h3>'+(unit!=='all'?'<div class="object-filter"><strong>'+esc(findItem(unit)?.id||sceneObject(unit).name)+'</strong> · '+sel.filter(a=>!isCut(a)).length+' left <label><input id="remaining" type="checkbox" '+(!saved.showFinishedCuts?'checked':'')+'> Dim completed cuts</label> <button data-key="unit" data-value="all">Show all pieces</button></div>':'')+'<p class="sheet-meta">'+materialText+' · '+bw+' × '+bh+' mm · '+ps.filter(isCut).length+'/'+ps.length+' cut</p>'+(warning?'<p class="notice compact-notice">'+esc(warning)+'</p>':'')+(fixedThin?'<p class="sheet-meta"><strong>Use '+(sheetAxis==='x'?'horizontal ↔':'vertical ↕')+' grain stock.</strong> '+esc(sheets[sheet].name)+' · dry-fit before cutting.</p>'+(sheet===1&&!sheets[sheet].optimized?'<p class="cut-hint"><strong>Rows 3–5:</strong> repeat X marks 0 · 28 · 29 · 57 · 58 · 84 · 85 · 111 mm.</p>':'')+'':!historical&&!['structure','rework'].includes(board)?'<div class="grain-quick"><strong>Sheet grain</strong>'+buttons([['unknown','Not checked'],['x','↔ Horizontal'],['y','↕ Vertical']],'grainAxis',sheetAxis)+'</div>':'')+(sheets.length>1?buttons(sheets.map((sh,i)=>[i,fixedThin?(i+1)+' · '+(out.some(a=>a.sheet===i)?sh.name:'Unused sheet')+' '+(sh.grain==='x'?'↔':'↕'):'Sheet '+(i+1)+' of '+sheets.length]),'sheet',sheet):'')+buttons([['all','Whole sheet'],...rs.map(r=>[r,'Row '+(r+1)])],'row',row)+
  layoutToolbar()+'<div class="cut-toolbar"><button data-key="cutFit" data-value="fit" class="'+(cutFit?'active':'')+'">Fit</button><button data-key="cutStep" data-value="-1" aria-label="Zoom out">−</button><label>Zoom <input id="cutZoom" type="range" min=".5" max="14" step=".1" value="'+cutZoom+'"></label><button data-key="cutStep" data-value="1" aria-label="Zoom in">+</button><strong id="cutZoomRead">'+(cutFit?'Fit':Math.round(cutZoom/5*100)+'%')+'</strong></div>'+detail+
 
  '<div class="cut-viewport" id="cutViewport" tabindex="0" aria-label="Scrollable cutting board"><svg id="cutBoard" '+(layoutEditing?'class="layout-editing"':'')+' role="img" aria-label="Cutting board to scale" viewBox="'+[-leftPad,start-topPad,vw,vh].join(' ')+'" data-vwidth="'+vw+'" data-vheight="'+vh+'" width="'+(vw*cutZoom)+'" height="'+(vh*cutZoom)+'" style="width:'+(vw*cutZoom)+'px;height:'+(vh*cutZoom)+'px;min-width:'+(vw*cutZoom)+'px;max-height:none;max-width:none">'+art+'</svg></div>'+
@@ -1427,10 +1429,9 @@ function cutting(){
 }
 function fit(){let issues=[];const us=units().filter(u=>u.id!=='W');for(const u of us){const min=u.id==='P'||['G','T','E','AC'].includes(u.id)?0:200;if(u.x<min||u.x+u.w>min+200||u.y<0||u.y+u.d>150)issues.push(u.name+' extends outside its floor.')}for(let i=0;i<us.length;i++)for(let j=i+1;j<us.length;j++){let a=us[i],b=us[j];if(a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.d&&b.y<a.y+a.d)issues.push(a.name+' overlaps '+b.name)}return issues}
 function render(){
- const primary=['full','work','cut','pieces','distress'];
- $('nav').innerHTML=buttons(tabs.filter(([k])=>primary.includes(k)),'page',page)+
- '<details '+(primary.includes(page)?'':'open')+'><summary>More tools</summary>'+buttons(tabs.filter(([k])=>!primary.includes(k)),'page',page)+'</details>';
- let s='';if(page==='full'){s='<h2>Rotatable miniature</h2><p class="muted">Tap a numbered object for its animated build guide and cutout pieces. Drag to rotate.</p>'+buttons([['cutaway','Cutaway'],['full','Full walls'],['none','No walls']],'mode',mode)+'<label>Rotation <input id="angle" type="range" min="-180" max="180" value="'+angle+'"></label><label>Tilt <input id="tilt" type="range" min="8" max="85" value="'+tilt+'"></label><label>Zoom <input id="zoom" type="range" min=".6" max="1.6" step=".05" value="'+zoom+'"></label><button data-resetview>Reset view</button><label><input id="labels" type="checkbox" '+(labels?'checked':'')+'> Labels</label><label><input id="doors" type="checkbox" '+(doors?'checked':'')+'> Open doors and drawers</label><label>Cabinet color <input id="finish" type="color" value="'+finish+'"></label><div id="drawing">'+scene()+'</div>'+(nextBuild()?'<button class="active" data-start-build>Start / resume #'+buildNumber(nextBuild())+' · '+esc(by(nextBuild()).name)+'</button>':'<p>All furniture marked built.</p>')+objectPicker()+objectDetails()+'<details class="cut-fold"><summary>Suggested build order</summary><p>'+esc(p.buildGuide.rationale)+'</p><ol>'+p.buildGuide.order.map(id=>'<li>'+esc(by(id).name)+(saved.done[id]?' ✓':'')+'</li>').join('')+'</ol></details>'}
+ rememberPlace();
+ $('nav').innerHTML=primaryNav();
+ let s='';if(page==='full'){s=(sceneSelection?'':nextTask())+'<details class="view-options"><summary>Rotate, zoom & view options</summary>'+buttons([['cutaway','Cutaway'],['full','Full walls'],['none','No walls']],'mode',mode)+'<label>Rotation <input id="angle" type="range" min="-180" max="180" value="'+angle+'"></label><label>Tilt <input id="tilt" type="range" min="8" max="85" value="'+tilt+'"></label><label>Zoom <input id="zoom" type="range" min=".6" max="1.6" step=".05" value="'+zoom+'"></label><button data-resetview>Reset view</button><label><input id="labels" type="checkbox" '+(labels?'checked':'')+'> Labels</label><label><input id="doors" type="checkbox" '+(doors?'checked':'')+'> Open doors and drawers</label><label>Cabinet color <input id="finish" type="color" value="'+finish+'"></label></details><div id="drawing">'+scene()+'</div>'+objectPicker()+objectDetails()+'<details class="cut-fold"><summary>Suggested build order</summary><p>'+esc(p.buildGuide.rationale)+'</p><ol>'+p.buildGuide.order.map(id=>'<li>'+esc(by(id).name)+(saved.done[id]?' ✓':'')+'</li>').join('')+'</ol></details>'}
 else if(page==='floor')s='<h2>Floor plan</h2><label><input id="doors" type="checkbox" '+(doors?'checked':'')+'> Show door swings</label>'+floor();
 else if(page==='elev')s='<h2>Front elevations</h2>'+buttons([['back','Back wall'],['left','Sink & bird wall'],['right','Right wall'],['garden','Garden lineup'],...units().map(u=>[u.id,u.name])],'wall',wall)+'<label><input id="doors" type="checkbox" '+(doors?'checked':'')+'> Open doors / storage preview</label>'+elevation()+(wall==='O'?'<p>Rear controls I; open grate K1–K9 on K10–K11. New door G1–G4 with plastic G5; old G is superseded. Dry-fit first.</p>':'');
 else if(page==='cut')s=cutting();
@@ -1466,7 +1467,7 @@ const installed=a=>catalogRelated(a).filter(r=>r.primary).map(r=>workDone(a.uid+
 function summaryFor(a){
  if(a.retired)return 'Superseded';
  const steps=installed(a);
- return [cutState(a)&&'Cut',saved.distressSorted[a.key]&&'Sorted',saved.painted?.[a.key]&&'Painted',steps.length&&steps.every(Boolean)&&'Assembled'].filter(Boolean).join(' · ');
+ return [cutState(a)&&'Cut',saved.distressSorted[a.key]&&'Sorted',saved.sanded?.[a.key]&&'Sanded',saved.collected[a.key]&&'Collected',saved.painted?.[a.key]&&'Painted',steps.length&&steps.every(Boolean)&&'Assembled'].filter(Boolean).join(' · ');
 }
 function pieceButton(a){
  return a?'<button data-inspect="'+esc(a.key)+'">'+esc(a.id)+' · Details & progress</button>':'';
@@ -1507,8 +1508,9 @@ function inspect(a){
  results.innerHTML='<button data-browse="'+uid+'">← '+esc(a.unit)+'</button><h3>'+esc(id+' · '+a.name)+'</h3>'+
  esc(a.w+' × '+a.h+' × '+a.t+' mm · '+(a.retired?'Superseded — do not use':a.stock==='plastic'?'Clear plastic':a.uid==='M'?'Deferred wall blank':'Balsa'))+
  (a.note?'<p>'+esc(a.note)+'</p>':'')+
- (a.retired?'':'<div class="links" data-record="'+esc(key)+'">'+(boards.length?check('cut',reworkKeys.has(key)?'Replacement cut':'Cut',cutState(a)):'')+
- (face?check('sorted','Sorted',saved.distressSorted[key]):'')+(a.stock==='plastic'?'':check('paint','Painted',saved.painted?.[key]))+
+ (a.retired?'':'<div class="links" data-record="'+esc(key)+'">'+quickChecks(a,boards.length)+
+ (face?check('sorted','Sorted',saved.distressSorted[key]):'')+
+ (p.buildGuide.guides[uid]?'<button data-found="'+esc(key)+'">'+(workAvailability(key)==='present'?'Have it ✓ · Mark missing':'Mark as found')+'</button>':'')+
  (steps.length?'<small>'+(steps.every(Boolean)?'✓ Assembled':'Assembly · '+steps.filter(Boolean).length+'/'+steps.length+' steps done')+'</small>':'')+'</div>')+
  '<div class="links">'+boards.map(({b,hit,name})=>'<button data-board="'+b+'" data-sheet="'+hit.sheet+'" data-target="'+esc(key)+'">Locate · '+esc(name)+'</button>').join('')+'</div>'+
  [...new Set([...related.map(r=>r.i),...knobs.map(h=>p.buildGuide.guides[uid].findIndex(s=>s.parts.includes(h.id)))])].sort((a,b)=>a-b).map(i=>stepHit(uid,i)).join('')+
@@ -1535,6 +1537,7 @@ function snapshotView(){
  };
 }
 function rememberView(){
+ rememberPlace();
  trail.push(snapshotView());
  if(trail.length>24)trail.shift();
  $('returnView').hidden=false;
@@ -1560,6 +1563,11 @@ document.addEventListener('keydown',e=>{
 });
 results.onclick=e=>{
  const d=e.target.closest('button')?.dataset;if(!d)return;
+ if(d.found){
+ const k=d.found;
+ saved.work.availability[k]=workAvailability(k)==='present'?'missing':'present';
+ save();snapshotView()();inspect(findItem(k));return;
+ }
  if(d.inspect){inspect(findItem(d.inspect));return}
  if(d.browse){input.value='';listMatches(d.browse);return}
  finder.close();rememberView();animationFocus=false;
@@ -1582,9 +1590,15 @@ results.onchange=e=>{
  (reworkKeys.has(key)?saved.rework:saved.cut)[key]=t.checked;
  if(t.checked&&['missing','unknown'].includes(saved.work.availability[key]))saved.work.availability[key]='present';
  }else if(t.dataset.track==='sorted')saved.distressSorted[key]=t.checked;
- else (saved.painted??={})[key]=t.checked;
+ else if(t.dataset.track==='sand')(saved.sanded??={})[key]=t.checked;
+ else if(t.dataset.track==='collect'){
+ saved.collected[key]=t.checked;
+ if(t.checked&&['missing','unknown'].includes(saved.work.availability[key])&&(!reworkKeys.has(key)||saved.rework[key]))saved.work.availability[key]='present';
+ }else (saved.painted??={})[key]=t.checked;
  save();
  const restore=snapshotView();restore();
+ const found=results.querySelector?.('[data-found]');
+ if(found&&found.dataset.found===key)found.textContent=workAvailability(key)==='present'?'Have it ✓ · Mark missing':'Mark as found';
 };
 $('panel').addEventListener('click',e=>{
  const t=e.target,d=t.closest('button')?.dataset;
@@ -1592,7 +1606,7 @@ $('panel').addEventListener('click',e=>{
  if(ref){e.preventDefault();openFind(ref.dataset.cardLink);return}
  if(d?.return!==undefined){returnView();return}
  if(d?.browse||d?.inspect||d?.search!==undefined){openFind(d.inspect,d.browse);return}
- if(t.closest('[data-catalog-board],[data-object-board],[data-work-open]'))rememberView();
+ if(t.closest('[data-catalog-board],[data-object-board],[data-work-open],[data-work-queue]'))rememberView();
  const part=t.closest('[data-part]');
  if(part&&!layoutEditing&&!t.closest('input')&&findItem(part.dataset.part)){
  openFind(part.dataset.part);return;
@@ -1604,4 +1618,109 @@ $('panel').addEventListener('click',e=>{
  if(findItem(key))openFind(key);
  }
 },true);
-render();
+// The last build or board is independent of browsing reference material.
+let resumePoint=null;
+const resumeKey='mb-workplace-v1';
+function readPoint(){
+ try{
+ const v=JSON.parse(localStorage.getItem(resumeKey));
+ if(v?.page==='full'&&Object.hasOwn(p.buildGuide.guides,v.id))return v;
+ if(v?.page==='cut'&&boardTypes.some(([b])=>b===v.board)&&Number.isInteger(v.sheet)&&v.sheet>=0&&Number.isFinite(v.cutZoom)&&typeof v.unit==='string'&&typeof v.selectedPart==='string')return v;
+ }catch{}
+ return null;
+}
+function rememberPlace(){
+ if(page==='cut'){
+ const vp=$('cutViewport');
+ resumePoint={page,board,sheet,row,unit,selectedPart,cutZoom,cutFit,x:vp?.scrollLeft||0,y:vp?.scrollTop||0};
+ }else if(page==='full'&&p.buildGuide.guides[sceneSelection]){
+ resumePoint={page,id:sceneSelection,focus:animationFocus};
+ }else return;
+ try{localStorage.setItem(resumeKey,JSON.stringify(resumePoint))}catch{}
+}
+function resume(){
+ const v=resumePoint;if(!v)return;
+ animationFocus=false;page=v.page;
+ if(page==='full'){
+ sceneSelection=v.id;animationFocus=!!v.focus;
+ render();document.querySelector('.animation-stage')?.scrollIntoView();
+ }else{
+ ({board,sheet,row,unit,selectedPart,cutZoom,cutFit}=v);
+ layoutEditing=layoutPreview=false;
+ render();const vp=$('cutViewport');vp.scrollTo(v.x,v.y);vp.scrollIntoView({block:'center'});
+ }
+}
+function primaryNav(){
+ const v=resumePoint;
+ const label=v?.page==='cut'?boardTypes.find(([b])=>b===v.board)[1]+' · '+(v.sheet+1):v?by(v.id).name:'';
+ return '<button data-home>Miniature</button>'+(v?'<button class="active" data-continue>Continue · '+esc(label)+'</button>':'')+
+ '<details><summary>Tools</summary>'+buttons(tabs.slice(1),'page',page)+'</details>';
+}
+function nextTask(key=''){
+ const next=workNext(key||'home:-1');
+ if(!next)return '<button data-review>Review progress & holds</button>';
+ const state=workStatus(next);
+ return '<button class="suggest" data-work-open="'+next+'">'+(state.base==='ready'?'Up next':state.base==='check'?'Check supplies':'Partial work')+' · '+esc(workStepName(next))+' →</button>';
+}
+function blockers(status){
+ if(status.base==='done'||status.status==='ready')return '';
+ const needs=status.deps.map(k=>'<button data-work-open="'+k+'">'+esc(workStepName(k))+'</button>');
+ for(const k of [...status.missing,...status.unknown]){
+ const a=findItem(k);
+ needs.push(a?pieceButton(a):'<button data-supplies>'+esc(workPiece(k).id)+' · Check</button>');
+ }
+ if(status.aids.length||status.r.deferred)needs.push('<button data-supplies>Review supplies & holds</button>');
+ return '<details class="holds" '+(status.base==='blocked'||status.r.deferred?'open':'')+'><summary>'+esc(workLabels[status.status])+' · What’s needed?</summary><p>'+esc(workStatusText(status))+'</p><div class="links">'+needs.join('')+nextTask(status.key)+'</div></details>';
+}
+function quickChecks(a,canCut){
+ if(!a||a.retired||a.status==='existing')return '';
+ const checks=[];
+ if(canCut)checks.push(['cut',reworkKeys.has(a.key)?'Replacement cut':'Cut',cutState(a)]);
+ if(a.stock!=='plastic')checks.push(['sand','Sanded',saved.sanded?.[a.key]],['paint','Painted',saved.painted?.[a.key]]);
+ if(p.buildGuide.guides[a.uid])checks.push(['collect','Collected',saved.collected[a.key]]);
+ return '<div class="links checks" data-record="'+esc(a.key)+'">'+checks.map(([k,name,on])=>'<label><input type="checkbox" data-track="'+k+'" '+(on?'checked':'')+'> '+name+'</label>').join('')+'</div>';
+}
+function furnitureDesk(id,groups){
+ if(!p.buildGuide.guides[id])return '';
+ const pieces=catalogItems().filter(a=>a.uid===id&&!a.retired),onBoards=new Set(groups.flatMap(g=>g.hit.map(a=>a.key)));
+ const steps=p.buildGuide.guides[id].map((s,i)=>({i,s,done:workDone(id+':'+i)}));
+ const row=a=>'<article class="task-row"><button data-inspect="'+esc(a.key)+'">'+esc(a.id+' · '+a.name)+' ↗</button><small>'+esc(a.w+' × '+a.h+' × '+a.t+' mm')+'</small>'+quickChecks(a,onBoards.has(a.key))+'</article>';
+ const link=({i,s,done})=>'<button data-work-open="'+id+':'+i+'">'+(done?'✓ ':'')+(i+1)+' · '+esc(s.title)+'</button>';
+ const group=(items,done,format)=>{
+ const finished=items.filter(done);
+ return items.filter(a=>!done(a)).map(format).join('')+(finished.length?'<details><summary>Show completed ('+finished.length+')</summary>'+finished.map(format).join('')+'</details>':'');
+ };
+ return '<div class="desk"><div class="links">'+(groups.length?'<button data-sheets>Cutting boards · '+groups.length+'</button>':'')+'<button data-gather>Gather</button><button data-player>Build →</button></div>'+
+ '<details><summary>Pieces, sanding & paint · '+pieces.length+'</summary>'+group(pieces,a=>{const steps=installed(a);return steps.length&&steps.every(Boolean)},row)+'</details>'+
+ '<details><summary>Assembly steps · '+steps.filter(v=>v.done).length+' / '+steps.length+'</summary>'+group(steps,v=>v.done,link)+'</details></div>';
+}
+$('nav').addEventListener('click',e=>{
+ if(e.target.closest('[data-home]')){rememberView();animationFocus=false;page='full';sceneSelection='';render();window.scrollTo(0,0)}
+ if(e.target.closest('[data-continue]')){rememberView();resume()}
+});
+$('panel').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.hasAttribute('data-review')){rememberView();animationFocus=false;page='work';workFilter='all';render();window.scrollTo(0,0);return}
+ const targets={gather:'.prep-guide',sheets:'.object-boards',player:'.animation-stage',supplies:'[data-work-section="step-work"]'};
+ for(const [k,selector] of Object.entries(targets))if(k in t.dataset){
+ const el=document.querySelector(selector);if(!el)return;
+ if(el.tagName==='DETAILS')el.open=true;
+ if(k==='supplies'){const inner=el.querySelector('[data-work-section="supplies"]');if(inner)inner.open=true}
+ el.scrollIntoView({block:'start'});return;
+ }
+});
+$('panel').addEventListener('change',e=>{
+ if(e.target.dataset.track)results.onchange(e);
+ if(e.target.dataset.collect)workRefresh();
+ if(e.target.id==='remaining'){saved.showFinishedCuts=!e.target.checked;save();render()}
+});
+function syncDesk(){
+ const desk=document.querySelector('.desk');if(!desk)return;
+ const open=[...desk.querySelectorAll('details')].map(d=>d.open);
+ desk.outerHTML=furnitureDesk(sceneSelection,objectBoards(sceneSelection));
+ document.querySelectorAll('.desk details').forEach((d,i)=>d.open=!!open[i]);
+}
+window.addEventListener('pagehide',rememberPlace);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberPlace()});
+resumePoint=readPoint();
+if(resumePoint)resume();else render();

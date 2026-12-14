@@ -1,7 +1,8 @@
 // Render and state smoke test. No layout engine or browser events.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const nodes=new Map();
+const nodes=new Map(),records=new Map();
+globalThis.localStorage={getItem:k=>records.get(k),setItem:(k,v)=>records.set(k,v)};
 const noop=()=>{};
 globalThis.document={
  getElementById(id){
@@ -36,6 +37,27 @@ for(const track of ['paint','cut','sorted']){
  results.onchange({target:{matches:()=>false,dataset:{track},checked:true,closest:()=>({dataset:{record:'B:B7'}})}});
 }
 assert.equal(summaryFor(findItem('B:B7')),'Cut · Sorted · Painted');
+for(const track of ['sand','collect']){
+ results.onchange({target:{matches:()=>false,dataset:{track},checked:true,closest:()=>({dataset:{record:'B:B7'}})}});
+}
+assert.equal(saved.sanded['B:B7'],true);
+assert.equal(saved.collected['B:B7'],true);
+assert.equal(workDone('B:12'),false);
+unit='B';selectedPart='';render();
+assert.ok(cutting().includes('data-part="B:B7"'));
+assert.ok(!cutting().includes('data-cut="B:B7"'));
+saved.showFinishedCuts=true;
+assert.ok(cutting().includes('data-cut="B:B7"'));
+rememberPlace();page='notes';resumePoint=readPoint();resume();
+assert.equal(board,'thinSmall');assert.equal(cutZoom,7);assert.equal(unit,'B');
+workOpen('B:12');saved.visualPhase.B={step:12,phase:1};rememberPlace();
+page='notes';sceneSelection='';resumePoint=readPoint();resume();
+assert.equal(sceneSelection,'B');assert.equal(visualIndex('B',12),1);
+const suggestion=workNext('home:-1');
+workDefer(suggestion,'cure');
+assert.notEqual(workNext('home:-1'),suggestion);
+assert.ok(blockers(workStatus(suggestion)).includes('Waiting for glue'));
+assert.ok(furnitureDesk('AC',objectBoards('AC')).includes('data-gather'));
 let frames=0,locations=0;
 for(const [uid,steps] of Object.entries(p.buildGuide.guides)){
  for(const [i,step] of steps.entries()){
