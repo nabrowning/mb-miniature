@@ -155,23 +155,23 @@ function packCutRows(items,bw,bh,gap,requested){
  const pack=rows=>{
   let y=0,out=[],width=0;
   for(let i=0;i<rows.length;i++){
-   const rr=rows[i].map(k=>byKey.get(k));if(!rr.length||rr.some(a=>!a||!Number.isInteger(a.w)||!Number.isInteger(a.h)||Math.min(a.w,a.h)<2||a.h!==rr[0].h))return null;
-   let x=0;for(const a of rr){if(x+a.w>bw||y+a.h>bh)return null;out.push({...a,x,y,r:i});width=Math.max(width,x+a.w);x+=a.w+gap;}y+=rr[0].h+gap;
+   const rr=rows[i].map(k=>byKey.get(k));if(!rr.length||rr.some(a=>!a||!Number.isInteger(a.w)||!Number.isInteger(a.h)||Math.min(a.w,a.h)<2))return null;
+   let x=0;for(const a of rr){if(x+a.w>bw||y+a.h>bh)return null;out.push({...a,x,y,r:i});width=Math.max(width,x+a.w);x+=a.w+gap;}y+=Math.max(...rr.map(a=>a.h))+gap;
   }
   if(out.length!==items.length||new Set(out.map(a=>a.key)).size!==items.length)return null;
   const xs=new Set(out.flatMap(a=>[a.x,a.x+a.w]).filter(x=>x!==0&&x!==bw));
   const ys=new Set(out.flatMap(a=>[a.y,a.y+a.h]).filter(y=>y!==0&&y!==bh));
   const top=out.filter(a=>a.y===0).reduce((n,a)=>n+a.w,0);
-  return {out,rows,y:Math.max(0,y-gap),score:[-top,xs.size+ys.size,Math.max(0,y-gap),width]};
+  return {out,rows,y:Math.max(0,y-gap),score:[-top,xs.size+ys.size+out.filter(a=>a.h<Math.max(...out.filter(v=>v.r===a.r).map(v=>v.h))).length,Math.max(0,y-gap),width]};
  };
  if(requested)return pack(requested);
  let best=null;
  const better=(a,b)=>{if(!b)return true;for(let i=0;i<a.score.length;i++){if(a.score[i]!==b.score[i])return a.score[i]<b.score[i];}return false};
- for(const order of [1,-1,0]){
-  const groups=new Map();for(const a of items){if(!groups.has(a.h))groups.set(a.h,[]);groups.get(a.h).push(a)}
+ for(const order of [1,-1,0,2,3]){
+  const groups=new Map();for(const a of items){const key=order>=2?0:a.h;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(a)}
   const rows=[];
   for(const group of groups.values()){
-   group.sort((a,b)=>order?order*(b.w-a.w)||a.key.localeCompare(b.key):a.x-b.x||a.key.localeCompare(b.key));
+   group.sort((a,b)=>order===2?b.h-a.h||b.w-a.w:order===3?b.w-a.w||b.h-a.h:order?order*(b.w-a.w)||a.key.localeCompare(b.key):a.x-b.x||a.key.localeCompare(b.key));
    const bins=[];
    for(const a of group){let bin=bins.filter(b=>b.width+gap+a.w<=bw).sort((a,b)=>b.width-a.width)[0];if(!bin){bin={keys:[],width:0};bins.push(bin)}bin.width+=a.w+(bin.keys.length?gap:0);bin.keys.push(a.key)}
    rows.push(...bins.map(b=>b.keys));
@@ -227,12 +227,12 @@ function layoutToolbar(){
  if(!layoutEligible())return '';
  const {items,sh,editable}=layoutState();
  if(!editable)return '<p class="cut-hint">Layout protected: cut or marked pieces, or no compatible rearrangement.</p>';
- return '<div class="cut-toolbar"><button data-layout-action="edit" class="'+(layoutEditing?'active':'')+'">'+(layoutEditing?'Done editing':'Edit layout')+'</button><button data-layout-action="auto">Optimize layout</button><button data-layout-action="undo" '+(!saved.cutLayoutUndo?.[layoutKey()]?'disabled':'')+'>Undo</button></div><p class="cut-hint">'+(layoutEditing?'Drag a row label to reorder it. Drag a piece onto another piece or row; compatible pieces snap together. Drop into empty space to create a row.':'Optimized for verified board edges and shared measurements. '+sh.gap+' mm waste gaps. Review before marking.')+'</p>';
+ return '<div class="cut-toolbar"><button data-layout-action="edit" class="'+(layoutEditing?'active':'')+'">'+(layoutEditing?'Done editing':'Edit layout')+'</button><button data-layout-action="auto">Optimize layout</button><button data-layout-action="undo" '+(!saved.cutLayoutUndo?.[layoutKey()]?'disabled':'')+'>Undo</button></div><p class="cut-hint">'+(layoutEditing?'Drag a row label to reorder it. Drag a piece onto another piece or row; pieces snap together along their top edges. Drop into empty space to create a row.':'Optimized for verified board edges and shared measurements. '+sh.gap+' mm waste gaps. Review before marking.')+'</p>';
 }
 function commitCutRows(rows){
  const {items,sh,editable}=layoutState();if(!editable)return false;
  const [bw,bh]=stock(),result=packCutRows(items,bw,bh,sh.gap,rows);
- if(!result){alert('That arrangement does not fit or would mix different row heights. No pieces were moved.');return false}
+ if(!result){alert('That arrangement does not fit on this board. No pieces were moved.');return false}
  saved.cutLayouts??={};saved.cutLayoutUndo??={};const key=layoutKey();
  saved.cutLayoutUndo[key]={sig:sh.layoutSig,gap:sh.gap,rows:sh.layoutRows};
  saved.cutLayouts[key]={sig:sh.layoutSig,gap:sh.gap,rows:result.rows};
@@ -244,12 +244,12 @@ function editCutDrop(d,x,y){
  if(src<0)return;
  const hit=items.find(a=>x>=a.x&&x<=a.x+a.w&&y>=a.y&&y<=a.y+a.h);
  let target=hit?.r??items.find(a=>y>=a.y&&y<=a.y+a.h)?.r;
- if(d.row){const moving=rows.splice(src,1)[0];if(target===undefined)target=rows.length;else if(target>src)target--;rows.splice(target,0,moving);}
+ if(d.row){const moving=rows.splice(src,1)[0];if(target===undefined)target=rows.length;rows.splice(target,0,moving);}
  else {
   const a=items.find(a=>a.key===d.key);if(hit?.key===d.key)return;
   const targetRow=target===undefined?null:rows[target];
   rows[src].splice(rows[src].indexOf(d.key),1);
-  if(targetRow&&targetRow.length&&items.find(v=>v.key===targetRow[0]).h===a.h){
+  if(targetRow&&targetRow.length){
    let at=targetRow.findIndex(k=>{const v=items.find(a=>a.key===k);return x<v.x+v.w/2});if(at<0)at=targetRow.length;targetRow.splice(at,0,d.key);
   }else{const at=target===undefined?rows.length:target+1;rows.splice(at,0,[d.key]);}
   for(let i=rows.length-1;i>=0;i--)if(!rows[i].length)rows.splice(i,1);
@@ -275,17 +275,17 @@ function installCutEditor(){
   layoutDrag={key,row:!!label,pointer:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
   panel.setPointerCapture(e.pointerId);
  });
- panel.addEventListener('pointermove',e=>{if(layoutDrag?.pointer!==e.pointerId)return;if(Math.hypot(e.clientX-layoutDrag.x,e.clientY-layoutDrag.y)>5){layoutDrag.moved=true;panel.style.cursor='grabbing'}});
+ panel.addEventListener('pointermove',e=>{if(layoutDrag?.pointer!==e.pointerId)return;if(Math.hypot(e.clientX-layoutDrag.x,e.clientY-layoutDrag.y)>5){layoutDrag.moved=true;panel.style.cursor='grabbing';const svg=$('cutBoard'),m=svg?.getScreenCTM();if(m){const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());let guide=svg.querySelector('[data-drop-guide]');if(!guide){guide=document.createElementNS('http://www.w3.org/2000/svg','circle');guide.setAttribute('data-drop-guide','');guide.setAttribute('r','2');guide.setAttribute('fill','#b54f26');guide.setAttribute('pointer-events','none');svg.append(guide)}guide.setAttribute('cx',pt.x);guide.setAttribute('cy',pt.y)}}});
  panel.addEventListener('pointerup',e=>{
   if(layoutDrag?.pointer!==e.pointerId)return;
-  const d=layoutDrag;layoutDrag=null;panel.style.cursor='';
+  const d=layoutDrag;layoutDrag=null;panel.style.cursor='';$('cutBoard')?.querySelector('[data-drop-guide]')?.remove();
   if(!d.moved){if(!d.row){selectedPart=d.key;render()}return}
   layoutSuppressClick=Date.now()+300;
   const svg=$('cutBoard'),m=svg?.getScreenCTM();if(!m)return;
   const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
   editCutDrop(d,pt.x,pt.y);
  });
- for(const event of ['pointercancel','lostpointercapture'])panel.addEventListener(event,()=>{layoutDrag=null;panel.style.cursor=''});
+ for(const event of ['pointercancel','lostpointercapture'])panel.addEventListener(event,()=>{layoutDrag=null;panel.style.cursor='';$('cutBoard')?.querySelector('[data-drop-guide]')?.remove()});
 }
 
 let cutZoom=5,cutFit=true,cutLabel='names',selectedPart='',cutGuides=true,showGrain=true;
@@ -1275,7 +1275,7 @@ function cutting(){
    const y0=Math.min(...rr.map(a=>a.y)),y1=rnd(Math.max(...rr.map(a=>a.y+a.h))),strips=rr.filter(a=>a.rotated),panels=rr.filter(a=>!a.rotated);
    function horizontal(y,x1,x2){const hot=pickedY.includes(y);art+='<path d="M'+x1+' '+y+' H'+x2+'" stroke="'+(hot?'#b54f26':'#537568')+'" stroke-width="'+(hot?.38:.15)+'" stroke-dasharray="'+(hot?'1.6 1':'1 .9')+'" opacity="'+(hot?.95:.48)+'" pointer-events="none"/>'}
    function vertical(x,y,yEnd){const hot=chosen&&chosen.r===r&&pickedX.includes(x);art+='<path d="M'+x+' '+y+' V'+yEnd+'" stroke="'+(hot?'#b54f26':'#486d60')+'" stroke-width="'+(hot?.4:.17)+'" stroke-dasharray="1.4 .8" opacity="'+(hot?.95:.62)+'" pointer-events="none"/>'}
-   if(!strips.length){for(const yy of marks(rr.flatMap(a=>[a.y,a.y+a.h])))horizontal(yy,0,bw);for(const x of marks(rr.flatMap(a=>[a.x,a.x+a.w])))vertical(x,y0,y1)}
+   if(!strips.length){horizontal(y0,0,bw);horizontal(y1,0,bw);for(const a of rr)if(a.y+a.h<y1)horizontal(a.y+a.h,a.x,a.x+a.w);for(const x of marks(rr.flatMap(a=>[a.x,a.x+a.w])))vertical(x,y0,y1)}
    else{const sx=Math.min(...strips.map(a=>a.x)),ex=rnd(Math.max(...strips.map(a=>a.x+a.w))),ey=rnd(Math.max(...strips.map(a=>a.y+a.h)));
     for(const yy of marks(panels.flatMap(a=>[a.y,a.y+a.h])))horizontal(yy,0,Math.max(...panels.map(a=>a.x+a.w)));
     for(const x of marks(panels.flatMap(a=>[a.x,a.x+a.w])))vertical(x,y0,y1);
@@ -1292,7 +1292,7 @@ function cutting(){
  const pk=board+':'+sheet+(aligned?':grain-'+sheetAxis:'');
  const checks=saved.protocol[pk]||{};
  const protocol='<details class="cut-protocol" data-fold="protocol"><summary><strong>Drawing protocol · '+protocolSteps.filter((_,i)=>checks[i]).length+'/'+protocolSteps.length+' complete</strong></summary><p>One reference corner. Horizontal lines first. One row at a time.</p>'+protocolSteps.map((t,i)=>'<label class="protocol-step"><input type="checkbox" data-protocol="'+i+'" '+(checks[i]?'checked':'')+'><span>'+esc(t)+'</span></label>').join('')+'<button data-resetprotocol>Reset this sheet checklist</button></details>';
- const rowGuide=row!=='all'&&mixed?'Row '+(Number(row)+1)+': draw R5 separately from the stick block. Keep all horizontal stick cuts to the right of R5. Use the exact X/Y block markings below; the long direction of each stick must follow the wood grain.':row==='all'?'Choose a row to isolate its exact ruler marks. In whole-sheet view, the top ruler combines X marks from all rows; do not draw vertical lines across the entire sheet.':'Row '+(Number(row)+1)+': from top edge mark '+start+' and '+rnd(end)+' mm. From the original left edge mark '+guideX.join(' · ')+' mm. Draw verticals only between these two horizontal lines.';
+ const rowGuide=row!=='all'&&mixed?'Row '+(Number(row)+1)+': draw R5 separately from the stick block. Keep all horizontal stick cuts to the right of R5. Use the exact X/Y block markings below; the long direction of each stick must follow the wood grain.':row==='all'?'Choose a row to isolate its exact ruler marks. In whole-sheet view, the top ruler combines X marks from all rows; do not draw vertical lines across the entire sheet.':'Row '+(Number(row)+1)+': from top edge mark '+start+' and '+rnd(end)+' mm. From the original left edge mark '+guideX.join(' · ')+' mm. Draw verticals only between these two horizontal lines. For shorter pieces, cut their bottom edge only between their own X marks; see the piece table.';
 
  const paint=a=>p.finishes?.paintFaces?.[a.key]||'Check exposed surfaces after dry fitting.';
  const detail=chosen?'<div class="cut-detail"><strong>'+esc(chosen.u.name+' · '+chosen.id+' '+chosen.name)+'</strong><br>'+chosen.w+' × '+chosen.h+' mm · '+chosen.t+' mm thick<br>From left: '+chosen.x+' to '+rnd(chosen.x+chosen.w)+' mm · From top: '+chosen.y+' to '+rnd(chosen.y+chosen.h)+' mm'+'<br><strong>Grain: '+arrowName(chosen)+'</strong> · '+esc(chosen.grain.reason)+(mismatch(chosen)?'<br>Grain mismatch — rotate or switch layouts before marking.':'')+(chosen.note?'<br>'+esc(chosen.note):'')+'<br><strong>Paint:</strong> '+esc(paint(chosen))+'</div>':'';
