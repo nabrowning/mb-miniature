@@ -115,3 +115,5 @@ Every named gauge must appear at its real position with visual alignment and rem
 - [ ] Validate one real-world print/cut/sand/assemble trial before rolling out to the rest of the project.
 
 Next session: confirm printer media, run calibration and adhesive test, then cut and inspect a small matched test set. Do not buy a marking-hole ruler or revise every cut list until this test establishes whether printed templates work. No confirmed printer accuracy, adhesive behavior, craft-stick dimensions or revised sheet counts yet.
+
+**1 mm layout migration:** Saved layouts with larger gaps are archived locally in `historicalCutLayouts`; displayed optimized layouts use 1 mm even when previously locked or cut. Existing physical cut marks and cut-completion records must not be interpreted as moved; do not apply revised coordinates to previously marked wood. Undo/redo must not restore larger active gaps.
