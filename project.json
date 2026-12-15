@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "title": "MB Miniature",
   "scale": 19,
   "material": {
@@ -600,7 +600,7 @@
           45,
           32,
           3,
-          "Existing blank. Keep loose; proposed 30 × 14 opening at 8 mm from left/back. Test real basin first.",
+          "Original 45 × 32 blank retained on historical board; optional alternative only. Default is S4a–S4d. Do not cut both versions.",
           "structure"
         ],
         [
@@ -692,6 +692,42 @@
           1.5,
           "Sand to actual gap between long walls.",
           "thinSmall"
+        ],
+        [
+          "S4a",
+          "Countertop back strip",
+          45,
+          8,
+          3,
+          "Back edge against wall; grain along 45 mm. Glue to short ends of S4c and S4d.",
+          "sinkFrame"
+        ],
+        [
+          "S4b",
+          "Countertop front strip",
+          45,
+          10,
+          3,
+          "Front edge over doors; grain along 45 mm. Glue to short ends of S4c and S4d.",
+          "sinkFrame"
+        ],
+        [
+          "S4c",
+          "Countertop left strip",
+          8,
+          14,
+          3,
+          "Between long strips on left; grain along 14 mm. Glue both 8 × 3 mm end faces.",
+          "sinkFrame"
+        ],
+        [
+          "S4d",
+          "Countertop right strip",
+          7,
+          14,
+          3,
+          "Between long strips on right; grain along 14 mm. Glue both 7 × 3 mm end faces.",
+          "sinkFrame"
         ]
       ]
     },
@@ -1822,7 +1858,8 @@
     "2026-12-14: Actual finished kitchen floor approximately 197 × 150 mm; candidate 215–220 × 155–160 mm unconfirmed. Keep model planned until actual clearance measured. Never cut architecture from draft dimensions.",
     "2026-12-14: existing kitchen and garden floor inserts same size; mount on common base with divider gap. Box first, furniture loose; base example not approved cut.",
     "2026-12-14: selected 17 × 6½ in thin balsa/cardstock base; garden ~203 × 150, kitchen ~202 × 150 from cutting mat. Shared 3 mm wall BETWEEN floors; exterior walls outside. Older 420 × 165 × 6 mm separate stock example superseded.",
-    "2026-12-14: Base cutting is underway. Keep BASE1/BASE2 unchanged. Thick cardstock backing and folded 20 mm wall-corner strips; optional underside seam reinforcement and craft-stick fallback after stiffness check. No new wood cuts."
+    "2026-12-14: Base cutting is underway. Keep BASE1/BASE2 unchanged. Thick cardstock backing and folded 20 mm wall-corner strips; optional underside seam reinforcement and craft-stick fallback after stiffness check. No new wood cuts.",
+    "2026-12-14: User requested S4 as four straight-cut pieces. Default S4a 45 × 8, S4b 45 × 10, S4c 8 × 14, S4d 7 × 14 (3 mm). Same 45 × 32 footprint and opening at (8,8), 30 × 14. Original S4 blank retained; independent scrap board, 1 mm gaps."
   ],
   "wallParts": [
     [
@@ -2941,6 +2978,26 @@
       "axis": "x",
       "priority": "preferred",
       "reason": "Rigid substrate; keep long span supported."
+    },
+    "S:S4a": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Grain along the long strip dimension."
+    },
+    "S:S4b": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Grain along the long strip dimension."
+    },
+    "S:S4c": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Grain along the long strip dimension."
+    },
+    "S:S4d": {
+      "axis": "y",
+      "priority": "preferred",
+      "reason": "Grain along the long strip dimension."
     }
   },
   "workflow": [
@@ -4642,6 +4699,58 @@
           ],
           "conditional": [],
           "extra": "Paint after assembly for easiest masking. Keep all joint footprints bare before glue; see red contact maps. Optional sage green."
+        },
+        "S:S4a": {
+          "finished": [
+            "z+",
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [
+            "z-"
+          ],
+          "extra": "Marble on visible top and perimeter; keep mating ends, basin rim and cabinet contacts bare."
+        },
+        "S:S4b": {
+          "finished": [
+            "z+",
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [
+            "z-"
+          ],
+          "extra": "Marble on visible top and perimeter; keep mating ends, basin rim and cabinet contacts bare."
+        },
+        "S:S4c": {
+          "finished": [
+            "z+",
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [
+            "z-"
+          ],
+          "extra": "Marble on visible top and perimeter; keep mating ends, basin rim and cabinet contacts bare."
+        },
+        "S:S4d": {
+          "finished": [
+            "z+",
+            "x-",
+            "x+",
+            "y-",
+            "y+"
+          ],
+          "conditional": [
+            "z-"
+          ],
+          "extra": "Marble on visible top and perimeter; keep mating ends, basin rim and cabinet contacts bare."
         }
       }
     },
@@ -4803,7 +4912,11 @@
       "M:MK3": "Visible faces sage; keep glue and hinge contacts bare.",
       "M:MK4": "Visible faces sage; keep glue and hinge contacts bare.",
       "M:MB5": "Clear; no paint.",
-      "M:MK5": "Clear; no paint."
+      "M:MK5": "Clear; no paint.",
+      "S:S4a": "Marble on top and exposed outer edge; keep butt joints and underside glue areas bare.",
+      "S:S4b": "Marble on top and exposed outer edge; keep butt joints and underside glue areas bare.",
+      "S:S4c": "Marble on top and exposed outer edge; keep butt joints and underside glue areas bare.",
+      "S:S4d": "Marble on top and exposed outer edge; keep butt joints and underside glue areas bare."
     },
     "distressActions": {
       "definition": "Suggested rustic wood distressing, not a paint schedule. Distress now = exposed wood worth marking. Check fit = only if still exposed in final placement. Optional = painted appliance wear, not carved marks. Later = deferred walls. Skip = no façade distress needed.",
@@ -5535,6 +5648,22 @@
         "M:MK5": {
           "action": "skip",
           "note": "Clean finish; no heavy distress."
+        },
+        "S:S4a": {
+          "action": "skip",
+          "note": "Marble countertop; do not distress."
+        },
+        "S:S4b": {
+          "action": "skip",
+          "note": "Marble countertop; do not distress."
+        },
+        "S:S4c": {
+          "action": "skip",
+          "note": "Marble countertop; do not distress."
+        },
+        "S:S4d": {
+          "action": "skip",
+          "note": "Marble countertop; do not distress."
         }
       }
     },
@@ -6268,6 +6397,22 @@
         "M:MK5": {
           "faces": 0,
           "note": "Transparent; no finish."
+        },
+        "S:S4a": {
+          "faces": 2,
+          "note": "Top and exposed underside; keep glue contacts bare."
+        },
+        "S:S4b": {
+          "faces": 2,
+          "note": "Top and exposed underside; keep glue contacts bare."
+        },
+        "S:S4c": {
+          "faces": 2,
+          "note": "Top and exposed underside; keep glue contacts bare."
+        },
+        "S:S4d": {
+          "faces": 2,
+          "note": "Top and exposed underside; keep glue contacts bare."
         }
       }
     },
@@ -8403,12 +8548,15 @@
         "defer": "Sand to fit."
       },
       "S:6": {
-        "title": "Test and cut countertop opening",
+        "title": "Make the four-piece countertop",
         "requires": [
           "S:5"
         ],
         "pieces": [
-          "S:S4",
+          "S:S4a",
+          "S:S4b",
+          "S:S4c",
+          "S:S4d",
           "S:SB1",
           "S:SB2",
           "S:SB3",
@@ -8417,9 +8565,10 @@
         ],
         "aids": [
           "basin",
-          "paper"
+          "paper",
+          "square"
         ],
-        "defer": "Do not cut until real rim fits."
+        "defer": "Test real rim first; keep countertop loose until square and cured."
       },
       "S:7": {
         "title": "Seal and paint basin",
@@ -8444,7 +8593,10 @@
           "S:7"
         ],
         "pieces": [
-          "S:S4",
+          "S:S4a",
+          "S:S4b",
+          "S:S4c",
+          "S:S4d",
           "S:SB1",
           "S:SB2",
           "S:SB3",
@@ -8464,7 +8616,10 @@
           "S:8"
         ],
         "pieces": [
-          "S:S4",
+          "S:S4a",
+          "S:S4b",
+          "S:S4c",
+          "S:S4d",
           "S:SB1",
           "S:SB2",
           "S:SB3",
@@ -8564,7 +8719,10 @@
         ],
         "pieces": [
           "S:SF1",
-          "S:S4"
+          "S:S4a",
+          "S:S4b",
+          "S:S4c",
+          "S:S4d"
         ],
         "aids": [
           "fit"
@@ -9898,17 +10056,42 @@
           "glueInstruction": "Glue only named bare contact surfaces."
         },
         {
-          "title": "Test and cut countertop opening",
+          "title": "Make the four-piece countertop",
           "parts": [
-            "S4"
+            "S4",
+            "S4a",
+            "S4b",
+            "S4c",
+            "S4d"
           ],
           "scene": "sinkTop",
-          "text": "Keep S4 loose. From left and back edges mark 8 mm each; 30 × 14 opening leaves 7 mm right and 10 mm front. Test paper template over actual tub for continuous rim overlap, then transfer. Calibrated printer or ruler; metal guide, light passes on supported wood, sand. Do not cut until verified.",
-          "glue": [],
-          "glueInstruction": "No glue.",
-          "sinkAction": "opening",
+          "text": "Test the real basin under a 30 × 14 mm paper opening first. Lay S4a (45 × 8) at the back and S4b (45 × 10) at the front. Fit S4c (8 × 14) on the left and S4d (7 × 14) on the right between them. Keep the 30 × 14 hole empty. On wax paper, glue both short ends of S4c and S4d; use the L-square to keep the outside 45 × 32 mm. Let dry flat. If using the original solid S4 blank instead, test the paper opening and cut only that opening; no extra strips needed. Do not attach to the cabinet yet.",
+          "glue": [
+            {
+              "piece": "S4c",
+              "face": "y-",
+              "where": "8 × 3 mm end touching S4a"
+            },
+            {
+              "piece": "S4c",
+              "face": "y+",
+              "where": "8 × 3 mm end touching S4b"
+            },
+            {
+              "piece": "S4d",
+              "face": "y-",
+              "where": "7 × 3 mm end touching S4a"
+            },
+            {
+              "piece": "S4d",
+              "face": "y+",
+              "where": "7 × 3 mm end touching S4b"
+            }
+          ],
+          "glueInstruction": "Only four short end faces; no glue inside the opening. Cure flat on wax paper.",
+          "sinkAction": "frame",
           "fitCheck": true,
-          "visualNote": "Test real basin before cutting."
+          "visualNote": "45 × 32 mm outside; 30 × 14 mm hole. Keep loose."
         },
         {
           "title": "Seal and paint basin",
@@ -12200,7 +12383,7 @@
       "S": {
         "extras": [
           "Five new thin balsa basin pieces SB1–SB5; seal and paint.",
-          "Paper opening test before cutting S4; keep top loose.",
+          "Default S4a–S4d: four 3 mm strips; use paper opening test and square. Original S4 blank optional; do not cut both versions.",
           "Optional SF1 craft-wire faucet and base; actual stock unknown.",
           "S8/S9 test actual magnets and tub clearance."
         ]
@@ -13057,7 +13240,7 @@
     }
   },
   "sink": {
-    "revision": 1,
+    "revision": 2,
     "basin": {
       "x": 6,
       "y": 6,
@@ -13085,7 +13268,49 @@
       "reach": 6,
       "material": "Optional bent craft wire with small base; actual stock unconfirmed."
     },
-    "note": "Draft; test real tub, rim and magnet clearance before cutting. Nominal clearance to catch blocks 1 mm."
+    "note": "Four-piece S4 is default; original blank optional. Test actual basin rim, cabinet and magnets before glue. Nominal magnet clearance 1 mm.",
+    "frame": {
+      "stock": [
+        92,
+        20
+      ],
+      "grain": "x",
+      "parts": [
+        "S4a",
+        "S4b",
+        "S4c",
+        "S4d"
+      ],
+      "rows": [
+        [
+          "S:S4b",
+          "S:S4a"
+        ],
+        [
+          "S:S4c",
+          "S:S4d"
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          22
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          38,
+          8
+        ]
+      ],
+      "note": "Default four-piece top. 1 mm gaps; side strips rotated on board to align long grain. Original S4 blank optional."
+    }
   },
   "plannedFurniture": {},
   "chair": {

@@ -250,3 +250,6 @@ The main miniature's picker sits above the scene and lists all components in bui
 
 ### Cardstock reinforcement (2026-12-14)
 Base cuts stay 12 × 6½ in and 5 × 6½ in. Main base guide now explains full cardstock backing, staggered joins, flat pressing and an optional 40–50 mm underside seam strip or craft-stick braces if the base bends. Check before gluing the finished floors. Wall guide shows 20 mm folded card at the confirmed rear corner, 10 mm on each wall; repeat at the right corner only after M3 is fixed. Use exposed ledges only for wall-bottom flaps. Card thickness and physical glue strength are untested. No new wooden cuts, geometry or saved progress IDs changed.
+
+### S4 countertop — four-piece default (version 11)
+Open Cutting plans → Scrap · Sink countertop S4 for four independent 3 mm parts. S4a 45 × 8 (back), S4b 45 × 10 (front), S4c 8 × 14 (left), S4d 7 × 14 (right). Side strips rotate to align long grain; 92 × 20 mm working scrap, 1 mm gaps. Glue short ends only, square and cure flat. The original S4 blank remains on the historical board as an alternative. The finished top is modeled as aggregate S4 in cabinet/hinge views, with separate 3D strips in assembly and piece views. Version 11 preserves version 10 progress/layouts. Dry-fit actual basin before glue.

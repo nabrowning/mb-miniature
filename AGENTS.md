@@ -157,3 +157,6 @@ The user explicitly requests wording throughout the app that a child with no bui
 
 ## ARCH-05 — Cardstock reinforcement (2026-12-14)
 User requests cardstock to strengthen the base and walls while BASE1/BASE2 cutting is underway. Preserve existing cut sizes, layout version and progress IDs. Main base guide explains full backing, flat pressing, stiffness check and optional seam reinforcement before floors. Wall guide shows folded 20 mm card on solid glued corners, with glue contacts, real ledge fit, no blocked openings and no glue on a loose right wall. Card thickness, strip length and glue fit are provisional; no new wood cut required. Use plain language.
+
+### BUILD-06 — S4 four-piece countertop (2026-12-14)
+User requested four smaller pieces instead of a center cutout. Default S4a–S4d (45 × 8, 45 × 10, 8 × 14, 7 × 14 mm; 3 mm stock) retain 45 × 32 footprint, opening 30 × 14 at 8 mm from left/rear, basin/magnet locations, independent cut tracking, 1 mm scrap layout and visual glue/end-face instructions. Preserve original S4 blank and historical cut board. Keep step IDs and existing progress unchanged. Actual fit requires dry fitting.
