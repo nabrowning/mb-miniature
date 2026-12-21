@@ -12547,7 +12547,7 @@
     "projectOrder": [
       {
         "id": "mainBase",
-        "note": "Laminate two balsa panels on thick cardstock, mount existing inserts with divider gap."
+        "note": "Base already made; confirm it is flat. Keep floors loose until divider feet are glued."
       },
       {
         "id": "kitchenFloor",
@@ -12559,7 +12559,7 @@
       },
       {
         "id": "M:M3",
-        "note": "Test the fit without glue wall positions; keep right wall removable if necessary."
+        "note": "Fit after M1/M2 and test fridge clearance before gluing."
       },
       {
         "id": "M:M1",
@@ -12615,7 +12615,7 @@
       },
       {
         "id": "birdWindow",
-        "note": "Historical alias: the bird artwork is now the fixed garden door; use that guide."
+        "note": "Same as the fixed garden door (not a second opening)."
       },
       {
         "id": "kitchenWindow",
@@ -17686,7 +17686,7 @@
           "M2",
           "M3"
         ],
-        "action": "Stand a 135 mm paper gauge on the kitchen floor. Mark its top on a scrap standing on the base. That is the common wall height H (about 138 mm). Use the same mark for every wall and frame. Check both floors sit level.",
+        "action": "Stand a 135 mm paper gauge on the kitchen floor. Mark its top on a scrap standing on the base. That is the common wall height H (about 138 mm). Use the same mark for every wall and frame. Check both floors sit level. Use a 5 5/16 in gauge if working in inches, then transfer its mark rather than converting again.",
         "check": "Use the actual thickness, not a guessed 3 mm. Round the wall cut to a whole mm and sand matched tops together. No glue.",
         "visual": "layout",
         "optional": false
@@ -17699,8 +17699,8 @@
           "M2",
           "M3"
         ],
-        "action": "M1: trace the front-to-back floor edge (about 150 mm) × H. M2: lay M1 and M3 scraps beside the kitchen floor, trace the whole rear span (about 208 mm / 8 3/16 in) × H. M3: trace the right floor edge (about 150 mm) × H. Use straight factory edges. Cut and label; do not cut holes yet.",
-        "check": "M1 and M3 sit beside floors; M2 sits behind them and spans their rear ends. All bottoms touch base; tops even. Keep the front open.",
+        "action": "M1: trace the front-to-back floor edge (about 150 mm / 5 7/8 in) × H. M2: lay M1 and M3 scraps beside the kitchen floor, trace the whole rear span (about 208 mm / 8 3/16 in) × H. M3: trace the right floor edge (about 150 mm / 5 7/8 in) × H. Use straight factory edges. Cut and label; do not cut holes yet.",
+        "check": "M1 and M3 sit beside floors; M2 sits behind them and spans their rear ends. All bottoms touch base; tops even. Keep the front open. H is often about 138 mm / 5 7/16 in, but your actual mark wins.",
         "visual": "blanks",
         "optional": false
       },
@@ -17847,7 +17847,7 @@
           "GB3",
           "GB4"
         ],
-        "action": "Use thick balsa, 10 mm-wide strips, grain along each strip. Left frame runs from the BACK of M2 to the front garden edge (about 153 mm / 6 in). Rear frame runs from the inside face of the left frame to M2 left edge (about 203 mm / 8 in). Transfer these actual spans with the wood laid on the base. Both frames use common height H. Two full-length rails per frame; two uprights each, H minus 20 mm (about 118).",
+        "action": "Use thick balsa, 10 mm-wide strips, grain along each strip. Left frame runs from the BACK of M2 to the front garden edge (about 153 mm / 6 in). Rear frame runs from the inside face of the left frame to M2 left edge (about 203 mm / 8 in). Transfer these actual spans with the wood laid on the base. Both frames use common height H. Two full-length rails per frame; two uprights each, H minus 20 mm (about 118). Example only: at H=138 mm the upright cut is 118 mm; if your H differs, subtract the actual two rail widths. All 8 strips are 10 mm wide, cut pairs together, grain along their length.",
         "check": "Check spare base ledge under each frame. Cut a matched pair of each length from straight stock, whole mm only; sand to fit. Do not use nominal lengths if your real box differs.",
         "visual": "frameParts",
         "optional": false
@@ -17895,7 +17895,7 @@
           "M2"
         ],
         "action": "Put left frame outside the left garden floor edge; rear frame outside its back edge. Their tops meet the kitchen wall height. Rear frame left end butts against the inside face of the left frame; right end butts against M2 left edge. Glue left bottom rail and rear bottom rail to base; glue those two vertical meeting edges. Add folded card at the two solid rear corners and a small wood cube/foot at the front-left base if needed. Hold square with blocks.",
-        "check": "Both frames touch the base and each other; check they do not rack or lean. Let glue set. No front wall or front rail required.",
+        "check": "Both frames touch the base and each other; check they do not rack or lean. Let glue set. No front wall or front rail required. If the front-left foot or rear corners still move, add a glued wood block against the wood frame and base before fitting plastic.",
         "visual": "standFrames",
         "optional": false
       },
@@ -17930,7 +17930,7 @@
         "title": "Place furniture and finish the open box",
         "object": "facade",
         "parts": [],
-        "action": "Put all existing furniture inside without glue. Open fridge doors and drawers. Attach wall shelves only where the wall is solid and the window is clear. Add small items, plants and trim over visible gaps. Glue only pieces you are sure you want fixed.",
+        "action": "Put all existing furniture inside without glue. Open fridge doors and drawers. Attach wall shelves only where the wall is solid and the window is clear. Add small items, plants and trim over visible gaps. Glue only pieces you are sure you want fixed. Use the furniture's own guide for any unfinished part; mark only what you actually finish.",
         "check": "Base stays flat; walls and frames do not wobble; both windows show; front is entirely open. Finish required work before adding a roof.",
         "visual": "finished",
         "optional": false

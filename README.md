@@ -257,3 +257,5 @@ Open Cutting plans → Scrap · Sink countertop S4 for four independent 3 mm par
 
 ### Finish today — December 21
 Use **Finish today** on the main toolbar. The active architecture checklist replaces the old separate bird window / working door plan: fixed bird artwork, existing kitchen window, three wood walls, folded card feet before floors, two flat-built wooden garden frames, unshrunk plastic outside, no front wall, optional removable roof. Openings are transferred from actual artwork using square paper masks; no old hole marks are valid. The frame strips are cut to fit on site (not forced into the old board layout). Original architecture step indices and cut records remain historical; new steps start at index 22 and do not reset furniture progress. The diagram shows approximate sizes only. Use the real box and adhesive label for fit and set time.
+
+The Finish today toolbar opens the active box checklist; Done / glue set moves to the next eligible required step without silently completing other work. Historical trim cuts open a retired-plan notice. Roof remains optional.
