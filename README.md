@@ -253,3 +253,7 @@ Base cuts stay 12 × 6½ in and 5 × 6½ in. Main base guide now explains full c
 
 ### S4 countertop — four-piece default (version 11)
 Open Cutting plans → Scrap · Sink countertop S4 for four independent 3 mm parts. S4a 45 × 8 (back), S4b 45 × 10 (front), S4c 8 × 14 (left), S4d 7 × 14 (right). Side strips rotate to align long grain; 92 × 20 mm working scrap, 1 mm gaps. Glue short ends only, square and cure flat. The original S4 blank remains on the historical board as an alternative. The finished top is modeled as aggregate S4 in cabinet/hinge views, with separate 3D strips in assembly and piece views. Version 11 preserves version 10 progress/layouts. Dry-fit actual basin before glue.
+
+
+### Finish today — December 21
+Use **Finish today** on the main toolbar. The active architecture checklist replaces the old separate bird window / working door plan: fixed bird artwork, existing kitchen window, three wood walls, folded card feet before floors, two flat-built wooden garden frames, unshrunk plastic outside, no front wall, optional removable roof. Openings are transferred from actual artwork using square paper masks; no old hole marks are valid. The frame strips are cut to fit on site (not forced into the old board layout). Original architecture step indices and cut records remain historical; new steps start at index 22 and do not reset furniture progress. The diagram shows approximate sizes only. Use the real box and adhesive label for fit and set time.
