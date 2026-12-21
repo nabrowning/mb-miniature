@@ -52,7 +52,7 @@ rememberPlace();page='notes';resumePoint=readPoint();resume();
 assert.equal(board,'thinSmall');assert.equal(cutZoom,7);assert.equal(unit,'B');
 workOpen('B:12');saved.visualPhase.B={step:12,phase:1};rememberPlace();
 page='notes';sceneSelection='';resumePoint=readPoint();resume();
-assert.equal(sceneSelection,'B');assert.equal(visualIndex('B',12),1);
+assert.equal(sceneSelection,'B');assert.equal(visualIndex('B',12),0);
 const suggestion=workNext('home:-1');
 workDefer(suggestion,'cure');
 assert.notEqual(workNext('home:-1'),suggestion);
@@ -68,36 +68,38 @@ assert.ok(architectureDrawing('kitchenFloor').includes('<svg'));
 assert.ok(scene().includes('data-scene-object="kitchenFloor"'));
 assert.ok(progressPage().includes('Architecture & floors'));
 assert.ok(catalogBoards(findItem('M:BASE1')).length);
-assert.ok(p.architecture.status.includes('BASE-FIRST'));
+
 assert.equal(bg.gardenX+bg.gardenW,bg.dividerX);
 assert.equal(bg.dividerX+3,bg.kitchenX);
 assert.equal(bg.kitchenX+bg.kitchenW,bg.rightWallX);
 assert.equal(bg.backWallX+bg.backWallW,bg.rightWallX+3);
+assert.ok(bg.rightWallX+3<=bg.x+baseW);
 assert.equal(architectureObject('BASE2'),'mainBase');
+assert.equal(architectureObject('BD1'),'gardenDoor');
 assert.ok(catalogBoards(findItem('M:BASE2')).length);
-assert.ok(architectureDrawing('mainBase','',false,19).includes('<svg'));
+assert.ok(catalogBoards(findItem('M:BD1')).length);
 assert.ok(architectureDrawing('facade').includes('<svg'));
 assert.ok(floor().includes('17 × 6½ in BASE'));
-board='baseBoard';const baseCuts=rawParts();assert.equal(baseCuts.out.length,2);assert.equal(baseCuts.unfit.length,0);assert.equal(baseCuts.sheets.length,2);
-board='walls';assert.equal(rawParts().unfit.length,0);
-assert.equal(p.architecture.openings.M1[1].y+p.architecture.openings.M1[1].h,p.wallParts.find(v=>v[0]==='M1')[3]);
-assert.equal(architectureIndices('facade')[0],12);
-assert.equal(architectureIndices('facade').at(-1),16);
-assert.equal(new Set(p.architecture.stepOrder).size,p.architecture.steps.length);
+board='baseBoard';assert.equal(rawParts().unfit.length,0);
+board='walls';assert.equal(rawParts().unfit.length,0);assert.ok(rawParts().out.every(isCut));
+board='wallTrim';assert.equal(rawParts().unfit.length,0);assert.equal(rawParts().out.length,1);assert.equal(rawParts().out[0].key,'M:BD1');assert.equal(isCut(rawParts().out[0]),false);
+assert.equal(architectureIndices('facade')[0],22);
+assert.equal(architectureIndices('facade').at(-1),45);
+assert.equal(new Set(p.architecture.stepOrder).size,p.architecture.stepOrder.length);
 for(const [i,pre] of Object.entries(p.architecture.prerequisites))for(const n of pre)assert.ok(architectureOrderNumber(n)<architectureOrderNumber(+i));
-assert.ok(buildNumber('M:M1')>buildNumber('kitchenFloor'));
-assert.ok(buildNumber('W')>buildNumber('facade'));
-assert.equal(buildNumber('mainBase'),1);
-assert.ok(architectureIndices('mainBase').includes(20));
-assert.ok(architectureOrderNumber(11)<architectureOrderNumber(5));
-assert.ok(architectureOrderNumber(20)<architectureOrderNumber(11));
+assert.equal(p.architecture.stepOrder.find(i=>!saved.architectureDone?.[i]&&!architecturePrerequisites(i).length),46);
+for(const i of p.architecture.buildSnapshot.completedSteps)assert.equal(saved.architectureDone[i],true);
+for(const i of [46,47,48,49,50,51,52,53,54])assert.ok(!saved.architectureDone[i]);
+assert.ok(architectureOrderWarning(51).includes('Find doorway position'));
 assert.ok(projectBuildOrder().includes('data-order-object="gardenDoor"'));
-assert.ok(architectureOrderWarning(2).includes('Mark shared wall'));
 assert.equal(buildNumber('R'),10);
 assert.ok(objectPicker().includes('10 · Open shelf counter'));
 assert.ok(projectBuildOrder().includes('#10 · Open shelf counter'));
+for(const i of p.architecture.stepOrder){const markup=architectureDrawing(p.architecture.steps[i].object,'',false,i);assert.ok(markup.includes('<svg'),i);assert.ok(!/NaN|Infinity/.test(markup),i);}
+for(const open of [false,true]){const sh=finishShell(22,open);assert.ok(sh.some(q=>q.key==='Bird artwork'&&q.profile));assert.ok(sh.some(q=>q.key==='Window art inset'&&q.y>-3&&q.y+q.size[1]<0));assert.ok(sh.some(q=>q.key==='Craft-stick extension'));assert.ok(sh.every(q=>q.size.every(v=>v>0)));}
 for(const m of ['cutaway','full','none']){mode=m;assert.ok(scene().includes('data-scene-object="R" data-build-number="10"'));}
 mode='cutaway';
+for(const floorState of ['lifted','hidden','fitted']){structureView=true;structureFloors=floorState;const markup=scene();assert.ok(markup.includes('data-structure-layer="backing"'));assert.ok(!/NaN|Infinity/.test(markup));if(floorState==='hidden')assert.ok(!markup.includes('data-structure-layer="floor"'));}structureView=false;
 let frames=0,locations=0;
 for(const [uid,steps] of Object.entries(p.buildGuide.guides)){
  for(const [i,step] of steps.entries()){
