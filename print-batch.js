@@ -36,22 +36,38 @@ globalThis.PrintBatch=(()=>{
   }
   return best;
  }
- function stockScore(groups,unassigned){
-  return [unassigned.length,unassigned.reduce((n,a)=>n+a.w*a.h,0),groups.length,groups.reduce((n,g)=>n+g.stock.area,0),
-   groups.reduce((n,g)=>n+boxArea(bounds(g.pieces)),0),-groups.reduce((n,g)=>n+clearStrip(g.stock.zones,bounds(g.pieces)),0),
-   groups.reduce((n,g)=>n+new Set(g.pieces.flatMap(a=>[a.x,a.x+a.w])).size+new Set(g.pieces.flatMap(a=>[a.y,a.y+a.h])).size,0)];
+ // Approximate hand-cut effort: separate straight-line runs, combining collinear
+ // boundaries across the selected gap. A line at the actual stock edge needs no cut.
+ function cutRuns(pieces,stock,gap){
+  const lines=new Map(),add=(axis,line,lo,hi)=>{
+   if(line===0||line===stock.size[axis==='x'?0:1])return;
+   const key=axis+':'+line;if(!lines.has(key))lines.set(key,[]);lines.get(key).push([lo,hi]);
+  };
+  for(const a of pieces){add('x',a.x,a.y,a.y+a.h);add('x',a.x+a.w,a.y,a.y+a.h);add('y',a.y,a.x,a.x+a.w);add('y',a.y+a.h,a.x,a.x+a.w)}
+  let runs=0;
+  for(const spans of lines.values()){let end=-Infinity;for(const [lo,hi] of spans.sort((a,b)=>a[0]-b[0])){if(lo>end+gap)runs++;end=Math.max(end,hi)}}
+  return runs;
+ }
+ function stockScore(groups,unassigned,gap){
+  let area=0,footprint=0,offcut=0,runs=0;
+  for(const g of groups){const box=bounds(g.pieces);area+=g.stock.area;footprint+=boxArea(box);offcut+=clearStrip(g.stock.zones,box);runs+=cutRuns(g.pieces,g.stock,gap)}
+  // Fit is a hard priority. Then balance smaller stock, compact placement,
+  // handling (500 mm² per scrap) and effort (20 mm² per straight run).
+  return [unassigned.length,unassigned.reduce((n,a)=>n+a.w*a.h,0),area+500*groups.length+footprint+20*runs,area,groups.length,footprint,-offcut,runs];
  }
  // The cache is derived geometry only, never a physical-progress or saved-layout record.
- const stockCacheKey='mb-miniature-stock-layout-cache-v1',stockCacheLimit=16;
+ const stockCacheKey='mb-miniature-stock-layout-cache-v1',stockCacheLimit=16,stockCacheChars=500000,searchRevision=2;
  let memoryStockCache=[];
  function readStockCache(){
   try{const raw=globalThis.localStorage?.getItem(stockCacheKey);if(raw){const data=JSON.parse(raw);if(Array.isArray(data))memoryStockCache=data.slice(0,stockCacheLimit)}}catch{}
   return memoryStockCache;
  }
  function cacheStock(key,plan){
-  const entry={key,groups:plan.groups.map(g=>({stock:stockKey(g.stock),pieces:g.pieces.map(({token,x,y,w,h,rotated})=>({token,x,y,w,h,rotated}))})),unassigned:plan.unassigned.map(a=>a.token)};
+  const entry={key,groups:plan.groups.map(g=>({stock:stockKey(g.stock),pieces:g.pieces.map(({token,x,y,w,h,rotated})=>({token,x,y,w,h,rotated}))})),unassigned:plan.unassigned.map(a=>a.token),search:plan.search?{...plan.search}:null};
   memoryStockCache=[entry,...readStockCache().filter(v=>v?.key!==key)].slice(0,stockCacheLimit);
-  try{globalThis.localStorage?.setItem(stockCacheKey,JSON.stringify(memoryStockCache))}catch{}
+  let encoded=JSON.stringify(memoryStockCache);
+  while(encoded.length>stockCacheChars&&memoryStockCache.length>1){memoryStockCache.pop();encoded=JSON.stringify(memoryStockCache)}
+  try{if(encoded.length<=stockCacheChars)globalThis.localStorage?.setItem(stockCacheKey,encoded)}catch{}
  }
  function cachedStock(key,wood,active,gap){
   const entry=readStockCache().find(v=>v?.key===key);
@@ -72,7 +88,133 @@ globalThis.PrintBatch=(()=>{
   const unassigned=[];
   for(const token of entry.unassigned){const a=byToken.get(token);if(!a||seen.has(token))return null;seen.add(token);unassigned.push(a)}
   if(seen.size!==wood.length)return null;
-  return {groups,unassigned,score:stockScore(groups,unassigned)};
+  return {groups,unassigned,score:stockScore(groups,unassigned,gap),search:entry.search};
+ }
+ // Count candidate evaluations rather than using wall-clock time, so the same
+ // input gets the same result across machines. The quick pass always accounts
+ // for every piece; an interrupted deeper pass never replaces an incumbent.
+ const workBudget=limit=>({limit,used:0,take(){if(this.used>=this.limit)return false;this.used++;return true}});
+ function greedyStock(wood,active,gap,order,mode,budget,quick=false){
+  const groups=active.map(s=>({stock:s,pieces:[]})),unassigned=[];
+  for(const a of [...wood].sort(order)){
+   let choice;
+   for(const group of groups){
+    const {stock:s,pieces:ps}=group;
+    if(a.material!==s.material||!['x','y'].includes(a.grain))continue;
+    const rotated=a.grain!==s.grain,w=rotated?a.h:a.w,h=rotated?a.w:a.h;
+    const zones=s.zones.filter(z=>w<=z[2]&&h<=z[3]);if(!zones.length)continue;
+    const previous=bounds(ps),previousArea=boxArea(previous);
+    const corners=zones.flatMap(z=>[[z[0],z[1]],[z[0]+z[2]-w,z[1]],[z[0],z[1]+z[3]-h],[z[0]+z[2]-w,z[1]+z[3]-h]]);
+    // Linear number of contact candidates in the guaranteed-complete quick pass.
+    // Full passes also try mixed x/y edge combinations.
+    const contacts=wood.length>200&&ps.length>40?[...ps.slice(0,12),...ps.filter((_,i)=>i%Math.ceil(ps.length/12)===0),...ps.slice(-16)]:ps;
+    const quickPoints=()=>[...corners,...contacts.flatMap(b=>{
+     const xs=[b.x,b.x+b.w-w,b.x+b.w+gap,b.x-w-gap],ys=[b.y,b.y+b.h-h,b.y+b.h+gap,b.y-h-gap];
+     return [...xs.slice(2).flatMap(x=>ys.slice(0,2).map(y=>[x,y])),...ys.slice(2).flatMap(y=>xs.slice(0,2).map(x=>[x,y])),
+      ...zones.flatMap(z=>[[xs[2],z[1]],[xs[3],z[1]],[z[0],ys[2]],[z[0],ys[3]]])];
+    })];
+    function* allPoints(){
+     const xs=[...new Set([...zones.flatMap(z=>[z[0],z[0]+z[2]-w]),...ps.flatMap(b=>[b.x,b.x+b.w-w,b.x+b.w+gap,b.x-w-gap])])];
+     const ys=[...new Set([...zones.flatMap(z=>[z[1],z[1]+z[3]-h]),...ps.flatMap(b=>[b.y,b.y+b.h-h,b.y+b.h+gap,b.y-h-gap])])];
+     for(const x of xs)for(const y of ys)yield [x,y];
+    }
+    for(const [x,y] of quick?quickPoints():allPoints()){
+     if(budget&&!budget.take())return null;
+     const q={...a,x,y,w,h,rotated,originalW:a.w,originalH:a.h};
+     if(!zones.some(z=>inside(q,z))||ps.some(b=>!separated(q,b,gap)))continue;
+     const shared=ps.reduce((n,b)=>n+Number(x===b.x||x+w===b.x+b.w)+Number(y===b.y||y+h===b.y+b.h),0);
+     const box=extend(previous,x,y,w,h),footprint=boxArea(box),clear=clearStrip(s.zones,box),prefix=[ps.length?0:1,ps.length?0:s.area];
+     const score=mode==='aligned'?[...prefix,-shared,footprint,y,x]:mode==='offcut'?[...prefix,-clear,footprint-previousArea,-shared,y,x]:[...prefix,footprint-previousArea,-clear,-shared,footprint,y,x];
+     if(!choice||less(score,choice.score))choice={group,q,score};
+    }
+   }
+   if(choice)choice.group.pieces.push(choice.q);else unassigned.push(a);
+  }
+  const usedGroups=groups.filter(g=>g.pieces.length);
+  return {groups:usedGroups,unassigned,score:stockScore(usedGroups,unassigned,gap)};
+ }
+ // Enumerate all binary straight-cut partitions for at most four pieces,
+ // with both cut axes and aligned start/end edges. A subset can occupy one
+ // safe rectangle on a scrap; a DP then compares every feasible division of
+ // the small selection among stock pieces. This is exact over this finite
+ // straight-cut model if the budget completes, not arbitrary 2D nesting.
+ function smallStraightStock(wood,active,gap,budget){
+  const n=wood.length;if(!n||n>4)return null;
+  const full=(1<<n)-1,memo=new Map();
+  const eligible=(s,mask)=>wood.every((a,i)=>!(mask&(1<<i))||a.material===s.material&&['x','y'].includes(a.grain));
+  function layouts(mask,axis){
+   const key=axis+':'+mask;if(memo.has(key))return memo.get(key);
+   const unique=new Map();
+   function add(w,h,pieces){
+    if(!budget.take())return;
+    // Prune any rectangle that cannot fit an eligible safe zone; it cannot
+    // become smaller when joined with another non-overlapping rectangle.
+    if(!active.some(s=>s.grain===axis&&eligible(s,mask)&&s.zones.some(z=>w<=z[2]&&h<=z[3])))return;
+    const id=pieces.slice().sort((a,b)=>a.token.localeCompare(b.token)).map(a=>a.token+':'+a.x+':'+a.y).join('|');
+    if(!unique.has(id))unique.set(id,{w,h,pieces});
+   }
+   if((mask&(mask-1))===0){
+    const a=wood[Math.log2(mask)],rotated=a.grain!==axis,w=rotated?a.h:a.w,h=rotated?a.w:a.h;
+    add(w,h,[{...a,x:0,y:0,w,h,rotated,originalW:a.w,originalH:a.h}]);
+   }else for(let m=(mask-1)&mask;m;m=(m-1)&mask){
+    if(budget.used>=budget.limit)break;
+    const left=layouts(m,axis),right=layouts(mask^m,axis);
+    outer:for(const a of left)for(const b of right)for(const dir of ['x','y'])for(const end of [false,true]){
+     if(budget.used>=budget.limit)break outer;
+     const w=dir==='x'?a.w+b.w+gap:Math.max(a.w,b.w),h=dir==='y'?a.h+b.h+gap:Math.max(a.h,b.h);
+     const ax=dir==='y'&&end?w-a.w:0,ay=dir==='x'&&end?h-a.h:0,bx=dir==='x'?a.w+gap:end?w-b.w:0,by=dir==='y'?a.h+gap:end?h-b.h:0;
+     add(w,h,[...a.pieces.map(q=>({...q,x:q.x+ax,y:q.y+ay})),...b.pieces.map(q=>({...q,x:q.x+bx,y:q.y+by}))]);
+    }
+   }
+   const result=[...unique.values()];memo.set(key,result);return result;
+  }
+  let states=new Map([[0,{groups:[],score:stockScore([],[],gap)}]]);
+  for(const s of active){
+   const choices=[];
+   for(let mask=1;mask<=full;mask++){
+    if(!eligible(s,mask))continue;
+    let best=null;
+    for(const layout of layouts(mask,s.grain)){
+     for(const z of s.zones){
+      if(layout.w>z[2]||layout.h>z[3])continue;
+      // All four corners of a feasible safe rectangle preserve an edge datum.
+      for(const [x,y] of [[z[0],z[1]],[z[0]+z[2]-layout.w,z[1]],[z[0],z[1]+z[3]-layout.h],[z[0]+z[2]-layout.w,z[1]+z[3]-layout.h]]){
+       if(!budget.take())return null;
+       const g={stock:s,pieces:layout.pieces.map(a=>({...a,x:a.x+x,y:a.y+y}))},score=stockScore([g],[],gap);
+       if(!best||less(score,best.score))best={mask,g,score};
+      }
+     }
+    }
+    if(best)choices.push(best);
+   }
+   if(budget.used>=budget.limit)return null;
+   const next=new Map(states);
+   for(const [assigned,prev] of states)for(const choice of choices){
+    if(assigned&choice.mask)continue;
+    if(!budget.take())return null;
+    const mask=assigned|choice.mask,groups=[...prev.groups,choice.g],score=stockScore(groups,[],gap);
+    if(!next.has(mask)||less(score,next.get(mask).score))next.set(mask,{groups,score});
+   }
+   states=next;
+  }
+  let best=null;
+  for(const [mask,state] of states){
+   const unassigned=wood.filter((a,i)=>!(mask&(1<<i))),score=stockScore(state.groups,unassigned,gap);
+   if(!best||less(score,best.score))best={groups:state.groups,unassigned,score};
+  }
+  return best;
+ }
+ function needsRefinement(plan,active,gap){
+  // Extra work only for substantial spread, or when the fast plan missed a
+  // part that individually fits some available matching scrap.
+  if(plan.unassigned.some(a=>active.some(s=>s.material===a.material&&['x','y'].includes(a.grain)&&s.zones.some(z=>(s.grain===a.grain?a.w:a.h)<=z[2]&&(s.grain===a.grain?a.h:a.w)<=z[3]))))return true;
+  // Two similarly sized scraps of the same material might consolidate without
+  // consuming a much larger blank; try a few more orders in that case too.
+  if(plan.groups.some(g=>plan.groups.some(h=>g!==h&&g.stock.material===h.stock.material&&Math.max(g.stock.area,h.stock.area)>=g.pieces.concat(h.pieces).reduce((n,a)=>n+a.w*a.h,0))))return true;
+  return plan.groups.some(g=>{
+   const pieceArea=g.pieces.reduce((n,a)=>n+a.w*a.h,0),empty=boxArea(bounds(g.pieces))-pieceArea;
+   return g.pieces.length>1&&empty>Math.max(100,pieceArea*.20,gap*gap*g.pieces.length);
+  });
  }
  function planStock(items,inventory,used={},gap=1){
   gap=stockGap(gap);
@@ -81,43 +223,41 @@ globalThis.PrintBatch=(()=>{
   if(instances.length>600)throw Error('Too many pieces. Split into smaller batches.');
   if(instances.some(a=>!valid(a)))throw Error('One or more pieces need whole-mm dimensions.');
   const active=inventory.filter(s=>!used[stockKey(s)]&&['x','y'].includes(s.grain)).map(s=>({...s,area:stockArea(s.zones)}));
-  const signature=stockSignature(inventory,used,gap);
-  // Exact same selection/geometry, available stock revisions, grain and gap; display metadata is rehydrated.
-  const key=JSON.stringify([signature,wood.map(a=>[a.token,a.w,a.h,a.material,a.grain])]);
+  const signature=stockSignature(inventory,used,gap),key=JSON.stringify([signature,wood.map(a=>[a.token,a.w,a.h,a.material,a.grain])]);
   const cached=cachedStock(key,wood,active,gap);
-  if(cached){cacheStock(key,cached);return {...cached,cards,gap,signature,cacheHit:true}}
-  let best;
-  const orderings=[(a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h)||b.w*b.h-a.w*a.h,(a,b)=>b.w*b.h-a.w*a.h,(a,b)=>Math.min(b.w,b.h)-Math.min(a.w,a.h)];
-  for(const compact of [true,false])for(const order of orderings){
-   const groups=active.map(s=>({stock:s,pieces:[]})),unassigned=[];
-   for(const a of [...wood].sort(order)){
-    let choice;
-    for(const group of groups){
-     const {stock:s,pieces:ps}=group;
-     if(a.material!==s.material||!['x','y'].includes(a.grain))continue;
-     // Rotation is determined by grain, including square blanks with a named axis.
-     const rotated=a.grain!==s.grain,w=rotated?a.h:a.w,h=rotated?a.w:a.h;
-     const zones=s.zones.filter(z=>w<=z[2]&&h<=z[3]);
-     if(!zones.length)continue;
-     const xs=[...new Set([...zones.flatMap(z=>[z[0],z[0]+z[2]-w]),...ps.flatMap(b=>[b.x,b.x+b.w-w,b.x+b.w+gap,b.x-w-gap])])];
-     const ys=[...new Set([...zones.flatMap(z=>[z[1],z[1]+z[3]-h]),...ps.flatMap(b=>[b.y,b.y+b.h-h,b.y+b.h+gap,b.y-h-gap])])];
-     const previous=bounds(ps),previousArea=boxArea(previous);
-     for(const x of xs)for(const y of ys){
-      const q={...a,x,y,w,h,rotated,originalW:a.w,originalH:a.h};
-      if(!zones.some(z=>inside(q,z))||ps.some(b=>!separated(q,b,gap)))continue;
-      const shared=ps.reduce((n,b)=>n+Number(x===b.x||x+w===b.x+b.w)+Number(y===b.y||y+h===b.y+b.h),0);
-      const box=extend(previous,x,y,w,h),footprint=boxArea(box);
-      // Never reward a distant shared edge ahead of actual compactness.
-      const score=compact?[ps.length?0:1,ps.length?0:s.area,footprint-previousArea,-clearStrip(s.zones,box),-shared,footprint,y,x]:[ps.length?0:1,ps.length?0:s.area,-shared,footprint,y,x];
-      if(!choice||less(score,choice.score))choice={group,q,score};
-     }
-    }
-    if(choice)choice.group.pieces.push(choice.q);else unassigned.push(a);
-   }
-   const usedGroups=groups.filter(g=>g.pieces.length);
-   const score=stockScore(usedGroups,unassigned);
-   if(!best||less(score,best.score))best={groups:usedGroups,unassigned,score};
+  if(cached?.search?.revision===searchRevision&&cached.search.done){cacheStock(key,cached);return {...cached,cards,gap,signature,cacheHit:true}}
+  // Older valid cached results remain incumbents after a scoring/search upgrade.
+  // Only a strictly better score may replace their physical placement.
+  let best=cached;
+  const consider=plan=>{if(plan&&(!best||less(plan.score,best.score)))best=plan};
+  const big=(a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h)||b.w*b.h-a.w*a.h,area=(a,b)=>b.w*b.h-a.w*a.h,short=(a,b)=>Math.min(b.w,b.h)-Math.min(a.w,a.h);
+  const small=wood.length<=4,medium=wood.length<=24,huge=wood.length>200;
+  // Quick complete accounting plus six bounded contact-point packing strategies.
+  consider(greedyStock(wood,active,gap,big,'compact',null,true));
+  const base=workBudget(small?18000:medium?75000:Math.min(300000,Math.max(100000,wood.length*3000)));
+  let passes=0,quickPasses=1,extraPasses=0,straightComplete=false,extra=workBudget(0);
+  if(!small&&!medium)for(const mode of ['compact','aligned'])for(const order of [big,area,short]){
+   if(mode==='compact'&&order===big||huge&&mode==='aligned'&&order!==big)continue;consider(greedyStock(wood,active,gap,order,mode,null,true));quickPasses++;
   }
+  for(const mode of ['compact','aligned'])for(const order of [big,area,short]){
+   if(base.used>=base.limit)break;
+   const plan=greedyStock(wood,active,gap,order,mode,base);if(plan){consider(plan);passes++}
+  }
+  if(small&&wood.length){
+   extra=workBudget(110000);
+   const plan=smallStraightStock(wood,active,gap,extra);if(plan){consider(plan);straightComplete=true;extraPasses++}
+  }else if(needsRefinement(best,active,gap)){
+   extra=workBudget(medium?50000:Math.min(150000,Math.max(35000,wood.length*1000)));
+   // Explore strip-width, reverse and offcut-first orders only for messy results.
+   const across=(a,b)=>b.h-a.h||b.w-a.w,along=(a,b)=>b.w-a.w||b.h-a.h;
+   for(const [order,mode] of [[across,'compact'],[along,'compact'],[short,'offcut'],[big,'offcut'],[(a,b)=>-area(a,b),'compact'],[across,'aligned']]){
+    if(!medium&&(!huge||quickPasses<6)){consider(greedyStock(wood,active,gap,order,mode,null,true));quickPasses++;}
+    if(extra.used<extra.limit){const plan=greedyStock(wood,active,gap,order,mode,extra);if(plan){consider(plan);extraPasses++}}
+   }
+  }
+  // This means the adaptive budget was used, not that global optimality was proved.
+  const search={revision:searchRevision,done:true,mode:small?'small-straight':medium?'medium':'large',passes,quickPasses,extraPasses,straightComplete,retainedIncumbent:!!cached&&best===cached,candidates:base.used+extra.used,budget:base.limit+extra.limit};
+  best={...best,search};
   cacheStock(key,best);
   return {...best,cards,gap,signature,cacheHit:false};
  }
