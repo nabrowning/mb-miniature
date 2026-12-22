@@ -2573,8 +2573,10 @@ function remainingPackStatus(kind){
 // position as a faint outline, so the drawing still matches marked wood.
 const remainingActiveOn=(sh,all)=>new Set(remainingSheetActive(sh,all).map(a=>a.key));
 const remainingSheetName=(sh,i)=>sh.stock?'Scrap '+sh.stock.id:sh.unlisted?'New stock':'Sheet '+(i+1);
-// "Cutting started": cut from this sheet, not finished. "Printed": PDF downloaded, nothing cut from it yet.
-const remainingSheetTag=(sh,all)=>{const t=sh.cutFrom?(remainingSheetAllCut(sh,all)?'':'Cutting started'):sh.printedAt?'Printed':'';return t?' <span class="sheet-tag">'+t+'</span>':''};
+// "Cutting started": some, not all, of this sheet's pieces were ticked in its own table.
+// "Printed": PDF downloaded and nothing ticked here yet. "I cut from" alone records the
+// scrap ("Cut from X" in the sheet tools) and freezes the sheet, but cuts no piece, so it adds no tag.
+const remainingSheetTag=(sh,all)=>{const here=remainingSheetCutHere(sh,all).length,t=remainingSheetAllCut(sh,all)?'':here?'Cutting started':sh.printedAt?'Printed':'';return t?' <span class="sheet-tag">'+t+'</span>':''};
 // Shared drawing of one layout piece and the grain marker, for saved sheets and the fit finder.
 function remainingPieceArt(a,now,info){
  const fontsize=Math.min(6,Math.max(2.3,Math.min(a.w,a.h)*.68),a.w/(a.id.length*.58));

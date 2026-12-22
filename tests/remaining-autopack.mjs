@@ -127,8 +127,16 @@ assert.deepEqual(Object.keys(scrapUsed()),[remainingStockKey(H.stock)],'only H i
 assert.ok(markRemainingSheetPrinted('wood',iJ));
 const tAll=remainingItems();
 tSheets.forEach((s,i)=>assert.equal(remainingSheetFrozen(s),i===iH?'cutting':i===iJ?'printed':'',remainingSheetName(s,i)));
-assert.match(remainingSheet(H,iH,0,tAll),/Cutting started/);assert.match(remainingSheet(H,iH,0,tAll),/Cut from /);
+// "I cut from H" freezes H and records the scrap, but no piece was cut from H yet: no "Cutting started".
+assert.match(remainingSheet(H,iH,0,tAll),/Cut from /);assert.doesNotMatch(remainingSheet(H,iH,0,tAll),/sheet-tag/);
 assert.match(remainingSheet(J,iJ,0,tAll),/Printed/);assert.doesNotMatch(remainingSheet(J,iJ,0,tAll),/Cutting started/);
+// One piece ticked in H's own table: "Cutting started" (some, not all, cut from H).
+setRemainingCut(H.pieces[0].key,true,{kind:'wood',index:iH});
+assert.ok(H.pieces.length>1,'H holds more than one piece');assert.match(remainingSheet(H,iH,0,remainingItems()),/Cutting started/);
+// J printed, then one piece ticked in J's table: "Cutting started" replaces "Printed".
+setRemainingCut(J.pieces[0].key,true,{kind:'wood',index:iJ});
+assert.match(remainingSheet(J,iJ,0,remainingItems()),/Cutting started/);assert.doesNotMatch(remainingSheet(J,iJ,0,remainingItems()),/>Printed</);
+setRemainingCut(J.pieces[0].key,false,{kind:'wood',index:iJ});
 // Every piece on H checked off in H's own table: one line "all cut", no tag.
 for(const q of H.pieces)setRemainingCut(q.key,true,{kind:'wood',index:iH});
 const hLine=remainingSheet(H,iH,0,remainingItems());
