@@ -18,7 +18,15 @@ Each session edits only its own section. Log bugs found in another area under th
 - [ ] Regression tests for counts vs filters.
 
 ## Print
-- (owned by print session)
+- [x] Print batch page (`#/print`, topbar "Print batch"): grouped by furniture; per-set checkbox = Foundation's deferred scope (`setRemainingInScope`, no parallel state); Remove set; +N remaining; Empty batch; chips for Printed / Cut / Deferred; Layout ↓ jump.
+- [x] Printed record: `printState().printed[key]={at,sides}` in `mb-miniature-print-batch-v1` (old saves load with `{}`). "Mark N printed" empties those pieces from the batch, Undo restores. Never touches cut/Not using.
+- [x] "Remaining" = needs cutting and no printed template (`printRemaining`). Add all = every printable piece.
+- [x] PDF: `PrintBatch.printer` is the one snapshot of the printer profile (-4.5 mm X, scale 1/1, 2026-12-22). `pdf(sheet,{target:'jadens'|'plain'})`; raw `shift` throws. Buttons: "JADENS PDF" / "Other printer PDF".
+- [x] Paper: back templates print ID only; no notes on paper; 100 mm ref in free space, else 50 mm, else 100 mm strip.
+- [x] Front / Front + mirrored back as a visible radio pair.
+- [x] Tests: `tests/print-output.mjs` (mirror geometry, unmirrored text, single correction, profile snapshot, PDF size), `tests/print-batch-state.mjs` (dedupe, set remove, defer, printed, undo, migration).
+- [ ] Browser check of the batch page on the live app.
+- For others: `printAddGroup(scopeId)` now skips printed pieces; `data-print-furniture` button text is "Add remaining to print batch".
 
 ## Packing
 - [x] Part 1 (Natalie, CUT-17): saved sheets draw only selected, still-to-cut pieces; others stay as faint outlines in place; empty sheets collapse to one line; header/table/"on sheets · not on a sheet" agree with "still to cut"; banner only for real problems, plain words. Test: `tests/remaining-selection.mjs`.
