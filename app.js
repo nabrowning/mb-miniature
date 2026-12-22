@@ -706,11 +706,11 @@ function partDimensionLines(q,P,offset=8){
  }return art;
 }
 function dimensionThumbnail(q,project){
- const pts=[],faces=[];shapeGeometry(q,(vs,i)=>{const p=vs.map(project);pts.push(...p);const n=(p[1][0]-p[0][0])*(p[2][1]-p[0][1])-(p[1][1]-p[0][1])*(p[2][0]-p[0][0]);if(n>0)faces.push({q:p,c:(q.temporary?['#6997b2','#91bad0','#bdd8e8']:q.ghost?['#779581','#a1b9a4','#c1d1b8']:['#c68a43','#dfad66','#f0cd94'])[i],d:p.reduce((a,v)=>a+v[2],0)/p.length});});
+ const {points:pts,faces}=projectedScene([q],project,(q,v,i)=>({c:(q.temporary?['#6997b2','#91bad0','#bdd8e8']:q.ghost?['#779581','#a1b9a4','#c1d1b8']:['#c68a43','#dfad66','#f0cd94'])[i]}));
  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),sc=Math.min(72/Math.max(1,maxX-minX),51/Math.max(1,maxY-minY)),ox=65-(minX+maxX)*sc/2,oy=43-(minY+maxY)*sc/2,xy=v=>[ox+v[0]*sc,oy+v[1]*sc],P=v=>xy(project(v));
  const art=depthOrder(faces).map(f=>'<polygon points="'+f.q.map(xy).map(v=>v.join(',')).join(' ')+'" fill="'+f.c+'" stroke="#746b54" stroke-width=".6"/>').join('');
  const label=isGapShim(q)?'Paper/card · fit actual gap':q.fitNote?'Actual cut: 6 × 20 mm':partAxes(q).map(i=>Math.round(q.size[i]*100)/100).join(' × ')+' mm';
- return '<svg class="dimension-key-piece" data-dimension-piece="'+esc(q.key)+'" viewBox="0 0 130 108" role="img" aria-label="'+esc(q.key+' '+label)+'">'+art+partDimensionLines(q,P,7)+'<text x="65" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#30483a">'+esc(q.key)+'</text><text x="65" y="102" text-anchor="middle" font-size="9" fill="#385d70">'+esc(label)+'</text></svg>';
+ return '<svg class="dimension-key-piece" data-dimension-piece="'+esc(q.key)+'"'+(shapePieceRef(q)?' data-piece-face="'+esc(shapePieceRef(q))+'"':'')+' viewBox="0 0 130 108" role="img" aria-label="'+esc(q.key+' '+label)+'">'+art+partDimensionLines(q,P,7)+'<text x="65" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#30483a">'+esc(q.key)+'</text><text x="65" y="102" text-anchor="middle" font-size="9" fill="#385d70">'+esc(label)+'</text></svg>';
 }
 function dimensionKey(items,project){if(!items.length)return '';return '<details class="dimension-fold"><summary>Piece dimensions · '+items.length+'</summary><div class="dimension-key" aria-label="Piece dimensions in the same orientation">'+items.map(q=>dimensionThumbnail(q,project)).join('')+'</div></details>'}
 function patchDimensions(patch,P,offset=0,color='#8f2924'){
@@ -757,16 +757,17 @@ function paintOrientationPanel(id,step,frame,open=true){
 
 function assemblyDrawing(id,steps,index,phase='place'){
  const step=steps[index],current=new Set(step.parts),visible=new Set(steps.slice(0,index+1).filter(s=>s.scene===step.scene).flatMap(s=>s.parts)),sh=assemblyShapes(id,step.scene);const jigs=assemblyJigs(id,step,sh);const tempIds=new Set(jigs.map(j=>j.key));for(const j of jigs){sh.push(j);visible.add(j.key);current.add(j.key)}const motion=new Set();if(id==='B'&&(step.parts.includes('B9')||step.parts.includes('B12'))&&['setup','cure','place'].includes(phase)){for(const k of ['B6','B7','B8'])visible.add(k)}if(phase==='setup'){for(const k of step.parts)visible.delete(k);for(const j of jigs)motion.add(j.key);if(id==='T'&&step.aids?.ids.includes('J02'))visible.add('T1')}else if(phase==='place'){for(const k of step.parts)motion.add(k);if(id==='T'&&step.aids?.ids.includes('J02'))visible.add('T1')}else if(phase==='remove'){for(const j of jigs)motion.add(j.key)}else if(phase==='finished'){for(const j of jigs)visible.delete(j.key)}
- const upside=id==='S'&&step.scene==='sinkTop'&&step.parts.includes('SB1')||id==='T'&&/Connect|Attach the tabletop/.test(step.title)||id==='W'&&/Attach the .* shelf/.test(step.title);const A=(-32+(guideCameraActive?guideCameraAngle:0))*Math.PI/180,T=Math.max(-80,Math.min(80,34+(guideCameraActive?guideCameraTilt:0)))*Math.PI/180,C=Math.cos(A),S=Math.sin(A),ct=Math.cos(T),st=Math.sin(T);
- const project=([x,y,z])=>{if(upside){y=-y;z=-z}const a=x*C-y*S,b=x*S+y*C;return [a,b*st-z*ct,b*ct+z*st]};
- let faces=[];
- function poly(v,c,q){const pts=v.map(project),normal=(pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]);if(normal<=0)return;faces.push({q:pts,c,key:q.key,moving:motion.has(q.key),temporary:!!q.temporary,active:current.has(q.key),pending:id==='B'&&(step.parts.includes('B9')||step.parts.includes('B12'))&&['B6','B7','B8'].includes(q.key),ghost:id==='B'&&(step.parts.includes('B9')||step.parts.includes('B12'))&&['B6','B7','B8'].includes(q.key),move:project(q.move),d:pts.reduce((n,a)=>n+a[2],0)/pts.length})}
+ const upside=id==='S'&&step.scene==='sinkTop'&&step.parts.includes('SB1')||id==='T'&&/Connect|Attach the tabletop/.test(step.title)||id==='W'&&/Attach the .* shelf/.test(step.title);const baseProject=sceneProjection(-32+(guideCameraActive?guideCameraAngle:0),Math.max(-80,Math.min(80,34+(guideCameraActive?guideCameraTilt:0))));
+ const project=([x,y,z])=>baseProject(upside?[x,-y,-z]:[x,y,z]);
  const colors=q=>q.temporary?['#6997b2','#91bad0','#bdd8e8']:current.has(q.key)?['#c68a43','#dfad66','#f0cd94']:['#779581','#a1b9a4','#c1d1b8'];
- for(const q of sh.filter(q=>visible.has(q.key)))shapeGeometry(q,(v,i)=>poly(v,paintFill(q,v,i,q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb'][i]:q.hardware&&!current.has(q.key)?['#54616a','#718087','#a0aeb3'][i]:colors(q)[i]),q));
+ const {faces}=projectedScene(sh.filter(q=>visible.has(q.key)),project,(q,v,i)=>{
+  const pending=id==='B'&&(step.parts.includes('B9')||step.parts.includes('B12'))&&['B6','B7','B8'].includes(q.key);
+  return {c:paintFill(q,v,i,q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb'][i]:q.hardware&&!current.has(q.key)?['#54616a','#718087','#a0aeb3'][i]:colors(q)[i]),ref:shapePieceRef(q,id),moving:motion.has(q.key),temporary:!!q.temporary,active:current.has(q.key),pending,ghost:pending,move:project(q.move)};
+ });
  const shown=sh.filter(q=>visible.has(q.key)),bound=(shown.length?shown:sh).flatMap(q=>{const pts=[];for(const a of [0,q.size[0]])for(const b of [0,q.size[1]])for(const c of [0,q.size[2]]){pts.push(project([q.x+a,q.y+b,q.z+c]));if(motion.has(q.key))pts.push(project([q.x+a+q.move[0],q.y+b+q.move[1],q.z+c+q.move[2]]))}return pts});
  const xs=bound.map(v=>v[0]),ys=bound.map(v=>v[1]),x0=Math.min(...xs)-6,y0=Math.min(...ys)-6,w=Math.max(...xs)-x0+6,h=Math.max(...ys)-y0+6;
  const orderedFaces=depthOrder(faces);
- const art=orderedFaces.map(f=>'<polygon data-assembly-piece="'+esc(f.key)+'" class="'+(f.moving?(phase==='remove'?'assembly-removing':'assembly-moving'):'')+'" '+(f.moving?'style="--dx:'+f.move[0]+'px;--dy:'+f.move[1]+'px"':'')+' points="'+f.q.map(v=>v.slice(0,2).join(',')).join(' ')+'" fill="'+f.c+'" stroke="'+(f.active&&!f.temporary?'#986025':'#526b58')+'" stroke-width="'+(f.split?0:f.active?.65:.35)+'" '+(f.pending?'stroke-dasharray="2 1.5"':'')+' '+(f.ghost?'opacity=".35"':'')+'><title>'+esc(f.key)+'</title></polygon>').join('');
+ const art=orderedFaces.map(f=>'<polygon data-assembly-piece="'+esc(f.key)+'"'+(f.ref?' data-piece-face="'+esc(f.ref)+'"':'')+' class="'+(f.moving?(phase==='remove'?'assembly-removing':'assembly-moving'):'')+'" '+(f.moving?'style="--dx:'+f.move[0]+'px;--dy:'+f.move[1]+'px"':'')+' points="'+f.q.map(v=>v.slice(0,2).join(',')).join(' ')+'" fill="'+f.c+'" stroke="'+(f.active&&!f.temporary?'#986025':'#526b58')+'" stroke-width="'+(f.split?0:f.active?.65:.35)+'" '+(f.pending?'stroke-dasharray="2 1.5"':'')+' '+(f.ghost?'opacity=".35"':'')+'><title>'+esc(f.key)+'</title></polygon>').join('');
  // Keep labels in two clear gutters rather than shrinking text onto narrow parts.
  // Leaders follow the same motion as the pieces and stay above all model faces.
  const labelKeys=saved.assemblyAllIds?visible:new Set([...current,...(id==='T'&&step.aids?.ids.includes('J02')?['T1']:[])]);
@@ -794,7 +795,7 @@ function assemblyDrawing(id,steps,index,phase='place'){
    const y=ys[j],x=side?canvasW-32:32,boxW=Math.max(34,a.key.length*8.1+12),edge=x+(side?-1:1)*boxW/2;
    const temp=jigs.some(j=>j.key===a.key),stroke=temp?'#416e89':a.active?'#986025':'#65786a',fill=temp?'#d7edf7':a.active?'#fff0ce':'#f4f7f3',ink=temp?'#244d67':a.active?'#4b2a09':'#334e3d';
    const anim=(attribute,from,to)=>a.moving&&phase!=='remove'&&!reduceMotion?'<animate attributeName="'+attribute+'" values="'+from+';'+from+';'+to+'" keyTimes="0;.12;1" calcMode="spline" keySplines="0 0 1 1;.25 .7 .25 1" dur="1.5s" fill="freeze"/>':'';
-   return '<g data-assembly-label="'+esc(a.key)+'" class="assembly-label'+(temp&&phase==='remove'?' jig-label-removing':'')+'" pointer-events="none"><line x1="'+edge+'" y1="'+y+'" x2="'+a.x+'" y2="'+a.y+'" stroke="#fffdf6" stroke-width="3.4">'+anim('x2',a.x+a.dx,a.x)+anim('y2',a.y+a.dy,a.y)+'</line><line x1="'+edge+'" y1="'+y+'" x2="'+a.x+'" y2="'+a.y+'" stroke="'+stroke+'" stroke-width="1.4">'+anim('x2',a.x+a.dx,a.x)+anim('y2',a.y+a.dy,a.y)+'</line><circle cx="'+a.x+'" cy="'+a.y+'" r="2.4" fill="'+stroke+'">'+anim('cx',a.x+a.dx,a.x)+anim('cy',a.y+a.dy,a.y)+'</circle><rect x="'+(x-boxW/2)+'" y="'+(y-9)+'" width="'+boxW+'" height="18" rx="5" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".9"/><text x="'+x+'" y="'+(y+4.6)+'" text-anchor="middle" font-size="13" font-weight="750" fill="'+ink+'">'+esc(a.key)+'</text></g>';
+   return '<g data-assembly-label="'+esc(a.key)+'" class="assembly-label'+(temp&&phase==='remove'?' jig-label-removing':'')+'"'+(hasPieceRef(id+':'+a.key)?pieceRefAttrs(id+':'+a.key,a.key):' pointer-events="none"')+'><line x1="'+edge+'" y1="'+y+'" x2="'+a.x+'" y2="'+a.y+'" stroke="#fffdf6" stroke-width="3.4">'+anim('x2',a.x+a.dx,a.x)+anim('y2',a.y+a.dy,a.y)+'</line><line x1="'+edge+'" y1="'+y+'" x2="'+a.x+'" y2="'+a.y+'" stroke="'+stroke+'" stroke-width="1.4">'+anim('x2',a.x+a.dx,a.x)+anim('y2',a.y+a.dy,a.y)+'</line><circle cx="'+a.x+'" cy="'+a.y+'" r="2.4" fill="'+stroke+'">'+anim('cx',a.x+a.dx,a.x)+anim('cy',a.y+a.dy,a.y)+'</circle><rect x="'+(x-boxW/2)+'" y="'+(y-9)+'" width="'+boxW+'" height="18" rx="5" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".9"/><text x="'+x+'" y="'+(y+4.6)+'" text-anchor="middle" font-size="13" font-weight="750" fill="'+ink+'">'+esc(a.key)+'</text></g>';
   }).join('');
  }).join('');
  let gaugeArt='';
@@ -803,7 +804,7 @@ function assemblyDrawing(id,steps,index,phase='place'){
  const a=P([F.x,F.y+F.size[1],F.z]),b=P([F.x+F.size[0],F.y+F.size[1],F.z]),c=P([H.x,H.y+H.size[1],H.z+H.size[2]]),e=P([H.x+H.size[0],H.y+H.size[1],H.z+H.size[2]]);
  gaugeArt='<g data-gauge-alignment="H-F"><path d="M'+a.join(' ')+' L'+b.join(' ')+' M'+c.join(' ')+' L'+e.join(' ')+'" stroke="#376c98" stroke-width="2.2" stroke-dasharray="4 2" fill="none"/><text x="180" y="'+(canvasH-5)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#376c98" stroke="#fffdf6" stroke-width="3" paint-order="stroke">Top of H = underside of F</text></g>';
  }
- return '<svg class="assembly-drawing" viewBox="0 0 '+canvasW+' '+canvasH+'" role="img" aria-label="'+esc(step.title+' — piece IDs label the moving parts')+'"><g transform="translate('+ox+' '+oy+') scale('+scale+')">'+art+'</g>'+gaugeArt+labels+'</svg>'+(hiddenIds.length?'<div class="hidden-assembly-ids"><strong>Hidden behind other pieces (no pointer):</strong> '+esc(hiddenIds.join(' · '))+'</div>':'')+dimensionKey(items.filter(q=>!q.hardware&&(current.has(q.key)||saved.assemblyAllIds||q.key==='T1')),project);
+ return '<svg class="assembly-drawing" viewBox="0 0 '+canvasW+' '+canvasH+'" role="img" aria-label="'+esc(step.title+' — piece IDs label the moving parts')+'"><g transform="translate('+ox+' '+oy+') scale('+scale+')">'+art+'</g>'+gaugeArt+labels+'</svg>'+(hiddenIds.length?'<div class="hidden-assembly-ids"><strong>Hidden behind other pieces (no pointer):</strong> '+hiddenIds.map(k=>pieceText(k,id)).join(' · ')+'</div>':'')+dimensionKey(items.filter(q=>!q.hardware&&(current.has(q.key)||saved.assemblyAllIds||q.key==='T1')),project);
 }
 function guideIndex(id){const n=p.buildGuide?.guides[id]?.length||0;return Math.max(0,Math.min(n-1,Number(saved.assemblySteps[id])||0))}
 // Close-ups use a flat open joint and an edge-on swing view, not a new cut plan.
@@ -860,7 +861,7 @@ function setupGuide(step){
  const drawer=s.diagram==='drawer',levels=drawer?[48,78]:[63];
  art='<svg viewBox="0 0 300 133" role="img" aria-label="Front view of matched temporary spacers supporting a shelf"><rect x="24" y="16" width="10" height="100" fill="#91ae99"/><rect x="266" y="16" width="10" height="100" fill="#91ae99"/><rect x="34" y="106" width="232" height="10" fill="#91ae99"/>'+levels.map((y,i)=>'<rect x="45" y="'+(y+5)+'" width="30" height="'+((i===levels.length-1?106:levels[i+1])-y-5)+'" fill="#c9dce6" stroke="#517f9a" stroke-dasharray="3 2"/><rect x="225" y="'+(y+5)+'" width="30" height="'+((i===levels.length-1?106:levels[i+1])-y-5)+'" fill="#c9dce6" stroke="#517f9a" stroke-dasharray="3 2"/><rect x="34" y="'+y+'" width="232" height="5" fill="#e5ae61" stroke="#986025"/>').join('')+label(150,29,drawer?'Same story marks both sides':'Shelf rests on equal spacers')+label(150,97,drawer?'16 / 30 mm from base':'Temporary blocks')+label(150,128,'Reference from base; remove blue spacers')+'</svg>';
  }
- return '<div class="cut-detail"><strong>Set up before gluing</strong><p>'+esc(s.tool)+'</p>'+art+'<p><strong>Glue:</strong> '+esc(s.glue)+'</p><p><strong>Check:</strong> '+esc(s.check)+'</p></div>';
+ return '<div class="cut-detail"><strong>Set up before gluing</strong><p>'+esc(s.tool)+'</p>'+art+'<p><strong>Glue:</strong> '+esc(s.glue)+'</p><p><strong>Check:</strong> '+pieceText(s.check,'M')+'</p></div>';
 }
 function placementMap(id){
  const u=by(id),info=p.buildGuide.installation?.[id];if(!info)return '';
@@ -978,24 +979,52 @@ function glueRegions(id,step,q,f,sh){
  return {regions,conditional:!regions.length||/if it|verify|confirmed|fixed contact/i.test(msg)};
 }
 
+// One projection/face pipeline for guides, expected results and installed highlights.
+function sceneProjection(angle,tilt=33){
+ const A=angle*Math.PI/180,T=tilt*Math.PI/180,C=Math.cos(A),S=Math.sin(A),ct=Math.cos(T),st=Math.sin(T);
+ return ([x,y,z])=>{const a=x*C-y*S,b=x*S+y*C;return [a,b*st-z*ct,b*ct+z*st]};
+}
+function projectedScene(objects,project,style){
+ const faces=[],points=[];
+ for(const obj of objects)shapeGeometry(obj,(vertices,i)=>{
+  const q=vertices.map(project);points.push(...q);
+  const n=(q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0]);
+  if(n>0)faces.push({q,key:obj.key,part:obj,d:q.reduce((v,a)=>v+a[2],0)/q.length,...style(obj,vertices,i)});
+ });
+ return {faces,points};
+}
 function isoView(objects,{angle=-35,tilt=34,patches=[],marks=[],title='',footer='',selected=[],animateTool=false,moves={},links=[],dimensioned=false,contactLengths=false,matePatches=[],allLabels=saved.assemblyAllIds}={}){
  if(guideCameraActive){angle+=guideCameraAngle;tilt=Math.max(-80,Math.min(80,tilt+guideCameraTilt));}
- const A=angle*Math.PI/180,T=tilt*Math.PI/180,C=Math.cos(A),S=Math.sin(A),ct=Math.cos(T),st=Math.sin(T);
- const proj=([x,y,z])=>{const a=x*C-y*S,b=x*S+y*C;return [a,b*st-z*ct,b*ct+z*st]};
- const faces=[],pts=[];for(const q of objects){shapeGeometry(q,(v,i)=>{const points=v.map(proj);pts.push(...points);const n=(points[1][0]-points[0][0])*(points[2][1]-points[0][1])-(points[1][1]-points[0][1])*(points[2][0]-points[0][0]);if(n<=0)return;const palette=q.palette||(q.temporary?['#6997b2','#91bad0','#bdd8e8']:q.hardware?['#778791','#a1b1b9','#c0cdd2']:q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb']:selected.includes(q.key)?['#c68a43','#dfad66','#f0cd94']:['#779581','#a1b9a4','#c1d1b8']);faces.push({q:points,key:q.key,ghost:!!q.ghost,c:paintFill(q,v,i,palette[i]),d:points.reduce((a,v)=>a+v[2],0)/points.length});});}
- const labelCount=objects.filter(q=>allLabels||selected.includes(q.key)||q.showLabel).length,canvasH=Math.max(236,Math.ceil(labelCount/2)*23+65);
- const all=pts.concat(patches.flatMap(p=>p.v.map(proj)),marks.map(m=>proj(m.p))),minX=Math.min(...all.map(v=>v[0])),maxX=Math.max(...all.map(v=>v[0])),minY=Math.min(...all.map(v=>v[1])),maxY=Math.max(...all.map(v=>v[1])),scale=Math.min(244/Math.max(1,maxX-minX),160/Math.max(1,maxY-minY)),ox=180-(minX+maxX)/2*scale,oy=canvasH/2-(minY+maxY)/2*scale;
+ const proj=sceneProjection(angle,tilt);
+ const {faces,points:pts}=projectedScene(objects,proj,(q,v,i)=>{
+  const palette=q.palette||(q.temporary?['#6997b2','#91bad0','#bdd8e8']:q.hardware?['#778791','#a1b1b9','#c0cdd2']:q.shape==='glass'?['#b8d8df','#b8d8df','#cce7eb']:selected.includes(q.key)?['#c68a43','#dfad66','#f0cd94']:['#779581','#a1b9a4','#c1d1b8']);
+  return {ghost:!!q.ghost,c:paintFill(q,v,i,palette[i]),ref:shapePieceRef(q)};
+ });
+ // One callout per physical piece, even if a wall is drawn in several sections.
+ const named=new Map();
+ for(const q of objects.filter(q=>allLabels||selected.includes(q.key)||q.showLabel)){
+  const ref=shapePieceRef(q),key=ref||q.key;
+  if(!named.has(key))named.set(key,{ref,label:ref?ref.split(':').at(-1):q.key,parts:[]});
+  named.get(key).parts.push(q);
+ }
+ const labelCount=named.size,canvasH=Math.max(236,Math.ceil(labelCount/2)*23+65);
+ const canvasW=Math.max(360,244+2*Math.max(58,...[...named.values()].map(v=>v.label.length*6.2+18)));
+ const all=pts.concat(patches.flatMap(p=>p.v.map(proj)),marks.map(m=>proj(m.p))),minX=Math.min(...all.map(v=>v[0])),maxX=Math.max(...all.map(v=>v[0])),minY=Math.min(...all.map(v=>v[1])),maxY=Math.max(...all.map(v=>v[1])),scale=Math.min(244/Math.max(1,maxX-minX),160/Math.max(1,maxY-minY)),ox=canvasW/2-(minX+maxX)/2*scale,oy=canvasH/2-(minY+maxY)/2*scale;
  const XY=v=>[ox+v[0]*scale,oy+v[1]*scale],P=v=>XY(proj(v)),str=vs=>vs.map(v=>v.join(',')).join(' '),text=(x,y,t,size=12,color='#30483a')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="'+color+'">'+esc(t)+'</text>';
  let art='';
- for(const f of depthOrder(faces)){const m=moves[f.key]?proj(moves[f.key]):null;art+='<polygon data-visual-part="'+esc(f.key)+'" points="'+str(f.q.map(XY))+'" fill="'+f.c+'" stroke="#596c5a" stroke-width=".7" '+(f.ghost?'opacity=".26" stroke-dasharray="3 2"':'')+'>'+(m?'<animateTransform attributeName="transform" type="translate" values="'+(m[0]*scale)+' '+(m[1]*scale)+';0 0" dur="1.5s" fill="freeze"/>':'')+'</polygon>'}
+ for(const f of depthOrder(faces)){const m=moves[f.key]?proj(moves[f.key]):null;art+='<polygon data-visual-part="'+esc(f.key)+'"'+(f.ref?' data-piece-face="'+esc(f.ref)+'"':'')+' points="'+str(f.q.map(XY))+'" fill="'+f.c+'" stroke="#596c5a" stroke-width=".7" '+(f.ghost?'opacity=".26" stroke-dasharray="3 2"':'')+'>'+(m?'<animateTransform attributeName="transform" type="translate" values="'+(m[0]*scale)+' '+(m[1]*scale)+';0 0" dur="1.5s" fill="freeze"/>':'')+'</polygon>'}
  for(const link of links){const a=P(link.from),b=P(link.to);art+='<path d="M'+a.join(' ')+' L'+b.join(' ')+'" stroke="#8b6f4e" stroke-dasharray="3 2" stroke-width="1.2" fill="none"/>';}for(const patch of patches){art+='<polygon data-glue-face="'+esc(patch.key||'contact')+'" points="'+str(patch.v.map(P))+'" fill="#c43c34" fill-opacity=".85" stroke="#c43c34" stroke-width=".9"/>'}
  if(contactLengths){for(const patch of patches)art+=patchDimensions(patch,P,0);for(const patch of matePatches){art+='<polygon points="'+str(patch.v.map(P))+'" fill="none" stroke="#385d70" stroke-width="1.5" stroke-dasharray="3 2"/>';art+=patchDimensions(patch,P,3,'#385d70')}}
  if(dimensioned&&objects.length===1)art+=partDimensionLines(objects[0],P,10);
  if(animateTool&&patches.length){const q=patches[0].v.map(P),a=q[0],b=q[1],c=q[2],e=q[3],start=[(a[0]+e[0])/2,(a[1]+e[1])/2],end=[(b[0]+c[0])/2,(b[1]+c[1])/2];art+='<g transform="translate('+start.join(' ')+')"><path d="M0 0l29 -29" stroke="#b18a51" stroke-width="4" stroke-linecap="round"/><circle r="2.8" fill="#c43c34"/><animateTransform attributeName="transform" type="translate" values="'+start.join(' ')+';'+end.join(' ')+'" dur="1.6s" fill="freeze"/></g>';}
  for(const m of marks){const [x,y]=P(m.p);art+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+(m.color||'#477fa5')+'" stroke="white" stroke-width="1.3"/>';}
- const labs=objects.filter(q=>allLabels||selected.includes(q.key)||q.showLabel).map(q=>({q,p:P([q.x+q.size[0]/2,q.y+q.size[1]/2,q.z+q.size[2]/2])})).sort((a,b)=>a.p[0]-b.p[0]);
- for(const [i,{q,p}] of labs.entries()){const x=i<Math.ceil(labs.length/2)?42:318,y=42+(i%Math.max(1,Math.ceil(labs.length/2)))*23,w=Math.max(36,Math.min(78,q.key.length*6.2+10));art+='<g><path d="M'+x+' '+y+' L'+p.join(' ')+'" stroke="#72532f" stroke-width="1.2"/><rect x="'+(x-w/2)+'" y="'+(y-9)+'" width="'+w+'" height="18" rx="4" fill="#fff7e5" stroke="#a58b63"/>'+text(x,y+4,q.key,11)+'</g>';}
- return '<svg class="visual-svg" viewBox="0 0 360 '+canvasH+'" role="img" aria-label="'+esc(title+' '+footer)+'">'+text(180,18,title,Math.min(13,620/Math.max(1,title.length)))+art+text(180,canvasH-10,footer,Math.min(11,650/Math.max(1,footer.length)))+'</svg>'+(dimensioned?dimensionKey(objects.filter(q=>!q.hardware&&(saved.assemblyAllIds||selected.includes(q.key)||q.showLabel)),proj):'');
+ const labs=[...named.values()].map(v=>({...v,p:P(v.parts.reduce((a,q)=>a.map((n,i)=>n+([q.x,q.y,q.z][i]+q.size[i]/2)/v.parts.length),[0,0,0]))})).sort((a,b)=>a.p[0]-b.p[0]);
+ const half=Math.ceil(labs.length/2),ordered=[...labs.slice(0,half).sort((a,b)=>a.p[1]-b.p[1]),...labs.slice(half).sort((a,b)=>a.p[1]-b.p[1])];
+ for(const [i,{ref,label,p}] of ordered.entries()){
+  const w=Math.max(36,label.length*6.2+10),x=i<half?w/2+5:canvasW-w/2-5,y=42+(i%Math.max(1,half))*23;
+  art+='<g class="visual-piece-label"'+(ref?pieceRefAttrs(ref,label):'')+'><path d="M'+x+' '+y+' L'+p.join(' ')+'" stroke="#72532f" stroke-width="1.2"/><rect x="'+(x-w/2)+'" y="'+(y-9)+'" width="'+w+'" height="18" rx="4" fill="#fff7e5" stroke="#a58b63"/>'+text(x,y+4,label,11)+'</g>';
+ }
+ return '<svg class="visual-svg" viewBox="0 0 '+canvasW+' '+canvasH+'" role="img" aria-label="'+esc(title+' '+footer)+'">'+text(canvasW/2,18,title,Math.min(13,620/Math.max(1,title.length)))+art+text(canvasW/2,canvasH-10,footer,Math.min(11,650/Math.max(1,footer.length)))+'</svg>'+(dimensioned?dimensionKey(objects.filter(q=>!q.hardware&&(saved.assemblyAllIds||selected.includes(q.key)||q.showLabel)),proj):'');
 }
 function facePatch(q,face,r){const [a,b,c,dir]=faceAxes[face],o=coords(q),[l,lo,w,h]=r,plane=dir===1?q.size[c]+.025:-.025;return [[l,lo],[l+w,lo],[l+w,lo+h],[l,lo+h]].map(([u,v])=>{const p=o.slice();p[a]+=u;p[b]+=v;p[c]+=plane;return p});}
 const glueCamera={'x-':[-65,30],'x+':[65,30],'y-':[145,30],'y+':[-30,30],'z-':[-35,-55],'z+':[-35,55],'notches':[-35,55]};
@@ -1227,21 +1256,21 @@ function assemblyFrontReference(id,step,frame){
  }
  return '<div class="front-reference"><strong>'+esc(view)+'</strong><span> FRONT = '+esc(id==='R'?'open shelf':'door / handle side')+' · BACK = '+esc(back)+' (wall side).</span>'+strip+'<small>'+esc(info)+'</small></div>';
 }
-function visualBody(id,steps,i,frame){const s=steps[i],panel=paintOrientationPanel(id,s,frame,false);return (id==='AC'&&s.aids?.ids.includes('chairTemplate')?'<details class="cut-fold"><summary>Chair angle template</summary>'+chairProfile()+'</details>':'')+(assemblyFrontReference(id,s,frame)?'<details class="cut-fold"><summary>Which side is the front?</summary>'+assemblyFrontReference(id,s,frame)+'</details>':'')+'<div class="animation-body"><div class="animation-main" data-guide-art>'+withGuideCamera(()=>visualBodyGeometry(id,steps,i,frame))+'</div>'+(s.installation?'':'<details class="visual-legend-fold"><summary>What the colors mean</summary>'+paintLegend()+'</details>')+panel+'</div>';}
+function visualBody(id,steps,i,frame){const s=steps[i],panel=paintOrientationPanel(id,s,frame,false);return (id==='AC'&&s.aids?.ids.includes('chairTemplate')?'<details class="cut-fold"><summary>Chair angle template</summary>'+chairProfile()+'</details>':'')+(assemblyFrontReference(id,s,frame)?'<details class="cut-fold"><summary>Which side is the front?</summary>'+assemblyFrontReference(id,s,frame)+'</details>':'')+'<div class="animation-body"><div class="animation-main" data-guide-art>'+withPieceScope(id,()=>withGuideCamera(()=>visualBodyGeometry(id,steps,i,frame)))+'</div>'+(s.installation?'':'<details class="visual-legend-fold"><summary>What the colors mean</summary>'+paintLegend()+'</details>')+panel+'</div>';}
 let guideCameraAngle=0,guideCameraTilt=0,guideCameraActive=false;
 function resetGuideCamera(){guideCameraAngle=guideCameraTilt=0}
 function withGuideCamera(draw){const old=guideCameraActive;guideCameraActive=true;try{return draw()}finally{guideCameraActive=old}}
 function cameraControls(){return '<div class="camera-bar" role="group" aria-label="Rotate 3D view"><span>3D view</span><button data-camera="left" title="Rotate model left" aria-label="Rotate left">↶</button><button data-camera="right" title="Rotate model right" aria-label="Rotate right">↷</button><button data-camera="up" title="Look down from above" aria-label="Tilt up">↑</button><button data-camera="down" title="Look from below" aria-label="Tilt down">↓</button><button data-camera="reset" title="Return to the recommended angle">Reset view</button><small>Drag the drawing to rotate</small></div>'}
 function redrawGuideCamera(){
- const art=$('assemblyGuide')?.querySelector('[data-guide-art]');if(!art||!sceneSelection)return;
+ hideRemainingHover(); const art=$('assemblyGuide')?.querySelector('[data-guide-art]');if(!art||!sceneSelection)return;
  const id=sceneSelection;if(p.architecture.groups[id]&&guideMode==='architecture'){const i=saved.architectureStep[id];art.innerHTML=withGuideCamera(()=>architectureVisual(i));}
- else if(p.buildGuide.guides[id]&&guideMode){const i=guideIndex(id),f=visualFrames(id,i)[visualIndex(id,i)];art.innerHTML=withGuideCamera(()=>visualBodyGeometry(id,p.buildGuide.guides[id],i,f));}
+ else if(p.buildGuide.guides[id]&&guideMode){const i=guideIndex(id),f=visualFrames(id,i)[visualIndex(id,i)];art.innerHTML=withPieceScope(id,()=>withGuideCamera(()=>visualBodyGeometry(id,p.buildGuide.guides[id],i,f)));}
  else return;
  art.dataset.rotating='';for(const svg of art.querySelectorAll('svg')){svg.setCurrentTime?.(2);svg.pauseAnimations?.();}
 }
 $('panel').addEventListener('click',e=>{const c=e.target.closest('button[data-camera]')?.dataset.camera;if(!c)return;if(c==='reset')resetGuideCamera();else if(c==='left'||c==='right')guideCameraAngle=(guideCameraAngle+(c==='left'?-30:30))%360;else guideCameraTilt=Math.max(-100,Math.min(100,guideCameraTilt+(c==='up'?15:-15)));redrawGuideCamera()});
 let cameraDrag=null;
-$('panel').addEventListener('pointerdown',e=>{const art=e.target.closest?.('#assemblyGuide [data-guide-art]');if(!art||!e.target.closest('svg')||e.target.closest('button')||e.button!==0)return;cameraDrag={art,id:e.pointerId,x:e.clientX,y:e.clientY,angle:guideCameraAngle,tilt:guideCameraTilt};art.setPointerCapture?.(e.pointerId)});
+$('panel').addEventListener('pointerdown',e=>{const art=e.target.closest?.('#assemblyGuide [data-guide-art]');if(!art||!e.target.closest('svg')||e.target.closest('button,[data-piece-ref]')||e.button!==0)return;cameraDrag={art,id:e.pointerId,x:e.clientX,y:e.clientY,angle:guideCameraAngle,tilt:guideCameraTilt};art.setPointerCapture?.(e.pointerId)});
 $('panel').addEventListener('pointermove',e=>{const d=cameraDrag;if(!d||d.id!==e.pointerId)return;if(Math.abs(e.clientX-d.x)+Math.abs(e.clientY-d.y)<5)return;guideCameraAngle=(d.angle+(e.clientX-d.x)*.65)%360;guideCameraTilt=Math.max(-100,Math.min(100,d.tilt+(d.y-e.clientY)*.5));redrawGuideCamera()});
 for(const name of ['pointerup','pointercancel','lostpointercapture'])$('panel').addEventListener(name,e=>{if(cameraDrag?.id===e.pointerId)cameraDrag=null});
 let animationFocus=false;
@@ -1263,8 +1292,7 @@ function catalogResults(){
  return '<p class="catalog-count" aria-live="polite">'+hits.length+' of '+all.length+' pieces</p>'+(hits.length?'<div class="catalog-results">'+hits.map(a=>'<button class="catalog-hit '+(a.key===catalogKey?'active':'')+'" data-catalog-piece="'+esc(a.key)+'" aria-pressed="'+(a.key===catalogKey)+'"><strong>'+esc(a.id)+'</strong><span>'+esc(a.name)+'</span><small>'+esc(a.unit)+' · '+a.w+' × '+a.h+' mm'+(a.retired?' · superseded':'')+'</small></button>').join('')+'</div>':'<p>No matches. Try an ID, furniture name or part name.</p>');
 }
 function catalogProjection(deg){
- const A=deg*Math.PI/180,T=33*Math.PI/180,C=Math.cos(A),S=Math.sin(A),ct=Math.cos(T),st=Math.sin(T);
- return ([x,y,z])=>{const a=x*C-y*S,b=x*S+y*C;return [a,b*st-z*ct,b*ct+z*st]};
+ return sceneProjection(deg);
 }
 function catalogGeometry(a){if(a.uid==='S'&&p.sink.frame.parts.includes(a.id))return assemblyShapes('S','sinkFrame').find(q=>q.key===a.id);return !a.retired&&p.buildGuide.guides[a.uid]?assemblyShapes(a.uid).find(q=>q.key===a.id):null}
 function catalogContext(a,interactive=true){
@@ -1282,13 +1310,12 @@ function catalogContext(a,interactive=true){
  }
  if(a.uid==='G')return '<p>Already-built garden bed. '+esc(a.name)+' is a historical draft piece; individual installed geometry is not verified. Do not dismantle or recut.</p>';
  const target=catalogGeometry(a);if(!target)return '<p>No individual installed geometry recorded.</p>';
- return pieceLocationSvg(assemblyShapes(a.uid).filter(q=>!q.hardware),q=>q.key===a.id,a.key,a.unit+' with '+a.id+' highlighted',catalogAngle)+controls;
+ return remainingLocation(a,catalogAngle).svg+controls;
 }
 // Shared installed-piece view. Draw the selected part LAST, in its actual
 // model position, so a rear upright or buried shelf never disappears.
 function pieceLocationSvg(objects,selected,key,label,angle=-32){
- const P=catalogProjection(angle),faces=[];
- for(const q of objects)shapeGeometry(q,(vs,i)=>{const pts=vs.map(P),n=(pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]);if(n>0)faces.push({q:pts,key:q.key,highlight:selected(q),c:['#c68a43','#dfad66','#f0cd94'][i],d:pts.reduce((n,v)=>n+v[2],0)/pts.length})});
+ const P=catalogProjection(angle),{faces}=projectedScene(objects,P,(q,v,i)=>({highlight:selected(q),c:['#c68a43','#dfad66','#f0cd94'][i]}));
  const hit=faces.filter(f=>f.highlight);if(!hit.length)return '';
  const pts=faces.flatMap(f=>f.q),xs=pts.map(v=>v[0]),ys=pts.map(v=>v[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),scale=Math.min(254/Math.max(1,x1-x0),184/Math.max(1,y1-y0)),ox=180-(x0+x1)*scale/2,oy=123-(y0+y1)*scale/2;
  const xy=v=>[ox+v[0]*scale,oy+v[1]*scale],path=f=>f.q.map(v=>xy(v).join(',')).join(' '),hp=hit.flatMap(f=>f.q),center=xy([(Math.min(...hp.map(v=>v[0]))+Math.max(...hp.map(v=>v[0])))/2,(Math.min(...hp.map(v=>v[1]))+Math.max(...hp.map(v=>v[1])))/2]),lx=center[0]<180?56:304,id=key.split(':').at(-1),w=Math.max(52,Math.min(165,id.length*8+16)),labelX=Math.max(w/2+5,Math.min(355-w/2,lx));
@@ -1539,16 +1566,16 @@ function assemblyGuide(id){
  const controls='<div class="assembly-controls stable-nav"><button data-visual-step="-1" '+(n===0&&i===0?'disabled title="First action of the first step"':'')+'>← Back</button><button class="quiet" data-assembly-replay title="Replay the current movement">↻ Replay</button><button class="quiet" data-assembly-restart title="Replay this step from the beginning">Start over</button><button class="primary" data-visual-step="1">'+(last?'Checklist →':'Next →')+'</button></div>';
  const actionStatus=status.base==='done'?'✓ Done':status.r.deferred?'Saved for later':status.base==='blocked'?'Waiting':status.base==='check'?'Check supplies':'Not done';
  return '<div class="assembly-guide redesigned-guide" id="assemblyGuide"><div class="assembly-header"><button class="quiet" data-guide-back>← '+esc(by(id).name)+' checklist</button><small>Step '+(i+1)+' of '+steps.length+(frames.length>1?' · Action '+(n+1)+' of '+frames.length:'')+'</small></div>'+guideStepSelect(id,i)+'<div class="guide-progress-line"><b class="status-tag '+esc(status.base)+'">'+esc(actionStatus)+'</b>'+progressMeter(id)+'</div><div class="animation-stage '+(animationFocus?'is-focused':'')+'">'+controls+'<div class="guide-task"><div><h2>'+esc(step.title)+'</h2>'+(c.why?'<p class="guide-why">'+esc(c.why)+'</p>':'')+'</div><button class="quiet" data-animation-focus aria-pressed="'+animationFocus+'">'+(animationFocus?'Exit focus':'Focus view')+'</button></div>'+warning+blockers(status)+
- '<div class="guide-workspace"><div class="guide-visual"><div class="visual-player" data-phase="'+esc(f.kind)+'"><div class="visual-prompt"><strong>'+esc(f.title)+'</strong>'+(f.sub?'<small>'+esc(f.sub)+'</small>':'')+'</div>'+cameraControls()+visualBody(id,steps,i,f)+(f.kind==='glue'?'<div class="visual-key"><span class="key-red"></span> Glue only red</div>':'')+'</div>'+
+ '<div class="guide-workspace"><div class="guide-visual"><div class="visual-player" data-phase="'+esc(f.kind)+'"><div class="visual-prompt"><strong>'+esc(f.title)+'</strong>'+(f.sub?'<small>'+pieceText(f.sub,id)+'</small>':'')+'</div>'+cameraControls()+visualBody(id,steps,i,f)+(f.kind==='glue'?'<div class="visual-key"><span class="key-red"></span> Glue only red</div>':'')+'</div>'+
  '<div class="visual-tools"><label class="visual-label-toggle"><input type="checkbox" id="assemblyAllIds" '+(saved.assemblyAllIds?'checked':'')+'> Show all piece labels</label>'+(frames.length>1?'<div class="visual-dots" aria-label="Actions in this step">'+frames.map((v,k)=>'<button data-visual-jump="'+k+'" aria-label="'+esc(v.title)+'" title="'+esc(v.title)+'" '+(k===n?'aria-current="step" class="active"':'')+'>'+(k+1)+'</button>').join('')+'</div>':'')+'</div>'+
  '</div><aside class="guide-side">'+fitCoach(c)+pieceLinks(id,step,f)+guideCheckRow(id,i,status,step,c)+'</aside></div>'+
  '<details class="guide-result" '+(finalAction?'open':'')+'><summary>What it looks like when finished</summary>'+resultPreview(id,i)+'</details>'+
  '<details class="cut-fold" data-work-section="step-work"><summary>Supplies, step status &amp; skip options</summary>'+workPanel(id,i)+'</details>'+
- '<details class="cut-fold"><summary>Full instructions, exact sizes &amp; glue details</summary><p>'+esc(step.text)+'</p>'+glueGuide(id,step)+setupGuide(step)+aidGuide(step)+gluePracticeGuide()+'<div class="assembly-pieces">'+shortPieces+'</div><details class="cut-fold"><summary>Reusable bench setup</summary><p>'+esc(p.buildGuide.bench)+'</p></details>'+hingeGuide(id,false)+magnetGuide(id,false)+'</details>'+
+ '<details class="cut-fold"><summary>Full instructions, exact sizes &amp; glue details</summary><p>'+pieceText(step.text,id)+'</p>'+glueGuide(id,step)+setupGuide(step)+aidGuide(step)+gluePracticeGuide()+'<div class="assembly-pieces">'+shortPieces+'</div><details class="cut-fold"><summary>Reusable bench setup</summary><p>'+esc(p.buildGuide.bench)+'</p></details>'+hingeGuide(id,false)+magnetGuide(id,false)+'</details>'+
  '<p class="guide-nav-note">'+(last?'End of the guide. Checklist shows what is left to build.':'Back and Next only show instructions. Check off a step after the physical work.')+'</p></div></div>';
 }
 function restartAssembly(id){if(!p.buildGuide.guides[id]?.length)return;resetGuideCamera(); const i=guideIndex(id);saved.visualPhase[id]={step:i,phase:0};save();refreshAssembly();}
-function refreshAssembly(keepNav=false){
+function refreshAssembly(keepNav=false){hideRemainingHover();
  const g=$('assemblyGuide');if(!g)return;
  const nav=g.querySelector('[data-visual-step="1"]'),oldTop=nav?.getBoundingClientRect().top;
  const active=g.contains(document.activeElement)?document.activeElement:null,step=active?.dataset.visualStep;
@@ -1743,7 +1770,7 @@ function pieceButton(a){
 function pieceLinks(id,step,frame){
  const hinge=p.hinges?.doors?.[id]?.find(v=>v.part===step.doorPart),mag=p.magnets?.doors?.[id]?.find(v=>v.part===step.doorPart),context=id==='E'&&step.parts.some(k=>/^ES|^EB/.test(k))?['E1','E2','E3','E4']:[];const keys=new Set([...step.parts,step.doorPart,...context,...(hinge?.fixedParts||[]),mag?.fixedPart,...(frame?.items||[]).flatMap(v=>[v.piece,v.mate].filter(k=>typeof k==='string'&&findItem(id+':'+k)))].filter(Boolean)),items=[...keys].map(k=>{const w=workPiece(id+':'+k),a=findItem(id+':'+k);return {key:k,name:friendlyPiece(id,k,w.name),a}});
  const groups=new Map();for(const v of items){if(!groups.has(v.name))groups.set(v.name,[]);groups.get(v.name).push(v)}
- return '<details class="named-parts" open><summary>Pieces in this step ('+items.length+')</summary><div class="named-piece-grid">'+[...groups].map(([name,vs])=>'<div><b>'+esc(name)+'</b><span>'+vs.map(v=>v.a?'<button data-inspect="'+esc(v.a.key)+'" title="'+esc(name+' · '+v.a.w+' × '+v.a.h+' mm · open details')+'">'+esc(v.key)+'</button>':'<span class="piece-id">'+esc(v.key)+'</span>').join('')+'</span></div>').join('')+'</div><button class="quiet" data-browse="'+id+'">All pieces for this furniture</button></details>';
+ return '<details class="named-parts" open><summary>Pieces in this step ('+items.length+')</summary><div class="named-piece-grid">'+[...groups].map(([name,vs])=>'<div><b>'+esc(name)+'</b><span>'+vs.map(v=>v.a?'<button data-inspect="'+esc(v.a.key)+'">'+esc(v.key)+'</button>':'<span class="piece-id">'+esc(v.key)+'</span>').join('')+'</span></div>').join('')+'</div><button class="quiet" data-browse="'+id+'">All pieces for this furniture</button></details>';
 }
 function friendlyPiece(uid,id,name){
  if(uid==='E'&&/^E[1-4]$/.test(id))return 'Legs (uprights)';
@@ -1896,7 +1923,7 @@ $('panel').addEventListener('click',e=>{
  const shape=t.closest('[data-assembly-piece],[data-visual-part],[data-assembly-label]');
  if(shape){
  const uid=page==='pieces'?catalogKey.split(':')[0]:sceneSelection;
- const key=uid+':'+(shape.dataset.assemblyPiece||shape.dataset.visualPart||shape.dataset.assemblyLabel);
+ const key=shape.dataset.pieceFace||uid+':'+(shape.dataset.assemblyPiece||shape.dataset.visualPart||shape.dataset.assemblyLabel);
  if(findItem(key))openFind(key);
  }
 },true);
@@ -1995,19 +2022,20 @@ function resultModel(id,i){
 function resultPreview(id,i){
  const cacheKey=id+':'+i+':'+JSON.stringify(saved.edits[id]||{});
  if(resultCache.has(cacheKey))return resultCache.get(cacheKey);
- const step=p.buildGuide.guides[id][i],m=resultModel(id,i),A=m.angle*Math.PI/180,T=m.tilt*Math.PI/180,C=Math.cos(A),S=Math.sin(A),ct=Math.cos(T),st=Math.sin(T);
- const project=([x,y,z])=>{const a=x*C-y*S,b=x*S+y*C;return [a,b*st-z*ct,b*ct+z*st]};
- const faces=[],points=[];
- for(const q of m.sh){shapeGeometry(q,(v,j)=>{const pts=v.map(project);points.push(...pts);const n=(pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]);if(n<=0)return;const highlight=m.current.has(q.key),palette=q.shape==='clayBowl'?['#e2e1dc','#e8e7e2','#faf9f6']:q.previewFinish?['#738b99','#9ab2c0','#d5e2e9']:q.shape==='glass'?['#77aebd','#91c8d4','#bde4eb']:highlight?['#bd792f','#dfa752','#f4cc85']:['#729181','#a2bbad','#c9dbce'];faces.push({key:q.key,q:pts,highlight,ghost:m.ghost.has(q.key),c:palette[j]||palette[1],d:pts.reduce((n,a)=>n+a[2],0)/pts.length});});}
+ const step=p.buildGuide.guides[id][i],m=resultModel(id,i),project=sceneProjection(m.angle,m.tilt);
+ const {faces,points}=projectedScene(m.sh,project,(q,v,j)=>{
+  const highlight=m.current.has(q.key),palette=q.shape==='clayBowl'?['#e2e1dc','#e8e7e2','#faf9f6']:q.previewFinish?['#738b99','#9ab2c0','#d5e2e9']:q.shape==='glass'?['#77aebd','#91c8d4','#bde4eb']:highlight?['#bd792f','#dfa752','#f4cc85']:['#729181','#a2bbad','#c9dbce'];
+  return {highlight,ghost:m.ghost.has(q.key),c:palette[j]||palette[1],ref:shapePieceRef(q,id)};
+ });
  points.push(...m.marks.map(v=>project(v.p)));
  if(!points.length)return '<p>See guide for expected result.</p>';
  const minX=Math.min(...points.map(q=>q[0])),maxX=Math.max(...points.map(q=>q[0])),minY=Math.min(...points.map(q=>q[1])),maxY=Math.max(...points.map(q=>q[1])),scale=Math.min(276/Math.max(1,maxX-minX),154/Math.max(1,maxY-minY)),ox=160-(minX+maxX)/2*scale,oy=85-(minY+maxY)/2*scale,P=q=>[+(ox+q[0]*scale).toFixed(2),+(oy+q[1]*scale).toFixed(2)];
- const art=depthOrder(faces).map(f=>'<polygon points="'+f.q.map(q=>P(q).join(',')).join(' ')+'" fill="'+f.c+'" stroke="'+(f.highlight?'#81501b':'#496b5c')+'" stroke-width="'+(f.split?0:f.highlight?1.4:.8)+'" '+(f.ghost?'opacity=".28" stroke-dasharray="4 2"':'')+'><title>'+esc(f.key)+'</title></polygon>').join('');
+ const art=depthOrder(faces).map(f=>'<polygon'+(f.ref?' data-piece-face="'+esc(f.ref)+'"':'')+' points="'+f.q.map(q=>P(q).join(',')).join(' ')+'" fill="'+f.c+'" stroke="'+(f.highlight?'#81501b':'#496b5c')+'" stroke-width="'+(f.split?0:f.highlight?1.4:.8)+'" '+(f.ghost?'opacity=".28" stroke-dasharray="4 2"':'')+'><title>'+esc(f.key)+'</title></polygon>').join('');
  const dots=m.marks.map(v=>{const [x,y]=P(project(v.p));return '<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+v.color+'" stroke="white" stroke-width="1.4"><title>'+esc(v.label)+'</title></circle>'}).join('');
  const ids=[...m.current].filter(k=>m.sh.some(q=>q.key===k));
  const caption=ids.length?ids.join(' · '):(step.installation?'Finished unit':'Fit / check');
  const svg='<svg class="result-svg" viewBox="0 0 320 170" role="img" aria-label="'+esc('Expected result: '+step.title)+'">'+art+dots+'</svg>';
- const out='<div class="result-art">'+svg+'<strong class="result-ids">'+esc(caption)+'</strong>'+(m.note?'<small>'+esc(m.note)+'</small>':'')+'</div>';
+ const out='<div class="result-art">'+svg+'<strong class="result-ids">'+(ids.length?ids.map(k=>{const ref=shapePieceRef({key:k},id);return ref?'<button type="button" class="inline-piece-ref" data-piece-ref="'+esc(ref)+'">'+esc(k)+'</button>':esc(k)}).join(' · '):esc(caption))+'</strong>'+(m.note?'<small>'+esc(m.note)+'</small>':'')+'</div>';
  resultCache.set(cacheKey,out);return out;
 }
 function progressMeter(id){
@@ -2018,7 +2046,7 @@ function stepChecklistRow(id,i){
  const key=id+':'+i,st=workStatus(key),rec=st.r,done=workDone(key);
  const status=done?'done':rec.deferred||(rec.done===false?'not-done':'unreviewed');
  const options=[['unreviewed','Not reviewed'],['not-done','Not done'],...Object.entries(workReasons)];
- return '<article class="task-row progress-task"><button class="result-thumb" data-preview-toggle aria-expanded="false" aria-label="Enlarge expected result for '+esc(st.rule.title)+'"><span class="result-label">After this step · ↗</span>'+resultPreview(id,i)+'</button><div class="result-task-body"><div class="progress-task-title"><label><input type="checkbox" data-progress-step="'+esc(key)+'" '+(done?'checked':'')+' '+(st.rule.hardBlock||st.rule.partial?'disabled':'')+' aria-label="'+esc('Completed: '+st.rule.title)+'"> <strong>'+(i+1)+'. '+esc(st.rule.title)+'</strong></label><button data-work-open="'+esc(key)+'">'+(done?'Review':'Guide')+' ↗</button></div>'+
+ return '<article class="task-row progress-task"><div class="result-thumb"><button class="result-zoom" data-preview-toggle aria-expanded="false" aria-label="Enlarge expected result for '+esc(st.rule.title)+'"><span class="result-label">After this step · ↗</span></button>'+resultPreview(id,i)+'</div><div class="result-task-body"><div class="progress-task-title"><label><input type="checkbox" data-progress-step="'+esc(key)+'" '+(done?'checked':'')+' '+(st.rule.hardBlock||st.rule.partial?'disabled':'')+' aria-label="'+esc('Completed: '+st.rule.title)+'"> <strong>'+(i+1)+'. '+esc(st.rule.title)+'</strong></label><button data-work-open="'+esc(key)+'">'+(done?'Review':'Guide')+' ↗</button></div>'+
  (done?'<small>✓ Physically completed</small>':'<div class="links"><select data-progress-state="'+esc(key)+'" aria-label="'+esc('Status: '+st.rule.title)+'">'+options.map(([v,t])=>'<option value="'+v+'" '+(v===status?'selected':'')+' '+(v==='unreviewed'?'disabled':'')+'>'+esc(t)+'</option>').join('')+'</select>'+(st.rule.partial?(rec.partial?'<button data-work-undo-partial="'+esc(key)+'">Undo B6 only</button>':'<button data-work-record-partial="'+esc(key)+'">Record B6 only</button>'):'')+'</div><details class="progress-help"><summary>'+esc(st.r.deferred?'Deferred':st.base==='ready'?'Ready':st.base==='check'?'Check supplies':st.base==='blocked'?'Blocked':st.r.partial?'Partially done':workLabels[st.status])+' · details</summary><small>'+esc(workStatusText(st))+'</small></details>')+'</div></article>';
 }
 function furnitureChecklist(id,groups){
@@ -2212,7 +2240,7 @@ function repackRemaining(kind){
 function remainingCard(a){
  const d=saved.remainingSizes?.[a.key],measured=remainingMeasured(a);
  const size=measured&&validSize(a.w,a.h)?a.w+' × '+a.h+' mm ('+(a.w/25.4).toFixed(2)+' × '+(a.h/25.4).toFixed(2)+' in)':a.cut&&a.key==='M:M2'?'140 mm high (5.51 in) · actual width not recorded':a.cut&&validSize(a.w,a.h)?'~'+a.w+' × '+a.h+' mm (~'+(a.w/25.4).toFixed(2)+' × '+(a.h/25.4).toFixed(2)+' in) · cut, reference only':[(a.w??'measure'),(a.h??'measure')].join(' × ')+' mm · measure first';
- return '<div class="remaining-row" data-remaining-id="'+esc(a.key)+'"><label class="remaining-check"><input type="checkbox" data-remaining-cut="'+esc(a.key)+'" '+(a.cut?'checked':'')+' '+(a.notUsing?'disabled':'')+'><span><b>'+esc(a.id)+'</b> · '+esc(a.name)+'<small>'+esc(size)+' · '+esc(a.unit||'')+' · '+esc(remainingMaterials[a.material])+(reworkKeys.has(a.key)?' · replacement':'')+'</small></span></label>'+(!a.notUsing?printBatchButton(a.key):'')+remainingDecisionControl(a)+
+ return '<div class="remaining-row" data-remaining-id="'+esc(a.key)+'"><label class="remaining-check"><input type="checkbox" aria-label="Mark '+esc(a.id)+' cut" data-remaining-cut="'+esc(a.key)+'" '+(a.cut?'checked':'')+' '+(a.notUsing?'disabled':'')+'></label><div><button type="button" class="remaining-piece-link" data-piece-ref="'+esc(a.key)+'"><b>'+esc(a.id)+'</b> · '+esc(a.name)+'</button><small>'+esc(size)+' · '+esc(a.unit||'')+' · '+esc(remainingMaterials[a.material])+(reworkKeys.has(a.key)?' · replacement':'')+'</small></div>'+(!a.notUsing?printBatchButton(a.key):'')+remainingDecisionControl(a)+
  (a.optional&&!a.cut&&!a.notUsing?'<label><input type="checkbox" data-remaining-include="'+esc(a.key)+'" '+(a.include?'checked':'')+'> Need this piece</label>':'')+
  (a.choice&&!a.cut&&!a.notUsing?'<label>Material <select data-remaining-choice="'+esc(a.key)+'">'+Object.entries(remainingMaterials).filter(([k])=>a.allowedMaterials.includes(k)).map(([k,v])=>'<option value="'+k+'" '+(a.material===k?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>':'')+
  (!a.notUsing&& !a.cut&&a.existingBlank?'<p class="cut-hint">'+esc(a.note)+'</p>':!a.notUsing&&!a.cut&&(a.measure||a.custom)?'<form class="remaining-measure" data-remaining-measure="'+esc(a.key)+'"><span>'+esc(a.note||'Enter your real size.')+'</span><label>First side (mm) <input type="number" min="2" max="2000" step="1" name="w" required value="'+esc(d?.[0]??a.w??'')+'"></label><label>Second side (mm) <input type="number" min="2" max="2000" step="1" name="h" required value="'+esc(d?.[1]??a.h??'')+'"></label><button type="submit">'+(d?'Update size':'Save measured size')+'</button>'+(a.custom?'<button type="button" data-remaining-remove="'+esc(a.key)+'">Remove</button>':'')+'</form>':!a.notUsing&&!a.cut&&a.measure===false&&a.note?'<p class="cut-hint">'+esc(a.note)+'</p>':'')+'</div>';
@@ -2224,11 +2252,60 @@ function remainingLayoutInfo(a,now,sh,i,archived){
 }
 function remainingInfoMarkup(info,detail=false){
  const measured=validSize(info.w,info.h),inSize=measured?inch16(info.w)+' × '+inch16(info.h):'',t=info.thickness!=null?' · '+info.thickness+' mm thick':'';
- return '<strong>'+esc(info.id+' · '+info.name)+'</strong><small>'+esc(info.unit+' · '+info.material+t)+'</small><div><b>'+(measured?info.w+' × '+info.h+' mm</b> ('+esc(inSize)+')':'Measure first</b>')+'</div>'+(info.sheet!=null?'<div>From left: <b>'+info.x+'–'+(info.x+info.w)+' mm</b> · from top: <b>'+info.y+'–'+(info.y+info.h)+' mm</b></div><div>Grain: '+esc(info.grain)+' · Sheet '+info.sheet+' · '+info.gap+' mm gaps</div>':'<div>Grain: '+esc(info.grain)+'</div>')+'<small>'+esc(info.archived?'Previous layout · reference only':info.retired?'No longer on current cut list':info.notUsing?'Not using':info.cut?'✓ Already cut':info.deferred?'Furniture deferred from cutting scope':'Still to cut')+'</small>'+(info.notUsing?'<small><b>Reason:</b> '+esc(info.notUsing.reason)+'</small>':'')+(info.grainNote?'<small>'+esc(info.grainNote)+'</small>':'')+(info.note?'<small>'+esc(info.note)+'</small>':'')+(info.paint?'<small><b>Paint:</b> '+esc(info.paint)+'</small>':'')+(detail?'':'<small class="cut-tip-action">Click for the full piece details ↗</small>');
+ return '<strong>'+esc(info.id+' · '+info.name)+'</strong><small>'+esc(info.unit+' · '+info.material+t)+'</small><div><b>'+(measured?info.w+' × '+info.h+' mm</b> ('+esc(inSize)+')'+(info.measure?' · nominal, measure to fit':''):'Measure first</b>')+'</div>'+(info.sheet!=null?'<div>From left: <b>'+info.x+'–'+(info.x+info.w)+' mm</b> · from top: <b>'+info.y+'–'+(info.y+info.h)+' mm</b></div><div>Grain: '+esc(info.grain)+' · Sheet '+info.sheet+(info.gap!=null?' · '+info.gap+' mm gaps':'')+'</div>':'<div>Grain: '+esc(info.grain)+'</div>')+'<small>'+esc(info.status||(info.archived?'Previous layout · reference only':info.retired?'No longer on current cut list':info.notUsing?'Not using':info.cut?'✓ Already cut':info.deferred?'Furniture deferred from cutting scope':'Still to cut'))+'</small>'+(info.progress?'<small>'+esc(info.progress)+'</small>':'')+(info.availability?'<small>Availability: '+esc(info.availability)+'</small>':'')+(info.notUsing?'<small><b>Reason:</b> '+esc(info.notUsing.reason)+'</small>':'')+(info.grainNote?'<small>'+esc(info.grainNote)+'</small>':'')+(info.note?'<small>'+esc(info.note)+'</small>':'')+(info.paint?'<small><b>Paint:</b> '+esc(info.paint)+'</small>':'')+(detail?'':'<small class="cut-tip-action">Click for the full piece details ↗</small>');
 }
 // Resolve the cut-list stable key to canonical furniture/architecture geometry.
 // Never substitute a same-named part from a different unit, or imply a custom
 // scrap/temporary guide has a permanent installed position.
+// Reference keys are qualified by the originating model, not by matching a
+// bare ID across furniture (e.g. H, F, or B1).
+let pieceScope='';
+function withPieceScope(scope,draw){const prev=pieceScope;pieceScope=scope;try{return draw()}finally{pieceScope=prev}}
+function hasPieceRef(key){
+ const [uid,id]=String(key).split(':');
+ return uid==='M'?p.wallParts.some(v=>v[0]===id):uid==='C'?(p.architecture.remainingCuts||[]).some(v=>v.id===id)||(saved.remainingExtras||[]).some(v=>v.key===key):!!by(uid)?.parts.some(v=>v[0]===id);
+}
+function shapePieceRef(q,scope=pieceScope){
+ const key=q.key;
+ if(!key)return '';
+ if(q.pieceRef&&hasPieceRef(q.pieceRef))return q.pieceRef;
+ if(q.paintUnit&&hasPieceRef(q.paintUnit+':'+key))return q.paintUnit+':'+key;
+ if(scope&&scope!=='M'&&hasPieceRef(scope+':'+key))return scope+':'+key;
+ if(q.kind==='wall'&&/^M:M[123]$/.test(q.owner||''))return q.owner;
+ if(/^M[123](?: header| rear solid| front solid| top| untouched| solid end)?$/.test(key)&&hasPieceRef('M:'+key.slice(0,2)))return 'M:'+key.slice(0,2);
+ if(/^(GL|GB)[1-4]$/.test(key)||/^(BASE[12]|BD1)$/.test(key))return 'M:'+key;
+ if(scope==='M'&&hasPieceRef('M:'+key))return 'M:'+key;
+ if(/^(C[1-4])(?:$|[ ·])/.test(key))return 'C:'+key.slice(0,2);
+ if(key==='Kitchen face trim'||key==='Garden face trim')return 'C:BIRD-FRAME'+(key.startsWith('Kitchen')?'1':'2');
+ if(key==='Cardstock backing')return 'C:CARD-BASE';
+ if(key==='Garden floor backing')return 'C:C3';
+ if(key==='M3 kitchen liner')return 'C:C2';
+ if(key.startsWith('M1 liner')&&q.kind==='card')return q.x>=bg.kitchenX?'C:C1':'C:C3';
+ if(q.owner==='kitchenWindow'&&q.kind==='trim'&&['Window side trim','Window rail trim'].includes(key)){
+  const w=p.architecture.finishToday.preview.window,z=w.sill+3,side=q.y<0?'OUTSIDE':'KITCHEN',edge=key==='Window side trim'?(q.x<bg.backWallX+w.start?'LEFT':'RIGHT'):(q.z<z?'BOTTOM':'TOP');
+  return 'C:WIN-'+side+'-'+edge;
+ }
+ if(key==='Removable top')return 'C:ROOF-CARD';
+ if(/^Fold · (GL3|GB3)$/.test(key))return 'C:GARDEN-BRACE1';
+ if(key==='Flat GB4–M2')return 'C:GARDEN-BRACE2';
+ if(/^G[LB][34] (top|bottom) card$/.test(key))return 'C:GARDEN-'+(key[1]==='L'?'LEFT':'BACK')+'-TRI'+(key[2]==='3'?'1':'2');
+ return '';
+}
+function pieceRefAttrs(key,name){return ' data-piece-ref="'+esc(key)+'" role="button" tabindex="0" aria-label="'+esc(name+' · piece details')+'"'}
+function pieceText(value,scope){
+ return String(value??'').split(/(\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*\b)/g).map((word,i)=>{
+  if(i%2===0)return esc(word);
+  const key=hasPieceRef(scope+':'+word)?scope+':'+word:scope==='M'&&hasPieceRef('C:'+word)?'C:'+word:'';
+  return key?'<button type="button" class="inline-piece-ref" data-piece-ref="'+esc(key)+'">'+esc(word)+'</button>':esc(word);
+ }).join('');
+}
+function canonicalPieceInfo(key){
+ const a=findItem(key),r=remainingItems().find(v=>v.key===key);
+ if(!a&&!r)return null;
+ if(r){const info=printPickerInfo(r);return {...info,retired:!!a?.retired,deferred:!remainingInScope(r),measure:!remainingMeasured(r),note:r.note||a?.note||'',status:r.notUsing?'Not using':r.cut?'✓ Already cut':!r.include?'Optional · not selected':!remainingInScope(r)?'Furniture deferred from cutting scope':'Still to cut',progress:a?summaryFor(a):'',availability:a&&p.buildGuide.guides[a.uid]?workAvailability(key):''}}
+ const grain=p.grain?.[key];
+ return {key,id:a.id,name:a.name,unit:a.unit,w:a.w,h:a.h,thickness:a.t,material:a.stock==='plastic'?'Clear plastic':a.status==='existing'?'Existing build':'Wood',grain:a.stock==='plastic'?'None':grain?.axis==='x'?'Along first side ↔':grain?.axis==='y'?'Along second side ↕':'Not recorded',grainNote:grain?.reason||'',paint:p.finishes?.paintFaces?.[key]||'',note:a.note||'',retired:a.retired,cut:cutState(a),status:a.retired?'Superseded — do not cut':a.status==='existing'?'Already built':cutState(a)?'✓ Already cut':'Still to cut',progress:summaryFor(a)};
+}
 function remainingLocation(info,viewAngle){
  const a=findItem(info.key),id=info.id,uid=info.key.split(':')[0];
  if(a?.retired||info.retired)return {note:'No current installed model for this old piece.'};
@@ -2241,7 +2318,7 @@ function remainingLocation(info,viewAngle){
  }else if(uid==='M'&&/^BASE[12]$/.test(id)){
   objects=structureShapes('inPlace','full').filter(q=>['base','backing','floor'].includes(q.kind));
  }else if(uid==='M'&&id==='BD1'||uid==='C'&&/^BIRD-FRAME[12]$/.test(id)){
-  objects=makeBirdDoor(0,0,0,'y');pick=q=>q.key===(id==='BD1'?'BD1':id==='BIRD-FRAME1'?'Kitchen face trim':'Garden face trim');note='Amber = selected door part · model only';
+  objects=makeBirdDoor(0,0,0,'y');pick=q=>q.key===(id==='BD1'?'BD1':id==='BIRD-FRAME1'?'Kitchen face trim':'Garden face trim');note='';
  }else if(uid==='C'&&/^WIN-(KITCHEN|OUTSIDE)-(LEFT|RIGHT|TOP|BOTTOM)$/.test(id)){
   const [,side,edge]=/^WIN-(KITCHEN|OUTSIDE)-(LEFT|RIGHT|TOP|BOTTOM)$/.exec(id);
   const all=finishShell(14,false).filter(q=>q.owner==='M:M2'||q.owner==='kitchenWindow'&&q.kind!=='backsplash'),trims=all.filter(q=>q.kind==='trim'),face=trims.filter(q=>side==='KITCHEN'?q.y===0:q.y<0);
@@ -2250,7 +2327,7 @@ function remainingLocation(info,viewAngle){
  }else if(uid==='C'&&/^C[123]$/.test(id)){
   objects=finishShell(14,false).filter(q=>['wall','floor','card'].includes(q.kind)&&!q.key.startsWith('C4'));
   pick=q=>id==='C1'?q.key.startsWith('C1')||q.key.startsWith('M1 liner')&&q.x>=bg.kitchenX:id==='C2'?q.key.startsWith('C2')||q.key==='M3 kitchen liner':q.key==='Garden floor backing'||q.key.startsWith('M1 liner')&&q.x<bg.kitchenX;
-  note='Amber = folded liner and floor flap · model only';
+  note='';
  }else if(uid==='C'&&id==='C4'){
   objects=finishShell(12,false).filter(q=>q.kind==='wall'&&['M:M1','M:M2'].includes(q.owner));
   objects.push(gardenBox('C4 on M2','M:M2',bg.kitchenX,.5,3.5,[10,.5,45]),gardenBox('C4 on M1','M:M1',bg.kitchenX,1,3.5,[.5,9.5,45]));
@@ -2272,26 +2349,52 @@ function remainingLocation(info,viewAngle){
 function remainingLocationMarkup(info){
  const m=remainingLocation(info);return '<div class="cut-location" data-hover-location="'+esc(info.key)+'">'+(m.svg||'')+(m.note?'<small>'+esc(m.note)+'</small>':'')+'</div>';
 }
-let remainingHover=null;
-function hideRemainingHover(){if(remainingHover)remainingHover.hidden=true;}
-function positionRemainingHover(x,y){if(!remainingHover)return;const r=remainingHover.getBoundingClientRect();remainingHover.style.left=Math.max(8,Math.min(x+14,window.innerWidth-r.width-8))+'px';remainingHover.style.top=Math.max(8,Math.min(y+14,window.innerHeight-r.height-8))+'px';}
+let remainingHover=null,hoverSource=null,highlighted=[];
+const pieceHoverSelector='[data-remaining-detail],[data-inspect],[data-catalog-piece],[data-card-link],[data-piece-ref],[data-piece-face],[data-part]';
+function clearPieceHighlight(){for(const el of highlighted)el.classList.remove('piece-hovered');highlighted=[]}
+function hideRemainingHover(){if(remainingHover)remainingHover.hidden=true;hoverSource?.removeAttribute?.('aria-describedby');hoverSource=null;clearPieceHighlight()}
+function positionRemainingHover(x,y){if(!remainingHover||remainingHover.hidden)return;const r=remainingHover.getBoundingClientRect();remainingHover.style.left=Math.max(8,Math.min(x+14,window.innerWidth-r.width-8))+'px';remainingHover.style.top=Math.max(8,Math.min(y+14,window.innerHeight-r.height-8))+'px';}
+function hoverTarget(target){if(target?.closest?.('input,select,textarea'))return null;return target?.closest?.(pieceHoverSelector)}
+function pieceInfoFor(target){
+ if(target.dataset.remainingDetail)return JSON.parse(target.dataset.remainingDetail);
+ const key=target.dataset.pieceRef||target.dataset.pieceFace||target.dataset.inspect||target.dataset.catalogPiece||target.dataset.cardLink||target.dataset.part;
+ if(!key)return null;
+ const info=canonicalPieceInfo(key);
+ if(target.dataset.part&&page==='cut'){
+  const plan=parts(),a=plan.out.find(v=>v.key===key&&v.sheet===sheet);
+  if(a)return {...(info||{}),key,id:a.id,name:a.name,unit:a.u.name,w:a.w,h:a.h,thickness:a.t,x:a.x,y:a.y,sheet:sheet+1,gap:plan.sheets[sheet]?.gap,status:isCut(a)?'✓ Already cut':info?.status,grain:((a.grainRotated?a.grain?.axis==='y':a.grain?.axis==='x')?'↔ horizontal':'↕ vertical'),grainNote:a.grain?.reason,material:board==='spacers'?'Scrap / spacer':a.t+' mm wood',cut:isCut(a),note:a.note||info?.note,paint:p.finishes?.paintFaces?.[key]};
+ }
+ return info;
+}
 function showRemainingHover(target,x,y){
- if(!remainingHover){remainingHover=document.createElement('div');remainingHover.id='remainingHover';remainingHover.setAttribute('role','tooltip');remainingHover.className='cut-hover-tip';document.body.append(remainingHover);}
- const info=JSON.parse(target.dataset.remainingDetail);remainingHover.innerHTML='<div class="cut-hover-content">'+remainingLocationMarkup(info)+'<div class="cut-hover-info">'+remainingInfoMarkup(info)+'</div></div>';remainingHover.hidden=false;positionRemainingHover(x,y);
+ if(hoverSource===target){positionRemainingHover(x,y);return}
+ hideRemainingHover();
+ const info=pieceInfoFor(target);if(!info)return;
+ if(!remainingHover){remainingHover=document.createElement('div');remainingHover.id='remainingHover';remainingHover.setAttribute('role','tooltip');remainingHover.className='cut-hover-tip';}
+ // A modal is in the browser top layer; put the tooltip inside it when needed.
+ (target.closest?.('dialog[open]')||document.body).append(remainingHover);
+ hoverSource=target;target.setAttribute?.('aria-describedby','remainingHover');
+ remainingHover.innerHTML='<div class="cut-hover-content">'+remainingLocationMarkup(info)+'<div class="cut-hover-info">'+remainingInfoMarkup(info,!!target.dataset.pieceFace&&!target.dataset.pieceRef)+'</div></div>';
+ remainingHover.hidden=false;positionRemainingHover(x,y);
+ const scope=target.closest?.('svg')||target.closest?.('.guide-workspace,.architecture-task,.progress-task')||target.closest?.('#assemblyGuide');
+ if(scope)for(const el of scope.querySelectorAll('[data-piece-face],[data-piece-ref]'))if((el.dataset.pieceFace||el.dataset.pieceRef)===info.key){el.classList.add('piece-hovered');highlighted.push(el)}
 }
 function openRemainingDetail(target){
- hideRemainingHover();const info=JSON.parse(target.dataset.remainingDetail),a=findItem(info.key);
+ const info=pieceInfoFor(target);hideRemainingHover();if(!info)return;
+ const a=findItem(info.key);
  if(a){openFind(info.key);results.insertAdjacentHTML('afterbegin','<section class="saved-layout-info">'+remainingInfoMarkup(info,true)+'</section>');}
- else{input.value='';if(!finder.open)finder.showModal();results.innerHTML='<section class="saved-layout-info">'+remainingLocationMarkup(info)+remainingInfoMarkup(info,true)+'</section>'+(printableItems().some(v=>v.key===info.key&&v.ready)?printBatchButton(info.key):'')+'<p>'+esc(info.archived?'This piece is from a previous layout.':info.retired?'This piece is not in the current cut list.':'Use the recorded layout dimensions and actual fit. This piece is listed in Pieces to cut.')+'</p>';finder.scrollTop=0;}
+ else{input.value='';if(!finder.open)finder.showModal();results.innerHTML='<section class="saved-layout-info">'+remainingLocationMarkup(info)+remainingInfoMarkup(info,true)+'</section>'+(printableItems().some(v=>v.key===info.key&&v.ready)?printBatchButton(info.key):'')+'<p>'+esc(info.archived?'This piece is from a previous layout.':info.retired?'This piece is not in the current cut list.':'Use the recorded dimensions and actual fit.')+'</p>';finder.scrollTop=0;}
 }
-$('panel').addEventListener('pointerover',e=>{const el=e.target.closest?.('[data-remaining-detail]');if(el&&!el.contains(e.relatedTarget))showRemainingHover(el,e.clientX,e.clientY)});
-$('panel').addEventListener('pointermove',e=>{if(e.target.closest?.('[data-remaining-detail]'))positionRemainingHover(e.clientX,e.clientY)});
-$('panel').addEventListener('pointerout',e=>{const el=e.target.closest?.('[data-remaining-detail]');if(el&&!el.contains(e.relatedTarget))hideRemainingHover()});
-$('panel').addEventListener('focusin',e=>{const el=e.target.closest?.('[data-remaining-detail]');if(el){const r=el.getBoundingClientRect();showRemainingHover(el,r.right,r.top)}});
-$('panel').addEventListener('focusout',e=>{if(e.target.closest?.('[data-remaining-detail]'))hideRemainingHover()});
-$('panel').addEventListener('click',e=>{const el=e.target.closest?.('[data-remaining-detail]');if(el){e.preventDefault();openRemainingDetail(el)}});
-$('panel').addEventListener('keydown',e=>{const el=e.target.closest?.('g[data-remaining-detail]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openRemainingDetail(el)}if(e.key==='Escape')hideRemainingHover()});
+document.addEventListener('pointerover',e=>{const el=hoverTarget(e.target);if(el&&el!==hoverTarget(e.relatedTarget))showRemainingHover(el,e.clientX,e.clientY)});
+document.addEventListener('pointermove',e=>{if(hoverTarget(e.target)===hoverSource)positionRemainingHover(e.clientX,e.clientY)});
+document.addEventListener('pointerout',e=>{if(hoverTarget(e.target)===hoverSource&&hoverTarget(e.relatedTarget)!==hoverSource)hideRemainingHover()});
+document.addEventListener('focusin',e=>{const el=hoverTarget(e.target);if(el){const r=el.getBoundingClientRect();showRemainingHover(el,r.right,r.top)}});
+document.addEventListener('focusout',e=>{if(hoverTarget(e.target)===hoverSource)hideRemainingHover()});
+document.addEventListener('click',e=>{const el=e.target.closest?.('[data-remaining-detail],[data-piece-ref]');if(el&&!el.closest('#remainingHover')){e.preventDefault();e.stopPropagation();openRemainingDetail(el)}},true);
+document.addEventListener('keydown',e=>{const el=e.target.closest?.('g[data-remaining-detail],g[data-piece-ref]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();openRemainingDetail(el)}if(e.key==='Escape')hideRemainingHover()},true);
 window.addEventListener('scroll',hideRemainingHover,true);
+finder.addEventListener('close',hideRemainingHover);
+
 function stockUnavailable(sh){
  return !!sh.stock&&!!globalThis.PrintBatch&&(!scrapInventory().some(s=>PrintBatch.stockKey(s)===PrintBatch.stockKey(sh.stock))||!!scrapUsed()[PrintBatch.stockKey(sh.stock)]);
 }
@@ -2822,7 +2925,7 @@ function architectureOrderWarning(i){const missing=architecturePrerequisites(i);
 function projectBuildOrder(){return '<details class="cut-fold"><summary>Build order · furniture &amp; walls</summary><p>Build the base and walls first. Then place furniture inside without glue. You can work on furniture and decorations along the way. Check the real pieces before cutting.</p><ol>'+p.buildGuide.projectOrder.map(v=>{const st=sceneProgress(v.id);return '<li><button data-order-object="'+esc(v.id)+'">'+esc('#'+buildNumber(v.id)+' · '+sceneObject(v.id).name)+(st.done?' ✓':'')+'</button> <small>'+esc(v.note)+'</small></li>'}).join('')+'</ol><button data-order-object="facade">Open the complete architecture sequence →</button></details>';}
 function architectureChecklist(id,preview=true){
  const ids=architectureIndices(id),done=ids.filter(i=>saved.architectureDone?.[i]),left=ids.filter(i=>!saved.architectureDone?.[i]);
- const row=i=>{const s=p.architecture.steps[i],c=p.guideCoaching?.architecture?.[i]||{},finished=!!saved.architectureDone?.[i],waiting=architecturePrerequisites(i).length,title=i===62?'Reinforce the back corner':s.title;return '<article class="task-row architecture-task"><div class="architecture-task-body"><label><input type="checkbox" data-arch-done="'+i+'" '+(finished?'checked':'')+' '+(!finished&&waiting?'disabled':'')+'> <b>'+architectureOrderNumber(i)+'. '+esc(title)+(s.optional?' (optional)':'')+'</b></label><small>'+esc(c.why||'')+'</small><span class="status-tag '+(finished?'done':waiting?'blocked':'')+'">'+(finished?'✓ Done':saved.architectureSkip?.[i]?'Saved for later':waiting?'Waiting':'Ready')+'</span></div><button data-arch-open-step="'+i+'" data-arch-owner="'+esc(id)+'">'+(finished?'Review':'Guide')+' →</button><details class="progress-help"><summary>Details &amp; expected result</summary>'+architectureOrderWarning(i)+'<p>'+esc(s.action)+'</p><small>'+esc(s.check)+'</small><label><input type="checkbox" data-arch-skip="'+i+'" '+(saved.architectureSkip?.[i]?'checked':'')+'> Skip for now</label>'+(preview?architectureDrawing(s.object,'',i>=1&&i<=3,i):'')+'</details></article>'};
+ const row=i=>{const s=p.architecture.steps[i],c=p.guideCoaching?.architecture?.[i]||{},finished=!!saved.architectureDone?.[i],waiting=architecturePrerequisites(i).length,title=i===62?'Reinforce the back corner':s.title;return '<article class="task-row architecture-task"><div class="architecture-task-body"><label><input type="checkbox" data-arch-done="'+i+'" '+(finished?'checked':'')+' '+(!finished&&waiting?'disabled':'')+'> <b>'+architectureOrderNumber(i)+'. '+esc(title)+(s.optional?' (optional)':'')+'</b></label><small>'+esc(c.why||'')+'</small><span class="status-tag '+(finished?'done':waiting?'blocked':'')+'">'+(finished?'✓ Done':saved.architectureSkip?.[i]?'Saved for later':waiting?'Waiting':'Ready')+'</span></div><button data-arch-open-step="'+i+'" data-arch-owner="'+esc(id)+'">'+(finished?'Review':'Guide')+' →</button><details class="progress-help"><summary>Details &amp; expected result</summary>'+architectureOrderWarning(i)+'<p>'+pieceText(s.action,'M')+'</p><small>'+pieceText(s.check,'M')+'</small><label><input type="checkbox" data-arch-skip="'+i+'" '+(saved.architectureSkip?.[i]?'checked':'')+'> Skip for now</label>'+(preview?architecturePartList(i,s)+architectureVisual(i):'')+'</details></article>'};
  return '<div class="progress-checklist">'+progressMeter(id)+'<details open><summary>Still to do ('+left.length+')</summary>'+left.map(row).join('')+'</details><details><summary>Completed ('+done.length+')</summary>'+done.map(row).join('')+'</details></div>';
 }
 function approxIn(mm){return (mm/25.4).toFixed(2)+' in';}
@@ -2841,13 +2944,13 @@ function gardenPieceName(k){return ({GL1:'Left bottom',GL2:'Left top',GL3:'Left 
 function gardenInches(mm){const n=Math.round(mm*16/25.4),w=Math.floor(n/16);let a=n%16,b=16;while(a&&a%2===0){a/=2;b/=2;}return (w?w+(a?' ':''):'')+(a?a+'/'+b:w?'':'0')+' in';}
 function gardenGather(id){
  const card=p.architecture.remainingCuts.filter(v=>v.id.startsWith('GARDEN-')&&!v.optional&&(id==='gardenFrame'||!/-TRI/.test(v.id)||v.id.includes(id==='gardenLeft'?'LEFT':'BACK')));
- const item=(key,name,note,art='')=>'<label class="prep-piece"><input type="checkbox" data-garden-gather="'+esc(key)+'" '+(saved.collected[key]?'checked':'')+'>'+art+'<strong>'+esc(name)+'</strong><small>'+esc(note)+'</small></label>';
+ const item=(key,name,note,art='')=>'<div class="prep-piece"><input type="checkbox" aria-label="Collect '+esc(name)+'" data-garden-gather="'+esc(key)+'" '+(saved.collected[key]?'checked':'')+'>'+art+(key.startsWith('C:')?'<button class="inline-piece-ref" data-piece-ref="'+esc(key)+'">'+esc(name)+'</button>':'<strong>'+esc(name)+'</strong>')+'<small>'+esc(note)+'</small></div>';
  return '<div class="prep-grid">'+card.map(v=>item('C:'+v.id,v.name,v.shape==='diagonal'?'18 × 18 mm (11/16 in) square · cut diagonally into two triangles':v.note,v.shape==='diagonal'?svg('0 0 18 18',rect(0,0,18,18,'#b7cdb6')+line(0,0,18,18,'#597957',.5)):svg('0 0 16 32',rect(0,0,16,32,'#b7cdb6')+(v.id==='GARDEN-BRACE1'?line(8,0,8,32,'#597957',.5):'')))).join('')+item('HARDWARE:garden-foot','Existing wood cube / scrap','Fit to the real ledge; no new cut')+item('HARDWARE:garden-plastic','Unbaked plastic','Trace both frames; keep loose until the strength check')+'</div>';
 }
 function architectureGuide(id){
  const A=p.architecture,ids=architectureIndices(id),g=A.groups[id],i=saved.architectureStep?.[id],active=guideMode==='architecture'&&ids.includes(i),s=A.steps[i];
  const frameGather=['gardenFrame','gardenLeft','gardenBack'].includes(id)?gardenGather(id):isGardenFrameStep(i)?gardenGather('gardenFrame'):'';
- const gather='<details class="prep-guide"><summary>'+(frameGather?'Gather wood, card &amp; tools':'Gather pieces ('+g.length+')')+'</summary><div class="prep-grid">'+p.wallParts.filter(v=>g.includes(v[0])).map(v=>'<label class="prep-piece"><input type="checkbox" data-arch-gather="'+v[0]+'" '+(saved.collected['M:'+v[0]]?'checked':'')+'>'+svg('0 0 '+v[2]+' '+v[3],rect(0,0,v[2],v[3],v[6]==='plastic'?'#b8dce0':'#e4d2b7'))+'<strong>'+v[0]+'</strong><span>'+esc(v[1])+'</span><small>'+v[2]+' × '+v[3]+' mm ('+(/^G[LB][1-4]$/.test(v[0])?gardenInches(v[2]):approxIn(v[2]))+' × '+(/^G[LB][1-4]$/.test(v[0])?gardenInches(v[3]):approxIn(v[3]))+') · check fit</small></label>').join('')+'</div>'+frameGather+'<p>Get both floors, thick balsa, actual baked artwork, unshrunk plastic, card, metal L-square, knife, glue, clear tape, scrap blocks and pencil. BD1 was cut from a planned 58 × 108 mm (2.28 × 4.25 in) blank. Already-cut walls are reference only; match the real artwork and finished floor.</p></details>';
+ const gather='<details class="prep-guide"><summary>'+(frameGather?'Gather wood, card &amp; tools':'Gather pieces ('+g.length+')')+'</summary><div class="prep-grid">'+p.wallParts.filter(v=>g.includes(v[0])).map(v=>'<div class="prep-piece"><input type="checkbox" aria-label="Collect '+esc(v[0])+'" data-arch-gather="'+v[0]+'" '+(saved.collected['M:'+v[0]]?'checked':'')+'>'+svg('0 0 '+v[2]+' '+v[3],rect(0,0,v[2],v[3],v[6]==='plastic'?'#b8dce0':'#e4d2b7'))+'<button class="inline-piece-ref" data-piece-ref="M:'+esc(v[0])+'">'+esc(v[0])+'</button><span>'+esc(v[1])+'</span><small>'+v[2]+' × '+v[3]+' mm ('+(/^G[LB][1-4]$/.test(v[0])?gardenInches(v[2]):approxIn(v[2]))+' × '+(/^G[LB][1-4]$/.test(v[0])?gardenInches(v[3]):approxIn(v[3]))+') · check fit</small></div>').join('')+'</div>'+frameGather+'<p>Get both floors, thick balsa, actual baked artwork, unshrunk plastic, card, metal L-square, knife, glue, clear tape, scrap blocks and pencil. BD1 was cut from a planned 58 × 108 mm (2.28 × 4.25 in) blank. Already-cut walls are reference only; match the real artwork and finished floor.</p></details>';
  const snapshot=id==='facade'?'<details class="cut-fold"><summary>Build status · '+esc(A.buildSnapshot.date)+'</summary><ul>'+A.buildSnapshot.summary.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></details>':'';
  const next=ids.find(n=>(id==='roof'||!A.steps[n].optional)&&!saved.architectureDone?.[n]&&!saved.architectureSkip?.[n]&&!architecturePrerequisites(n).length);
  if(!active)return '<div class="assembly-guide architecture-overview" id="assemblyGuide"><div class="component-actions">'+(next===undefined?'':'<button class="primary" data-arch-open-step="'+next+'" data-arch-owner="'+esc(id)+'">Build next →</button>')+(ids.length?'<button data-arch-open-step="'+ids[0]+'" data-arch-owner="'+esc(id)+'">View steps from beginning →</button>':'')+'</div>'+(next===undefined&&ids.some(n=>(id==='roof'||!A.steps[n].optional)&&!saved.architectureDone?.[n])?'<p>Some steps are waiting for earlier work. Open any guide to see why.</p><button data-order-object="facade">See full architecture order</button>':'')+architectureChecklist(id)+snapshot+cardstockGuide(id)+referenceGallery(id)+gather+'</div>';
@@ -2856,23 +2959,24 @@ function architectureGuide(id){
  const name=i===62?'Reinforce the back corner':s.title,done=!!saved.architectureDone?.[i];
  const options=ids.map((n,j)=>'<option value="'+n+'" '+(n===i?'selected':'')+'>'+esc((j+1)+'. '+(n===62?'Reinforce the back corner':A.steps[n].title)+(saved.architectureDone?.[n]?' · done':saved.architectureSkip?.[n]?' · saved for later':architecturePrerequisites(n).length?' · waiting':''))+'</option>').join('');
  return '<div class="assembly-guide redesigned-guide" id="assemblyGuide"><div class="assembly-header"><button class="quiet" data-arch-back>← '+esc(sceneObject(id).name)+' checklist</button><small>Step '+(pos+1)+' of '+ids.length+'</small></div><label class="guide-step-select">All steps <select data-arch-jump aria-label="Go to a step">'+options+'</select></label><div class="guide-progress-line"><b class="status-tag '+(done?'done':'check')+'">'+(done?'✓ Done':saved.architectureSkip?.[i]?'Saved for later':architecturePrerequisites(i).length?'Waiting':'Not done')+'</b>'+progressMeter(id)+'</div><div class="animation-stage '+(animationFocus?'is-focused':'')+'">'+nav+'<div class="guide-task"><div><h2>'+esc(name)+'</h2><p class="guide-why">'+esc(c.why||'')+'</p></div><button class="quiet" data-animation-focus aria-pressed="'+animationFocus+'">'+(animationFocus?'Exit focus':'Focus view')+'</button></div>'+architectureOrderWarning(i)+
- '<div class="guide-workspace"><div class="guide-visual"><div class="visual-player"><div class="visual-prompt"><strong>What to do</strong><small>'+esc(c.doNow||s.action)+'</small></div>'+cameraControls()+'<div data-guide-art>'+withGuideCamera(()=>architectureVisual(i))+'</div>'+(i>=1&&i<=3?architectureMarks(s.parts[0]):'')+'</div></div><aside class="guide-side">'+fitCoach(c)+architecturePartList(i,s)+
+ '<div class="guide-workspace"><div class="guide-visual"><div class="visual-player"><div class="visual-prompt"><strong>What to do</strong><small>'+pieceText(c.doNow||s.action,'M')+'</small></div>'+cameraControls()+'<div data-guide-art>'+withGuideCamera(()=>architectureVisual(i))+'</div>'+(i>=1&&i<=3?architectureMarks(s.parts[0]):'')+'</div></div><aside class="guide-side">'+fitCoach(c)+architecturePartList(i,s)+
  '<div class="guide-completion"><p><b>Done when:</b> '+esc(c.done||s.check)+'</p><label class="check-action"><input type="checkbox" data-arch-done="'+i+'" '+(done?'checked':'')+' '+(!done&&architecturePrerequisites(i).length?'disabled':'')+'> '+(done?'Completed':'Mark step complete')+'</label><label><input type="checkbox" data-arch-skip="'+i+'" '+(saved.architectureSkip?.[i]?'checked':'')+'> Skip for now</label></div></aside></div>'+
- '<details class="cut-fold"><summary>Full instructions &amp; measurements</summary><p>'+esc(s.action)+'</p><p><b>Check:</b> '+esc(s.check)+'</p>'+(s.detail?'<p>'+esc(s.detail)+'</p>':'')+(i===62?'<h3>Where this corner is in the miniature</h3>'+architectureDrawing(s.object,'',false,i):'')+(i===37?'<h3>All eight matching strips</h3>'+gardenFrameCutOverview():'')+(i===63?'<h3>Keep the rear join bare</h3>'+gardenRearCardDetail():'')+(i===64?'<h3>Both rear joins and the foot</h3>'+gardenBraceDetails():'')+'</details>'+
+ '<details class="cut-fold"><summary>Full instructions &amp; measurements</summary><p>'+pieceText(s.action,'M')+'</p><p><b>Check:</b> '+pieceText(s.check,'M')+'</p>'+(s.detail?'<p>'+esc(s.detail)+'</p>':'')+(i===62?'<h3>Where this corner is in the miniature</h3>'+architectureDrawing(s.object,'',false,i):'')+(i===37?'<h3>All eight matching strips</h3>'+gardenFrameCutOverview():'')+(i===63?'<h3>Keep the rear join bare</h3>'+gardenRearCardDetail():'')+(i===64?'<h3>Both rear joins and the foot</h3>'+gardenBraceDetails():'')+'</details>'+
  '<details class="cut-fold"><summary>Other step options &amp; project references</summary><button data-arch-done-next="'+i+'" '+(architecturePrerequisites(i).length?'disabled':'')+'>Mark complete &amp; go to next available step</button><p class="notice">'+esc(A.status)+'</p>'+snapshot+cardstockGuide(id)+referenceGallery(id)+gather+'</details><p class="guide-nav-note">Back and Next only show instructions. Check off the step after the physical work.</p></div></div>';
 }
 function architecturePartList(i,s){
  const extras={22:[],36:['C3'],55:['C1'],56:['C1','C2'],57:['C3'],59:['C1','C2','C3'],60:['C1'],61:['C1','C2'],62:['C4'],41:[],42:[],43:[]},names={M1:'Shared kitchen/garden wall',M2:'Kitchen back wall',M3:'Kitchen right wall',C1:'Kitchen wallpaper + floor flap',C2:'Right-wall wallpaper + floor flap',C3:'Garden wallpaper + floor flap',C4:'Folded cardstock corner reinforcement',BD1:'Wooden bird door'};
  const keys=[...new Set([...s.parts,...(extras[i]||[]),...(s.cardParts||[])])];if(!keys.length&&!s.hardware?.length)return '';
  const groups=new Map();for(const key of keys){const part=p.wallParts.find(v=>v[0]===key);let name=names[key]||part?.[1]||p.architecture.remainingCuts.find(v=>v.id===key)?.name||key;if(/^G[LB][12]$/.test(key))name=(key[1]==='L'?'Left':'Back')+' frame horizontal rails';if(/^G[LB][34]$/.test(key))name=(key[1]==='L'?'Left':'Back')+' frame vertical posts';if(!groups.has(name))groups.set(name,[]);groups.get(name).push({key,part});}
- return '<details class="named-parts" open><summary>Pieces in this step ('+keys.length+')</summary><div class="named-piece-grid">'+[...groups].map(([name,vs])=>'<div><b>'+esc(name)+'</b><span>'+vs.map(({key,part})=>part?'<button data-inspect="M:'+esc(key)+'" title="'+esc(name+' · open piece details')+'">'+esc(key)+'</button>':'<button data-coach-cut="C:'+esc(key)+'" title="'+esc(name+' · see cardstock cut list')+'">'+esc(key)+'</button>').join('')+'</span></div>').join('')+(s.hardware||[]).map(name=>'<div><b>'+esc(name)+'</b></div>').join('')+'</div></details>';
+ return '<details class="named-parts" open><summary>Pieces in this step ('+keys.length+')</summary><div class="named-piece-grid">'+[...groups].map(([name,vs])=>'<div><b>'+esc(name)+'</b><span>'+vs.map(({key,part})=>part?'<button data-inspect="M:'+esc(key)+'">'+esc(key)+'</button>':'<button data-piece-ref="C:'+esc(key)+'">'+esc(key)+'</button>').join('')+'</span></div>').join('')+(s.hardware||[]).map(name=>'<div><b>'+esc(name)+'</b></div>').join('')+'</div></details>';
 }
-function architectureVisual(i){
+function architectureVisual(i){return withPieceScope('M',()=>architectureVisualModel(i))}
+function architectureVisualModel(i){
  const s=p.architecture.steps[i];
  if(i!==62)return architectureDrawing(s.object,s.parts.length===1?s.parts[0]:'',i>=1&&i<=3,i);
  // Local 3D cutaway of the actual inside M1/M2 corner; dimensions purely illustrative.
  const m1={key:'M1',x:0,y:3,z:0,size:[3,32,35],palette:['#8aafbd','#a5c9d4','#d9e8eb'],showLabel:true},m2={key:'M2',x:0,y:0,z:0,size:[47,3,35],palette:['#c1b39b','#e5d8c1','#eee4d4'],showLabel:true},floor={key:'Floor',x:3,y:3,z:0,size:[44,32,2],palette:['#ac875d','#c5a47c','#dbc29f']};
- const wing1={key:'C4',x:3,y:3,z:5,size:[10,.5,24],palette:['#cf9947','#e2b86e','#f1d3a1'],showLabel:true},wing2={key:'C4 fold',x:3,y:3.5,z:5,size:[.5,9.5,24],palette:['#cf9947','#e2b86e','#f1d3a1']};
+ const wing1={key:'C4',x:3,y:3,z:5,size:[10,.5,24],palette:['#cf9947','#e2b86e','#f1d3a1'],showLabel:true},wing2={key:'C4 fold',pieceRef:'C:C4',x:3,y:3.5,z:5,size:[.5,9.5,24],palette:['#cf9947','#e2b86e','#f1d3a1']};
  return isoView([m1,m2,floor,wing1,wing2],{angle:25,tilt:30,selected:['C4'],allLabels:false,title:'Folded paper bridges both walls',footer:'Illustration only · size and height can vary'});
 }
 $('panel').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.orderObject){page='full';selectScene(d.orderObject);return}if(d.architectureOpen){page='full';selectScene(d.architectureOpen);return}if(d.archOpenStep!==undefined){resetGuideCamera();sceneSelection=d.archOwner;page='full';guideMode='architecture';(saved.architectureStep??={})[sceneSelection]=+d.archOpenStep;save();render();$('assemblyGuide')?.scrollIntoView?.({block:'start'});return}if(!p.architecture.groups[sceneSelection])return;if(d.archDoneNext!==undefined){resetGuideCamera();const i=+d.archDoneNext;if(architecturePrerequisites(i).length)return;(saved.architectureDone??={})[i]=true;(saved.architectureSkip??={})[i]=false;const next=architectureIndices(sceneSelection).find(n=>n!==i&&!p.architecture.steps[n].optional&&!saved.architectureDone?.[n]&&!saved.architectureSkip?.[n]&&!architecturePrerequisites(n).length);if(next===undefined)guideMode='';else(saved.architectureStep??={})[sceneSelection]=next;save();render();$('assemblyGuide')?.scrollIntoView?.({block:'start'});return;}if(d.archBack!==undefined){guideMode='';animationFocus=false;render();window.scrollTo(0,0);return}if(d.archStep!==undefined||d.archReset!==undefined||d.archReplay!==undefined){const id=sceneSelection,ids=architectureIndices(id),old=saved.architectureStep[id];if(d.archStep==='1'&&ids.indexOf(old)===ids.length-1){guideMode='';animationFocus=false;render();window.scrollTo(0,0);return}if(d.archReplay===undefined)resetGuideCamera();const y=$('assemblyGuide')?.querySelector('[data-arch-step="1"]')?.getBoundingClientRect().top;saved.architectureStep[id]=d.archReset!==undefined?ids[0]:ids[Math.max(0,Math.min(ids.length-1,ids.indexOf(old)+Number(d.archStep||0)))];save();refreshAssembly();const next=$('assemblyGuide')?.querySelector('[data-arch-step="1"]');if(next&&Number.isFinite(y))window.scrollBy(0,next.getBoundingClientRect().top-y);}});
@@ -3100,7 +3204,7 @@ function finishArchitectureDrawing(id,stage){
   const W=bg.backWallW,z=w.sill+3;
   add('M2',0,0,0,[w.start,3,H]);add('M2',w.start+w.width,0,0,[W-w.start-w.width,3,H]);add('M2',w.start,0,0,[w.width,3,z]);add('M2 header',w.start,0,z+w.height,[w.width,3,H-z-w.height]);
   select(add('Actual artwork (schematic)',w.start,.3,z,[w.width,2.4,w.height],'#a8cbc0'));
-  if(trim){for(const y of [-.8,3]){for(const u of [w.start-3,w.start+w.width-3]){const q=select(add('6 mm trim',u,y,z-3,[6,.8,w.height+6],'#8ca591'));}for(const zz of [z-3,z+w.height-3])select(add('6 mm trim',w.start+3,y,zz,[w.width-6,.8,6],'#8ca591'));}footer='Trim touches solid wood only · artwork inside wall';}
+  if(trim){for(const y of [-.8,3]){for(const u of [w.start-3,w.start+w.width-3]){const q=select(add('6 mm trim',u,y,z-3,[6,.8,w.height+6],'#8ca591'));if(q)q.pieceRef='C:WIN-'+(y<0?'OUTSIDE':'KITCHEN')+'-'+(u<w.start?'LEFT':'RIGHT');}for(const zz of [z-3,z+w.height-3]){const q=select(add('6 mm trim',w.start+3,y,zz,[w.width-6,.8,6],'#8ca591'));if(q)q.pieceRef='C:WIN-'+(y<0?'OUTSIDE':'KITCHEN')+'-'+(zz<z?'BOTTOM':'TOP');}}footer='Trim touches solid wood only · artwork inside wall';}
   if(bks){select(add('Floral paper',3,3.1,51,[bg.originalKitchenW,.4,Math.max(1,z-3-51)],'#e9b951'));add('Countertops / height guide',3,4,48,[bg.originalKitchenW,32,3],'#e8e6de');footer='Fit paper to real gap below trim';}
  };
  if(stage===61||stage===36){
