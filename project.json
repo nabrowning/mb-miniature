@@ -17840,8 +17840,8 @@
         "parts": [
           "M1"
         ],
-        "action": "After attaching both M1 face liners and fitting their floor flaps without glue, stand M1 on the base mark. Glue the wood bottom edges to bare base. Glue the horizontal card flaps flat to base on each side (no glue to loose floors yet). Use dry square/blocks until set.",
-        "check": "No card overlaps under the floors, no upright flap across doorway. M1 upright from both directions. Floors remain loose.",
+        "action": "With loose floors removed, apply a thin line of wood glue to the two exposed bottom edges of M1, stand it on the marked bare base and brace at 90 degrees with square/blocks. Glue its horizontal card floor flaps flat to base on both sides; leave the rear M2 flap loose. Let glue set before M2.",
+        "check": "M1 stands upright from both directions, doorway clear, floor flaps flat, loose finished floors out.",
         "visual": "standM1",
         "optional": false
       },
@@ -17852,8 +17852,8 @@
           "M1",
           "M2"
         ],
-        "action": "M2 sits behind M1 with bottom on base. Glue M2 bottom to base and M1 rear edge to M2 inside face, wood-to-wood. After seating M2 and verifying the wood bottom remains on bare base, glue the already-folded rear C1 flap to its inside face with a thin coat; keep window clear. Use the separate fitted C4 folded tie to replace C1 missing vertical wrap; glue to solid M1/M2 faces or firmly bonded liner. Keep clear of window and below-floor layers. Fold only any other tabs that fit. Keep art loose for now.",
-        "check": "Check square and even tops; no overlap under floor, no card blocking window. Let set.",
+        "action": "M2 sits behind M1 with bottom on the marked base. Glue M2 bottom to bare base and M1 rear edge to M2 at the marked contact. Prefer wood-to-wood contact; if wallpaper covers the mating strip, expose only the actual contact strip where needed without cutting wood. Check square and brace. Glue existing upward C1 flap to inside M2, clear of window. Fit separate C4 as reinforcement after seating: start with 20 mm (13/16 in) wide, fold into two 10 mm (3/8 in) legs if actual corner permits; measure real height. Glue to firmly bonded liner or bare solid faces, clear of window and floor. Allow glue to set.",
+        "check": "Square, aligned tops, bare wall bottoms seat on base, no window obstruction. Keep artwork loose.",
         "visual": "standM2",
         "optional": false
       },
@@ -17864,8 +17864,8 @@
           "M2",
           "M3"
         ],
-        "action": "Test M3 against actual extended kitchen floor and loose fridge/counters. Glue M3 bottom to base, back edge to M2 inside wood, and matching liner/flap onto base. Fold rear tab to solid M2 or use separate card tie. Underfloor card meets C1/infill edge-to-edge, not overlapped.",
-        "check": "Door and furniture clearance checked with real pieces; walls square. Let glue set.",
+        "action": "Dry-fit M3 to pencil marks and extended floor, then lift floor out. Glue wood bottom edge to bare base and rear mating edge to M2; use bare wood mating strip where possible. Brace square. Glue C2 floor flap flat to base, fit rear tie if needed; keep card backing flat. Let set.",
+        "check": "Floor and furniture fit, wall tops even, all walls stable. Floors remain loose until glue sets.",
         "visual": "standM3",
         "optional": false
       },
@@ -17873,7 +17873,7 @@
         "title": "Glue both loose finished floors",
         "object": "mainBase",
         "parts": [],
-        "action": "Fit floors on same-thickness cardstock first. Fill any gap in card coverage with matching card edge-to-edge. Check no rock and recheck door lower clearance. Glue underside of floors onto card after walls set. Press flat gently.",
+        "action": "Once walls have set, fit both floors on the flat cardstock base. Add matching card infill only if needed. Check door clearance before gluing. Glue underneath each floor to card and press gently flat; do not force against walls.",
         "check": "Both floors secure, not pushing walls apart. Keep door loose and clear.",
         "visual": "floors",
         "optional": false
@@ -18085,7 +18085,7 @@
           "M1",
           "BD1"
         ],
-        "action": "After walls and floors set, remove loose artwork for handling. Hold bare BD1 in doorway with 1 mm (0.04 in) paper spacers and check higher floor. Choose garden-side hinge edge after checking swing. Attach two fabric tabs to solid BD1 and bare M1 wood landing; leave dry flexible bridge. Use temporary taped mock-up first.",
+        "action": "After walls and floors set, remove loose artwork for handling. Hold bare BD1 within doorway, check higher finished floor, then use a temporary taped hinge on garden face to choose hinge edge and test swing. If wallpaper covers hinge landing, carefully remove only the marked footprint without cutting wood. Attach two fabric tabs to solid BD1 and bare M1 wood, leave dry flexible bridge.",
         "check": "Door swings into garden without rubbing; no furniture collision. Add art/trim later, keep hinge bridge free.",
         "visual": "doorHinge",
         "optional": false
@@ -18113,38 +18113,38 @@
         "optional": false
       },
       {
-        "title": "Trace the M1 garden liner",
+        "title": "M1 garden liner cut and fitted",
         "object": "M:M1",
         "parts": [
           "M1"
         ],
-        "action": "Flip M1 so garden-facing side is traced. Mark 140 mm (5 1/2 in) fold. Place garden floor below and trace; matching infill if needed. Nominal full net 151 × 343 mm (5 15/16 × 13 1/2 in). Cut mirrored doorway down to fold only. Leave C3 loose; temporarily test BD1 swinging toward garden and choose hinge edge. Rearward jamb (toward M2) is the first option to test, not a confirmed decision. Mark actual hinge landings on bare wood before gluing.",
-        "check": "Correct mirrored doorway, flat floor backing, no card over future fabric hinge landings; no permanent hinge installation yet.",
+        "action": "Builder reports all wall wallpaper attached, including C3. Do not recut. Actual net not measured.",
+        "check": "Final base fit and floor clearance still unconfirmed; test later. Hinge side and bare wood landing are not yet confirmed.",
         "visual": "linerGarden",
         "optional": false
       },
       {
-        "title": "Fit separate rear tie and any remaining tabs",
+        "title": "Dry-fit walls and mark the main base",
         "object": "M:M2",
         "parts": [
           "M1",
           "M2",
           "M3"
         ],
-        "action": "Dry stand M1, M2 and M3 on the actual main balsa base with both loose floors and right extension. Check square, bare wall bottoms, furniture and door clearance; aim for one flat layer beneath floors (small overlap only if floor stays flat). M1 C1 rear vertical wrap is gone; do not recut. Fit a separate folded card tie at solid M1/M2 inside corner: start with 20 mm (13/16 in) wide, two 10 mm (3/8 in) legs if fit allows. Measure height from actual corner. Keep window, hinge and floor clear; trim only actual surplus.",
-        "check": "No guessed dimensions, no raised floor seams, no blocked opening or hinge. Use bare wood or firmly bonded liner for tie. Keep structural contacts and flaps loose until checked.",
+        "action": "Stand M1, M2 and M3 on the MAIN BALSA BASE with the two loose floors and kitchen extension. Bare wood bottoms must touch base directly, not sit on floors or card. Check square and aligned tops; M2 rear flap faces inside. Mark wall locations, then lift floors out. Do not glue until this fits. Separate C4 tie can be fitted after M2 is standing.",
+        "check": "Both floors fit without pushing walls; doorway and window clear; no raised card seams. Keep hinge and artwork loose.",
         "visual": "linerRear",
         "optional": false
       },
       {
-        "title": "Glue the remaining garden face liner flat",
+        "title": "All wall wallpaper glued",
         "object": "facade",
         "parts": [
           "M1",
           "M3"
         ],
-        "action": "C1 and C2 kitchen faces already glued. With M1 flat, attach C3 garden face in a thin even coat, leaving bare wood at the selected fabric hinge landings. Leave underfloor sections and rear tabs unglued until walls stand.",
-        "check": "Doors and window clear, faces flat, floor backing lies flat; no art attachment or decoration yet.",
+        "action": "Builder reports all wooden walls wallpapered. C1/C2/C3 face lining is complete. Leave floor flaps and rear flap loose until each wall is standing.",
+        "check": "Do not assume door swing, hinge clearance, C4 or structural glue is complete.",
         "visual": "linerFold",
         "optional": false
       },
@@ -18188,8 +18188,8 @@
       60,
       56,
       57,
-      58,
       59,
+      58,
       33,
       34,
       35,
@@ -18224,7 +18224,7 @@
         28
       ],
       "33": [
-        59
+        58
       ],
       "34": [
         33
@@ -18305,11 +18305,11 @@
         60
       ],
       "58": [
-        56,
-        57
+        59
       ],
       "59": [
-        58
+        56,
+        57
       ],
       "60": [
         55
@@ -18874,7 +18874,7 @@
         "h": null,
         "step": 57,
         "material": "card",
-        "note": "Trace opposite wall face and actual garden floor; mirror doorway. Measure real net after fitting. Dry-test hinge location and keep bare wood landing before gluing.",
+        "note": "Reported cut and glued to M1 garden face; actual dimensions unknown. Do not recut or repack.",
         "optional": false
       },
       {
@@ -18882,9 +18882,9 @@
         "name": "Separate M1–M2 rear cardstock tie",
         "w": null,
         "h": null,
-        "step": 58,
+        "step": 34,
         "material": "card",
-        "note": "Required replacement for trimmed C1 wrap. Measure actual solid corner; suggested 20 mm (0.79 in) width folded into 10 mm (0.39 in) legs only if fit allows. No overlap under floor or obstruction.",
+        "note": "Required reinforcement to replace trimmed rear wrap. Fit and measure actual solid M1/M2 corner after seating M2; starting width 20 mm (13/16 in), two 10 mm (3/8 in) legs if fit allows. Keep window/floor clear.",
         "optional": false
       },
       {
@@ -18901,7 +18901,8 @@
     "reportedCutKeys": [
       "C:CARD-BASE",
       "C:C1",
-      "C:C2"
+      "C:C2",
+      "C:C3"
     ],
     "finishToday": {
       "revision": 3,
@@ -18934,7 +18935,7 @@
       "note": "Model illustrates actual cut openings and proposed cardstock lining. Actual wall width, door gaps, floor thickness, flap lengths and kitchen extension are estimates or require checking. Do not recut the already fitted parts."
     },
     "buildSnapshot": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "completedSteps": [
         22,
         23,
@@ -18947,7 +18948,9 @@
         51,
         55,
         60,
-        56
+        56,
+        57,
+        59
       ],
       "confirmedCutKeys": [
         "M:BASE1",
@@ -18966,7 +18969,7 @@
         "Kitchen artwork: trimmed and fitted inside the cut hole in M2. No glue or trim confirmed. Floral backsplash tested below it.",
         "Bird artwork trimmed, 48 × 81 mm (1 7/8 × 3 3/16 in); BD1 cut, arched opening cut and artwork fits. M1 doorway cut to base; door fits when laid flat. No hinge, permanent artwork attachment or decorative trim confirmed.",
         "Kitchen furniture mostly assembled; sink partly assembled; wall shelf boards cut but shelves unassembled. Individual remaining furniture steps must be checked.",
-        "C1 kitchen-facing M1 liner and C2 kitchen-facing M3 liner cut, folded and their vertical faces glued to the wood, confirmed by builder. C1 rear vertical wrap was accidentally removed; its underfloor excess folds up inside M2 and is trimmed clear of the window. Exact clearance and actual C2 net not measured. Only the vertical kitchen faces are glued; floor flaps, M2 flap, wall bases and wall joints remain loose. Fit on main base before structural glue. C3 not confirmed cut or glued; C4 separate rear tie still needed.",
+        "Builder reports all wood walls now wallpapered. Treat C1, C2 and C3 face liners as cut and glued; C1 rear excess remains folded up inside M2 and trimmed clear of window. C2/C3 actual net measurements unknown. M2 wallpaper now reported too; exact coverage and rear joint contact still need checking. All structural glue and floor flaps unconfirmed; C4 not confirmed. Next dry-fit all walls and both floors on the main base, mark positions, then lift floors out. Hinge side/landing and swing not yet confirmed.",
         "Builder prefers function before decoration, quick manageable steps, whole mm and inches rounded to nearest 1/16. Minor cardstock overlap is acceptable only if the floor remains flat and stable; aim for edge-to-edge. Skip trim until structure stable."
       ],
       "door": {
@@ -19008,7 +19011,7 @@
       }
     },
     "cardstockPlan": {
-      "status": "C1 and C2 kitchen wall faces glued; all floor and rear flaps remain loose. C3 garden liner and C4 rear tie pending. Final base fit pending.",
+      "status": "All wall wallpaper attached per builder; C1/C2/C3 face liners complete. Floor flaps, wall assembly and C4 still pending.",
       "color": "off-white",
       "floorThickness": "Use same thickness; aim for edge-to-edge, minor overlap acceptable only if it creates no rocking or raised floor.",
       "parts": [
@@ -19027,8 +19030,8 @@
         {
           "id": "C3",
           "name": "M1 garden liner + garden floor flap",
-          "status": "not cut",
-          "estimate": "151 × 343 mm (5 15/16 × 13 1/2 in) if full sheet; otherwise use matching infill. Flip M1 for opposite face. Before gluing, trial-fit the door toward garden and reserve bare wood at chosen fabric-hinge landing."
+          "status": "cut and vertical face glued, per all-wall wallpaper report",
+          "estimate": "Actual net not measured. If wallpaper covers the selected hinge landing, carefully remove only the small hinge footprint after the temporary swing test."
         },
         {
           "id": "C4",
@@ -19037,7 +19040,7 @@
           "estimate": "Use a separate off-white cardstock strip to connect solid M1 and M2 faces. A 20 mm (0.79 in) wide strip folded into 10 mm (0.39 in) legs is a starting option, only if actual corner permits. Keep it above floor; avoid window and hinge. Retain other tabs only where fit allows."
         }
       ],
-      "note": "Do not recut C1 or C2. Their kitchen-facing vertical sections are attached. All underfloor and rear flaps remain loose. Use actual main balsa base and fitted floor extension. Test a gardenward swing and keep garden hinge landing bare before attaching C3. Aim for flat, single-thickness floor support."
+      "note": "All wall face wallpaper reported glued; do not recut. Keep floor and rear flaps loose until walls stand. Dry-fit on actual main base and mark wall positions. Check window/door clearance and even floor support. Test individual hinges later; expose small bare-wood landings if needed."
     }
   },
   "referencePhotos": [
