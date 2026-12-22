@@ -20144,5 +20144,994 @@
       "caption": "C1 after the rear vertical flap was trimmed: traced doorway and large floor flap remain. Later confirmed folded; final fit not yet confirmed.",
       "group": "cardstock"
     }
-  ]
+  ],
+  "guideCoaching": {
+    "furniture": {
+      "R:0": {
+        "why": "The bottom sets the cabinet's width and gives the sides a flat starting point.",
+        "align": "Lay it flat. Hold the two sides against its short ends; use the back as a straight fence.",
+        "precision": "Use the actual pieces, not new ruler marks.",
+        "done": "The sides and back meet the bottom without forcing."
+      },
+      "L:0": {
+        "why": "The bottom sets the cabinet's width and gives the sides a flat starting point.",
+        "align": "Lay it flat. Hold the two sides against its short ends; use the back as a straight fence.",
+        "precision": "Use the actual pieces, not new ruler marks.",
+        "done": "The sides and back meet the bottom without forcing."
+      },
+      "S:0": {
+        "why": "The bottom sets the cabinet's width and gives the sides a flat starting point.",
+        "align": "Lay it flat. Hold the two sides against its short ends; use the back as a straight fence.",
+        "precision": "Use the actual pieces, not new ruler marks.",
+        "done": "The sides and back meet the bottom without forcing."
+      },
+      "B:0": {
+        "why": "The bottom sets the cabinet's width and gives the sides a flat starting point.",
+        "align": "Lay it flat. Hold the two sides against its short ends; use the back as a straight fence.",
+        "precision": "Use the actual pieces, not new ruler marks.",
+        "done": "The sides and back meet the bottom without forcing."
+      },
+      "D:0": {
+        "why": "The bottom sets the cabinet's width and gives the sides a flat starting point.",
+        "align": "Lay it flat. Hold the two sides against its short ends; use the back as a straight fence.",
+        "precision": "Use the actual pieces, not new ruler marks.",
+        "done": "The sides and back meet the bottom without forcing."
+      },
+      "R:1": {
+        "why": "The sides make the cabinet stand up and carry the top.",
+        "align": "Press both sides onto a flat surface against the bottom edges. Use a square or scrap block to keep them upright.",
+        "precision": "Square and even matter; transfer the bottom's real edges.",
+        "done": ""
+      },
+      "L:1": {
+        "why": "The sides make the cabinet stand up and carry the top.",
+        "align": "Press both sides onto a flat surface against the bottom edges. Use a square or scrap block to keep them upright.",
+        "precision": "Square and even matter; transfer the bottom's real edges.",
+        "done": ""
+      },
+      "S:1": {
+        "why": "The sides make the cabinet stand up and carry the top.",
+        "align": "Press both sides onto a flat surface against the bottom edges. Use a square or scrap block to keep them upright.",
+        "precision": "Square and even matter; transfer the bottom's real edges.",
+        "done": ""
+      },
+      "B:1": {
+        "why": "The sides make the cabinet stand up and carry the top.",
+        "align": "Press both sides onto a flat surface against the bottom edges. Use a square or scrap block to keep them upright.",
+        "precision": "Square and even matter; transfer the bottom's real edges.",
+        "done": ""
+      },
+      "D:1": {
+        "why": "The sides make the cabinet stand up and carry the top.",
+        "align": "Press both sides onto a flat surface against the bottom edges. Use a square or scrap block to keep them upright.",
+        "precision": "Square and even matter; transfer the bottom's real edges.",
+        "done": ""
+      },
+      "O:0": {
+        "why": "The sides make the cabinet stand up and carry the top.",
+        "align": "Press both sides onto a flat surface against the bottom edges. Use a square or scrap block to keep them upright.",
+        "precision": "Square and even matter; transfer the bottom's real edges.",
+        "done": ""
+      },
+      "R:2": {
+        "why": "The back stops the box from twisting and holds the sides together.",
+        "align": "Lay the box against a flat surface; line up the back with both sides. Check both corners before glue.",
+        "precision": "Both sides must touch; no exact new mark if they fit.",
+        "done": ""
+      },
+      "L:2": {
+        "why": "The back stops the box from twisting and holds the sides together.",
+        "align": "Lay the box against a flat surface; line up the back with both sides. Check both corners before glue.",
+        "precision": "Both sides must touch; no exact new mark if they fit.",
+        "done": ""
+      },
+      "S:2": {
+        "why": "The back stops the box from twisting and holds the sides together.",
+        "align": "Lay the box against a flat surface; line up the back with both sides. Check both corners before glue.",
+        "precision": "Both sides must touch; no exact new mark if they fit.",
+        "done": ""
+      },
+      "B:2": {
+        "why": "The back stops the box from twisting and holds the sides together.",
+        "align": "Lay the box against a flat surface; line up the back with both sides. Check both corners before glue.",
+        "precision": "Both sides must touch; no exact new mark if they fit.",
+        "done": ""
+      },
+      "D:2": {
+        "why": "The back stops the box from twisting and holds the sides together.",
+        "align": "Lay the box against a flat surface; line up the back with both sides. Check both corners before glue.",
+        "precision": "Both sides must touch; no exact new mark if they fit.",
+        "done": ""
+      },
+      "O:1": {
+        "why": "The back stops the box from twisting and holds the sides together.",
+        "align": "Lay the box against a flat surface; line up the back with both sides. Check both corners before glue.",
+        "precision": "Both sides must touch; no exact new mark if they fit.",
+        "done": ""
+      },
+      "R:4": {
+        "why": "The countertop closes the cabinet and gives it a usable top.",
+        "align": "Set it on the real box without glue. Compare the visible overhangs from the front and sides.",
+        "precision": "Eyeball equal overhang only after checking full contact.",
+        "done": ""
+      },
+      "L:3": {
+        "why": "The countertop closes the cabinet and gives it a usable top.",
+        "align": "Set it on the real box without glue. Compare the visible overhangs from the front and sides.",
+        "precision": "Eyeball equal overhang only after checking full contact.",
+        "done": ""
+      },
+      "B:5": {
+        "why": "The countertop closes the cabinet and gives it a usable top.",
+        "align": "Set it on the real box without glue. Compare the visible overhangs from the front and sides.",
+        "precision": "Eyeball equal overhang only after checking full contact.",
+        "done": ""
+      },
+      "D:8": {
+        "why": "The countertop closes the cabinet and gives it a usable top.",
+        "align": "Set it on the real box without glue. Compare the visible overhangs from the front and sides.",
+        "precision": "Eyeball equal overhang only after checking full contact.",
+        "done": ""
+      },
+      "F:6": {
+        "why": "This puts the finished furniture in its place in the kitchen.",
+        "align": "Set it down loose beside its neighbors. View from the open front; open doors and drawers to test clearance.",
+        "precision": "Position by eye; actual clearance matters. Never force a fit.",
+        "done": ""
+      },
+      "O:16": {
+        "why": "This puts the finished furniture in its place in the kitchen.",
+        "align": "Set it down loose beside its neighbors. View from the open front; open doors and drawers to test clearance.",
+        "precision": "Position by eye; actual clearance matters. Never force a fit.",
+        "done": ""
+      },
+      "R:5": {
+        "why": "This puts the finished furniture in its place in the kitchen.",
+        "align": "Set it down loose beside its neighbors. View from the open front; open doors and drawers to test clearance.",
+        "precision": "Position by eye; actual clearance matters. Never force a fit.",
+        "done": ""
+      },
+      "L:9": {
+        "why": "This puts the finished furniture in its place in the kitchen.",
+        "align": "Set it down loose beside its neighbors. View from the open front; open doors and drawers to test clearance.",
+        "precision": "Position by eye; actual clearance matters. Never force a fit.",
+        "done": ""
+      },
+      "S:16": {
+        "why": "This puts the finished furniture in its place in the kitchen.",
+        "align": "Set it down loose beside its neighbors. View from the open front; open doors and drawers to test clearance.",
+        "precision": "Position by eye; actual clearance matters. Never force a fit.",
+        "done": ""
+      },
+      "B:20": {
+        "why": "This puts the finished furniture in its place in the kitchen.",
+        "align": "Set it down loose beside its neighbors. View from the open front; open doors and drawers to test clearance.",
+        "precision": "Position by eye; actual clearance matters. Never force a fit.",
+        "done": ""
+      },
+      "D:18": {
+        "why": "This puts the finished furniture in its place in the kitchen.",
+        "align": "Set it down loose beside its neighbors. View from the open front; open doors and drawers to test clearance.",
+        "precision": "Position by eye; actual clearance matters. Never force a fit.",
+        "done": ""
+      },
+      "T:4": {
+        "why": "This positions the finished item in the garden.",
+        "align": "Set it down loose on the real garden floor; check that it stands steadily and leaves a path and door swing.",
+        "precision": "Eyeball the decorative placement; check stability and door clearance.",
+        "done": ""
+      },
+      "E:5": {
+        "why": "This positions the finished item in the garden.",
+        "align": "Set it down loose on the real garden floor; check that it stands steadily and leaves a path and door swing.",
+        "precision": "Eyeball the decorative placement; check stability and door clearance.",
+        "done": ""
+      },
+      "AC:10": {
+        "why": "This positions the finished item in the garden.",
+        "align": "Set it down loose on the real garden floor; check that it stands steadily and leaves a path and door swing.",
+        "precision": "Eyeball the decorative placement; check stability and door clearance.",
+        "done": ""
+      },
+      "F:0": {
+        "why": "Check what is already glued so we don't rebuild or damage the fridge.",
+        "align": "Compare the real shell with the view. Gently check the divider and sides without pulling.",
+        "precision": "No recut or new measurement unless a real fit issue appears.",
+        "done": "Existing joints are steady; note only missing work."
+      },
+      "F:1": {
+        "why": "Shelves split the fridge into useful storage spaces.",
+        "align": "Use a fitted shelf and two equal scrap supports if another shelf is actually missing.",
+        "precision": "Match the real interior; don't remove installed shelves.",
+        "done": "Only missing shelves need work."
+      },
+      "F:2": {
+        "why": "A fabric hinge lets the door swing while it stays attached to fixed wood.",
+        "align": "Hold the door closed first; use paper/card spacers and the actual cabinet edge to line it up. Test the swing with temporary tape before gluing tabs.",
+        "precision": "Gaps and hinge contact must work in the real build; eyeballing alone is not enough.",
+        "done": ""
+      },
+      "L:5": {
+        "why": "A fabric hinge lets the door swing while it stays attached to fixed wood.",
+        "align": "Hold the door closed first; use paper/card spacers and the actual cabinet edge to line it up. Test the swing with temporary tape before gluing tabs.",
+        "precision": "Gaps and hinge contact must work in the real build; eyeballing alone is not enough.",
+        "done": ""
+      },
+      "S:10": {
+        "why": "A fabric hinge lets the door swing while it stays attached to fixed wood.",
+        "align": "Hold the door closed first; use paper/card spacers and the actual cabinet edge to line it up. Test the swing with temporary tape before gluing tabs.",
+        "precision": "Gaps and hinge contact must work in the real build; eyeballing alone is not enough.",
+        "done": ""
+      },
+      "S:11": {
+        "why": "A fabric hinge lets the door swing while it stays attached to fixed wood.",
+        "align": "Hold the door closed first; use paper/card spacers and the actual cabinet edge to line it up. Test the swing with temporary tape before gluing tabs.",
+        "precision": "Gaps and hinge contact must work in the real build; eyeballing alone is not enough.",
+        "done": ""
+      },
+      "B:8": {
+        "why": "A fabric hinge lets the door swing while it stays attached to fixed wood.",
+        "align": "Hold the door closed first; use paper/card spacers and the actual cabinet edge to line it up. Test the swing with temporary tape before gluing tabs.",
+        "precision": "Gaps and hinge contact must work in the real build; eyeballing alone is not enough.",
+        "done": ""
+      },
+      "B:12": {
+        "why": "A fabric hinge lets the door swing while it stays attached to fixed wood.",
+        "align": "Hold the door closed first; use paper/card spacers and the actual cabinet edge to line it up. Test the swing with temporary tape before gluing tabs.",
+        "precision": "Gaps and hinge contact must work in the real build; eyeballing alone is not enough.",
+        "done": ""
+      },
+      "B:16": {
+        "why": "A fabric hinge lets the door swing while it stays attached to fixed wood.",
+        "align": "Hold the door closed first; use paper/card spacers and the actual cabinet edge to line it up. Test the swing with temporary tape before gluing tabs.",
+        "precision": "Gaps and hinge contact must work in the real build; eyeballing alone is not enough.",
+        "done": ""
+      },
+      "O:12": {
+        "why": "The fabric hinge lets the downward-opening glazed door move without stressing the frame.",
+        "align": "Fit the door closed against its lower fixed support, then hold it open at the same height with scrap.",
+        "precision": "Check the gap and secure hinge surface; test movement before glue.",
+        "done": ""
+      },
+      "F:3": {
+        "why": "Handles make the doors or drawers easy to open and look finished.",
+        "align": "Use the first handle/knob as a visual reference. Line up matching ones on a paper strip or straightedge.",
+        "precision": "Position by eye if it looks even and doesn't interfere with movement.",
+        "done": ""
+      },
+      "O:13": {
+        "why": "Handles make the doors or drawers easy to open and look finished.",
+        "align": "Use the first handle/knob as a visual reference. Line up matching ones on a paper strip or straightedge.",
+        "precision": "Position by eye if it looks even and doesn't interfere with movement.",
+        "done": ""
+      },
+      "L:6": {
+        "why": "Handles make the doors or drawers easy to open and look finished.",
+        "align": "Use the first handle/knob as a visual reference. Line up matching ones on a paper strip or straightedge.",
+        "precision": "Position by eye if it looks even and doesn't interfere with movement.",
+        "done": ""
+      },
+      "S:12": {
+        "why": "Handles make the doors or drawers easy to open and look finished.",
+        "align": "Use the first handle/knob as a visual reference. Line up matching ones on a paper strip or straightedge.",
+        "precision": "Position by eye if it looks even and doesn't interfere with movement.",
+        "done": ""
+      },
+      "B:9": {
+        "why": "Handles make the doors or drawers easy to open and look finished.",
+        "align": "Use the first handle/knob as a visual reference. Line up matching ones on a paper strip or straightedge.",
+        "precision": "Position by eye if it looks even and doesn't interfere with movement.",
+        "done": ""
+      },
+      "B:13": {
+        "why": "Handles make the doors or drawers easy to open and look finished.",
+        "align": "Use the first handle/knob as a visual reference. Line up matching ones on a paper strip or straightedge.",
+        "precision": "Position by eye if it looks even and doesn't interfere with movement.",
+        "done": ""
+      },
+      "B:17": {
+        "why": "Handles make the doors or drawers easy to open and look finished.",
+        "align": "Use the first handle/knob as a visual reference. Line up matching ones on a paper strip or straightedge.",
+        "precision": "Position by eye if it looks even and doesn't interfere with movement.",
+        "done": ""
+      },
+      "D:17": {
+        "why": "Handles make the doors or drawers easy to open and look finished.",
+        "align": "Use the first handle/knob as a visual reference. Line up matching ones on a paper strip or straightedge.",
+        "precision": "Position by eye if it looks even and doesn't interfere with movement.",
+        "done": ""
+      },
+      "F:4": {
+        "why": "The little fixed wood block gives the magnet something solid to attach to.",
+        "align": "Hold the actual door closed with the actual catch material in between. Transfer the contact spot to fixed wood.",
+        "precision": "Fit the real magnet and door thickness; no guessed setback.",
+        "done": ""
+      },
+      "O:14": {
+        "why": "The little fixed wood block gives the magnet something solid to attach to.",
+        "align": "Hold the actual door closed with the actual catch material in between. Transfer the contact spot to fixed wood.",
+        "precision": "Fit the real magnet and door thickness; no guessed setback.",
+        "done": ""
+      },
+      "L:7": {
+        "why": "The little fixed wood block gives the magnet something solid to attach to.",
+        "align": "Hold the actual door closed with the actual catch material in between. Transfer the contact spot to fixed wood.",
+        "precision": "Fit the real magnet and door thickness; no guessed setback.",
+        "done": ""
+      },
+      "S:13": {
+        "why": "The little fixed wood block gives the magnet something solid to attach to.",
+        "align": "Hold the actual door closed with the actual catch material in between. Transfer the contact spot to fixed wood.",
+        "precision": "Fit the real magnet and door thickness; no guessed setback.",
+        "done": ""
+      },
+      "B:10": {
+        "why": "The little fixed wood block gives the magnet something solid to attach to.",
+        "align": "Hold the actual door closed with the actual catch material in between. Transfer the contact spot to fixed wood.",
+        "precision": "Fit the real magnet and door thickness; no guessed setback.",
+        "done": ""
+      },
+      "B:14": {
+        "why": "The little fixed wood block gives the magnet something solid to attach to.",
+        "align": "Hold the actual door closed with the actual catch material in between. Transfer the contact spot to fixed wood.",
+        "precision": "Fit the real magnet and door thickness; no guessed setback.",
+        "done": ""
+      },
+      "B:18": {
+        "why": "The little fixed wood block gives the magnet something solid to attach to.",
+        "align": "Hold the actual door closed with the actual catch material in between. Transfer the contact spot to fixed wood.",
+        "precision": "Fit the real magnet and door thickness; no guessed setback.",
+        "done": ""
+      },
+      "F:5": {
+        "why": "The magnetic catch holds the closed door without gluing it shut.",
+        "align": "Test the actual magnet and matching surface together first; close the door gently and adjust the landing until it closes evenly.",
+        "precision": "Actual attraction and clearance matter; do not guess the gap.",
+        "done": ""
+      },
+      "O:15": {
+        "why": "The magnetic catch holds the closed door without gluing it shut.",
+        "align": "Test the actual magnet and matching surface together first; close the door gently and adjust the landing until it closes evenly.",
+        "precision": "Actual attraction and clearance matter; do not guess the gap.",
+        "done": ""
+      },
+      "L:8": {
+        "why": "The magnetic catch holds the closed door without gluing it shut.",
+        "align": "Test the actual magnet and matching surface together first; close the door gently and adjust the landing until it closes evenly.",
+        "precision": "Actual attraction and clearance matter; do not guess the gap.",
+        "done": ""
+      },
+      "S:14": {
+        "why": "The magnetic catch holds the closed door without gluing it shut.",
+        "align": "Test the actual magnet and matching surface together first; close the door gently and adjust the landing until it closes evenly.",
+        "precision": "Actual attraction and clearance matter; do not guess the gap.",
+        "done": ""
+      },
+      "B:11": {
+        "why": "The magnetic catch holds the closed door without gluing it shut.",
+        "align": "Test the actual magnet and matching surface together first; close the door gently and adjust the landing until it closes evenly.",
+        "precision": "Actual attraction and clearance matter; do not guess the gap.",
+        "done": ""
+      },
+      "B:15": {
+        "why": "The magnetic catch holds the closed door without gluing it shut.",
+        "align": "Test the actual magnet and matching surface together first; close the door gently and adjust the landing until it closes evenly.",
+        "precision": "Actual attraction and clearance matter; do not guess the gap.",
+        "done": ""
+      },
+      "B:19": {
+        "why": "The magnetic catch holds the closed door without gluing it shut.",
+        "align": "Test the actual magnet and matching surface together first; close the door gently and adjust the landing until it closes evenly.",
+        "precision": "Actual attraction and clearance matter; do not guess the gap.",
+        "done": ""
+      },
+      "O:2": {
+        "why": "The fixed divider supports the lower compartment and provides a place for the oven door hinge.",
+        "align": "Use the actual drawer front as the height gauge; keep the divider level across both sides.",
+        "precision": "Use the gauge instead of measuring each side separately.",
+        "done": ""
+      },
+      "O:3": {
+        "why": "The two supports hold the oven rack at the same height.",
+        "align": "Rest both supports against equal scrap spacers from the same base.",
+        "precision": "Match their heights; the rack must slide in without binding.",
+        "done": ""
+      },
+      "O:4": {
+        "why": "The rectangle makes a rigid edge for the little grate bars.",
+        "align": "Assemble on the flat mat. Use a square at the corners and compare opposite sides.",
+        "precision": "Square and equal lengths matter; use actual rails as references.",
+        "done": ""
+      },
+      "O:5": {
+        "why": "The bars make the rack surface across the frame.",
+        "align": "Start with the two ends and use equal scrap/card spacers for even gaps.",
+        "precision": "Spacing can be judged by eye if the bars all meet their supports.",
+        "done": ""
+      },
+      "O:6": {
+        "why": "The rack sits on the supports so it can come out.",
+        "align": "Slide it in dry, parallel to the supports.",
+        "precision": "Check actual clearance; do not force or glue it in.",
+        "done": ""
+      },
+      "O:7": {
+        "why": "The top closes the oven and the rear strip holds the controls.",
+        "align": "Use the box edges to center the top and the rear edge to line up the control strip.",
+        "precision": "Eyeball even overhang; check the top and strip make contact.",
+        "done": ""
+      },
+      "O:8": {
+        "why": "Burners and knobs make the oven recognizable and usable-looking.",
+        "align": "Arrange them dry first. Compare the gaps and align the knob centers against a straight paper edge.",
+        "precision": "Decorative spacing is flexible; avoid interfering with doors.",
+        "done": ""
+      },
+      "O:9": {
+        "why": "The four rails form a door frame around the clear window.",
+        "align": "Lay all four pieces flat; place the actual clear window inside as a fit check. Compare diagonals.",
+        "precision": "The frame needs to be square and fit the actual oven opening.",
+        "done": ""
+      },
+      "O:10": {
+        "why": "The clear plastic lets you see into the oven.",
+        "align": "Test the actual plastic against the frame; use the wood edges to guide it.",
+        "precision": "Fit without pressure. Keep glue off the clear view.",
+        "done": ""
+      },
+      "O:11": {
+        "why": "The lower front finishes the opening below the oven door.",
+        "align": "Hold it against the real lower opening and line its edges up with the adjacent panels.",
+        "precision": "Check it fits and leaves the moving door clear.",
+        "done": ""
+      },
+      "R:3": {
+        "why": "The shelf adds usable storage inside the cabinet.",
+        "align": "Use two matching spacers from the same bottom. Rest the shelf level on both.",
+        "precision": "The two sides must support it evenly; transfer height instead of measuring twice.",
+        "done": ""
+      },
+      "B:4": {
+        "why": "The shelf adds usable storage inside the cabinet.",
+        "align": "Use two matching spacers from the same bottom. Rest the shelf level on both.",
+        "precision": "The two sides must support it evenly; transfer height instead of measuring twice.",
+        "done": ""
+      },
+      "L:4": {
+        "why": "This fixed panel closes the blind corner and leaves the door opening free.",
+        "align": "Hold the actual doors closed beside the panel with card spacers; align fronts by sight.",
+        "precision": "Door gaps and fixed contact must work before glue.",
+        "done": ""
+      },
+      "B:6": {
+        "why": "This fixed panel closes the blind corner and leaves the door opening free.",
+        "align": "Hold the actual doors closed beside the panel with card spacers; align fronts by sight.",
+        "precision": "Door gaps and fixed contact must work before glue.",
+        "done": ""
+      },
+      "B:3": {
+        "why": "The internal divider separates cabinet spaces and gives the shelf a solid support.",
+        "align": "Use the real shelf as the spacing guide. Keep the divider square to the cabinet bottom and back.",
+        "precision": "Fit the actual shelf; don't use a guessed gap.",
+        "done": ""
+      },
+      "B:7": {
+        "why": "The two little fixed strips create places to glue hinges without sticking one moving door to another.",
+        "align": "Hold the doors closed and mark where the actual hinge tabs meet solid wood. Check both supports independently.",
+        "precision": "Use the existing 6 × 20 mm strips; verify the actual fit before gluing.",
+        "done": ""
+      },
+      "S:3": {
+        "why": "We are checking how big the new sink bowl can be without replacing the cabinet.",
+        "align": "Hold the divider and short front wall inside the actual cabinet; trace their fit from the real edges.",
+        "precision": "Measure or trace the actual opening before cutting. Nominal sizes are examples.",
+        "done": ""
+      },
+      "S:4": {
+        "why": "The divider becomes the bottom of the large clay sink bowl and separates it from the storage below.",
+        "align": "Turn the cabinet upside down; rest the divider on two matching removable supports.",
+        "precision": "The 14 mm depth is the planned reference; keep the supports equal and check actual fit.",
+        "done": ""
+      },
+      "S:5": {
+        "why": "The short front wall keeps the clay bowl separate from the opening doors.",
+        "align": "Rest it on the real divider; align it across the front without blocking the doors.",
+        "precision": "Check exact fit against the divider and actual door swing.",
+        "done": ""
+      },
+      "S:6": {
+        "why": "The four rim strips make a narrow lip around the large sink opening.",
+        "align": "Lay strips on the real cabinet top. Use the actual opening and opposite strip to match pairs.",
+        "precision": "Trace fit before cutting; no forced gaps. Keep the largest practical bowl opening.",
+        "done": ""
+      },
+      "S:7": {
+        "why": "The clay lines the box to make a smooth, rounded basin.",
+        "align": "Smooth thin clay into the sealed bowl with a finger or soft tool; compare rounded corners by eye.",
+        "precision": "Thin, even lining; test material compatibility and let it dry fully.",
+        "done": ""
+      },
+      "S:8": {
+        "why": "A painted drain and pipe make the basin look realistic without making a working drain.",
+        "align": "Mark the drain visually in the bowl; line up the decorative pipe below the same spot.",
+        "precision": "Center by eye; no drilling. Check doors close over pipe.",
+        "done": ""
+      },
+      "S:9": {
+        "why": "Glossy white paint makes the dried basin look like ceramic.",
+        "align": "Look along the bowl for uneven coverage; keep paint away from hardware contact.",
+        "precision": "No measuring. Clay must be fully dry.",
+        "done": ""
+      },
+      "S:15": {
+        "why": "A faucet makes the sink recognizable and gives it a decorative water outlet.",
+        "align": "Hold the actual faucet behind the bowl first and check that its base has solid support.",
+        "precision": "Find a safe actual mounting spot; do not assume the narrow rim will fit.",
+        "done": ""
+      },
+      "D:3": {
+        "why": "The bottom is the foundation of a small sliding drawer box.",
+        "align": "Lay the real bottom flat and compare the four sides around it before glue.",
+        "precision": "Use actual pieces; fit the first drawer in the cabinet before copying it.",
+        "done": ""
+      },
+      "D:9": {
+        "why": "The bottom is the foundation of a small sliding drawer box.",
+        "align": "Lay the real bottom flat and compare the four sides around it before glue.",
+        "precision": "Use actual pieces; fit the first drawer in the cabinet before copying it.",
+        "done": ""
+      },
+      "D:12": {
+        "why": "The bottom is the foundation of a small sliding drawer box.",
+        "align": "Lay the real bottom flat and compare the four sides around it before glue.",
+        "precision": "Use actual pieces; fit the first drawer in the cabinet before copying it.",
+        "done": ""
+      },
+      "D:4": {
+        "why": "The side walls turn the drawer bottom into a shallow box.",
+        "align": "Hold the sides against a straightedge on a flat surface; make the bottom edges even.",
+        "precision": "Keep them square and level, with the same spacing on both sides.",
+        "done": ""
+      },
+      "D:10": {
+        "why": "The side walls turn the drawer bottom into a shallow box.",
+        "align": "Hold the sides against a straightedge on a flat surface; make the bottom edges even.",
+        "precision": "Keep them square and level, with the same spacing on both sides.",
+        "done": ""
+      },
+      "D:13": {
+        "why": "The side walls turn the drawer bottom into a shallow box.",
+        "align": "Hold the sides against a straightedge on a flat surface; make the bottom edges even.",
+        "precision": "Keep them square and level, with the same spacing on both sides.",
+        "done": ""
+      },
+      "D:5": {
+        "why": "The front and back finish the drawer box and keep it from twisting.",
+        "align": "Use the real side walls as the guide. Compare the two diagonals and test fit in the cabinet.",
+        "precision": "The drawer must slide freely; adjust by actual fit.",
+        "done": ""
+      },
+      "D:11": {
+        "why": "The front and back finish the drawer box and keep it from twisting.",
+        "align": "Use the real side walls as the guide. Compare the two diagonals and test fit in the cabinet.",
+        "precision": "The drawer must slide freely; adjust by actual fit.",
+        "done": ""
+      },
+      "D:14": {
+        "why": "The front and back finish the drawer box and keep it from twisting.",
+        "align": "Use the real side walls as the guide. Compare the two diagonals and test fit in the cabinet.",
+        "precision": "The drawer must slide freely; adjust by actual fit.",
+        "done": ""
+      },
+      "D:6": {
+        "why": "The divider creates a level surface for the drawer above it.",
+        "align": "Use the fitted drawer itself and matching temporary shims from the same reference surface.",
+        "precision": "Actual sliding clearance matters. Do not glue the drawer or shim.",
+        "done": ""
+      },
+      "D:7": {
+        "why": "The divider creates a level surface for the drawer above it.",
+        "align": "Use the fitted drawer itself and matching temporary shims from the same reference surface.",
+        "precision": "Actual sliding clearance matters. Do not glue the drawer or shim.",
+        "done": ""
+      },
+      "D:15": {
+        "why": "Test all three drawers before hiding their boxes behind decorative fronts.",
+        "align": "Slide each box in and out slowly; check it doesn't rub the sides or divider.",
+        "precision": "Fit is more important than nominal measurements; sand only where it rubs.",
+        "done": ""
+      },
+      "D:16": {
+        "why": "The decorative fronts make the drawers look even from the front.",
+        "align": "Hold all closed fronts with equal card shims; compare the gaps along a straightedge.",
+        "precision": "Even appearance by eye is fine once every drawer can move.",
+        "done": ""
+      },
+      "T:0": {
+        "why": "Matching straight legs keep the furniture from wobbling.",
+        "align": "Lay all four side by side on a flat surface; line up one end and sand the other ends together.",
+        "precision": "Match lengths and keep the grain along each leg; use a real reference length.",
+        "done": ""
+      },
+      "E:0": {
+        "why": "Matching straight legs keep the furniture from wobbling.",
+        "align": "Lay all four side by side on a flat surface; line up one end and sand the other ends together.",
+        "precision": "Match lengths and keep the grain along each leg; use a real reference length.",
+        "done": ""
+      },
+      "T:1": {
+        "why": "The apron strips connect the legs and stop the table from wobbling.",
+        "align": "Use the tabletop as a temporary template and place the legs against the same straight edges.",
+        "precision": "Use matching strips between the legs; check square and keep the tabletop unglued until its step.",
+        "done": ""
+      },
+      "T:2": {
+        "why": "The apron strips connect the legs and stop the table from wobbling.",
+        "align": "Use the tabletop as a temporary template and place the legs against the same straight edges.",
+        "precision": "Use matching strips between the legs; check square and keep the tabletop unglued until its step.",
+        "done": ""
+      },
+      "T:3": {
+        "why": "The tabletop finishes the table and links the leg frame.",
+        "align": "Turn the top upside down; center the fitted frame by comparing edge overhangs.",
+        "precision": "Eyeball equal overhang; all four joints must touch.",
+        "done": ""
+      },
+      "E:1": {
+        "why": "The bottom shelf locks the four legs together and sets the shelf unit's shape.",
+        "align": "Lay the shelf on a flat mat and use a real leg as the template for each corner notch.",
+        "precision": "Check each notch by fit. Leg bottoms and shelf bottom should be even.",
+        "done": ""
+      },
+      "E:2": {
+        "why": "The middle shelf stiffens the legs and adds storage.",
+        "align": "Rest the shelf on two equal spacer blocks on the bottom shelf; line the notches up with the posts.",
+        "precision": "Use the spacers instead of measuring four heights; remove them after glue sets.",
+        "done": ""
+      },
+      "E:3": {
+        "why": "The top shelf finishes the upright frame.",
+        "align": "Use the tops of the four legs as the shared reference; test each notch.",
+        "precision": "All four points must seat; compare level by eye against their tops.",
+        "done": ""
+      },
+      "E:4": {
+        "why": "The rear braces stop the tall shelf from swaying sideways.",
+        "align": "Hold the braces against the actual back posts and check they meet the fixed wood at both ends.",
+        "precision": "Fit to the real span. Do not use or move the shelf until stable.",
+        "done": ""
+      },
+      "W:0": {
+        "why": "The triangular brackets hold each wall shelf from underneath.",
+        "align": "Cut the square blanks; use one correct diagonal as the template for matching triangles.",
+        "precision": "Use the actual 9 × 9 mm blanks; keep the marked diagonal and avoid recutting finished brackets.",
+        "done": ""
+      },
+      "W:1": {
+        "why": "Two triangular brackets support each shelf and give it a firm wall attachment.",
+        "align": "Turn the shelf upside down. Use the actual shelf edge to place both brackets evenly; check the backs are even with each other.",
+        "precision": "Eyeball symmetry only after checking the brackets sit flat and have full contact.",
+        "done": ""
+      },
+      "W:2": {
+        "why": "Two triangular brackets support each shelf and give it a firm wall attachment.",
+        "align": "Turn the shelf upside down. Use the actual shelf edge to place both brackets evenly; check the backs are even with each other.",
+        "precision": "Eyeball symmetry only after checking the brackets sit flat and have full contact.",
+        "done": ""
+      },
+      "W:3": {
+        "why": "The brackets transfer the shelf's weight into the solid back wall.",
+        "align": "Hold both shelves in place to the left of the window. Use the real counter/window edges as visual level references.",
+        "precision": "Check solid wall contact and window clearance before glue.",
+        "done": ""
+      },
+      "AC:0": {
+        "why": "Matching rear feet give the sloping chair frame a stable base.",
+        "align": "Place both feet next to each other and compare their ends against the same straightedge.",
+        "precision": "Match the real template, not a guessed angle.",
+        "done": ""
+      },
+      "AC:1": {
+        "why": "The rear legs support the seat at its sloping angle.",
+        "align": "Use the same printed or traced profile for both side assemblies.",
+        "precision": "The two sides must match; don't set angles independently by eye.",
+        "done": ""
+      },
+      "AC:2": {
+        "why": "The little blocks give the reclining back supports a solid place to attach.",
+        "align": "Place both blocks against the same template line and actual leg edge.",
+        "precision": "Match the two sides and keep the future hinge/contact area clear as shown.",
+        "done": ""
+      },
+      "AC:3": {
+        "why": "The sloping side frames support the seat and establish the chair's shape.",
+        "align": "Build the two frames flat on the same template, then lay them side by side.",
+        "precision": "Use the template for the angle and matching dimensions.",
+        "done": ""
+      },
+      "AC:4": {
+        "why": "The cross braces connect the left and right sides into one rigid frame.",
+        "align": "Use the real braces to set width; hold both frames against a square and compare their stance.",
+        "precision": "Both sides must be parallel and stand without rocking.",
+        "done": ""
+      },
+      "AC:5": {
+        "why": "The leaning back supports carry the backrest.",
+        "align": "Hold both supports against their mounting blocks; use the same chair profile to align the slope.",
+        "precision": "Match the real paired angles; do not eyeball each independently.",
+        "done": ""
+      },
+      "AC:6": {
+        "why": "The cross rails connect both leaning back supports and hold the back slats.",
+        "align": "Use the actual paired supports and compare the left/right positions from the same edge.",
+        "precision": "Both rails must touch and sit parallel.",
+        "done": ""
+      },
+      "AC:7": {
+        "why": "The five slats form the chair back.",
+        "align": "Lay out all five dry before glue; start at the ends and use a small spacer or equal gaps by eye.",
+        "precision": "Decorative spacing can be eyeballed; all slats must touch the rails.",
+        "done": ""
+      },
+      "AC:8": {
+        "why": "The six seat slats create the sitting surface.",
+        "align": "Lay them across the two seat rails, dry first; compare gaps and align the front edge.",
+        "precision": "Even gaps can be judged by eye; every slat must be supported.",
+        "done": ""
+      },
+      "AC:9": {
+        "why": "The wide armrests cap the two sides and make the chair comfortable-looking.",
+        "align": "Place both dry, compare their height and front overhangs from the front.",
+        "precision": "Eyeball matching overhangs; check both rest on solid supports.",
+        "done": ""
+      }
+    },
+    "architecture": {
+      "22": {
+        "why": "The base supports both rooms and tells us how much garden space remains.",
+        "doNow": "Check the already-built base. Leave the kitchen attached.",
+        "align": "Place the loose garden floor in its real space.",
+        "precision": "Use the actual base when marking future rails.",
+        "done": "Base is flat and sturdy."
+      },
+      "23": {
+        "why": "Matching wall tops give the room a level upper edge.",
+        "doNow": "Review the already-marked wall height (140 mm, about 5 1/2 in).",
+        "align": "Compare tops from the main base, not the uneven floor.",
+        "precision": "Do not recut the existing walls.",
+        "done": "Tops match as built."
+      },
+      "24": {
+        "why": "The three walls form the kitchen shell.",
+        "doNow": "Check the existing three wall pieces. Do not cut again.",
+        "align": "The shared and right walls stand beside the floor; the back wall meets their rear ends.",
+        "precision": "Existing fit wins over nominal dimensions.",
+        "done": "All three are already cut."
+      },
+      "28": {
+        "why": "The opening lets the artwork become a real inset window.",
+        "doNow": "Review the existing traced location.",
+        "align": "The actual plastic, countertop and backsplash set the position.",
+        "precision": "Do not reposition the opening.",
+        "done": "Traced location remains unchanged."
+      },
+      "29": {
+        "why": "The artwork sits inside the wall, not behind it.",
+        "doNow": "Keep the tested window plastic loose until trim is ready.",
+        "align": "Hold the real plastic against the hole without force.",
+        "precision": "No recut or new measuring.",
+        "done": "The art fits inside the opening."
+      },
+      "33": {
+        "why": "The shared wall separates kitchen and garden and carries the bird door.",
+        "doNow": "Let the attached divider wall set.",
+        "align": "Use the actual base edge; don't pull on it.",
+        "precision": "No new measuring. Garden flap still needs checking.",
+        "done": "Wall is fixed."
+      },
+      "34": {
+        "why": "The back wall holds the window and joins the side walls.",
+        "doNow": "Let the existing back-wall glue set.",
+        "align": "Check the visible rear corner without pulling on the wall.",
+        "precision": "No recut; window and paper strip not yet confirmed.",
+        "done": "Back wall joins both side walls."
+      },
+      "35": {
+        "why": "The right wall completes the solid kitchen shell.",
+        "doNow": "Let the glued right wall set.",
+        "align": "Check furniture fits inside the real room before fixing it.",
+        "precision": "No new wall cuts.",
+        "done": "Right wall is fixed to base and back wall."
+      },
+      "36": {
+        "why": "The garden floor hides the card flap and creates the surface for the outdoor furniture.",
+        "doNow": "Set the garden floor down without glue. If it fits, glue the loose flap flat, then glue the floor onto it.",
+        "align": "Slide the floor against the shared wall; check that rails still have a ledge on the left and back. Press it flat.",
+        "precision": "Eyeball the floor placement; check actual rail space and door clearance before glue.",
+        "done": "Floor is flat, leaves a rail ledge and does not block the door."
+      },
+      "37": {
+        "why": "These eight wood strips form the two open garden wall frames that will hold the clear plastic.",
+        "doNow": "Cut eight 10 mm (3/8 in) wide strips from thick balsa: two long rails and two upright posts per frame. Grain runs along the strips.",
+        "align": "Lay wood on the base to mark actual left and rear spans. Match the frame tops to the kitchen walls using the same height reference.",
+        "precision": "Transfer spans: left ~154 mm (6 in), rear ~203 mm (8 in). Upright = real wall height minus both rail widths (~120 mm / 4 3/4 in at 140 mm). Cut matched pairs, whole mm.",
+        "done": "Eight matching strips fit the real remaining base; both frames reach the same height."
+      },
+      "38": {
+        "why": "The left wood rectangle supports the clear plastic without making it carry the frame.",
+        "doNow": "Lay the two long rails flat, with two uprights between their ends. Glue the four short ends, then add small card triangles outside the corners.",
+        "align": "Use a metal L-square and straight blocks; compare diagonals with a strip of paper.",
+        "precision": "Matching diagonals and flat joints matter; transfer lengths rather than measure twice.",
+        "done": "Frame is square and flat; glue set before lifting."
+      },
+      "39": {
+        "why": "The rear rectangle carries the back garden plastic.",
+        "doNow": "Repeat the same rectangle with the rear strips; glue four short ends, then add card triangles outside.",
+        "align": "Lay it beside the left frame and compare heights; check corners with the same square.",
+        "precision": "Both frame heights must match.",
+        "done": "Rear frame is flat and square; glue set."
+      },
+      "40": {
+        "why": "Joining the frames to the base and kitchen wall makes the garden enclosure stable.",
+        "doNow": "Stand the left and rear frames on the exposed base. Glue bottom rails and their vertical meeting edges; add folded card/wood supports only if needed.",
+        "align": "Line up their tops with the kitchen walls. Rear frame meets inside of left frame and back wall. Hold with square blocks.",
+        "precision": "Fit actual base/edges; check leaning and rocking, don't force.",
+        "done": "Frames touch base, meet each other, stand square and steady. Front stays open."
+      },
+      "41": {
+        "why": "The clear sheets fill the openings without carrying the wall's weight.",
+        "doNow": "Hold raw plastic on the outside of each wood frame. Trace with paper first, then trim; do not bake it.",
+        "align": "Use the frame outline and check overlap on all four solid rails. If joining sheets, hide seam behind a wood upright.",
+        "precision": "Trace actual dimensions; allow border for attachment without forcing.",
+        "done": "Plastic sits flat and overlaps all rails; no unsupported seam."
+      },
+      "42": {
+        "why": "Tape or small tabs hold the left clear panel without visible glue.",
+        "doNow": "Tape the sheet to the back of the left frame along its hidden wood border. If tape fails a scrap test, use card tabs glued only to wood.",
+        "align": "Follow the outer rail edges; press gently so the sheet lies flat.",
+        "precision": "Fit by eye; adhesive stays out of the opening and off clear art.",
+        "done": "Panel secure, flat, no visible glue."
+      },
+      "43": {
+        "why": "The rear clear panel completes the garden enclosure.",
+        "doNow": "Attach the back sheet the same way along its hidden wood borders.",
+        "align": "Align it against the rear frame; hide any seam behind an upright.",
+        "precision": "Fit by eye; keep the panel flat.",
+        "done": "Both panels secure; garden front open."
+      },
+      "44": {
+        "why": "Placing everything loose lets you check how the whole miniature works before fixing anything.",
+        "doNow": "Arrange the furniture and garden pieces. Open all doors/drawers; add shelves and decorations only where safe.",
+        "align": "Look from the front. Put wall shelves left of the window; leave bird door swing open.",
+        "precision": "Eyeball decorative layout, test actual movement and solid shelf mounting.",
+        "done": "Everything steady, both windows visible, front open."
+      },
+      "45": {
+        "why": "A removable top could add a ceiling or sky without blocking access.",
+        "doNow": "Optional: trace the top on paper. Make a lightweight panel that rests on wall/frame tops; no glue to box.",
+        "align": "Use the actual top edges; add light removable support only if needed.",
+        "precision": "Trace real size; leave off if it blocks light or delays finishing.",
+        "done": "Panel lifts off easily; no load on plastic walls."
+      },
+      "46": {
+        "why": "The wood blank is the working garden door.",
+        "doNow": "Use the door already cut.",
+        "align": "Compare the wood against the original doorway.",
+        "precision": "Do not remake the blank: 58 × 108 mm was nominal.",
+        "done": "Door blank is cut."
+      },
+      "47": {
+        "why": "The arch makes space for the bird artwork in the door.",
+        "doNow": "Review the already-cut arch and the actual artwork.",
+        "align": "Use the real plastic edges as the fit reference.",
+        "precision": "No more sanding if it already fits.",
+        "done": "Artwork fits without force."
+      },
+      "48": {
+        "why": "Thin face frames hide the rough arch edges and hold the artwork inside the working door.",
+        "doNow": "Trace the actual door twice on thin wood or stiff card; cut two matching face frames.",
+        "align": "Overlap art edges about 3 mm (1/8 in), keep outer edges even and the fabric hinge clear.",
+        "precision": "Trace the real door. Decorative margin can be approximate; art retention and hinge clearance cannot.",
+        "done": "Two frames fit the real door and art."
+      },
+      "49": {
+        "why": "The two face frames trap the artwork without gluing across the visible plastic.",
+        "doNow": "Glue the first frame to bare wood, let set, insert the art, then glue the other frame. Use hidden paper shims if needed.",
+        "align": "Use the actual door edge as the reference; keep the hinge bridge clear.",
+        "precision": "Fit by eye but confirm the art cannot slip out.",
+        "done": "Artwork retained, both faces neat, glue set."
+      },
+      "50": {
+        "why": "The doorway lets the bird door open into the garden.",
+        "doNow": "Keep the existing doorway location.",
+        "align": "Hold the door in its real opening.",
+        "precision": "Swing and bottom clearance must be tested later.",
+        "done": "The opening is cut; swing is untested."
+      },
+      "51": {
+        "why": "Cutting to the base removes a threshold that would block the door.",
+        "doNow": "Leave the already-cut M1 wall as it is.",
+        "align": "Check the real bare door in the flat opening.",
+        "precision": "Do not force or recut.",
+        "done": "Flat fit was confirmed."
+      },
+      "52": {
+        "why": "Two thin trim frames hold the clear kitchen window inside the wood and hide its rough cut edge.",
+        "doNow": "Fit 6 mm (about 1/4 in) trim to the real opening. Glue one face to wood, let set, insert art, then glue opposite trim to wood.",
+        "align": "Overlap wood and plastic about half each (3 mm / 1/8 in); line trim up with actual hole.",
+        "precision": "Trace actual opening; overlap by eye if secure and visible area clear.",
+        "done": "Window sits inside the wall; no glue on visible art."
+      },
+      "53": {
+        "why": "The floral paper fills the space between the countertops and the window trim.",
+        "doNow": "Put the counters in loose. Hold the paper above them, mark the real gap and glue paper to the wall.",
+        "align": "Use countertop edge and bottom window trim as guides.",
+        "precision": "Trace the actual gap; decorative side margins can be eyeballed.",
+        "done": "Paper straight, stops at trim, no forced fit."
+      },
+      "54": {
+        "why": "A working hinge lets the bird door open into the garden.",
+        "doNow": "Hold the bare door closed. Test a tape hinge; attach the two fabric tabs only after choosing the working side. Leave the flexible bridge dry.",
+        "align": "Use the higher finished floor and actual door edges to set the gap. Keep loose art out while handling.",
+        "precision": "Test the real swing, clearance and solid hinge landing; don't guess. Remove only the wallpaper under marked hinge tabs if needed.",
+        "done": "Door opens freely into garden without rubbing."
+      },
+      "55": {
+        "why": "The card wallpaper folds under the floor to link wall and base.",
+        "doNow": "Keep the existing folded C1. Check the doorway is clear.",
+        "align": "The broad flap lies flat under the floor.",
+        "precision": "Do not remake the cut strip.",
+        "done": "Card does not block the door hole."
+      },
+      "56": {
+        "why": "The two paper liners join the kitchen walls to the base beneath the floor.",
+        "doNow": "Review the already-attached C1 and C2 liners.",
+        "align": "Their floor flaps lie under the kitchen floor.",
+        "precision": "No recut or new measurements.",
+        "done": "Both faces and the kitchen floor are attached."
+      },
+      "57": {
+        "why": "C3 covers the garden side and has a flap under the garden floor.",
+        "doNow": "Check the already-attached wallpaper, not the hidden joint.",
+        "align": "Keep the remaining flap flat and clear of the door.",
+        "precision": "Actual garden floor fit still needs checking.",
+        "done": "Wallpaper attached; floor flap not confirmed."
+      },
+      "58": {
+        "why": "The kitchen walls define the room and the remaining garden footprint.",
+        "doNow": "Do not move the already-fixed kitchen shell.",
+        "align": "Use the exposed balsa base as the garden reference.",
+        "precision": "Actual remaining space must be checked before cutting rails.",
+        "done": "Kitchen shell stays fixed."
+      },
+      "59": {
+        "why": "Wallpaper finishes the wood walls and reinforces the card shell.",
+        "doNow": "Leave the attached wallpaper in place.",
+        "align": "Look for loose visible edges only; keep door and window openings clear.",
+        "precision": "No recut.",
+        "done": "All wood walls are wallpapered."
+      },
+      "60": {
+        "why": "The remaining rear flap adds a little connection under the kitchen floor.",
+        "doNow": "Leave the already-folded and trimmed flap intact.",
+        "align": "Its edge stays below the window.",
+        "precision": "Do not lift the glued floor to check it.",
+        "done": "The flap was reported clear of the window."
+      },
+      "61": {
+        "why": "The wood floor traps the paper flaps and makes the kitchen base stronger.",
+        "doNow": "Let the attached floor set. Do not lift it.",
+        "align": "Look along the finished floor for obvious rocking or lifted edges without pulling.",
+        "precision": "No new measuring.",
+        "done": "Kitchen floor and walls are glued."
+      },
+      "62": {
+        "why": "The folded scrap connects both walls so the corner is less likely to wobble or split. It replaces the flap that was cut off.",
+        "doNow": "Check for an existing strip. If missing, fold a cardstock scrap in half, test it, then glue its two outer faces to the walls.",
+        "align": "Push the fold into the inside back corner. Both wings should lie flat; avoid the window, floor and door.",
+        "precision": "By eye is fine. About 20 mm (13/16 in) wide, folded into two roughly 10 mm (3/8 in) wings, is just an example.",
+        "done": "One strip joins both walls; no duplicate if already fitted."
+      }
+    }
+  }
 }

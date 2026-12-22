@@ -106,7 +106,7 @@ assert.equal(c1.z,c2.z);assert.equal(c1.size[2],c2.size[2]);
 assert.equal(buildNumber('R'),10);
 assert.ok(objectPicker().includes('10 · Open shelf counter'));
 assert.ok(projectBuildOrder().includes('#10 · Open shelf counter'));
-for(const i of p.architecture.stepOrder){const markup=architectureDrawing(p.architecture.steps[i].object,'',false,i);assert.ok(markup.includes('<svg'),i);assert.ok(!/NaN|Infinity/.test(markup),i);}
+for(const i of p.architecture.stepOrder){const markup=architectureDrawing(p.architecture.steps[i].object,'',false,i);assert.ok(markup.includes('<svg'),i);assert.ok(!/NaN|Infinity/.test(markup),i);const c=p.guideCoaching.architecture[i];assert.ok(c.why&&c.doNow&&c.align&&c.precision&&c.done,i);const a=withGuideCamera(()=>architectureVisual(i));guideCameraAngle=45;const b=withGuideCamera(()=>architectureVisual(i));resetGuideCamera();assert.notEqual(a,b,'Architecture rotation '+i);assert.ok(!/NaN|Infinity/.test(b),i);}
 for(const open of [false,true]){const sh=finishShell(22,open);assert.ok(sh.some(q=>q.key==='Bird artwork'&&q.profile));assert.ok(sh.some(q=>q.key==='Window art inset'&&q.y>-3&&q.y+q.size[1]<0));assert.ok(sh.some(q=>q.key==='Craft-stick extension'));assert.ok(sh.every(q=>q.size.every(v=>v>0)));}
 for(const m of ['cutaway','full','none']){mode=m;assert.ok(scene().includes('data-scene-object="R" data-build-number="10"'));}
 mode='cutaway';
@@ -120,7 +120,11 @@ for(const [uid,steps] of Object.entries(p.buildGuide.guides)){
    const html=assemblyGuide(uid);
    assert.ok(html.includes('data-visual-step="1"'));
    assert.ok(html.includes('data-browse="'+uid+'"'));
-   frames++;
+   assert.ok(html.includes('data-guide-art'),uid+':'+i+':'+phase);
+   assert.ok(html.includes('data-camera="left"'));
+   assert.ok(!/NaN|Infinity/.test(html),uid+':'+i+':'+phase);
+   assert.ok(stepCoach(uid,i).why&&stepCoach(uid,i).align&&stepCoach(uid,i).precision,uid+':'+i);
+   const frame=visualFrames(uid,i)[phase];const a=withGuideCamera(()=>visualBodyGeometry(uid,steps,i,frame));guideCameraAngle=45;const b=withGuideCamera(()=>visualBodyGeometry(uid,steps,i,frame));resetGuideCamera();assert.notEqual(a,b,'Furniture rotation '+uid+':'+i+':'+phase+' '+frame.kind);assert.ok(!/NaN|Infinity/.test(b),uid+':'+i+':'+phase);frames++;
   }
  }
 }
