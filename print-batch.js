@@ -1,6 +1,15 @@
-// Millimetre-native roll templates; no printer-driver scale or offset correction.
+// Millimetre-native roll templates. Layout, SVG and art are physical millimetres;
+// the JADENS correction is applied once, only when a PDF is written.
 globalThis.PrintBatch=(()=>{
  const width=215.9, pt=72/25.4, minLength=31.75, maxLength=1000;
+ // Snapshot of provisional_corrections in the precision-thermal-printing printer
+ // profile. The driver's ImageOffsetX stays 0, so this is the only correction.
+ // page_x = (physical_x + xShift) / xScale ; page_y = physical_y / yScale.
+ const printer=Object.freeze({model:'JADENS PD-A4',profile:'2026-12-22',xShift:-4.5,xScale:1,yScale:1});
+ const targets=Object.freeze({
+  jadens:{...printer,label:'JADENS PDF',use:'Ready for the JADENS PD-A4: its offset is already applied. Print at 100%, printer offset 0.'},
+  plain:{model:'none',profile:null,xShift:0,xScale:1,yScale:1,label:'Other printer PDF',use:'True positions, no printer offset. For other printers or a tool that applies the JADENS offset itself.'}
+ });
  const num=n=>+n.toFixed(4), ascii=s=>String(s).normalize('NFKD').replace(/[×]/g,'x').replace(/[–—]/g,'-').replace(/[^\x20-\x7e]/g,'');
  const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  // Helvetica standard PDF font advances for ASCII 32–126, in thousandths of an em.
@@ -431,7 +440,7 @@ globalThis.PrintBatch=(()=>{
  }
  function art(sheet){
   const paths=[],texts=[],outer=[],extras=[];
-  let end=2, {margin,both}=sheet.options;
+  let end=2, {margin}=sheet.options;
   const line=(x,y,X,Y,weight=.2)=>paths.push({points:[[x,y],[X,Y]],weight});
   const text=(x,y,s,size,vertical=false,extra={})=>texts.push({x,y,s:ascii(s),size,vertical,...extra});
   const drawLabel=(fit,extra={})=>{
@@ -487,7 +496,11 @@ globalThis.PrintBatch=(()=>{
    const shorter=desc.replace(/\bcabinet divider\b/gi,'divider').replace(/\bopening door\b/gi,'door').replace(/\bleft\b/gi,'L').replace(/\bright\b/gi,'R').replace(/\breplacement\b/gi,'').replace(/\s+/g,' ').trim();
    // Prefer retaining words on the piece even at tiny type. Only omit secondary
    // dimensions if necessary, then use a compact description before a bare ID.
-   const candidates=[
+   // A back template repeats only its ID: the front already carries the name.
+   const candidates=a.face==='B'?[
+    {fields:[id,grainCode],named:true,grain:true},
+    {fields:[id],named:true,grain:!grainCode}
+   ]:[
     {fields:[id,desc,meta],named:true,grain:true},
     {fields:[id,shorter,meta],named:true,grain:true},
     {fields:[id,desc,grainCode],named:true,grain:true},
@@ -507,7 +520,7 @@ globalThis.PrintBatch=(()=>{
     const vertical=region.h>region.w, long=vertical?region.h:region.w,short=vertical?region.w:region.h;
     const line=[id,grainCode].filter(Boolean).join(' ');
     fit={rows:[line],size:Math.min(.8,short,long/Math.max(.1,textWidth(line,1))),vertical,region};
-    selected={named:false,grain:true};
+    selected={named:a.face==='B',grain:true};
    }
    drawLabel(fit,{role:'piece-label',piece:a.serial});
    if(!selected.named||!selected.grain){
@@ -555,28 +568,21 @@ globalThis.PrintBatch=(()=>{
    if(!candidates.length)return null;
    const r=candidates[0];free=subtractSpace(free,r);return r;
   }
-  // A mandatory 100 mm calibration reference. Use the void inside the existing
-  // roll whenever possible; otherwise a single short footer is unavoidable.
-  let reference=claim(103,5.6);
-  if(!reference){reference={x:margin,y:end+1,w:103,h:5.6};end=reference.y+reference.h}
+  // A calibration reference, in blank paper inside the layout when possible:
+  // 100 mm, else 50 mm. Only if neither fits is a 100 mm strip added.
+  let refLength=100,reference=claim(103,5.6);
+  if(!reference){refLength=50;reference=claim(53,5.6)}
+  if(!reference){refLength=100;reference={x:margin,y:end+1,w:103,h:5.6};end=reference.y+reference.h}
   const rx=Math.ceil(reference.x+.5),ry=reference.y+1.2;
-  line(rx,ry,rx+100,ry,.17);line(rx,ry-1,rx,ry+1);line(rx+100,ry-1,rx+100,ry+1);
-  text(rx+50,reference.y+3.9,'100 mm check',1.9,false,{role:'calibration'});
-  // Keep critical front/back and trim guidance, not explanatory filler.
-  function essentialNote(s){
-   const size=1.8,w=textWidth(s,size)+2;
-   let r=claim(w,3.2);
-   if(!r){r={x:margin,y:end+.6,w,h:3.2};end=r.y+r.h}
-   text(r.x+r.w/2,r.y+r.h/2,s,size,false,{role:'instruction'})
-  }
-  if(both)essentialNote('F = front / B = back. Flip left-right; keep top ticks up.');
-  if(sheet.pieces.some(a=>['blank','notch','diagonal'].includes(a.shape)))essentialNote('Trace fitted blanks; cut marked WB diagonals before freeing.');
+  line(rx,ry,rx+refLength,ry,.17);line(rx,ry-1,rx,ry+1);line(rx+refLength,ry-1,rx+refLength,ry+1);
+  text(rx+refLength/2,reference.y+3.9,refLength+' mm',1.9,false,{role:'calibration'});
+  // No explanatory notes on paper; guidance lives in the app.
   // Optional 20 mm feed reference never increases length.
   const v=claim(9,23);let verticalRef=false;
   if(v){
    const x=v.x,y=v.y;
    line(x+2,y+1.5,x+2,y+21.5,.17);line(x+1,y+1.5,x+3,y+1.5);line(x+1,y+21.5,x+3,y+21.5);
-   text(x+5,y+11.5,'20 mm check',1.6,true,{role:'calibration'});verticalRef=true;
+   text(x+5,y+11.5,'20 mm',1.6,true,{role:'calibration'});verticalRef=true;
   }
   // Rare tiny pieces may need a small callout. It contains just the ID and
   // missing words/grain once, occupies existing whitespace, and is optional.
@@ -588,31 +594,37 @@ globalThis.PrintBatch=(()=>{
     text(r.x+r.w/2,r.y+r.h/2,label,size,false,{role:'supplement',piece:a.piece});break;
    }
   }
-  return {paths,texts,end,verticalRef,contentEnd};
+  return {paths,texts,end,verticalRef,contentEnd,refLength};
  }
  const printLength=(sheet,drawing=art(sheet))=>Math.max(minLength,num(drawing.end+2));
  function svg(sheet){
   const drawing=art(sheet),{paths,texts}=drawing,H=printLength(sheet,drawing);
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+H+'" role="img" aria-label="Optimized print roll preview" style="background:white;width:100%;height:auto;display:block"><g fill="none" stroke="black">'+paths.map(p=>'<polyline points="'+p.points.map(x=>x.join(',')).join(' ')+'" stroke-width="'+p.weight+'"/>').join('')+'</g>'+texts.map(t=>'<text x="'+t.x+'" y="'+t.y+'" dominant-baseline="central" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="'+t.size+'" fill="black"'+(t.vertical?' transform="rotate(90 '+t.x+' '+t.y+')"':'')+'>'+escape(t.s)+'</text>').join('')+'</svg>';
  }
- function pdf(sheet,{shift=-4.5}={}){
-  if(![0,-4.5].includes(shift))throw Error('Unsupported printer correction');
-  const drawing=art(sheet),{paths,texts}=drawing, H=printLength(sheet,drawing), f=v=>num(v*pt), p=([x,y])=>f(x+shift)+' '+f(H-y);
+ function pdf(sheet,options={}){
+  if('shift'in options)throw Error('pdf() takes {target:"jadens"|"plain"}, not a raw shift');
+  const target=options.target??'jadens',t=targets[target];
+  if(!t)throw Error('Unknown PDF target '+target);
+  // Inputs are always physical mm; a sheet never carries a correction, so the
+  // transform below cannot stack with an earlier one.
+  const drawing=art(sheet),{paths,texts}=drawing, L=printLength(sheet,drawing), H=L/t.yScale;
+  const f=v=>num(v*pt), X=x=>(x+t.xShift)/t.xScale, Y=y=>H-y/t.yScale, p=([x,y])=>f(X(x))+' '+f(Y(y));
   const quote=s=>ascii(s).replace(/[\\()]/g,'\\$&');
   let stream='0 G 0 g\n'+paths.map(a=>f(a.weight)+' w '+a.points.map((v,i)=>p(v)+(i?' l':' m')).join(' ')+' S').join('\n')+'\n';
   // Helvetica width estimate is intentionally conservative. PDF text stays searchable.
-  for(const t of texts){
-   const size=f(t.size),offset=f(textWidth(t.s,t.size)/2);
+  for(const s of texts){
+   const size=f(s.size),offset=f(textWidth(s.s,s.size)/2);
    const baseline=-size*.32;
-   const x=f(t.x+shift),y=f(H-t.y);
-   stream+='BT /F1 '+size+' Tf '+(t.vertical?'0 -1 1 0 '+num(x+baseline)+' '+num(y+offset):'1 0 0 1 '+num(x-offset)+' '+num(y+baseline))+' Tm ('+quote(t.s)+') Tj ET\n';
+   const x=f(X(s.x)),y=f(Y(s.y));
+   stream+='BT /F1 '+size+' Tf '+(s.vertical?'0 -1 1 0 '+num(x+baseline)+' '+num(y+offset):'1 0 0 1 '+num(x-offset)+' '+num(y+baseline))+' Tm ('+quote(s.s)+') Tj ET\n';
   }
-  const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+f(width)+' '+f(H)+'] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream','<< /Title (JADENS PD-A4 miniature templates) /Subject ('+(shift?'Printer-ready; X translation -4.5 mm once; X/Y scale 1.0; do not apply correction again':'Nominal; no correction; apply current local printer profile once')+') >>'];
+  const subject=target==='jadens'?'JADENS PD-A4 profile '+t.profile+': X shift '+t.xShift+' mm, X/Y scale '+t.xScale+'/'+t.yScale+' applied once. Driver offset 0; do not correct again.':'No printer correction. Physical layout '+width+' x '+L+' mm.';
+  const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+f(width)+' '+f(H)+'] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream','<< /Title (MB Miniature templates) /Subject ('+quote(subject)+') /Keywords (mb-print-target:'+target+') >>'];
   let result='%PDF-1.4\n',offsets=[0];
   objects.forEach((o,i)=>{offsets.push(result.length);result+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
   const start=result.length;
   result+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R /Info 6 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
   return new TextEncoder().encode(result);
  }
- return {width,valid,material,config,pieceSignature,stockSignature,stockKey,planStock,pack,fixedSheet,art,svg,pdf,printLength,textWidth};
+ return {width,printer,targets,valid,material,config,pieceSignature,stockSignature,stockKey,planStock,pack,fixedSheet,art,svg,pdf,printLength,textWidth};
 })();

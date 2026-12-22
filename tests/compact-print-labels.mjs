@@ -36,7 +36,7 @@ function inspect(sheet){
   const b=bounds(t);
   assert.ok(b.x>=sheet.options.margin-eps&&b.x+b.w<=sheet.width-sheet.options.margin+eps&&b.y>=-eps&&b.y+b.h<=L+eps,'text outside printable extent: '+t.s);
  }
- assert.ok(art.paths.some(path=>Math.abs(path.points[1][0]-path.points[0][0]-100)<eps),'100 mm reference survives');
+ assert.ok([50,100].includes(art.refLength)&&art.paths.some(path=>Math.abs(path.points[1][0]-path.points[0][0]-art.refLength)<eps),'calibration reference survives');
  return art;
 }
 assert.equal(real.length,14);

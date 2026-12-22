@@ -37,9 +37,9 @@ function validate(batch,all,used,gap,settings){
   assert.ok(a.tag.includes('['),'printed stock label');
  }
  const art=B.art(sheet);
- assert.ok(art.paths.some(path=>path.points[1][0]-path.points[0][0]===100),'100 mm calibration');
+ assert.ok([50,100].includes(art.refLength)&&art.paths.some(path=>path.points[1][0]-path.points[0][0]===art.refLength),'calibration reference');
  assert.ok(sheet.headers.every(h=>h.y>=2&&h.y<sheet.length));
- assert.ok(Buffer.from(B.pdf(sheet)).toString('ascii').includes('X translation -4.5 mm once'));
+ assert.ok(Buffer.from(B.pdf(sheet)).toString('ascii').includes('X shift -4.5 mm'));
  // Compare pairwise relative placement of every front/back group with physical plan.
  for(const g of plan.groups){
   for(const face of settings.both?['F','B']:['']){

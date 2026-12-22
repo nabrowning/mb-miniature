@@ -16,12 +16,12 @@ for(const gap of [0,1,2,3])for(const both of [false,true]){
   for(const b of ps.filter(v=>v.serial!==a.serial))assert.ok(a.x+a.w+gap<=b.x+1e-5||b.x+b.w+gap<=a.x+1e-5||a.y+a.h+gap<=b.y+1e-5||b.y+b.h+gap<=a.y+1e-5,'overlap '+a.key+' '+b.key);
   if(both)assert.equal(ps.filter(v=>v.pair===a.pair).map(v=>v.face).sort().join(''),'BF');
  }
- const art=B.art(sheet);assert.ok(art.paths.some(v=>Math.abs(v.points[1][0]-v.points[0][0]-100)<1e-6));
+ const art=B.art(sheet);assert.ok([50,100].includes(art.refLength)&&art.paths.some(v=>Math.abs(v.points[1][0]-v.points[0][0]-art.refLength)<1e-6));
  assert.ok(art.texts.some(v=>v.s.includes('Upright')));
  assert.ok(art.texts.some(v=>v.s.includes('WB5')));
  for(const path of art.paths)for(const [x,y] of path.points)assert.ok(x>=5-1e-5&&x<=210.9+1e-5&&y>=0&&y<=sheet.length+1e-5,'ink outside nominal bounds');
- const pdf=Buffer.from(B.pdf(sheet)).toString('ascii'),nominal=Buffer.from(B.pdf(sheet,{shift:0})).toString('ascii');
- assert.ok(pdf.includes('/MediaBox [0 0 612 '));assert.ok(pdf.includes('X translation -4.5 mm once'));assert.ok(nominal.includes('Nominal; no correction'));assert.notEqual(pdf,nominal);
+ const pdf=Buffer.from(B.pdf(sheet)).toString('ascii'),nominal=Buffer.from(B.pdf(sheet,{target:'plain'})).toString('ascii');
+ assert.ok(pdf.includes('/MediaBox [0 0 612 '));assert.ok(pdf.includes('X shift -4.5 mm'));assert.ok(nominal.includes('No printer correction'));assert.notEqual(pdf,nominal);
  if(gap===1&&both)fs.writeFileSync('/tmp/jadens-print-batch-test.pdf',B.pdf(sheet));
 }
 assert.throws(()=>B.pack([{...items[0],w:1}],{}));
