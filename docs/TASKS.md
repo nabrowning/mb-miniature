@@ -20,7 +20,12 @@ Each session edits only its own section. Log bugs found in another area under th
 - (owned by print session)
 
 ## Packing
-- (owned by packing session)
+- [x] Part 1 (Natalie, CUT-17): saved sheets draw only selected, still-to-cut pieces; others stay as faint outlines in place; empty sheets collapse to one line; header/table/"on sheets · not on a sheet" agree with "still to cut"; banner only for real problems, plain words. Test: `tests/remaining-selection.mjs`.
+- [x] Repack diagnosis (live app, copy of Natalie's state): no feedback, 80–635 ms main-thread freeze, no console errors; a repeat click returns the identical cached layout, so it looks frozen.
+- [ ] Part 2 (approved): sheets freeze when their PDF is downloaded or a piece on them is cut; unfrozen sheets regenerate automatically on furniture/material/gap change, in a Web Worker with busy state; "Unlock and repack" per frozen sheet.
+- [ ] `packing.js` (new, loaded before app.js): guillotine + shelf candidates, wood/length/compact objectives, validated cache. Not wired in yet.
+- [ ] Scrap entry (custom sizes) and "fit a few pieces" compact finder.
+- Print session: `saved.remainingPlans[kind]` shape is unchanged. Part 2 adds optional `sheet.printedAt` (set when its PDF downloads) and `plan.retiredStock`.
 
 ## Build content
 - [x] Missing build number 10: on Dec 14 (2d60101) #10 was the kitchen right wall, which the default cutaway view hid with its label; the later UI-15 fix added the picker but never the label. Now all 25 numbered components label the cutaway and full-wall 3D scene (`tests/build-integrity.mjs`). The no-walls view still hides wall labels on purpose; the picker covers them.

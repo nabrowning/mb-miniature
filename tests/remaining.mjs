@@ -102,8 +102,9 @@ assert.equal(JSON.parse(localStorage.getItem('mb-miniature-v1')).remainingNotUsi
 assert.ok(!remainingNeedsCut(remainingItems().find(a=>a.key===other)));
 const active=remainingSheet(sh,0,0,remainingItems());
 assert.ok(!active.includes('data-remaining-cut="'+other+'"'));
-assert.equal((active.match(/class="remaining-piece"/g)||[]).length,sh.pieces.length);
-assert.ok(active.includes('Using a different &lt;scrap&gt; instead'));
+assert.equal((active.match(/class="remaining-piece"/g)||[]).length,sh.pieces.length-2,'cut and not-using pieces are not active');
+assert.equal((active.match(/class="remaining-piece-faint"/g)||[]).length,2,'they keep their outline in place');
+assert.ok(remainingPage().includes('Using a different &lt;scrap&gt; instead'));
 assert.ok(remainingPage().includes('Not using (1)'));
 assert.ok(remainingDecisionNotes().includes(reason));
 assert.ok(setRemainingNotUsing(other,'Revised reason'));
