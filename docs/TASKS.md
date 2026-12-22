@@ -37,7 +37,8 @@ Each session edits only its own section. Log bugs found in another area under th
 - [x] Repack diagnosis (live app, copy of Natalie's state): no feedback, 80–635 ms main-thread freeze, no console errors; a repeat click returned the identical cached layout, so it looked frozen. Fixed: busy state, status line, "Same layout" message, Web Worker.
 - [x] Part 2 (CUT-18): sheets freeze on PDF download or first cut; unfrozen sheets regenerate automatically (selection, material, gap, stock, scrap use) in `packing-worker.js`; unplaced pieces place themselves on free scraps; "Unlock and repack" per frozen sheet. Tests: `tests/remaining-autopack.mjs`.
 - [x] `packing.js`: guillotine + shelf candidates, wood/length/compact objectives, validated cache (`mb-miniature-pack-cache-v1`). On real pieces a 304 mm thick sheet now uses 8208 mm² instead of 24624 mm². Tests: `tests/packing.mjs`.
-- [ ] Scrap entry (custom sizes) and "fit a few pieces" compact finder (`Packing.compact` is ready).
+- [x] Your own scraps: "My scraps" has an Add scrap row (label, W × H mm, 3 mm or ~1.5 mm, grain); saved in `saved.customScraps`, part of `scrapInventory()` so packing and Print batch use them before new stock; Remove for your own ones only. Tests: `tests/scrap-finder.mjs`.
+- [x] "Fit a few pieces" (Wood tab): tick pieces, pick 1/2/3 mm, see the smallest rectangle per thickness with grain ↔ and which free scraps it fits. Preview only, saves no layout (`saved.fitFinder` keeps the picks).
 - Print session: `saved.remainingPlans[kind]` shape unchanged. New optional fields: `sheet.printedAt` (set when a remaining-sheet PDF downloads) and `plan.retiredStock`. HANDOFF's "no repack except the button" rule now applies to frozen sheets only.
 
 ## Build content
