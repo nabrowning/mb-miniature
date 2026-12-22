@@ -87,19 +87,20 @@ const checkPlan=(plan,kind)=>{
 };
 let plan=repackRemaining('wood');checkPlan(plan,'wood');
 assert.ok(plan.sheets.length>0);
-const key=plan.sheets[0].pieces[0].key,old=JSON.stringify(plan);
-setRemainingCut(key,true);
-assert.equal(JSON.stringify(saved.remainingPlans.wood),old);
-assert.equal(JSON.stringify(JSON.parse(localStorage.getItem('mb-miniature-v1')).remainingPlans.wood),old);
+const key=plan.sheets[0].pieces[0].key,old=JSON.stringify(plan),layoutOf=p=>JSON.stringify(p.sheets.map(s=>s.pieces));
+// Checked off in the sheet's own table: the sheet freezes, no piece moves.
+setRemainingCut(key,true,{kind:'wood',index:0});
+assert.equal(layoutOf(saved.remainingPlans.wood),layoutOf(plan));assert.equal(remainingSheetFrozen(saved.remainingPlans.wood.sheets[0]),'cutting');
+assert.equal(layoutOf(JSON.parse(localStorage.getItem('mb-miniature-v1')).remainingPlans.wood),layoutOf(plan));
 assert.ok(remainingItems().find(a=>a.key===key).cut);
-remainingPage();remainingPage();assert.equal(JSON.stringify(saved.remainingPlans.wood),old);
+remainingPage();remainingPage();assert.equal(layoutOf(saved.remainingPlans.wood),layoutOf(plan));
 const sh=plan.sheets[0], other=sh.pieces[1].key, reason='Using a different <scrap> instead';
 const physical=JSON.stringify([saved.cut,saved.rework,saved.work]);
 assert.ok(!remainingSheet(sh,0,0,remainingItems()).includes('data-remaining-cut="'+key+'"'));
 assert.equal(setRemainingNotUsing(other,'   '),false);
 assert.ok(setRemainingNotUsing(other,reason));
 assert.equal(JSON.stringify([saved.cut,saved.rework,saved.work]),physical);
-assert.equal(JSON.stringify(saved.remainingPlans.wood),old);
+assert.equal(layoutOf(saved.remainingPlans.wood),layoutOf(plan));
 assert.equal(JSON.parse(localStorage.getItem('mb-miniature-v1')).remainingNotUsing[other].reason,reason);
 assert.ok(!remainingNeedsCut(remainingItems().find(a=>a.key===other)));
 const active=remainingSheet(sh,0,0,remainingItems());
@@ -111,16 +112,17 @@ assert.ok(remainingPage().includes('Not using (1)'));
 assert.ok(remainingDecisionNotes().includes(reason));
 assert.ok(setRemainingNotUsing(other,'Revised reason'));
 assert.ok(remainingDecisionNotes().includes('Revised reason'));
+const withCut=JSON.stringify(saved.remainingPlans.wood);
 let next=repackRemaining('wood');checkPlan(next,'wood');
 // The cut-started sheet keeps the cut and not-using pieces exactly where they were drawn.
 const frozenSheet=next.sheets.find(s=>remainingSheetFrozen(s));
-assert.equal(JSON.stringify(frozenSheet),JSON.stringify(JSON.parse(old).sheets[0]));
+assert.equal(JSON.stringify(frozenSheet),JSON.stringify(JSON.parse(withCut).sheets[0]));
 assert.equal(next.sheets.filter(s=>s.pieces.some(a=>a.key===other)).length,1);
 assert.ok(restoreRemainingUse(other));
 assert.ok(remainingNeedsCut(remainingItems().find(a=>a.key===other)));
 assert.equal(next.sheets.filter(s=>s.pieces.some(a=>a.key===key)).length,1);
 // A repack that moves nothing reports "same" and keeps no duplicate history entry.
-if(remainingGeometry(JSON.parse(old))===remainingGeometry(next))assert.equal(saved.remainingHistory?.wood,undefined);else assert.equal(JSON.stringify(saved.remainingHistory.wood[0]),old);
+if(remainingGeometry(JSON.parse(withCut))===remainingGeometry(next))assert.equal(saved.remainingHistory?.wood,undefined);else assert.equal(JSON.stringify(saved.remainingHistory.wood[0]),withCut);
 assert.equal(JSON.stringify(saved.cutLayouts),beforeJSON);
 setRemainingCut(key,false);assert.ok(remainingItems().find(a=>a.key===key&&!a.cut));
 saved.remainingStock={...saved.remainingStock,card:[200,280,'none'],thick:[304,304,'y']};

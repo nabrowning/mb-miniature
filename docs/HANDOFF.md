@@ -21,7 +21,7 @@ Four separate concepts, never merge them:
 
 Selectors for other sessions: `remainingScopedNeedsCut(a)` (needs cutting AND furniture selected), `remainingInScope(a)`, `setRemainingScope(mode,only)` with mode `all|none|only`. Print planner should use `printableItems()` and `remainingInScope`.
 
-Remaining-cut plans (CUT-18): a sheet is frozen once its PDF downloads (`sheet.printedAt`) or a piece on it is cut; no code path moves a frozen sheet except "Unlock and repack". Unfrozen sheets regenerate through `scheduleRemainingRepack()` / `runRemainingRepack(kind)`; call `scheduleRemainingRepack()` after changing what is selected to cut.
+Remaining-cut plans (CUT-18, CUT-20): a sheet is frozen once its PDF downloads (`sheet.printedAt`) or cutting from it starts (`sheet.cutFrom`: "I cut from" on that sheet, or a check in its own cut table). A check from any other list freezes nothing. No code path moves a frozen sheet except "Unlock and repack". Unfrozen sheets regenerate through `scheduleRemainingRepack()` / `runRemainingRepack(kind)`; call `scheduleRemainingRepack()` after changing what is selected to cut.
 
 ## Tests
 All 19 `tests/*.mjs` pass at baseline. Browser tests were not run (playwright missing) at baseline.

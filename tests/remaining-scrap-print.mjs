@@ -47,7 +47,7 @@ assert.ok(remainingPage().includes('Not selected ('));
 const sh=plan.sheets.find(s=>s.stock&&remainingSheetActive(s).length>2);
 assert.ok(sh);
 const q=remainingSheetActive(sh)[0],other=remainingSheetActive(sh)[1];
-setRemainingCut(q.key,true);setRemainingNotUsing(other.key,'actual replacement');
+setRemainingCut(q.key,true,{kind:'wood',index:plan.sheets.indexOf(sh)});setRemainingNotUsing(other.key,'actual replacement');
 const active=remainingSheetActive(sh);
 assert.ok(active.length);
 assert.ok(active.every(a=>!a.key.startsWith('AC:')&&a.key!==q.key&&a.key!==other.key));
@@ -69,7 +69,7 @@ assert.ok(PrintBatch.pdf(pdf).length>100);
 if(process.env.FIXED_PDF)fs.writeFileSync(process.env.FIXED_PDF,PrintBatch.pdf(pdf));
 printState().selection={};addRemainingSheetToBatch(sh);
 assert.deepEqual(Object.keys(printState().selection).sort(),active.map(a=>a.key).sort());
-assert.equal(JSON.stringify(saved.remainingPlans.wood),old);
+assert.equal(JSON.stringify(saved.remainingPlans.wood.sheets.map(s=>s.pieces)),JSON.stringify(JSON.parse(old).sheets.map(s=>s.pieces)),'checks and batch adds move no piece');
 assert.ok(retireScrap(PrintBatch.stockKey(sh.stock)));
 assert.throws(()=>remainingSheetPdf(sh,0),/used or re-cataloged/);
 // The cut-started sheet on the retired scrap stays exactly as drawn; fresh sheets avoid that scrap.
