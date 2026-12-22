@@ -330,3 +330,7 @@ Keep all eight existing wood designs: actual supported rail spans govern cuts, m
 
 ### Saved-layout piece location previews (Dec 22)
 Hover or focus a saved cutting-layout rectangle or its matching table link to see the named furniture in 3D. Amber identifies the exact stable piece; light surrounding geometry reveals internal and rear parts. The existing dimensions, marks, grain, finish and cut status remain beside the drawing, and clicking opens the full inspector. Custom parts, unmodeled temporary guides and superseded pieces show an honest no-location message; fit-dependent structural drawings are schematic and interchangeable card pairs are examples. This is a read-only view: no cut progress, layout, geometry or stock changes.
+
+
+### Cutting checklist decisions (Dec 22)
+Check Cut to remove a piece immediately from the active list; the saved sheet drawing keeps every original mark. Find completed pieces under Already cut and uncheck to correct. Choose Not using, enter a short reason, and save; the piece is excluded from future repacks and the print picker, but not marked physically cut or installed. Edit the reason or restore the piece under Not using. Notes are stored in this browser and included in progress export; use Share all not-using notes with ChatGPT to copy them. No automatic layout changes, or remote synchronization.
