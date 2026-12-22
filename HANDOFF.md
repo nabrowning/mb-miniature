@@ -9,7 +9,7 @@
 - M2 kitchen window hole is cut; the trimmed artwork fits **inside** it. Trim and permanent installation are not confirmed. Existing floral backsplash tested below; shelves go left of window.
 - Bird artwork is trimmed to 48 × 81 mm (1 7/8 × 3 3/16 in). BD1 was cut from a planned 58 × 108 × 3 mm (2 5/16 × 4 1/4 × 1/8 in) blank; arch cut and artwork fits. M1 doorway is cut, no threshold; flat door fit verified. No confirmed hinge, swing, face trim or final artwork attachment.
 - All three wooden walls have wallpaper glued. C1/C2/C3 are cut and their vertical faces glued. C1 rear vertical flap was removed; retain its wide underfloor flap and the rear floor excess folded up inside M2 and trimmed clear of the window. C4 rear corner tie, horizontal floor flaps, wall joints and floor attachment are not confirmed.
-- Kitchen furniture mostly assembled; sink partly assembled; two wall shelf boards cut but shelves unassembled. Check actual furniture steps in app/with builder rather than assuming completions. Garden bed already made; preserve original furniture cuts.
+- Kitchen furniture mostly assembled; sink basically not assembled (builder clarified on Dec 22); revised cabinet-wide clay basin in app, with divider, pipe and rounded clay lining; check actual cabinet dimensions before cutting SN1–SN6; two wall shelf boards cut but shelves unassembled. Check actual furniture steps in app/with builder rather than assuming completions. Garden bed already made; preserve original furniture cuts.
 - Relevant build references are already in the project photo gallery. Measurements from photos are estimates unless explicitly confirmed.
 
 ## Next physical action — no glue yet

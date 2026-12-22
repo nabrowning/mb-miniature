@@ -596,11 +596,11 @@
         ],
         [
           "S4",
-          "Countertop",
+          "Countertop (superseded)",
           45,
           32,
           3,
-          "Original 45 × 32 blank retained on historical board; optional alternative only. Default is S4a–S4d. Do not cut both versions.",
+          "Old small sink plan, kept at its original cutting location. Do not cut or install for the new basin.",
           "structure"
         ],
         [
@@ -636,7 +636,7 @@
           8,
           6,
           3,
-          "8 × 6 mm blank; actual magnets unmeasured. Use actual attracted magnet pair as depth gauge. Adjust block from scrap if needed; planned position is not a measuring instruction.",
+          "Reuse original block if cut. Mount below SN1, not inside the bowl. Fit actual attracted magnet pair and closed door before gluing.",
           "joinery"
         ],
         [
@@ -645,89 +645,143 @@
           8,
           6,
           3,
-          "8 × 6 mm blank; actual magnets unmeasured. Use actual attracted magnet pair as depth gauge. Adjust block from scrap if needed; planned position is not a measuring instruction.",
+          "Reuse original block if cut. Mount below SN1, not inside the bowl. Fit actual attracted magnet pair and closed door before gluing.",
           "joinery"
         ],
         [
           "SB1",
-          "Basin Bottom",
+          "Basin Bottom (superseded)",
           34,
           18,
           1.5,
-          "Align even with actual bottom.",
+          "Old small sink plan, kept at its original cutting location. Do not cut or install for the new basin.",
           "thinSmall"
         ],
         [
           "SB2",
-          "Basin Front wall",
+          "Basin Front wall (superseded)",
           34,
           10,
           1.5,
-          "Align even with actual bottom.",
+          "Old small sink plan, kept at its original cutting location. Do not cut or install for the new basin.",
           "thinSmall"
         ],
         [
           "SB3",
-          "Basin Rear wall",
+          "Basin Rear wall (superseded)",
           34,
           10,
           1.5,
-          "Align even with actual bottom.",
+          "Old small sink plan, kept at its original cutting location. Do not cut or install for the new basin.",
           "thinSmall"
         ],
         [
           "SB4",
-          "Basin Left end",
+          "Basin Left end (superseded)",
           15,
           10,
           1.5,
-          "Sand to actual gap between long walls.",
+          "Old small sink plan, kept at its original cutting location. Do not cut or install for the new basin.",
           "thinSmall"
         ],
         [
           "SB5",
-          "Basin Right end",
+          "Basin Right end (superseded)",
           15,
           10,
           1.5,
-          "Sand to actual gap between long walls.",
+          "Old small sink plan, kept at its original cutting location. Do not cut or install for the new basin.",
           "thinSmall"
         ],
         [
           "S4a",
-          "Countertop back strip",
+          "Countertop back strip (superseded)",
           45,
           8,
           3,
-          "Back edge against wall; grain along 45 mm. Glue to short ends of S4c and S4d.",
+          "Old small sink plan, kept at its original cutting location. Do not cut or install for the new basin.",
           "sinkFrame"
         ],
         [
           "S4b",
-          "Countertop front strip",
+          "Countertop front strip (superseded)",
           45,
           10,
           3,
-          "Front edge over doors; grain along 45 mm. Glue to short ends of S4c and S4d.",
+          "Old small sink plan, kept at its original cutting location. Do not cut or install for the new basin.",
           "sinkFrame"
         ],
         [
           "S4c",
-          "Countertop left strip",
+          "Countertop left strip (superseded)",
           8,
           14,
           3,
-          "Between long strips on left; grain along 14 mm. Glue both 8 × 3 mm end faces.",
+          "Old small sink plan, kept at its original cutting location. Do not cut or install for the new basin.",
           "sinkFrame"
         ],
         [
           "S4d",
-          "Countertop right strip",
+          "Countertop right strip (superseded)",
           7,
           14,
           3,
-          "Between long strips on right; grain along 14 mm. Glue both 7 × 3 mm end faces.",
+          "Old small sink plan, kept at its original cutting location. Do not cut or install for the new basin.",
           "sinkFrame"
+        ],
+        [
+          "SN1",
+          "Basin floor / cabinet divider",
+          39,
+          27,
+          3,
+          "Nominal 39 × 27 mm (1 9/16 × 1 1/16 in). Trace the real inside width/depth; sand to fit between S1–S3.",
+          "sinkUpgrade"
+        ],
+        [
+          "SN2",
+          "Fixed front basin wall",
+          39,
+          14,
+          3,
+          "Nominal 39 × 14 mm (1 9/16 × 9/16 in). Fit on SN1, between sides; top even with S1–S3. Leave the door space clear.",
+          "sinkUpgrade"
+        ],
+        [
+          "SN3",
+          "Rear rim rail",
+          45,
+          3,
+          3,
+          "45 × 3 mm (1 3/4 × 1/8 in). Fits over S1; long grain. Match actual width.",
+          "sinkUpgrade"
+        ],
+        [
+          "SN4",
+          "Front rim rail",
+          45,
+          5,
+          3,
+          "45 × 5 mm (1 3/4 × 3/16 in). Align inside edge with SN2; outer edge overhangs door by nominal 0.5 mm.",
+          "sinkUpgrade"
+        ],
+        [
+          "SN5",
+          "Left rim rail",
+          24,
+          3,
+          3,
+          "24 × 3 mm (15/16 × 1/8 in). Fit between SN3/SN4 over S2; long grain.",
+          "sinkUpgrade"
+        ],
+        [
+          "SN6",
+          "Right rim rail",
+          24,
+          3,
+          3,
+          "24 × 3 mm (15/16 × 1/8 in). Match SN5; fit over S3.",
+          "sinkUpgrade"
         ]
       ]
     },
@@ -1862,7 +1916,8 @@
     "2026-12-14: User requested S4 as four straight-cut pieces. Default S4a 45 × 8, S4b 45 × 10, S4c 8 × 14, S4d 7 × 14 (3 mm). Same 45 × 32 footprint and opening at (8,8), 30 × 14. Original S4 blank retained; independent scrap board, 1 mm gaps.",
     "2026-12-21: Finish-today architecture supersedes separate bird window and swinging garden door. Old opening parts are historical; use actual artwork, fixed trim, card feet, wood frames with raw plastic, open front and optional removable top. Architecture step indices 0–21 are historical; new steps start at 22. Furniture dimensions and old cut records unchanged.",
     "2026-12-21 live build: M1/M3 ~151 × 140, M2 height 140 and nominal width 226; three blanks cut, M2 actual window hole cut and fits. Both artworks trimmed; kitchen inset trim both sides and floral backsplash. Working arched bird door replaces fixed plan; BD1 58 × 108 × 3 with 48 × 81 artwork inset, swing garden. Confirm real opening and clearances before cutting M1. Kitchen extension two glued craft sticks, approx 18 mm; exact width and placement not measured. Floors remain loose. Shelves cut, sink partly built, kitchen mostly assembled; no inferred step completions.",
-    "2026-12-21 later build: BD1 cut (nominal 58×108×3), arch cut and bird fits; M1 doorway cut down to base, first line 12 mm from front, width actual door + about 2 mm, 1 mm top gap. Flat fit confirmed photograph. No hinge, trim, permanent door art, or wall glue. User wants function first; all build measurements mm AND inches. Off-white structural wallpaper liners under entire floors, C1/C2 butt joint if card short, C3 garden; rear M2 ties proposed and not cut. Confirm real sheets and corner folds."
+    "2026-12-21 later build: BD1 cut (nominal 58×108×3), arch cut and bird fits; M1 doorway cut down to base, first line 12 mm from front, width actual door + about 2 mm, 1 mm top gap. Flat fit confirmed photograph. No hinge, trim, permanent door art, or wall glue. User wants function first; all build measurements mm AND inches. Off-white structural wallpaper liners under entire floors, C1/C2 butt joint if card short, C3 garden; rear M2 ties proposed and not cut. Confirm real sheets and corner folds.",
+    "2026-12-22: User/Meredith requested a cabinet-wide clay-lined sink, divider and decorative pipe. Sink not basically assembled; no assumed progress. Preserve cabinet, doors and previous cut marks. SN1–SN6 isolated new 3 mm scrap design; existing small basin and S4 frame retired. Nominal 39 × 24 mm opening, about 37 × 22 mm with 1 mm lining before corner rounding. Fit actual stock and magnetic catches; no real water."
   ],
   "wallParts": [
     [
@@ -3127,6 +3182,36 @@
       "axis": "y",
       "priority": "required",
       "reason": "Grain along the 108 mm door height; protect both narrow side stiles."
+    },
+    "S:SN1": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the long edge. Cut cross-grain ends before releasing narrow rail."
+    },
+    "S:SN2": {
+      "axis": "x",
+      "priority": "preferred",
+      "reason": "Along the long edge. Cut cross-grain ends before releasing narrow rail."
+    },
+    "S:SN3": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the long edge. Cut cross-grain ends before releasing narrow rail."
+    },
+    "S:SN4": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the long edge. Cut cross-grain ends before releasing narrow rail."
+    },
+    "S:SN5": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the long edge. Cut cross-grain ends before releasing narrow rail."
+    },
+    "S:SN6": {
+      "axis": "x",
+      "priority": "critical",
+      "reason": "Along the long edge. Cut cross-grain ends before releasing narrow rail."
     }
   },
   "workflow": [
@@ -3143,7 +3228,6 @@
       "unitIds": [
         "L",
         "B",
-        "S",
         "D",
         "R"
       ],
@@ -4880,6 +4964,48 @@
             "z-"
           ],
           "extra": "Marble on visible top and perimeter; keep mating ends, basin rim and cabinet contacts bare."
+        },
+        "S:SN1": {
+          "finished": [
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Seal only after structural glue sets; keep the bare catch/hinge contact patches clear."
+        },
+        "S:SN2": {
+          "finished": [
+            "y-"
+          ],
+          "conditional": [],
+          "extra": "Seal only after structural glue sets; keep the bare catch/hinge contact patches clear."
+        },
+        "S:SN3": {
+          "finished": [
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Seal only after structural glue sets; keep the bare catch/hinge contact patches clear."
+        },
+        "S:SN4": {
+          "finished": [
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Seal only after structural glue sets; keep the bare catch/hinge contact patches clear."
+        },
+        "S:SN5": {
+          "finished": [
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Seal only after structural glue sets; keep the bare catch/hinge contact patches clear."
+        },
+        "S:SN6": {
+          "finished": [
+            "z+"
+          ],
+          "conditional": [],
+          "extra": "Seal only after structural glue sets; keep the bare catch/hinge contact patches clear."
         }
       }
     },
@@ -4894,10 +5020,10 @@
       "B:B3": "Both faces where visible; front edge. Leave joint strips bare. Leave hinge landing bare where fitted.",
       "B:B4": "Marble: top and visible perimeter edges; underside only where exposed.",
       "B:B5": "Inside/top face and exposed front edge; underside can stay bare.",
-      "S:S1": "Inside face; exposed outer strips/edges only. Wall-facing back can stay bare.",
-      "S:S2": "Both faces where visible; front edge. Leave joint strips bare. Leave hinge landing bare where fitted.",
-      "S:S3": "Both faces where visible; front edge. Leave joint strips bare. Leave hinge landing bare where fitted.",
-      "S:S4": "Marble: top and visible perimeter edges; underside only where exposed.",
+      "S:S1": "Inside face; exposed outer strips/edges only. Wall-facing back can stay bare. Upper inner bowl area gets a thin clay liner. Leave lower hinge areas and structural glue faces clear.",
+      "S:S2": "Both faces where visible; front edge. Leave joint strips bare. Leave hinge landing bare where fitted. Upper inner bowl area gets a thin clay liner. Leave lower hinge areas and structural glue faces clear.",
+      "S:S3": "Both faces where visible; front edge. Leave joint strips bare. Leave hinge landing bare where fitted. Upper inner bowl area gets a thin clay liner. Leave lower hinge areas and structural glue faces clear.",
+      "S:S4": "Historical only; no new finishing required.",
       "S:S5": "Inside/top face and exposed front edge; underside can stay bare.",
       "D:D1": "Inside face; exposed outer strips/edges only. Wall-facing back can stay bare.",
       "D:D2": "Both faces where visible; front edge. Leave joint strips bare.",
@@ -5023,11 +5149,11 @@
       "F:FC1": "Keep fixed-wood and magnet contact faces bare.",
       "F:FC2": "Keep fixed-wood and magnet contact faces bare.",
       "O:OC1": "Keep fixed-wood and magnet contact faces bare.",
-      "S:SB1": "Seal and paint silver or glossy white after assembly; leave upper rim and glue contacts bare.",
-      "S:SB2": "Seal and paint silver or glossy white after assembly; leave upper rim and glue contacts bare.",
-      "S:SB3": "Seal and paint silver or glossy white after assembly; leave upper rim and glue contacts bare.",
-      "S:SB4": "Seal and paint silver or glossy white after assembly; leave upper rim and glue contacts bare.",
-      "S:SB5": "Seal and paint silver or glossy white after assembly; leave upper rim and glue contacts bare.",
+      "S:SB1": "Historical only; no new finishing required.",
+      "S:SB2": "Historical only; no new finishing required.",
+      "S:SB3": "Historical only; no new finishing required.",
+      "S:SB4": "Historical only; no new finishing required.",
+      "S:SB5": "Historical only; no new finishing required.",
       "M:MD1": "Visible faces sage; keep glue and hinge contacts bare.",
       "M:MD2": "Visible faces sage; keep glue and hinge contacts bare.",
       "M:MD3": "Visible faces sage; keep glue and hinge contacts bare.",
@@ -5042,11 +5168,17 @@
       "M:MK4": "Visible faces sage; keep glue and hinge contacts bare.",
       "M:MB5": "Clear; no paint.",
       "M:MK5": "Clear; no paint.",
-      "S:S4a": "Marble on top and exposed outer edge; keep butt joints and underside glue areas bare.",
-      "S:S4b": "Marble on top and exposed outer edge; keep butt joints and underside glue areas bare.",
-      "S:S4c": "Marble on top and exposed outer edge; keep butt joints and underside glue areas bare.",
-      "S:S4d": "Marble on top and exposed outer edge; keep butt joints and underside glue areas bare.",
-      "M:BD1": "Both faces and exposed edges; leave hinge spots and trim-to-wood glue contacts bare."
+      "S:S4a": "Historical only; no new finishing required.",
+      "S:S4b": "Historical only; no new finishing required.",
+      "S:S4c": "Historical only; no new finishing required.",
+      "S:S4d": "Historical only; no new finishing required.",
+      "M:BD1": "Both faces and exposed edges; leave hinge spots and trim-to-wood glue contacts bare.",
+      "S:SN1": "Bowl side or top: smooth, sealed white ceramic finish; keep glue contacts bare. Cabinet-facing surfaces may match cabinet.",
+      "S:SN2": "Bowl side or top: smooth, sealed white ceramic finish; keep glue contacts bare. Cabinet-facing surfaces may match cabinet.",
+      "S:SN3": "Bowl side or top: smooth, sealed white ceramic finish; keep glue contacts bare. Cabinet-facing surfaces may match cabinet.",
+      "S:SN4": "Bowl side or top: smooth, sealed white ceramic finish; keep glue contacts bare. Cabinet-facing surfaces may match cabinet.",
+      "S:SN5": "Bowl side or top: smooth, sealed white ceramic finish; keep glue contacts bare. Cabinet-facing surfaces may match cabinet.",
+      "S:SN6": "Bowl side or top: smooth, sealed white ceramic finish; keep glue contacts bare. Cabinet-facing surfaces may match cabinet."
     },
     "distressActions": {
       "definition": "Suggested rustic wood distressing, not a paint schedule. Distress now = exposed wood worth marking. Check fit = only if still exposed in final placement. Optional = painted appliance wear, not carved marks. Later = deferred walls. Skip = no façade distress needed.",
@@ -5341,7 +5473,7 @@
         },
         "S:S4": {
           "action": "skip",
-          "note": "Marble countertop; do not add wood distress marks."
+          "note": "Superseded; preserve old cut records only."
         },
         "S:S5": {
           "action": "skip",
@@ -5781,23 +5913,67 @@
         },
         "S:S4a": {
           "action": "skip",
-          "note": "Marble countertop; do not distress."
+          "note": "Superseded; preserve old cut records only."
         },
         "S:S4b": {
           "action": "skip",
-          "note": "Marble countertop; do not distress."
+          "note": "Superseded; preserve old cut records only."
         },
         "S:S4c": {
           "action": "skip",
-          "note": "Marble countertop; do not distress."
+          "note": "Superseded; preserve old cut records only."
         },
         "S:S4d": {
           "action": "skip",
-          "note": "Marble countertop; do not distress."
+          "note": "Superseded; preserve old cut records only."
         },
         "M:BD1": {
           "action": "later",
           "note": "Both wood faces; no distressing artwork or hinge contacts."
+        },
+        "S:SN1": {
+          "action": "skip",
+          "note": "Smooth ceramic basin support or rim; no distress."
+        },
+        "S:SN2": {
+          "action": "skip",
+          "note": "Smooth ceramic basin support or rim; no distress."
+        },
+        "S:SN3": {
+          "action": "skip",
+          "note": "Smooth ceramic basin support or rim; no distress."
+        },
+        "S:SN4": {
+          "action": "skip",
+          "note": "Smooth ceramic basin support or rim; no distress."
+        },
+        "S:SN5": {
+          "action": "skip",
+          "note": "Smooth ceramic basin support or rim; no distress."
+        },
+        "S:SN6": {
+          "action": "skip",
+          "note": "Smooth ceramic basin support or rim; no distress."
+        },
+        "S:SB1": {
+          "action": "skip",
+          "note": "Superseded; preserve old cut records only."
+        },
+        "S:SB2": {
+          "action": "skip",
+          "note": "Superseded; preserve old cut records only."
+        },
+        "S:SB3": {
+          "action": "skip",
+          "note": "Superseded; preserve old cut records only."
+        },
+        "S:SB4": {
+          "action": "skip",
+          "note": "Superseded; preserve old cut records only."
+        },
+        "S:SB5": {
+          "action": "skip",
+          "note": "Superseded; preserve old cut records only."
         }
       }
     },
@@ -5833,8 +6009,8 @@
           "note": "Inside broad face; wall-facing back hidden."
         },
         "S:S4": {
-          "faces": 2,
-          "note": "Top and exposed bottom face inside cabinet; marble on top/visible perimeter only. Leave contacts bare."
+          "faces": 0,
+          "note": "Superseded; not installed."
         },
         "S:S5": {
           "faces": 1,
@@ -6533,24 +6709,68 @@
           "note": "Transparent; no finish."
         },
         "S:S4a": {
-          "faces": 2,
-          "note": "Top and exposed underside; keep glue contacts bare."
+          "faces": 0,
+          "note": "Superseded; not installed."
         },
         "S:S4b": {
-          "faces": 2,
-          "note": "Top and exposed underside; keep glue contacts bare."
+          "faces": 0,
+          "note": "Superseded; not installed."
         },
         "S:S4c": {
-          "faces": 2,
-          "note": "Top and exposed underside; keep glue contacts bare."
+          "faces": 0,
+          "note": "Superseded; not installed."
         },
         "S:S4d": {
-          "faces": 2,
-          "note": "Top and exposed underside; keep glue contacts bare."
+          "faces": 0,
+          "note": "Superseded; not installed."
         },
         "M:BD1": {
           "faces": 2,
           "note": "Both door faces visible; leave hinge and face-trim contacts bare."
+        },
+        "S:SN1": {
+          "faces": 2,
+          "note": "Bowl surfaces are covered with clay or white finish; other visible cabinet surfaces smooth. Keep glue contacts bare."
+        },
+        "S:SN2": {
+          "faces": 2,
+          "note": "Bowl surfaces are covered with clay or white finish; other visible cabinet surfaces smooth. Keep glue contacts bare."
+        },
+        "S:SN3": {
+          "faces": 1,
+          "note": "Bowl surfaces are covered with clay or white finish; other visible cabinet surfaces smooth. Keep glue contacts bare."
+        },
+        "S:SN4": {
+          "faces": 1,
+          "note": "Bowl surfaces are covered with clay or white finish; other visible cabinet surfaces smooth. Keep glue contacts bare."
+        },
+        "S:SN5": {
+          "faces": 1,
+          "note": "Bowl surfaces are covered with clay or white finish; other visible cabinet surfaces smooth. Keep glue contacts bare."
+        },
+        "S:SN6": {
+          "faces": 1,
+          "note": "Bowl surfaces are covered with clay or white finish; other visible cabinet surfaces smooth. Keep glue contacts bare."
+        },
+        "S:SB1": {
+          "faces": 0,
+          "note": "Superseded; not installed."
+        },
+        "S:SB2": {
+          "faces": 0,
+          "note": "Superseded; not installed."
+        },
+        "S:SB3": {
+          "faces": 0,
+          "note": "Superseded; not installed."
+        },
+        "S:SB4": {
+          "faces": 0,
+          "note": "Superseded; not installed."
+        },
+        "S:SB5": {
+          "faces": 0,
+          "note": "Superseded; not installed."
         }
       }
     },
@@ -8653,136 +8873,94 @@
         "defer": "Assemble shelves on the bench now. Do not glue to wall until the window, wall and fit are confirmed."
       },
       "S:3": {
-        "title": "Lay out basin bottom",
-        "requires": [],
+        "title": "Check the big basin inside the cabinet",
+        "requires": [
+          "S:2"
+        ],
         "pieces": [
-          "S:SB1",
-          "S:SB2",
-          "S:SB3",
-          "S:SB4",
-          "S:SB5"
+          "S:SN1",
+          "S:SN2"
         ],
         "aids": [
+          "paper",
           "square"
         ],
-        "defer": "Build basin independently."
+        "defer": "Trace the actual box before any new cut."
       },
       "S:4": {
-        "title": "Glue long basin walls",
+        "title": "Glue the divider SN1",
         "requires": [
           "S:3"
         ],
         "pieces": [
-          "S:SB1",
-          "S:SB2",
-          "S:SB3"
+          "S:SN1"
         ],
         "aids": [
-          "square",
           "clamp"
         ],
-        "defer": "Keep loose if not square."
+        "defer": "Use equal 14 mm removable supports on the upside-down cabinet."
       },
       "S:5": {
-        "title": "Glue short basin walls",
+        "title": "Glue the short front basin wall SN2",
         "requires": [
           "S:4"
         ],
         "pieces": [
-          "S:SB1",
-          "S:SB2",
-          "S:SB3",
-          "S:SB4",
-          "S:SB5"
+          "S:SN2"
         ],
         "aids": [
           "clamp"
         ],
-        "defer": "Sand to fit."
+        "defer": "Leave loose until fit is confirmed."
       },
       "S:6": {
-        "title": "Make the four-piece countertop",
+        "title": "Add four narrow rim rails",
         "requires": [
           "S:5"
         ],
         "pieces": [
-          "S:S4a",
-          "S:S4b",
-          "S:S4c",
-          "S:S4d",
-          "S:SB1",
-          "S:SB2",
-          "S:SB3",
-          "S:SB4",
-          "S:SB5"
+          "S:SN3",
+          "S:SN4",
+          "S:SN5",
+          "S:SN6"
         ],
         "aids": [
-          "basin",
-          "paper",
-          "square"
+          "square",
+          "fit"
         ],
-        "defer": "Test real rim first; keep countertop loose until square and cured."
+        "defer": "Leave loose until fit is confirmed."
       },
       "S:7": {
-        "title": "Seal and paint basin",
+        "title": "Shape the clay inside the bowl",
         "requires": [
-          "S:5",
           "S:6"
         ],
         "pieces": [
-          "S:SB1",
-          "S:SB2",
-          "S:SB3",
-          "S:SB4",
-          "S:SB5"
+          "S:SC1"
         ],
         "aids": [],
-        "defer": "Finish later; leave rim bare."
+        "defer": "Let sealer and clay fully dry; work on other furniture while waiting."
       },
       "S:8": {
-        "title": "Glue basin under countertop",
+        "title": "Add the drain and pipe under SN1",
         "requires": [
-          "S:6",
           "S:7"
         ],
         "pieces": [
-          "S:S4a",
-          "S:S4b",
-          "S:S4c",
-          "S:S4d",
-          "S:SB1",
-          "S:SB2",
-          "S:SB3",
-          "S:SB4",
-          "S:SB5"
+          "S:SP1"
         ],
-        "aids": [
-          "basin",
-          "clamp"
-        ],
-        "defer": "Leave S4 loose."
+        "aids": [],
+        "defer": "Can be installed independently once clay is dry; check door clearance."
       },
       "S:9": {
-        "title": "Install countertop and basin",
+        "title": "Paint the basin glossy white",
         "requires": [
-          "S:2",
+          "S:7",
           "S:8"
         ],
-        "pieces": [
-          "S:S4a",
-          "S:S4b",
-          "S:S4c",
-          "S:S4d",
-          "S:SB1",
-          "S:SB2",
-          "S:SB3",
-          "S:SB4",
-          "S:SB5"
-        ],
-        "aids": [
-          "fit"
-        ],
-        "defer": "Carcass may proceed first."
+        "pieces": [],
+        "aids": [],
+        "defer": "Let finish dry; keep lower cupboard clear."
       },
       "S:10": {
         "title": "Hang left door S6",
@@ -8833,21 +9011,21 @@
         "title": "Fit fixed catch S8 / S9",
         "requires": [
           "S:10",
-          "S:11"
+          "S:11",
+          "S:4"
         ],
         "pieces": [
           "S:S8",
           "S:S9",
-          "S:S6",
-          "S:S7",
           "S:Magnets-S6",
           "S:Magnets-S7"
         ],
         "aids": [
           "catchBlock",
-          "clamp"
+          "fit"
         ],
-        "defer": "Optional; verify tub clearance."
+        "defer": "Optional if no space; defer until magnet fit confirmed.",
+        "prepOnly": true
       },
       "S:14": {
         "title": "Install magnetic door catches",
@@ -8863,7 +9041,8 @@
         "aids": [
           "fit"
         ],
-        "defer": "Optional magnetic closure."
+        "defer": "Optional magnetic closure.",
+        "prepOnly": true
       },
       "S:15": {
         "title": "Make and attach optional faucet",
@@ -8872,27 +9051,27 @@
         ],
         "pieces": [
           "S:SF1",
-          "S:S4a",
-          "S:S4b",
-          "S:S4c",
-          "S:S4d"
+          "S:SN3"
         ],
         "aids": [
           "fit"
         ],
-        "defer": "Optional faucet; installation can proceed.",
+        "defer": "Optional; use actual faucet base.",
         "prepOnly": true
       },
       "S:16": {
         "title": "Install in the miniature",
         "requires": [
-          "S:9"
+          "S:9",
+          "S:10",
+          "S:11",
+          "S:12"
         ],
         "pieces": [],
         "aids": [
           "fit"
         ],
-        "defer": "Dry-place only."
+        "defer": "Place loose beside left counter. Magnets and faucet may wait."
       },
       "AC:0": {
         "title": "Match the rear feet",
@@ -10106,12 +10285,12 @@
           "parts": [
             "S1"
           ],
-          "text": "Test the fit without glue S1 against S2, S3, S5. Remove the back temporarily. Coat only the exposed rear edges of the three existing pieces, then seat the back even with bottom and sides. No measuring strips.",
+          "text": "Put together without glue S1 against S2, S3, S5. Remove the back temporarily. Coat only the exposed rear edges of the three existing pieces, then seat the back even with bottom and sides. No measuring strips.",
           "scene": "main",
           "setup": {
             "tool": "Flat surface + L-ruler",
             "glue": "Coat rear edges of S2, S3, S5 only.",
-            "check": "Top opening is square and the countertop dry-fits."
+            "check": "Top opening is square; all three top edges are even."
           },
           "glue": [
             {
@@ -10133,195 +10312,158 @@
           "visualNote": "Glue exposed rear edges · seat S1"
         },
         {
-          "title": "Lay out basin bottom",
-          "parts": [
-            "SB1"
-          ],
-          "scene": "sinkBasin",
-          "text": "Lay SB1 flat with 34 mm edge toward you. Test the fit without glue four walls on top; short ends between long walls. Use base as gauge.",
-          "glue": [],
-          "glueInstruction": "No glue.",
-          "fitCheck": true,
-          "visualNote": "Dry-fit only"
-        },
-        {
-          "title": "Glue long basin walls",
-          "parts": [
-            "SB2",
-            "SB3"
-          ],
-          "scene": "sinkBasin",
-          "text": "Glue the bottom 34 mm edges of SB2/SB3 onto SB1, flush along its long edges. Square and cure.",
-          "glue": [
-            {
-              "piece": "SB2",
-              "face": "z-",
-              "where": "34 mm bottom edge on SB1"
-            },
-            {
-              "piece": "SB3",
-              "face": "z-",
-              "where": "34 mm bottom edge on SB1"
-            }
-          ],
-          "glueInstruction": "Glue only named bare contact surfaces."
-        },
-        {
-          "title": "Glue short basin walls",
-          "parts": [
-            "SB4",
-            "SB5"
-          ],
-          "scene": "sinkBasin",
-          "text": "Sand both 15 mm ends together to fit between long walls. Glue bottom and both ends; keep even with SB1.",
-          "glue": [
-            {
-              "piece": "SB4",
-              "face": "z-",
-              "where": "Bottom edge on SB1"
-            },
-            {
-              "piece": "SB4",
-              "face": "y-",
-              "where": "End touching SB3"
-            },
-            {
-              "piece": "SB4",
-              "face": "y+",
-              "where": "End touching SB2"
-            },
-            {
-              "piece": "SB5",
-              "face": "z-",
-              "where": "Bottom edge on SB1"
-            },
-            {
-              "piece": "SB5",
-              "face": "y-",
-              "where": "End touching SB3"
-            },
-            {
-              "piece": "SB5",
-              "face": "y+",
-              "where": "End touching SB2"
-            }
-          ],
-          "glueInstruction": "Glue only named bare contact surfaces."
-        },
-        {
-          "title": "Make the four-piece countertop",
-          "parts": [
-            "S4",
-            "S4a",
-            "S4b",
-            "S4c",
-            "S4d"
-          ],
-          "scene": "sinkTop",
-          "text": "Test the real basin under a 30 × 14 mm paper opening first. Lay S4a (45 × 8) at the back and S4b (45 × 10) at the front. Fit S4c (8 × 14) on the left and S4d (7 × 14) on the right between them. Keep the 30 × 14 hole empty. On wax paper, glue both short ends of S4c and S4d; use the L-square to keep the outside 45 × 32 mm. Let dry flat. If using the original solid S4 blank instead, test the paper opening and cut only that opening; no extra strips needed. Do not attach to the cabinet yet.",
-          "glue": [
-            {
-              "piece": "S4c",
-              "face": "y-",
-              "where": "8 × 3 mm end touching S4a"
-            },
-            {
-              "piece": "S4c",
-              "face": "y+",
-              "where": "8 × 3 mm end touching S4b"
-            },
-            {
-              "piece": "S4d",
-              "face": "y-",
-              "where": "7 × 3 mm end touching S4a"
-            },
-            {
-              "piece": "S4d",
-              "face": "y+",
-              "where": "7 × 3 mm end touching S4b"
-            }
-          ],
-          "glueInstruction": "Only four short end faces; no glue inside the opening. Cure flat on wax paper.",
-          "sinkAction": "frame",
-          "fitCheck": true,
-          "visualNote": "45 × 32 mm outside; 30 × 14 mm hole. Keep loose."
-        },
-        {
-          "title": "Seal and paint basin",
+          "title": "Check the big basin inside the cabinet",
           "parts": [],
-          "scene": "sinkTop",
-          "text": "Seal and paint interior silver or glossy white. Paint a tiny dark/silver drain dot; no real hole. Keep upper wall rims and S4 bottom face contact bare. Seal opening edges to match; finish marble top. Let dry.",
+          "scene": "main",
+          "text": "After the cabinet body is square, put a paper rectangle inside the box. Trace between S2 and S3, from S1 to the front of the sides. This is SN1 (nominal 39 × 27 mm (1 9/16 × 1 1/16 in)). SN2 is 14 mm (9/16 in) tall and fits across the same width. Leave 14 mm from divider top to cabinet top; test the doors at the front. No glue; do not use SB1–SB5 or old S4.",
           "glue": [],
-          "glueInstruction": "No glue.",
-          "sinkAction": "finish",
-          "fitCheck": true
+          "glueInstruction": "No structural glue.",
+          "sinkAction": "upgradeFit",
+          "fitCheck": true,
+          "visualNote": "39 × 24 mm bare opening; verify actual cabinet."
         },
         {
-          "title": "Glue basin under countertop",
+          "title": "Glue the divider SN1",
           "parts": [
-            "SB1",
-            "SB2",
-            "SB3",
-            "SB4",
-            "SB5"
-          ],
-          "scene": "sinkTop",
-          "text": "Lay S4 upside down on protected flat surface. Center real basin mouth over opening. Glue upper rim of SB2–SB5 only, press gently, cure and flip. Check gaps and test the fit without glue on cabinet.",
-          "glue": [
-            {
-              "piece": "SB2",
-              "face": "z+",
-              "where": "Upper rim touching bottom face of S4"
-            },
-            {
-              "piece": "SB3",
-              "face": "z+",
-              "where": "Upper rim touching bottom face of S4"
-            },
-            {
-              "piece": "SB4",
-              "face": "z+",
-              "where": "Upper rim touching bottom face of S4"
-            },
-            {
-              "piece": "SB5",
-              "face": "z+",
-              "where": "Upper rim touching bottom face of S4"
-            }
-          ],
-          "glueInstruction": "Glue only named bare contact surfaces.",
-          "visualNote": "Tub hangs below S4; keep hole clear."
-        },
-        {
-          "title": "Install countertop and basin",
-          "parts": [
-            "S4",
-            "SB1",
-            "SB2",
-            "SB3",
-            "SB4",
-            "SB5"
+            "SN1"
           ],
           "scene": "main",
-          "text": "Test the fit without glue assembly; match rear and side edges. Check catch and hinge clearance. Glue top edges of S1–S3 only and lower assembly together. If S4 already attached do not pry off; assess access from below.",
+          "text": "Turn the glued cabinet upside down on a flat table. Use two equal 14 mm tall card/scrap supports on the table, one near each side, to hold the TOP face of SN1 14 mm below the cabinet top. Test the supports and panel without glue. Glue the two short side edges and back edge of SN1 only; keep front edge and underside bare. Let set, turn upright and remove supports.",
           "glue": [
             {
-              "piece": "S1",
-              "face": "z+",
-              "where": "Top edge touching bottom face of S4"
+              "piece": "SN1",
+              "face": "x-",
+              "where": "27 × 3 mm left edge to inside S2"
             },
             {
-              "piece": "S2",
-              "face": "z+",
-              "where": "Top edge touching bottom face of S4"
+              "piece": "SN1",
+              "face": "x+",
+              "where": "27 × 3 mm right edge to inside S3"
             },
             {
-              "piece": "S3",
-              "face": "z+",
-              "where": "Top edge touching bottom face of S4"
+              "piece": "SN1",
+              "face": "y-",
+              "where": "39 × 3 mm rear edge to S1"
             }
           ],
-          "glueInstruction": "Glue only named bare contact surfaces."
+          "glueInstruction": "Glue only the listed bare wood faces; let it set.",
+          "sinkAction": "divider",
+          "visualNote": "SN1 top is 14 mm below cabinet top."
+        },
+        {
+          "title": "Glue the short front basin wall SN2",
+          "parts": [
+            "SN2"
+          ],
+          "scene": "main",
+          "text": "Stand SN2 on the front edge of SN1, behind the doors. The top is even with the sides and back. Glue its 39 × 3 mm bottom edge and both 14 × 3 mm ends. Check the cabinet doors still close without hitting SN2; let glue set.",
+          "glue": [
+            {
+              "piece": "SN2",
+              "face": "z-",
+              "where": "39 × 3 mm bottom edge on SN1"
+            },
+            {
+              "piece": "SN2",
+              "face": "x-",
+              "where": "14 × 3 mm end to S2"
+            },
+            {
+              "piece": "SN2",
+              "face": "x+",
+              "where": "14 × 3 mm end to S3"
+            }
+          ],
+          "glueInstruction": "Glue only the listed bare wood faces; let it set."
+        },
+        {
+          "title": "Add four narrow rim rails",
+          "parts": [
+            "SN3",
+            "SN4",
+            "SN5",
+            "SN6"
+          ],
+          "scene": "main",
+          "text": "Put SN3 over S1 and SN4 over SN2, even with the inner basin edges. Fit SN5 and SN6 between them above the two side walls. The outside stays 45 × 32 mm (1 3/4 × 1 1/4 in) and top is 48 mm (1 7/8 in) high. Put a thin layer of glue on the bare underside of each rail where wood touches. Glue both short ends of SN5/SN6 to the adjacent rails. Check that doors swing below the front rail. Let set.",
+          "glue": [
+            {
+              "piece": "SN3",
+              "face": "z-",
+              "where": "Only wood contact on top of S1"
+            },
+            {
+              "piece": "SN4",
+              "face": "z-",
+              "where": "Only wood contact on top of SN2 and side ends; do not glue overhang or doors"
+            },
+            {
+              "piece": "SN5",
+              "face": "z-",
+              "where": "24 × 3 mm underside on S2"
+            },
+            {
+              "piece": "SN6",
+              "face": "z-",
+              "where": "24 × 3 mm underside on S3"
+            },
+            {
+              "piece": "SN5",
+              "face": "y-",
+              "where": "3 × 3 mm end to SN3"
+            },
+            {
+              "piece": "SN5",
+              "face": "y+",
+              "where": "3 × 3 mm end to SN4"
+            },
+            {
+              "piece": "SN6",
+              "face": "y-",
+              "where": "3 × 3 mm end to SN3"
+            },
+            {
+              "piece": "SN6",
+              "face": "y+",
+              "where": "3 × 3 mm end to SN4"
+            }
+          ],
+          "glueInstruction": "Glue only the listed bare wood faces; let it set.",
+          "visualNote": "39 × 24 mm bare opening (1 9/16 × 15/16 in); verify actual fit."
+        },
+        {
+          "title": "Shape the clay inside the bowl",
+          "parts": [
+            "SC1"
+          ],
+          "scene": "main",
+          "text": "Seal the bare balsa bowl with a compatible sealer; test adhesion on scrap and let dry. Press a thin, roughly 1–2 mm air-dry clay layer onto SN1, inner side/back and SN2 faces. Use a damp fingertip or rounded tool sparingly to smooth the four corners and floor-wall joins. Keep clay off door/hinge/catch surfaces. Follow the clay label; let dry fully. Do not bake the cabinet or fill with water. If adhesion fails, use a thin cured shell or compatible glue after a scrap test.",
+          "glue": [],
+          "glueInstruction": "No structural glue.",
+          "sinkAction": "clay",
+          "visualNote": "Thin clay only inside; nominal model uses 1 mm."
+        },
+        {
+          "title": "Add the drain and pipe under SN1",
+          "parts": [
+            "SP1"
+          ],
+          "scene": "main",
+          "text": "Mark the center of the basin floor. Paint a small silver or dark drain dot on the dry clay. Under SN1 at that same spot, attach a short straw or bent wire as a pretend drainpipe. Glue its top end only to bare divider underside; turn toward the back. Check closed doors and floor clearance. No drilling, no working drain.",
+          "glue": [],
+          "glueInstruction": "No structural glue.",
+          "sinkAction": "pipe",
+          "visualNote": "Pipe hangs from underside; drain dot above."
+        },
+        {
+          "title": "Paint the basin glossy white",
+          "parts": [],
+          "scene": "main",
+          "text": "After the clay is fully dry, check for cracks and repair gently if needed. Paint the clay and all visible rim surfaces glossy white (or a ceramic finish). Keep the lower cupboard, bare magnet contacts and door edges clean; let finish dry. This is a decorative miniature, not a watertight sink.",
+          "glue": [],
+          "glueInstruction": "No structural glue.",
+          "sinkAction": "ceramic",
+          "visualNote": "Rounded white bowl and open lower cupboard."
         },
         {
           "title": "Hang left door S6",
@@ -10395,26 +10537,22 @@
             "S9"
           ],
           "scene": "main",
-          "catchLanding": true,
-          "text": "With cured hinges, temporarily tape the attracted pair to the bare rear free edge. Close door flush and test the fit without glue block behind magnets. Mark contact, remove magnets, glue block only to bottom face of S4. Let the glue set; check real magnet depth and flush closure. Keep magnet face bare. Existing reliable fixed landing may be used instead. Basin ends at y=24; blocks start y=25 nominally. check real clearance; relocate or omit if needed.",
-          "setup": {
-            "tool": "Actual magnet pair + removable tape + closed door",
-            "glue": "Only block-to-fixed wood contact; no magnets yet.",
-            "check": "Block stationary, door closes flush, pair fits."
-          },
+          "text": "With both doors hinged and closed, hold the attracted magnet pair behind each door free edge. Fit S8/S9 under SN1 near the front. Adjust the block setback to the real pair, then glue block TOP faces to SN1 underside only. Keep the pipe and doors clear. If there is no room, defer or omit the magnets.",
           "glue": [
             {
               "piece": "S8",
               "face": "z+",
-              "where": "Fixed wood contact; adjust to actual magnet stack"
+              "where": "Only bare top face touching underside of SN1"
             },
             {
               "piece": "S9",
               "face": "z+",
-              "where": "Fixed wood contact; adjust to actual magnet stack"
+              "where": "Only bare top face touching underside of SN1"
             }
           ],
-          "visualNote": "Nominal block position; actual pair sets setback."
+          "glueInstruction": "Glue only the listed bare wood faces; let it set.",
+          "catchLanding": true,
+          "visualNote": "Catches below divider; actual magnet stack sets gap."
         },
         {
           "title": "Install magnetic door catches",
@@ -10431,15 +10569,17 @@
             "SF1"
           ],
           "scene": "main",
-          "text": "Bend thin craft wire into 10 mm high spout with about 6 mm reach; use tiny 3 mm bead or scrap base. Place base 23 mm from left, 4 mm from rear, spout over opening. Glue base only. Skip if unavailable.",
+          "text": "Bend craft wire into a small spout about 10 mm (3/8 in) high. Try its base over the 3 mm rear rail SN3; use the wall immediately behind instead if the actual base is wider. Attach only after checking it is stable and reaches over the bowl. No glue in the bowl.",
           "glue": [
             {
               "piece": "SF1",
               "face": "z-",
-              "where": "Base footprint on S4 rear deck"
+              "where": "Only actual base contact on SN3 if it fits"
             }
           ],
-          "glueInstruction": "Glue only named bare contact surfaces."
+          "glueInstruction": "Glue only the listed bare wood faces; let it set.",
+          "referenceOnly": true,
+          "visualNote": "Optional; check actual base and rear wall."
         },
         {
           "title": "Install in the miniature",
@@ -12535,10 +12675,11 @@
       },
       "S": {
         "extras": [
-          "Five new thin balsa basin pieces SB1–SB5; seal and paint.",
-          "Default S4a–S4d: four 3 mm strips; use paper opening test and square. Original S4 blank optional; do not cut both versions.",
-          "Optional SF1 craft-wire faucet and base; actual stock unknown.",
-          "S8/S9 test actual magnets and tub clearance."
+          "New SN1–SN6 are 3 mm wood; confirm actual cabinet fit before cutting. Old S4 and SB pieces are retired.",
+          "Air-dry clay, compatible sealer and glossy white paint. Test on scrap; keep clay thin and dry fully.",
+          "Pipe: short straw or bent wire, actual fit only. Drain dot above, pipe glued underneath.",
+          "Two equal 14 mm tall scrap/card supports, no glue. Use with cabinet upside down.",
+          "Optional SF1 faucet; reused S8/S9 catch blocks mount below SN1."
         ]
       },
       "B": {
@@ -13044,13 +13185,23 @@
       },
       {
         "id": "SF1",
-        "target": "S4",
-        "name": "Optional bent-wire faucet",
+        "target": "SN3",
+        "name": "Optional bent-wire faucet (check rear rim fit)",
         "kind": "faucet",
         "w": 3,
         "h": 10,
         "x": 23,
-        "z": 4
+        "z": 1.5
+      },
+      {
+        "id": "SP1",
+        "target": "SN1",
+        "name": "Decorative drainpipe (straw or wire) and painted drain dot",
+        "kind": "sinkpipe",
+        "w": 3,
+        "h": 18,
+        "x": 22.5,
+        "z": 15
       }
     ],
     "D": [
@@ -13133,14 +13284,14 @@
       "S": [
         {
           "part": "S6",
-          "landing": "Bare front face of fixed S8, opposite bare rear of S6. Use actual pair to establish setback/polarity. Never attach to a moving door.",
+          "landing": "Front face of S8 below SN1 divider; opposite bare rear of S6. Test actual pair and closed door; keep clay and movable door dry. Shift block or skip if it cannot fit.",
           "side": "left",
           "blocked": false,
           "fixedPart": "S8"
         },
         {
           "part": "S7",
-          "landing": "Bare front face of fixed S9, opposite bare rear of S7. Use actual pair to establish setback/polarity. Never attach to a moving door.",
+          "landing": "Front face of S9 below SN1 divider; opposite bare rear of S7. Test actual pair and closed door; keep clay and movable door dry. Shift block or skip if it cannot fit.",
           "side": "right",
           "blocked": false,
           "fixedPart": "S9"
@@ -13230,14 +13381,14 @@
           "key": "S8",
           "x": 14.25,
           "y": 25,
-          "z": 39,
+          "z": 22,
           "o": "xz"
         },
         {
           "key": "S9",
           "x": 22.75,
           "y": 25,
-          "z": 39,
+          "z": 22,
           "o": "xz"
         }
       ],
@@ -13409,35 +13560,40 @@
     }
   },
   "sink": {
-    "revision": 2,
+    "revision": 3,
     "basin": {
-      "x": 6,
-      "y": 6,
-      "w": 34,
-      "d": 18,
-      "wallHeight": 10,
+      "x": 3,
+      "y": 3,
+      "w": 39,
+      "d": 24,
+      "wallHeight": 14,
+      "floorZ": 28,
+      "floorTop": 31,
+      "rimZ": 45,
+      "linerThickness": 1,
       "parts": [
-        "SB1",
-        "SB2",
-        "SB3",
-        "SB4",
-        "SB5"
+        "SN1",
+        "SN2",
+        "SN3",
+        "SN4",
+        "SN5",
+        "SN6"
       ]
     },
     "opening": {
-      "x": 8,
-      "y": 8,
-      "w": 30,
-      "d": 14
+      "x": 3,
+      "y": 3,
+      "w": 39,
+      "d": 24
     },
     "faucet": {
       "x": 23,
-      "y": 4,
+      "y": 1.5,
       "height": 10,
       "reach": 6,
-      "material": "Optional bent craft wire with small base; actual stock unconfirmed."
+      "material": "Optional bent craft wire. Rear rail is only 3 mm wide; check base, use rear-wall mounting if needed."
     },
-    "note": "Four-piece S4 is default; original blank optional. Test actual basin rim, cabinet and magnets before glue. Nominal magnet clearance 1 mm.",
+    "note": "Builder confirmed cabinet is not assembled. Integrated clay-lined bowl uses cabinet sides/back, SN1 divider, SN2 fixed front wall, four narrow rim rails. Existing cuts and cabinet footprint preserved. All new sizes nominal; trace real wood before cutting. Decorative only, never fill with water.",
     "frame": {
       "stock": [
         92,
@@ -13479,6 +13635,790 @@
         ]
       ],
       "note": "Default four-piece top. 1 mm gaps; side strips rotated on board to align long grain. Original S4 blank optional."
+    },
+    "design": "integrated-clay",
+    "historical": {
+      "revision": 2,
+      "basin": {
+        "x": 6,
+        "y": 6,
+        "w": 34,
+        "d": 18,
+        "wallHeight": 10,
+        "parts": [
+          "SB1",
+          "SB2",
+          "SB3",
+          "SB4",
+          "SB5"
+        ]
+      },
+      "opening": {
+        "x": 8,
+        "y": 8,
+        "w": 30,
+        "d": 14
+      },
+      "frame": {
+        "stock": [
+          92,
+          20
+        ],
+        "grain": "x",
+        "parts": [
+          "S4a",
+          "S4b",
+          "S4c",
+          "S4d"
+        ],
+        "rows": [
+          [
+            "S:S4b",
+            "S:S4a"
+          ],
+          [
+            "S:S4c",
+            "S:S4d"
+          ]
+        ],
+        "positions": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            38,
+            8
+          ]
+        ],
+        "note": "Default four-piece top. 1 mm gaps; side strips rotated on board to align long grain. Original S4 blank optional."
+      },
+      "guide": [
+        {
+          "title": "Start with the bottom",
+          "parts": [
+            "S5"
+          ],
+          "text": "Lay S5 flat. Put S2 and S3 alongside its two short ends; stand S1 behind them as a test the fit without glue fence. All bottom edges touch the work surface.",
+          "scene": "main",
+          "setup": {
+            "tool": "Flat work surface + actual side and back pieces",
+            "glue": "No glue yet.",
+            "check": "Bottom fits between sides; rear edges line up."
+          },
+          "glue": [],
+          "glueInstruction": "No glue in this step."
+        },
+        {
+          "title": "Attach both sides",
+          "parts": [
+            "S2",
+            "S3"
+          ],
+          "text": "Stand S2 and S3 against the short edges of S5. Their lower edges stay even with the bottom face of the bottom. Use S1 temporarily as the rear fence.",
+          "scene": "main",
+          "setup": {
+            "tool": "Corner clamps + flat surface",
+            "glue": "Glue the two bottom-to-side joints only. Leave the back loose until the next step.",
+            "check": "Both sides are upright; the back fits across them without force."
+          },
+          "glue": [
+            {
+              "piece": "S5",
+              "face": "x-",
+              "where": "Full left short edge; meets inside of S2"
+            },
+            {
+              "piece": "S5",
+              "face": "x+",
+              "where": "Full right short edge; meets inside of S3"
+            }
+          ]
+        },
+        {
+          "title": "Attach the back",
+          "parts": [
+            "S1"
+          ],
+          "text": "Test the fit without glue S1 against S2, S3, S5. Remove the back temporarily. Coat only the exposed rear edges of the three existing pieces, then seat the back even with bottom and sides. No measuring strips.",
+          "scene": "main",
+          "setup": {
+            "tool": "Flat surface + L-ruler",
+            "glue": "Coat rear edges of S2, S3, S5 only.",
+            "check": "Top opening is square and the countertop dry-fits."
+          },
+          "glue": [
+            {
+              "piece": "S2",
+              "face": "y-",
+              "where": "Exposed rear edge touching S1"
+            },
+            {
+              "piece": "S3",
+              "face": "y-",
+              "where": "Exposed rear edge touching S1"
+            },
+            {
+              "piece": "S5",
+              "face": "y-",
+              "where": "Exposed rear edge touching S1"
+            }
+          ],
+          "visualNote": "Glue exposed rear edges · seat S1"
+        },
+        {
+          "title": "Lay out basin bottom",
+          "parts": [
+            "SB1"
+          ],
+          "scene": "sinkBasin",
+          "text": "Lay SB1 flat with 34 mm edge toward you. Test the fit without glue four walls on top; short ends between long walls. Use base as gauge.",
+          "glue": [],
+          "glueInstruction": "No glue.",
+          "fitCheck": true,
+          "visualNote": "Dry-fit only"
+        },
+        {
+          "title": "Glue long basin walls",
+          "parts": [
+            "SB2",
+            "SB3"
+          ],
+          "scene": "sinkBasin",
+          "text": "Glue the bottom 34 mm edges of SB2/SB3 onto SB1, flush along its long edges. Square and cure.",
+          "glue": [
+            {
+              "piece": "SB2",
+              "face": "z-",
+              "where": "34 mm bottom edge on SB1"
+            },
+            {
+              "piece": "SB3",
+              "face": "z-",
+              "where": "34 mm bottom edge on SB1"
+            }
+          ],
+          "glueInstruction": "Glue only named bare contact surfaces."
+        },
+        {
+          "title": "Glue short basin walls",
+          "parts": [
+            "SB4",
+            "SB5"
+          ],
+          "scene": "sinkBasin",
+          "text": "Sand both 15 mm ends together to fit between long walls. Glue bottom and both ends; keep even with SB1.",
+          "glue": [
+            {
+              "piece": "SB4",
+              "face": "z-",
+              "where": "Bottom edge on SB1"
+            },
+            {
+              "piece": "SB4",
+              "face": "y-",
+              "where": "End touching SB3"
+            },
+            {
+              "piece": "SB4",
+              "face": "y+",
+              "where": "End touching SB2"
+            },
+            {
+              "piece": "SB5",
+              "face": "z-",
+              "where": "Bottom edge on SB1"
+            },
+            {
+              "piece": "SB5",
+              "face": "y-",
+              "where": "End touching SB3"
+            },
+            {
+              "piece": "SB5",
+              "face": "y+",
+              "where": "End touching SB2"
+            }
+          ],
+          "glueInstruction": "Glue only named bare contact surfaces."
+        },
+        {
+          "title": "Make the four-piece countertop",
+          "parts": [
+            "S4",
+            "S4a",
+            "S4b",
+            "S4c",
+            "S4d"
+          ],
+          "scene": "sinkTop",
+          "text": "Test the real basin under a 30 × 14 mm paper opening first. Lay S4a (45 × 8) at the back and S4b (45 × 10) at the front. Fit S4c (8 × 14) on the left and S4d (7 × 14) on the right between them. Keep the 30 × 14 hole empty. On wax paper, glue both short ends of S4c and S4d; use the L-square to keep the outside 45 × 32 mm. Let dry flat. If using the original solid S4 blank instead, test the paper opening and cut only that opening; no extra strips needed. Do not attach to the cabinet yet.",
+          "glue": [
+            {
+              "piece": "S4c",
+              "face": "y-",
+              "where": "8 × 3 mm end touching S4a"
+            },
+            {
+              "piece": "S4c",
+              "face": "y+",
+              "where": "8 × 3 mm end touching S4b"
+            },
+            {
+              "piece": "S4d",
+              "face": "y-",
+              "where": "7 × 3 mm end touching S4a"
+            },
+            {
+              "piece": "S4d",
+              "face": "y+",
+              "where": "7 × 3 mm end touching S4b"
+            }
+          ],
+          "glueInstruction": "Only four short end faces; no glue inside the opening. Cure flat on wax paper.",
+          "sinkAction": "frame",
+          "fitCheck": true,
+          "visualNote": "45 × 32 mm outside; 30 × 14 mm hole. Keep loose."
+        },
+        {
+          "title": "Seal and paint basin",
+          "parts": [],
+          "scene": "sinkTop",
+          "text": "Seal and paint interior silver or glossy white. Paint a tiny dark/silver drain dot; no real hole. Keep upper wall rims and S4 bottom face contact bare. Seal opening edges to match; finish marble top. Let dry.",
+          "glue": [],
+          "glueInstruction": "No glue.",
+          "sinkAction": "finish",
+          "fitCheck": true
+        },
+        {
+          "title": "Glue basin under countertop",
+          "parts": [
+            "SB1",
+            "SB2",
+            "SB3",
+            "SB4",
+            "SB5"
+          ],
+          "scene": "sinkTop",
+          "text": "Lay S4 upside down on protected flat surface. Center real basin mouth over opening. Glue upper rim of SB2–SB5 only, press gently, cure and flip. Check gaps and test the fit without glue on cabinet.",
+          "glue": [
+            {
+              "piece": "SB2",
+              "face": "z+",
+              "where": "Upper rim touching bottom face of S4"
+            },
+            {
+              "piece": "SB3",
+              "face": "z+",
+              "where": "Upper rim touching bottom face of S4"
+            },
+            {
+              "piece": "SB4",
+              "face": "z+",
+              "where": "Upper rim touching bottom face of S4"
+            },
+            {
+              "piece": "SB5",
+              "face": "z+",
+              "where": "Upper rim touching bottom face of S4"
+            }
+          ],
+          "glueInstruction": "Glue only named bare contact surfaces.",
+          "visualNote": "Tub hangs below S4; keep hole clear."
+        },
+        {
+          "title": "Install countertop and basin",
+          "parts": [
+            "S4",
+            "SB1",
+            "SB2",
+            "SB3",
+            "SB4",
+            "SB5"
+          ],
+          "scene": "main",
+          "text": "Test the fit without glue assembly; match rear and side edges. Check catch and hinge clearance. Glue top edges of S1–S3 only and lower assembly together. If S4 already attached do not pry off; assess access from below.",
+          "glue": [
+            {
+              "piece": "S1",
+              "face": "z+",
+              "where": "Top edge touching bottom face of S4"
+            },
+            {
+              "piece": "S2",
+              "face": "z+",
+              "where": "Top edge touching bottom face of S4"
+            },
+            {
+              "piece": "S3",
+              "face": "z+",
+              "where": "Top edge touching bottom face of S4"
+            }
+          ],
+          "glueInstruction": "Glue only named bare contact surfaces."
+        },
+        {
+          "title": "Hang left door S6",
+          "parts": [
+            "S6"
+          ],
+          "text": "Test the fit without glue both doors closed. Glue two fabric fixed ends to S2 inside front corner, cure; glue free ends to bare rear of S6. Keep bridge dry; test swing.",
+          "scene": "main",
+          "setup": {
+            "tool": "Flat board + removable gap spacers + fabric-tape tabs",
+            "glue": "Follow the fabric-tape close-up: glue the fixed end first, then the door end; keep the bridge dry.",
+            "check": "Remove spacers only after glue sets; each confirmed door closes flush and swings freely."
+          },
+          "aids": {
+            "ids": [
+              "J01"
+            ],
+            "borrow": "Test the fit without glue adjacent door panels as alignment references; do not glue a moving door to another door."
+          },
+          "glue": [],
+          "glueInstruction": "Use the hinge close-up: first glue the fixed end of each tape tab, then its door end; keep the flexible bridge and gap dry. No glue on door edges.",
+          "doorPart": "S6"
+        },
+        {
+          "title": "Hang right door S7",
+          "parts": [
+            "S7"
+          ],
+          "text": "Use fitted S6 and thin card seam. Glue two fixed ends to S3 inside front corner, cure; glue free ends to rear of S7. Keep bridge dry; test swing.",
+          "scene": "main",
+          "setup": {
+            "tool": "Flat board + removable gap spacers + fabric-tape tabs",
+            "glue": "Follow the fabric-tape close-up: glue the fixed end first, then the door end; keep the bridge dry.",
+            "check": "Remove spacers only after glue sets; each confirmed door closes flush and swings freely."
+          },
+          "aids": {
+            "ids": [
+              "J01"
+            ],
+            "borrow": "Test the fit without glue adjacent door panels as alignment references; do not glue a moving door to another door."
+          },
+          "glue": [],
+          "glueInstruction": "Use the hinge close-up: first glue the fixed end of each tape tab, then its door end; keep the flexible bridge and gap dry. No glue on door edges.",
+          "doorPart": "S7"
+        },
+        {
+          "title": "Glue the opening-door knobs",
+          "parts": [
+            "NS6",
+            "NS7"
+          ],
+          "text": "Make one paper corner template: 4 mm in from the free edge, 7 mm below the top. Flip the template for opposite hinges and transfer a dot to each door; glue the beads to the dots.",
+          "scene": "main",
+          "glue": [
+            {
+              "piece": "NS6",
+              "face": "y-",
+              "where": "Flat back of bead; one tiny dot"
+            },
+            {
+              "piece": "NS7",
+              "face": "y-",
+              "where": "Flat back of bead; one tiny dot"
+            }
+          ]
+        },
+        {
+          "title": "Fit fixed catch S8 / S9",
+          "parts": [
+            "S8",
+            "S9"
+          ],
+          "scene": "main",
+          "catchLanding": true,
+          "text": "With cured hinges, temporarily tape the attracted pair to the bare rear free edge. Close door flush and test the fit without glue block behind magnets. Mark contact, remove magnets, glue block only to bottom face of S4. Let the glue set; check real magnet depth and flush closure. Keep magnet face bare. Existing reliable fixed landing may be used instead. Basin ends at y=24; blocks start y=25 nominally. check real clearance; relocate or omit if needed.",
+          "setup": {
+            "tool": "Actual magnet pair + removable tape + closed door",
+            "glue": "Only block-to-fixed wood contact; no magnets yet.",
+            "check": "Block stationary, door closes flush, pair fits."
+          },
+          "glue": [
+            {
+              "piece": "S8",
+              "face": "z+",
+              "where": "Fixed wood contact; adjust to actual magnet stack"
+            },
+            {
+              "piece": "S9",
+              "face": "z+",
+              "where": "Fixed wood contact; adjust to actual magnet stack"
+            }
+          ],
+          "visualNote": "Nominal block position; actual pair sets setback."
+        },
+        {
+          "title": "Install magnetic door catches",
+          "parts": [],
+          "text": "S6: glue fixed magnet to S8 bare front face, cure, then glue matching magnet to bare rear of S6. Check attracting polarity and flush closure; keep magnets separate until the glue sets. S7: glue fixed magnet to S9 bare front face, cure, then glue matching magnet to bare rear of S7. Check attracting polarity and flush closure; keep magnets separate until the glue sets.",
+          "scene": "main",
+          "magnets": true,
+          "glue": [],
+          "glueInstruction": "Use the magnet close-up: glue the fixed magnet to its catch first; after the glue sets, glue the back of the matching magnet to the door. No glue between magnets."
+        },
+        {
+          "title": "Make and attach optional faucet",
+          "parts": [
+            "SF1"
+          ],
+          "scene": "main",
+          "text": "Bend thin craft wire into 10 mm high spout with about 6 mm reach; use tiny 3 mm bead or scrap base. Place base 23 mm from left, 4 mm from rear, spout over opening. Glue base only. Skip if unavailable.",
+          "glue": [
+            {
+              "piece": "SF1",
+              "face": "z-",
+              "where": "Base footprint on S4 rear deck"
+            }
+          ],
+          "glueInstruction": "Glue only named bare contact surfaces."
+        },
+        {
+          "title": "Install in the miniature",
+          "parts": [],
+          "scene": "main",
+          "installation": true,
+          "text": "Put S1 against shared wall and rear end against the front-left corner of L. Use L as a stop, not a ruler mark.",
+          "glue": [],
+          "glueInstruction": "Test the fit without glue in miniature; no glue between neighboring units or to moving parts. Fix only after verifying actual installation."
+        }
+      ],
+      "rules": {
+        "S:0": {
+          "title": "Start with the bottom",
+          "requires": [],
+          "pieces": [
+            "S:S5",
+            "S:S2",
+            "S:S3"
+          ],
+          "aids": [
+            "square"
+          ],
+          "defer": "Test the fit without glue only. If the back is missing, use a square fence; do not glue yet."
+        },
+        "S:1": {
+          "title": "Attach both sides",
+          "requires": [
+            "S:0"
+          ],
+          "pieces": [
+            "S:S2",
+            "S:S3"
+          ],
+          "aids": [
+            "square",
+            "clamp"
+          ],
+          "defer": "Without the sides, the cabinet cannot support its back or top."
+        },
+        "S:2": {
+          "title": "Attach the back",
+          "requires": [
+            "S:1"
+          ],
+          "pieces": [
+            "S:S1"
+          ],
+          "aids": [
+            "clamp"
+          ],
+          "defer": "The back squares the body. Leave all subsequent cabinet box joints unglued until it is secure."
+        },
+        "S:3": {
+          "title": "Lay out basin bottom",
+          "requires": [],
+          "pieces": [
+            "S:SB1",
+            "S:SB2",
+            "S:SB3",
+            "S:SB4",
+            "S:SB5"
+          ],
+          "aids": [
+            "square"
+          ],
+          "defer": "Build basin independently."
+        },
+        "S:4": {
+          "title": "Glue long basin walls",
+          "requires": [
+            "S:3"
+          ],
+          "pieces": [
+            "S:SB1",
+            "S:SB2",
+            "S:SB3"
+          ],
+          "aids": [
+            "square",
+            "clamp"
+          ],
+          "defer": "Keep loose if not square."
+        },
+        "S:5": {
+          "title": "Glue short basin walls",
+          "requires": [
+            "S:4"
+          ],
+          "pieces": [
+            "S:SB1",
+            "S:SB2",
+            "S:SB3",
+            "S:SB4",
+            "S:SB5"
+          ],
+          "aids": [
+            "clamp"
+          ],
+          "defer": "Sand to fit."
+        },
+        "S:6": {
+          "title": "Make the four-piece countertop",
+          "requires": [
+            "S:5"
+          ],
+          "pieces": [
+            "S:S4a",
+            "S:S4b",
+            "S:S4c",
+            "S:S4d",
+            "S:SB1",
+            "S:SB2",
+            "S:SB3",
+            "S:SB4",
+            "S:SB5"
+          ],
+          "aids": [
+            "basin",
+            "paper",
+            "square"
+          ],
+          "defer": "Test real rim first; keep countertop loose until square and cured."
+        },
+        "S:7": {
+          "title": "Seal and paint basin",
+          "requires": [
+            "S:5",
+            "S:6"
+          ],
+          "pieces": [
+            "S:SB1",
+            "S:SB2",
+            "S:SB3",
+            "S:SB4",
+            "S:SB5"
+          ],
+          "aids": [],
+          "defer": "Finish later; leave rim bare."
+        },
+        "S:8": {
+          "title": "Glue basin under countertop",
+          "requires": [
+            "S:6",
+            "S:7"
+          ],
+          "pieces": [
+            "S:S4a",
+            "S:S4b",
+            "S:S4c",
+            "S:S4d",
+            "S:SB1",
+            "S:SB2",
+            "S:SB3",
+            "S:SB4",
+            "S:SB5"
+          ],
+          "aids": [
+            "basin",
+            "clamp"
+          ],
+          "defer": "Leave S4 loose."
+        },
+        "S:9": {
+          "title": "Install countertop and basin",
+          "requires": [
+            "S:2",
+            "S:8"
+          ],
+          "pieces": [
+            "S:S4a",
+            "S:S4b",
+            "S:S4c",
+            "S:S4d",
+            "S:SB1",
+            "S:SB2",
+            "S:SB3",
+            "S:SB4",
+            "S:SB5"
+          ],
+          "aids": [
+            "fit"
+          ],
+          "defer": "Carcass may proceed first."
+        },
+        "S:10": {
+          "title": "Hang left door S6",
+          "requires": [
+            "S:9"
+          ],
+          "pieces": [
+            "S:S6",
+            "S:S7",
+            "S:Tape-S6"
+          ],
+          "aids": [
+            "J01",
+            "hinge"
+          ],
+          "defer": "Knobs can be prepared separately."
+        },
+        "S:11": {
+          "title": "Hang right door S7",
+          "requires": [
+            "S:10"
+          ],
+          "pieces": [
+            "S:S7",
+            "S:Tape-S7"
+          ],
+          "aids": [
+            "J01",
+            "hinge"
+          ],
+          "defer": "Leave loose if missing."
+        },
+        "S:12": {
+          "title": "Glue the opening-door knobs",
+          "requires": [],
+          "pieces": [
+            "S:NS6",
+            "S:NS7",
+            "S:S6",
+            "S:S7"
+          ],
+          "aids": [
+            "paper"
+          ],
+          "defer": "Knobs can be fitted independently."
+        },
+        "S:13": {
+          "title": "Fit fixed catch S8 / S9",
+          "requires": [
+            "S:10",
+            "S:11"
+          ],
+          "pieces": [
+            "S:S8",
+            "S:S9",
+            "S:S6",
+            "S:S7",
+            "S:Magnets-S6",
+            "S:Magnets-S7"
+          ],
+          "aids": [
+            "catchBlock",
+            "clamp"
+          ],
+          "defer": "Optional; verify tub clearance."
+        },
+        "S:14": {
+          "title": "Install magnetic door catches",
+          "requires": [
+            "S:13"
+          ],
+          "pieces": [
+            "S:Magnets-S6",
+            "S:Magnets-S7",
+            "S:S8",
+            "S:S9"
+          ],
+          "aids": [
+            "fit"
+          ],
+          "defer": "Optional magnetic closure."
+        },
+        "S:15": {
+          "title": "Make and attach optional faucet",
+          "requires": [
+            "S:9"
+          ],
+          "pieces": [
+            "S:SF1",
+            "S:S4a",
+            "S:S4b",
+            "S:S4c",
+            "S:S4d"
+          ],
+          "aids": [
+            "fit"
+          ],
+          "defer": "Optional faucet; installation can proceed.",
+          "prepOnly": true
+        },
+        "S:16": {
+          "title": "Install in the miniature",
+          "requires": [
+            "S:9"
+          ],
+          "pieces": [],
+          "aids": [
+            "fit"
+          ],
+          "defer": "Dry-place only."
+        }
+      },
+      "retired": [
+        "S4",
+        "S4a",
+        "S4b",
+        "S4c",
+        "S4d",
+        "SB1",
+        "SB2",
+        "SB3",
+        "SB4",
+        "SB5"
+      ]
+    },
+    "upgradeBoard": {
+      "stock": [
+        91,
+        37
+      ],
+      "grain": "x",
+      "rows": [
+        [
+          "S:SN1",
+          "S:SN2"
+        ],
+        [
+          "S:SN3",
+          "S:SN4"
+        ],
+        [
+          "S:SN5",
+          "S:SN6"
+        ]
+      ],
+      "parts": [
+        "SN1",
+        "SN2",
+        "SN3",
+        "SN4",
+        "SN5",
+        "SN6"
+      ]
     }
   },
   "plannedFurniture": {},
@@ -18972,7 +19912,7 @@
         "Three 3 mm wood walls: blanks cut; 140 mm common height from base; M1 and M3 ~151 mm. M2 width not measured.",
         "Kitchen artwork: trimmed and fitted inside the cut hole in M2. No glue or trim confirmed. Floral backsplash tested below it.",
         "Bird artwork trimmed, 48 × 81 mm (1 7/8 × 3 3/16 in); BD1 cut, arched opening cut and artwork fits. M1 doorway cut to base; door fits when laid flat. No hinge, permanent artwork attachment or decorative trim confirmed.",
-        "Kitchen furniture mostly assembled; sink partly assembled; wall shelf boards cut but shelves unassembled. Individual remaining furniture steps must be checked.",
+        "Kitchen furniture mostly assembled; sink is basically not assembled (builder clarified Dec 22); new cabinet-wide clay-lined basin planned; wall shelf boards cut but shelves unassembled. Individual remaining furniture steps must be checked.",
         "Builder reports all wood walls now wallpapered. Treat C1, C2 and C3 face liners as cut and glued; C1 rear excess remains folded up inside M2 and trimmed clear of window. C2/C3 actual net measurements unknown. M2 wallpaper now reported too; exact coverage and rear joint contact still need checking. All structural glue and floor flaps unconfirmed; C4 not confirmed. Next dry-fit all walls and both floors on the main base, including the future garden left and back frames; aim for equal margins of about 3–5 mm (1/8–3/16 in) only if the real footprint allows. Mark the wall positions, then lift floors out. Exact margins, hinge side/landing and swing not yet confirmed.",
         "Builder prefers function before decoration, quick manageable steps, whole mm and inches rounded to nearest 1/16. Minor cardstock overlap is acceptable only if the floor remains flat and stable; aim for edge-to-edge. Skip trim until structure stable."
       ],
