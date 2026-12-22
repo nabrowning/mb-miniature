@@ -10,7 +10,7 @@ Each session edits only its own section. Log bugs found in another area under th
 - [x] Fix stale assertions in tests/print-app.mjs (label, notice, title).
 - [x] Existing: shared piece tooltip/inspector, Show only, scroll preservation, Not using + reason, furniture scope (`saved.remainingFurnitureExcluded`).
 - [x] Verified in browser (local server): GL2 selection keeps list scroll (catalog-results scrollTop unchanged) and shows an amber-labeled GL2 in the 3D render with tooltip; wood list 128 equals per-furniture sum.
-- [ ] Decision to confirm: Wood/Cardstock tab totals ignore the furniture filter (tests/remaining.mjs pins this); the summary line shows "0 selected to cut · N remaining". Change only if wanted.
+- [x] Per Natalie (2026-12-22): Wood and Cardstock tab totals and the Build home "Pieces to cut" count now include only pieces that need cutting in the selected furniture (`remainingScopedNeedsCut`); each tab's furniture list already lists only furniture with pieces left in that material.
 - [ ] Audit tooltips on print planner, search results, build guides.
 - [ ] Regression tests for counts vs filters.
 

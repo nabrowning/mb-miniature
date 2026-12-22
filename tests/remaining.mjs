@@ -34,7 +34,7 @@ saved.remainingFurnitureExcluded=Object.fromEntries(remainingItems().map(a=>[rem
 remainingMaterial='card';
 let cardView=remainingPage();
 assert.ok(cardView.includes('0 selected to cut · '+cardPending.length+' cardstock remaining'));
-assert.ok(cardView.includes('Cardstock ('+cardPending.length+')'));
+assert.ok(cardView.includes('Cardstock (0)'),'tab counts only selected furniture that needs cutting');
 assert.ok(cardView.includes('Not selected ('+cardPending.length+')'));
 assert.ok(!cardView.includes('data-remaining-scope="S"'));
 assert.ok(!cardView.includes('Repack remaining pieces'));
@@ -57,6 +57,10 @@ saved.cut=oldCut;
 if(originalScope!==undefined)saved.remainingFurnitureExcluded=JSON.parse(originalScope);
 remainingMaterial='wood';
 assert.ok(remainingPage().includes('Wood ('+woodPending.length+')'));
+saved.remainingFurnitureExcluded={};saved.remainingFurnitureExcluded[remainingScopeId(woodPending[0])]=true;
+const woodScoped=remainingMaterialItems(remainingItems(),'wood').filter(remainingScopedNeedsCut).length;
+assert.ok(woodScoped<woodPending.length&&remainingPage().includes('Wood ('+woodScoped+')'),'deselecting furniture lowers the tab count');
+if(originalScope!==undefined)saved.remainingFurnitureExcluded=JSON.parse(originalScope);else delete saved.remainingFurnitureExcluded;
 
 const checkPlan=(plan,kind)=>{
  const current=remainingItems(),items=new Map(current.map(a=>[a.key,a])),found=new Set();
