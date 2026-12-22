@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import '../packing.js';
 const nodes=new Map(),records=new Map();
 globalThis.localStorage={getItem:k=>records.get(k),setItem:(k,v)=>records.set(k,v)};
 const noop=()=>{};
@@ -63,15 +64,16 @@ assert.ok(woodScoped<woodPending.length&&remainingPage().includes('Wood ('+woodS
 if(originalScope!==undefined)saved.remainingFurnitureExcluded=JSON.parse(originalScope);else delete saved.remainingFurnitureExcluded;
 
 const checkPlan=(plan,kind)=>{
- const current=remainingItems(),items=new Map(current.map(a=>[a.key,a])),found=new Set();
+ const current=remainingItems(),items=new Map(current.map(a=>[a.key,a])),found=new Set(),fixed=new Set();
  for(const sh of plan.sheets){
+  const frozen=!!remainingSheetFrozen(sh,current);
   const [w,h]=sh.size;
   for(const a of sh.pieces){
-   assert.ok(!found.has(a.key),a.key);found.add(a.key);
+   assert.ok(!found.has(a.key)&&!fixed.has(a.key),a.key);(frozen?fixed:found).add(a.key);
    assert.ok(a.x>=0&&a.y>=0&&a.x+a.w<=w&&a.y+a.h<=h,a.key);
    assert.ok([a.x,a.y,a.w,a.h].every(Number.isInteger),a.key);
    const item=items.get(a.key);
-   assert.ok(remainingReady(item),a.key);
+   if(!frozen)assert.ok(remainingReady(item),a.key);
    assert.equal(item.material,sh.material);
    if(sh.material!=='card'){
     assert.equal(a.rotated?(item.grain==='x'?'y':'x'):item.grain,sh.axis,a.key);
@@ -80,7 +82,7 @@ const checkPlan=(plan,kind)=>{
    for(const b of sh.pieces)if(a!==b)assert.ok(a.x+a.w+1<=b.x||b.x+b.w+1<=a.x||a.y+a.h+1<=b.y||b.y+b.h+1<=a.y,a.key+' overlaps '+b.key);
   }
  }
- const want=current.filter(a=>(kind==='card')===(a.material==='card')&&remainingReady(a)).map(a=>a.key).sort();
+ const want=current.filter(a=>(kind==='card')===(a.material==='card')&&remainingReady(a)&&!fixed.has(a.key)).map(a=>a.key).sort();
  assert.deepEqual([...found,...plan.unfit].sort(),want,'all eligible items accounted for');
 };
 let plan=repackRemaining('wood');checkPlan(plan,'wood');
@@ -110,11 +112,15 @@ assert.ok(remainingDecisionNotes().includes(reason));
 assert.ok(setRemainingNotUsing(other,'Revised reason'));
 assert.ok(remainingDecisionNotes().includes('Revised reason'));
 let next=repackRemaining('wood');checkPlan(next,'wood');
-assert.ok(!next.sheets.flatMap(s=>s.pieces).some(a=>a.key===other));
+// The cut-started sheet keeps the cut and not-using pieces exactly where they were drawn.
+const frozenSheet=next.sheets.find(s=>remainingSheetFrozen(s));
+assert.equal(JSON.stringify(frozenSheet),JSON.stringify(JSON.parse(old).sheets[0]));
+assert.equal(next.sheets.filter(s=>s.pieces.some(a=>a.key===other)).length,1);
 assert.ok(restoreRemainingUse(other));
 assert.ok(remainingNeedsCut(remainingItems().find(a=>a.key===other)));
-assert.ok(!next.sheets.flatMap(s=>s.pieces).some(a=>a.key===key));
-assert.equal(JSON.stringify(saved.remainingHistory.wood[0]),old);
+assert.equal(next.sheets.filter(s=>s.pieces.some(a=>a.key===key)).length,1);
+// A repack that moves nothing reports "same" and keeps no duplicate history entry.
+if(remainingGeometry(JSON.parse(old))===remainingGeometry(next))assert.equal(saved.remainingHistory?.wood,undefined);else assert.equal(JSON.stringify(saved.remainingHistory.wood[0]),old);
 assert.equal(JSON.stringify(saved.cutLayouts),beforeJSON);
 setRemainingCut(key,false);assert.ok(remainingItems().find(a=>a.key===key&&!a.cut));
 saved.remainingStock={...saved.remainingStock,card:[200,280,'none'],thick:[304,304,'y']};

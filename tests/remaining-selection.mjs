@@ -41,16 +41,17 @@ for(const [i,s] of saved.remainingPlans.wood.sheets.entries()){
 }
 const shownTotal=Number(html.match(/<strong>(\\d+) still to cut/)[1]);
 assert.equal(shownTotal,left.length);
-const off=Number(html.match(/<b>(\\d+)<\\/b> not on a sheet/)?.[1]||0),on=Number(html.match(/Saved · <b>(\\d+)<\\/b> on sheets/)[1]);
-assert.equal(on,onSheets);assert.equal(on+off,shownTotal,'sheet counts and total agree');
+const num=(h,re)=>Number(h.match(re)?.[1]||0);
+const off=num(html,/<b>(\\d+)<\\/b> not on a sheet/),measure=num(html,/<b>(\\d+)<\\/b> need measuring/),on=num(html,/Saved · <b>(\\d+)<\\/b> on sheets/);
+assert.equal(on,onSheets);assert.equal(on+off+measure,shownTotal,'sheet counts and total agree');
 assert.ok(!html.includes('remaining-plan-issues'),'no banner when nothing changed');
 // A selected, ready piece missing from the layout gets one plain banner line and counts still agree.
 const missing=left.find(a=>remainingReady(a));assert.ok(missing,'fixture: a selected ready piece');
 const backup=JSON.stringify(saved.remainingPlans.wood);
 for(const s of saved.remainingPlans.wood.sheets)s.pieces=s.pieces.filter(a=>a.key!==missing.key);
 const html2=remainingPage();
-assert.match(html2,/not on a sheet yet\\. Repack to place it/);
-assert.equal(Number(html2.match(/<b>(\\d+)<\\/b> not on a sheet/)[1]),off+1);
+assert.match(html2,/needs a sheet\\. Placing it now\\./);assert.doesNotMatch(html2,/Previous layouts\\./);
+assert.equal(num(html2,/<b>(\\d+)<\\/b> not on a sheet/),off+1);
 saved.remainingPlans.wood=JSON.parse(backup);
 // Nothing above moved a saved coordinate.
 assert.equal(layoutCoords(),before);assert.equal(JSON.stringify(stored().sheets),JSON.stringify(saved.remainingPlans.wood.sheets));

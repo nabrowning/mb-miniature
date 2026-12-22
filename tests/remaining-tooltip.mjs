@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import '../print-batch.js';
+import '../packing.js';
 const nodes=new Map(),records=new Map(),noop=()=>{};
 globalThis.localStorage={getItem:k=>records.get(k),setItem:(k,v)=>records.set(k,v)};
 const stub=()=>({dataset:{},style:{},value:'',setAttribute:noop,addEventListener:noop,querySelector:noop,querySelectorAll:()=>[],scrollIntoView:noop,scrollTo:noop,getBoundingClientRect:()=>({width:590,height:300})});

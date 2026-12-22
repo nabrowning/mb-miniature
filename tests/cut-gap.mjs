@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import '../packing.js';
 const nodes=new Map(),records=new Map();
 globalThis.localStorage={getItem:k=>records.get(k),setItem:(k,v)=>records.set(k,v)};
 const noop=()=>{};

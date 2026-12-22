@@ -54,7 +54,7 @@ globalThis.Packing=(()=>{
  function shelf(items,bw,bh,gap,rotate,tall){
   const sheets=[],unfit=[];
   for(const a0 of items){
-   const a=rotate&&a0.w!==a0.h&&(tall?a0.h<a0.w:a0.h>a0.w)&&a0.w<=bh&&a0.h<=bw?{...a0,w:a0.h,h:a0.w,rotated:!a0.rotated}:a0;
+   const a=rotate&&a0.w!==a0.h&&(tall?a0.h<a0.w:a0.h>a0.w)&&a0.w<=bh&&a0.h<=bw?{...a0,w:a0.h,h:a0.w,rotated:!a0.rotated}:{...a0,rotated:!!a0.rotated};
    if(a.w>bw||a.h>bh){unfit.push(a0);continue}
    let row=null,waste=Infinity;
    for(const s of sheets)for(const r of s.rows)if(r.width+gap+a.w<=bw&&a.h<=r.h){const v=(r.h-a.h)*a.w;if(v<waste){waste=v;row=r}}

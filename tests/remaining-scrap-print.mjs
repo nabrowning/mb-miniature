@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import '../print-batch.js';
+import '../packing.js';
 const nodes=new Map(),records=new Map(),noop=()=>{};
 globalThis.localStorage={getItem:k=>records.get(k),setItem:(k,v)=>records.set(k,v)};
 const stub=()=>({dataset:{},style:{},value:'',setAttribute:noop,addEventListener:noop,querySelector:noop,querySelectorAll:()=>[],scrollIntoView:noop,scrollTo:noop,getBoundingClientRect:()=>({width:500,height:300})});
@@ -9,15 +10,16 @@ Object.assign(globalThis,{window:globalThis,innerWidth:1100,innerHeight:850,addE
 const source=fs.readFileSync('app.js','utf8');
 await Function('assert','fs','return (async()=>{'+source+`
 const validate=(plan,kind)=>{
- const all=remainingItems(),want=all.filter(a=>(a.material==='card')===(kind==='card')&&remainingReady(a)&&remainingInScope(a)).map(a=>a.key).sort();
- const keys=plan.sheets.flatMap(s=>s.pieces.map(a=>a.key)).concat(plan.unfit);
- assert.deepEqual(keys.sort(),want);assert.equal(new Set(keys).size,keys.length);
+ const all=remainingItems(),frozen=new Set(plan.sheets.filter(s=>remainingSheetFrozen(s,all))),fixed=new Set([...frozen].flatMap(s=>s.pieces.map(a=>a.key)));
+ const want=all.filter(a=>(a.material==='card')===(kind==='card')&&remainingReady(a)&&remainingInScope(a)&&!fixed.has(a.key)).map(a=>a.key).sort();
+ const keys=plan.sheets.filter(s=>!frozen.has(s)).flatMap(s=>s.pieces.map(a=>a.key)).concat(plan.unfit);
+ assert.deepEqual(keys.sort(),want);assert.equal(new Set([...keys,...fixed]).size,keys.length+fixed.size);
  let fallback=false;
  for(const sh of plan.sheets){
   if(sh.stock){
    assert.ok(!fallback,'scraps must precede fallback sheets');
    assert.equal(sh.material,sh.stock.material);assert.equal(sh.axis,sh.stock.grain);
-   assert.ok(!stockUnavailable(sh));
+   if(!frozen.has(sh))assert.ok(!stockUnavailable(sh));
   }else fallback=true;
   if(sh.unlisted)assert.deepEqual(sh.size,[Math.max(...sh.pieces.map(a=>a.x+a.w)),Math.max(...sh.pieces.map(a=>a.y+a.h))]);
   for(const q of sh.pieces){
@@ -70,8 +72,12 @@ assert.deepEqual(Object.keys(printState().selection).sort(),active.map(a=>a.key)
 assert.equal(JSON.stringify(saved.remainingPlans.wood),old);
 assert.ok(retireScrap(PrintBatch.stockKey(sh.stock)));
 assert.throws(()=>remainingSheetPdf(sh,0),/used or re-cataloged/);
-plan=repackRemaining('wood');validate(plan,'wood');assert.ok(!plan.sheets.some(s=>s.stock?.id===sh.stock.id));
-assert.ok(!plan.sheets.flatMap(s=>s.pieces).some(a=>a.key.startsWith('AC:')));
+// The cut-started sheet on the retired scrap stays exactly as drawn; fresh sheets avoid that scrap.
+const kept=JSON.stringify(sh);
+plan=repackRemaining('wood');validate(plan,'wood');
+const onRetired=plan.sheets.filter(s=>s.stock?.id===sh.stock.id);
+assert.equal(onRetired.length,1);assert.equal(JSON.stringify(onRetired[0]),kept);
+assert.ok(!plan.sheets.filter(s=>s!==onRetired[0]).flatMap(s=>s.pieces).some(a=>a.key.startsWith('AC:')));
 saved.remainingFurnitureExcluded={};save();
 assert.ok(remainingItems().some(a=>a.uid==='AC'&&remainingScopedNeedsCut(a)));
 saved.remainingStock={card:[200,280,'none']};

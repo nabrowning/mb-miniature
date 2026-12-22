@@ -511,7 +511,7 @@ function installCutEditor(){
   if(action==='consolidate'){consolidateCutSheets();return}
   if(action==='edit'){layoutEditing=!layoutEditing;row='all';render();return}
  },true);
- panel.addEventListener('change',e=>{if(e.target.dataset.cutGap!==undefined){e.stopImmediatePropagation();setPreferredGap(e.target.value);if(page==='remaining')refreshRemaining();else render();return}if(e.target.dataset.cut||e.target.dataset.protocol!==undefined){if(layoutPreview){e.stopImmediatePropagation();render();return}rememberCutLayout()}},true);
+ panel.addEventListener('change',e=>{if(e.target.dataset.cutGap!==undefined){e.stopImmediatePropagation();setPreferredGap(e.target.value);if(page==='remaining'){scheduleRemainingRepack();refreshRemaining()}else render();return}if(e.target.dataset.cut||e.target.dataset.protocol!==undefined){if(layoutPreview){e.stopImmediatePropagation();render();return}rememberCutLayout()}},true);
  panel.addEventListener('pointerdown',e=>{
   if(!layoutEditing||page!=='cut'||!e.isPrimary||e.button!==0||!e.target.closest('#cutBoard')||!layoutState().editable)return;
   const part=e.target.closest('[data-part]'),label=e.target.closest('[data-layout-row]');
@@ -1749,7 +1749,7 @@ else if(page==='full'){s=(sceneSelection?'':nextTask())+structureControls()+'<de
 else if(page==='floor')s='<h2>Floor plan</h2><label><input id="doors" type="checkbox" '+(doors?'checked':'')+'> Show door swings</label>'+floor();
 else if(page==='elev')s='<h2>Front elevations</h2>'+buttons([['back','Back wall'],['left','Sink & bird wall'],['right','Right wall'],['garden','Garden lineup'],...units().map(u=>[u.id,u.name])],'wall',wall)+'<label><input id="doors" type="checkbox" '+(doors?'checked':'')+'> Open doors / storage preview</label>'+elevation()+(wall==='O'?'<p>Rear controls I; open grate K1–K9 on K10–K11. New door G1–G4 with plastic G5; old G is superseded. Dry-fit first.</p>':'');
 else if(page==='cut')s=cutting();
-else if(page==='remaining')s=remainingPage();
+else if(page==='remaining'){s=remainingPage();setTimeout(remainingAutoHeal,0)}
 else if(page==='print')s=printBatchPage();
 else if(page==='build')s=buildHome();
 else if(page==='work')s=workQueue();
@@ -2202,7 +2202,7 @@ function openRemainingDecision(key){
 }
 $('remainingDecision').addEventListener('submit',e=>{
  e.preventDefault();const dialog=$('remainingDecision'),field=$('remainingDecisionReason');if(!field.value.trim()){field.setCustomValidity('Enter a short reason.');field.reportValidity();return}if(!setRemainingNotUsing(dialog.dataset.key,field.value))return;
- dialog.close();refreshRemaining();
+ dialog.close();scheduleRemainingRepack();refreshRemaining();
 });
 $('remainingDecisionReason').addEventListener('input',()=> $('remainingDecisionReason').setCustomValidity(''));
 $('remainingDecisionCancel').addEventListener('click',()=>$('remainingDecision').close());
@@ -2212,67 +2212,94 @@ function orientRemaining(a,m,axis){
  const rotate=m==='card'?false:a.grain!==axis;
  return {...a,w:rotate?a.h:a.w,h:rotate?a.w:a.h,rotated:rotate};
 }
-// Several deterministic straight-row packings. Then optimize each sheet for shared marks.
-function packRemainingGroup(items,m,stockSize,gap=preferredGap()){
- gap=normalizeGap(gap);
- const [bw,bh,axis]=stockSize;if(!validSize(bw,bh))return {sheets:[],unfit:items};
- const normalized=items.map(a=>orientRemaining(a,m,axis));
- let best;
- for(const mode of [0,1,2,3]){
-  const candidates=normalized.map(a=>{
-   if(m!=='card')return a;
-   const rotate=mode%2===0?a.h>a.w:a.w>a.h;
-   if(rotate&&a.h<=bw&&a.w<=bh|| (a.w>bw||a.h>bh)&&a.h<=bw&&a.w<=bh)return {...a,w:a.h,h:a.w,rotated:true};
-   return a;
-  });
-  const unfit=candidates.filter(a=>a.w>bw||a.h>bh),fit=candidates.filter(a=>a.w<=bw&&a.h<=bh);
-  fit.sort((a,b)=>mode<2?b.h-a.h||b.w-a.w:b.w-a.w||b.h-a.h);
-  const sheets=[];
-  for(const a of fit){
-   let options=[];
-   for(const sh of sheets)for(const r of sh.rows)if(r.width+gap+a.w<=bw&&r.h>=a.h)options.push({r,score:(r.h-a.h)*bw+bw-r.width-a.w});
-   options.sort((a,b)=>a.score-b.score);
-   if(options.length){const r=options[0].r;r.items.push(a);r.width+=gap+a.w;continue}
-   let sh=sheets.find(s=>s.height+(s.rows.length?gap:0)+a.h<=bh);
-   if(!sh){sh={rows:[],height:0};sheets.push(sh)}
-   sh.height+=(sh.rows.length?gap:0)+a.h;sh.rows.push({items:[a],h:a.h,width:a.w});
-  }
-  const packed=sheets.map(sh=>{
-   const members=sh.rows.flatMap(r=>r.items),rows=sh.rows.map(r=>r.items.map(a=>a.key));
-   const initial=packCutRows(members,bw,bh,gap,rows);
-   const optimized=packCutRows(members,bw,bh,gap);
-   const result=optimized&&optimized.score[0]<=initial.score[0]?optimized:initial;
-   return {size:[bw,bh],axis,material:m,gap,score:result.score[0],pieces:result.out.map(a=>({key:a.key,id:a.id,name:a.name,w:a.w,h:a.h,x:a.x,y:a.y,r:a.r,rotated:!!a.rotated,shape:a.shape||null,fitNote:a.shape?a.note:null}))};
-  });
-  const score=[unfit.length,packed.length,packed.reduce((n,s)=>n+s.score,0)];
-  if(!best||score.some((v,i)=>v<best.score[i]&&score.slice(0,i).every((x,j)=>x===best.score[j])))best={sheets:packed,unfit,score};
- }
- return best||{sheets:[],unfit:items};
+// Remaining-cut layouts (CUT-18). A sheet is frozen once its PDF was downloaded or a
+// piece on it is checked off; frozen sheets never move except through Unlock and repack.
+// Every other sheet is regenerated from the current selection, off the main thread.
+function packRemainingGroup(items,m,stockSize,gap=preferredGap()){return Packing.packGroup(items,m,stockSize,normalizeGap(gap))}
+function remainingSheetFrozen(sh,all=remainingItems()){
+ if(sh.printedAt)return 'printed';
+ return sh.pieces.some(q=>all.find(a=>a.key===q.key)?.cut)?'cutting':'';
 }
-function repackRemaining(kind){
- const gap=preferredGap(),all=remainingItems(),materials=kind==='card'?['card']:['thick','thin'],sheets=[],unfit=[];
- const eligible=all.filter(a=>materials.includes(a.material)&&remainingReady(a)&&remainingInScope(a));
- // Use the same real-stock allocator as Print batch, but keep this independently saved layout.
- const catalogued=kind==='wood'&&globalThis.PrintBatch&&scrapInventory().length;
- const stockPlan=catalogued?PrintBatch.planStock(eligible,scrapInventory(),scrapUsed(),gap):null;
- if(stockPlan)for(const g of stockPlan.groups){
-  const st=g.stock;
-  sheets.push({size:st.size.slice(),axis:st.grain,material:st.material,gap,stock:st,
-   pieces:g.pieces.map(a=>({key:a.key,id:a.id,name:a.name,w:a.w,h:a.h,x:a.x,y:a.y,rotated:a.rotated,shape:a.shape||null,fitNote:a.shape?a.note:null}))});
+const remainingStockKey=s=>s.id+'@'+s.revision;
+const remainingPackFields=a=>({key:a.key,id:a.id,name:a.name,w:a.w,h:a.h,material:a.material,grain:a.grain,shape:a.shape||null,note:a.note||'',count:1});
+function remainingRepackInput(kind,unlock=-1){
+ const all=remainingItems(),old=saved.remainingPlans?.[kind],materials=kind==='card'?['card']:['thick','thin'];
+ const keep=(old?.sheets||[]).filter((s,i)=>i!==unlock&&remainingSheetFrozen(s,all));
+ const fixed=new Set(keep.flatMap(s=>s.pieces.map(q=>q.key))),retired=new Set(old?.retiredStock||[]),opened=old?.sheets[unlock];
+ // An unlocked scrap that already has cuts in it is not offered again.
+ if(opened?.stock&&remainingSheetFrozen(opened,all)==='cutting')retired.add(remainingStockKey(opened.stock));
+ const used={...scrapUsed()};for(const k of retired)used[k]=true;for(const s of keep)if(s.stock)used[remainingStockKey(s.stock)]=true;
+ const items=all.filter(a=>materials.includes(a.material)&&remainingReady(a)&&remainingInScope(a)&&!fixed.has(a.key)).map(remainingPackFields);
+ return {keep,retired:[...retired],input:{kind,gap:preferredGap(),items,inventory:kind==='wood'?scrapInventory():[],used,stocks:Object.fromEntries(materials.map(m=>[m,remainingStock(m)]))}};
+}
+function remainingPlanFrom(job,fresh){
+ return {gap:job.input.gap,sheets:[...job.keep,...fresh.sheets],unfit:fresh.unfit,created:new Date().toISOString(),...(fresh.scrapSignature?{scrapSignature:fresh.scrapSignature}:{}),...(job.retired.length?{retiredStock:job.retired}:{})};
+}
+const remainingGeometry=plan=>JSON.stringify(plan?[plan.sheets.map(s=>[s.stock?remainingStockKey(s.stock):s.size,s.axis,s.material,s.gap,s.printedAt||'',s.pieces.map(q=>[q.key,q.x,q.y,q.w,q.h,!!q.rotated])]),plan.unfit]:null);
+// Returns 'same' when nothing would move, so a repeat Repack says so instead of looking frozen.
+function applyRemainingPlan(kind,plan,keepHistory){
+ const old=saved.remainingPlans?.[kind];
+ if(old&&remainingGeometry(old)===remainingGeometry(plan))return 'same';
+ saved.remainingPlans??={};
+ if(keepHistory&&old){saved.remainingHistory??={};(saved.remainingHistory[kind]??=[]).unshift(old)}
+ saved.remainingPlans[kind]=plan;save();return 'new';
+}
+// Synchronous form for tests and the no-Worker fallback; the UI uses runRemainingRepack.
+function repackRemaining(kind,{manual=true,unlock=-1}={}){
+ const job=remainingRepackInput(kind,unlock);
+ applyRemainingPlan(kind,remainingPlanFrom(job,Packing.planRemaining(job.input)),manual||unlock>=0);
+ return saved.remainingPlans[kind];
+}
+const remainingJobs={wood:{seq:0,busy:false,status:null},card:{seq:0,busy:false,status:null}};
+const packCacheKeys=['mb-miniature-stock-layout-cache-v1','mb-miniature-pack-cache-v1'],planMemo=new Map();
+let packWorker=null,packWorkerOff=false,packMessage=0;const packWaiters=new Map();
+function packOnMainThread(input){return new Promise((resolve,reject)=>setTimeout(()=>{try{resolve(Packing.planRemaining(input))}catch(err){reject(err)}},30))}
+function packOffThread(input){
+ if(packWorkerOff||typeof Worker==='undefined')return packOnMainThread(input);
+ if(!packWorker){
+  const src=name=>document.querySelector?.('script[src*="'+name+'"]')?.src;
+  try{packWorker=new Worker('./packing-worker.js?printBatch='+encodeURIComponent(src('print-batch.js'))+'&packing='+encodeURIComponent(src('packing.js')))}catch{packWorkerOff=true;return packOnMainThread(input)}
+  packWorker.onmessage=e=>{const w=packWaiters.get(e.data.id);if(!w)return;packWaiters.delete(e.data.id);clearTimeout(w.timer);
+   for(const [k,v] of Object.entries(e.data.cache||{}))if(packCacheKeys.includes(k))try{localStorage.setItem(k,v)}catch{}
+   if(e.data.error)w.reject(Error(e.data.error));else w.resolve(e.data.plan)};
+  // A worker that cannot start (old browser, file://) falls back to the main thread.
+  packWorker.onerror=e=>{e.preventDefault?.();packWorkerOff=true;packWorker?.terminate();packWorker=null;for(const w of packWaiters.values()){clearTimeout(w.timer);packOnMainThread(w.input).then(w.resolve,w.reject)}packWaiters.clear()};
  }
- const remaining=stockPlan?stockPlan.unassigned:eligible;
- for(const m of materials){
-  const result=packRemainingGroup(remaining.filter(a=>a.material===m),m,remainingStock(m),gap);
-  // A fresh, unlisted wood rectangle is a minimum needed footprint, not an instruction to consume a full sheet.
-  const fallback=result.sheets.map(sh=>kind==='wood'&&catalogued?{...sh,stockSize:sh.size.slice(),unlisted:true,
-   size:[Math.max(...sh.pieces.map(a=>a.x+a.w)),Math.max(...sh.pieces.map(a=>a.y+a.h))]}:sh);
-  sheets.push(...fallback);unfit.push(...result.unfit.map(a=>a.key));
+ return new Promise((resolve,reject)=>{
+  const id=++packMessage,timer=setTimeout(()=>{packWaiters.delete(id);packWorker?.terminate();packWorker=null;reject(Error('Packing took longer than 30 seconds.'))},30000);
+  packWaiters.set(id,{resolve,reject,timer,input});
+  packWorker.postMessage({id,input,cache:Object.fromEntries(packCacheKeys.map(k=>[k,localStorage.getItem(k)]))});
+ });
+}
+const remainingRefreshIfShown=()=>{if(page==='remaining')refreshRemaining()};
+async function runRemainingRepack(kind,{manual=false,unlock=-1}={}){
+ const job=remainingJobs[kind],seq=++job.seq;
+ const prep=remainingRepackInput(kind,unlock);
+ if(!manual&&unlock<0&&!prep.input.items.length&&!saved.remainingPlans?.[kind]){job.busy=false;return 'none'}
+ if(kind==='card'&&prep.input.items.length&&!validSize(...remainingStock('card').slice(0,2))){job.busy=false;job.status=manual?{error:true,text:'Enter the size of your cardstock sheet first.'}:null;remainingRefreshIfShown();return 'none'}
+ const memoKey=JSON.stringify(prep.input);let fresh=planMemo.get(memoKey);
+ if(!fresh){
+  job.busy=true;job.status=null;remainingRefreshIfShown();
+  try{fresh=await packOffThread(prep.input)}
+  catch(err){if(seq===job.seq){job.busy=false;job.status={error:true,text:'Couldn’t pack: '+err.message+' Your layout is unchanged.'};remainingRefreshIfShown()}return 'error'}
+  planMemo.set(memoKey,fresh);if(planMemo.size>24)planMemo.delete(planMemo.keys().next().value);
  }
- const plan={gap,sheets,unfit,created:new Date().toISOString(),...(stockPlan?{scrapSignature:stockPlan.signature}:{})};
- saved.remainingPlans??={};saved.remainingHistory??={};
- const old=saved.remainingPlans[kind];
- if(old)(saved.remainingHistory[kind]??=[]).unshift(old);
- saved.remainingPlans[kind]=plan;save();return plan;
+ if(seq!==job.seq)return 'superseded';
+ // Pieces or settings changed while packing: pack again for what is selected now.
+ if(JSON.stringify(remainingRepackInput(kind,unlock).input)!==memoKey)return runRemainingRepack(kind,{manual,unlock});
+ const plan=remainingPlanFrom(prep,fresh),result=applyRemainingPlan(kind,plan,manual||unlock>=0),sheets=saved.remainingPlans[kind].sheets.length;
+ job.busy=false;job.status=result==='same'?(manual?{text:'Same layout · already the best for these pieces'}:null):{text:'✓ '+(manual?'Repacked':'Updated')+' · '+sheets+' sheet'+(sheets===1?'':'s')};
+ remainingRefreshIfShown();return result;
+}
+// Selection, material and gap changes regenerate every unfrozen sheet.
+let remainingAutoTimer=0;
+function scheduleRemainingRepack(){
+ clearTimeout(remainingAutoTimer);for(const k of ['wood','card'])remainingJobs[k].busy=true;
+ remainingAutoTimer=setTimeout(()=>{for(const k of ['wood','card'])runRemainingRepack(k)},120);
+}
+function markRemainingSheetPrinted(kind,index){
+ const sh=saved.remainingPlans?.[kind]?.sheets[index];if(!sh||sh.printedAt)return false;
+ sh.printedAt=new Date().toISOString();save();return true;
 }
 // Piece IDs inside a cut-list note use the shared piece tooltip; card notes mostly name wall (M) parts.
 function remainingNoteText(a){return pieceText(a.note,a.uid==='C'?'M':a.uid)}
@@ -2462,17 +2489,13 @@ function setRemainingScope(mode,only){
 function remainingSheetActive(sh,all=remainingItems()){return sh.pieces.filter(a=>remainingScopedNeedsCut(all.find(v=>v.key===a.key)))}
 function remainingSheetTools(sh,i,all,archived){
  const active=remainingSheetActive(sh,all),unavailable=stockUnavailable(sh);
- // A filtered sheet is not a freshly optimized layout. Offer the existing explicit
- // repack action at the point of confusion, but never move physical coordinates.
- const hidden=sh.pieces.filter(q=>{const a=all.find(v=>v.key===q.key);return remainingNeedsCut(a)&&!remainingInScope(a)}).length;
- const filteredRepack=!archived&&hidden&&active.length?'<button data-repack="'+(sh.material==='card'?'card':'wood')+'" title="Repack all selected unfinished pieces on available fresh stock">Repack selection</button><small class="muted">'+hidden+' hidden · saved positions</small>':'';
-
-
+ const frozen=!archived&&remainingSheetFrozen(sh,all),kind=sh.material==='card'?'card':'wood';
+ const unlock=frozen?'<button data-remaining-unlock="'+kind+':'+i+'"'+whyIf(remainingJobs[kind].busy,'Packing… one moment.')+'>Unlock and repack</button>':'';
  const noPdf=!active.length?'Nothing is left to cut on this sheet, so there is nothing to print.':unavailable?'This scrap is used or re-cataloged. Repack on available stock to print it.':'';
  return '<div class="sheet-tools"><span class="sheet-gap" title="Spacing between cutouts">'+normalizeGap(sh.gap)+' mm gap</span>'+
  (archived?'<small>Previous layout · reference only</small>':(!globalThis.PrintBatch?'':'<button class="primary" data-print-sheet="'+i+'"'+(noPdf?whyOff(noPdf):' title="'+esc(PrintBatch.targets.jadens.use)+'"')+'>'+PrintBatch.targets.jadens.label+'</button><button data-batch-sheet="'+i+'"'+whyIf(!active.length,'Nothing is left to cut on this sheet, so there is nothing to add.')+'>'+(active.every(a=>printState().selection[a.key])&&active.length?'View print batch':'Add '+active.filter(a=>!printState().selection[a.key]).length+' to print batch')+'</button><details class="sheet-more"><summary>More</summary><button data-plain-sheet="'+i+'"'+(noPdf?whyOff(noPdf):' title="'+esc(PrintBatch.targets.plain.use)+'"')+'>'+PrintBatch.targets.plain.label+'</button><small>Exact saved positions; cut and deferred pieces left out. Print at 100% and measure the mm line; the screen is not a ruler.</small></details>')+
  (sh.stock?(unavailable?'<small class="scrap-status">Scrap unavailable · saved reference only</small>':'<button data-print-retire="'+esc(sh.stock.id+'@'+sh.stock.revision)+'">I cut from '+esc(sh.stock.id)+'</button>'):'')+
- (sh.unlisted?'<small>Minimum rectangular footprint · find suitable scrap with matching grain.</small>':'')+filteredRepack)+'</div>';
+ (sh.unlisted?'<small>Minimum rectangular footprint · find suitable scrap with matching grain.</small>':'')+unlock)+'</div>';
 }
 function remainingSheetPdf(sh,i){
  if(stockUnavailable(sh))throw Error('This scrap is used or re-cataloged. Repack using available stock.');
@@ -2493,16 +2516,21 @@ function downloadPrintPdf(sheet,name,target){
  const blob=new Blob([PrintBatch.pdf(sheet,{target})],{type:'application/pdf'}),url=URL.createObjectURL(blob),link=document.createElement('a');
  link.href=url;link.download=name+'-'+(target==='jadens'?'jadens':'other-printer')+'-'+Math.ceil(PrintBatch.printLength(sheet))+'mm.pdf';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
+function remainingPackStatus(kind){
+ const job=remainingJobs[kind];
+ return '<small class="pack-status'+(job.status?.error?' pack-error':'')+'" role="status" aria-live="polite">'+(job.busy?'<span class="pack-spinner" aria-hidden="true"></span>Packing…':esc(job.status?.text||''))+'</small>';
+}
 // One definition of "left" for headers, tables, marks and totals: needs cutting
 // AND its furniture is selected. Everything else on a saved sheet keeps its exact
 // position as a faint outline, so the drawing still matches marked wood.
 const remainingActiveOn=(sh,all)=>new Set(remainingSheetActive(sh,all).map(a=>a.key));
 const remainingSheetName=(sh,i)=>sh.stock?'Scrap '+sh.stock.id:sh.unlisted?'New stock':'Sheet '+(i+1);
+const remainingSheetTag=(sh,all)=>{const f=remainingSheetFrozen(sh,all);return f?' <span class="sheet-tag">'+(f==='printed'?'Printed':'Cutting started')+'</span>':''};
 function remainingSheet(sh,i,index,all,archived=false){
  const [w,h]=sh.size,active=archived?new Set(sh.pieces.map(a=>a.key)):remainingActiveOn(sh,all);
  if(!archived&&!active.size){
   const waiting=sh.pieces.some(a=>remainingNeedsCut(all.find(v=>v.key===a.key)));
-  return '<div class="remaining-sheet-empty">'+esc(remainingSheetName(sh,i))+' · '+(waiting?'nothing to cut for the selected furniture':'all cut')+'</div>';
+  return '<div class="remaining-sheet-empty">'+esc(remainingSheetName(sh,i))+' · '+(waiting?'nothing to cut for the selected furniture':'all cut')+remainingSheetTag(sh,all)+'</div>';
  }
  let art=sh.stock?'<rect width="'+w+'" height="'+h+'" fill="#f1f0eb" stroke="#aaa" stroke-dasharray="2 2" stroke-width=".5"/>'+sh.stock.zones.map(z=>rect(...z,'#f5ead8')).join(''):rect(0,0,w,h,'#f5ead8');
  for(const a of sh.pieces){const now=all.find(v=>v.key===a.key);
@@ -2513,42 +2541,58 @@ function remainingSheet(sh,i,index,all,archived=false){
  if(sh.axis!=='none')art+='<g class="grain-visual" tabindex="0" aria-label="'+(sh.axis==='x'?'Grain runs left to right':'Grain runs top to bottom')+'"><title>'+ (sh.axis==='x'?'Align the wood grain left to right.':'Align the wood grain top to bottom.')+'</title>'+txt(w/2,-3,sh.axis==='x'?'↔ Grain':'↕ Grain',5)+'</g>';
  art+=txt(-.8,-1,'0',3);
  const shown=sh.pieces.filter(a=>active.has(a.key)),marks=[...new Set(shown.flatMap(a=>[a.y,a.y+a.h]))].sort((a,b)=>a-b);
- return '<details class="remaining-sheet" '+(index===0&&!archived?'open':'')+'><summary>'+esc(remainingMaterials[sh.material])+' · '+esc(remainingSheetName(sh,i))+' · '+w+' × '+h+' mm'+(archived?'':' · '+shown.length+' left')+'</summary>'+
+ return '<details class="remaining-sheet" '+(index===0&&!archived?'open':'')+'><summary>'+esc(remainingMaterials[sh.material])+' · '+esc(remainingSheetName(sh,i))+(archived?'':remainingSheetTag(sh,all))+' · '+w+' × '+h+' mm'+(archived?'':' · '+shown.length+' left')+'</summary>'+
  remainingSheetTools(sh,i,all,archived)+
  '<div class="remaining-svg"><svg viewBox="-3 -9 '+(w+6)+' '+(h+12)+'" role="group" aria-label="Saved cutting layout · select any piece for details">'+art+'</svg></div><p><b>Marks down from top (mm):</b> '+marks.join(' · ')+'</p><div class="scroller"><table><tr><th>Cut</th><th>Piece</th><th>Size (mm)</th><th>From left</th><th>From top</th><th>Skip</th></tr>'+shown.map(a=>{
   const now=all.find(v=>v.key===a.key),done=!!now?.cut,bracket=/^WB[5-8]$/.test(a.id)||a.shape==='diagonal';
   return '<tr><td>'+(archived||!now?(done?'✓':'—'):'<input type="checkbox" aria-label="Mark '+esc(a.id)+' cut" data-remaining-cut="'+esc(a.key)+'" '+(done?'checked':'')+'>')+'</td><td><button class="remaining-piece-link" data-remaining-detail="'+esc(JSON.stringify(remainingLayoutInfo(a,now,sh,i,archived)))+'"><b>'+esc(a.id)+'</b> '+esc(a.name)+' ↗</button>'+(!now&&!archived?' · retired / no longer needed':'')+(bracket?' · cut square then diagonal':a.shape==='arched-frame'?' · rectangular blank, trace actual arch':'')+(a.fitNote?'<br><small>'+esc(a.fitNote)+'</small>':'')+'</td><td>'+a.w+' × '+a.h+'</td><td>'+a.x+'–'+(a.x+a.w)+'</td><td>'+a.y+'–'+(a.y+a.h)+'</td><td>'+(!archived&&now?remainingDecisionControl(now):'')+'</td></tr>';
  }).join('')+'</table></div></details>';
 }
-// Plain-language problems with the saved layout, limited to pieces that still need
-// cutting in the selected furniture. Counts reconcile: onSheets + off = left.length.
+// What is true about the saved layout, limited to pieces that still need cutting in the
+// selected furniture. Counts reconcile: onSheets + off + measure = left.length.
+// `heal` means unfrozen sheets are out of date; remainingAutoHeal packs them unasked.
 function remainingPlanIssues(plan,all,left,kind){
+ plan??={sheets:[],unfit:[]};
  const onSheet=new Map();for(const s of plan.sheets)for(const q of s.pieces)if(!onSheet.has(q.key))onSheet.set(q.key,{s,q});
  const unfitKeys=new Set(plan.unfit||[]),ids=list=>list.map(a=>'<button type="button" class="remaining-piece-link"'+pieceRefAttrs(a.key,a.id+' · '+a.name)+'><b>'+esc(a.id)+'</b></button>').join(', ');
  const placed=left.filter(a=>onSheet.has(a.key)),notPlaced=left.filter(a=>!onSheet.has(a.key)&&remainingReady(a)&&!unfitKeys.has(a.key)),unfit=left.filter(a=>!onSheet.has(a.key)&&unfitKeys.has(a.key)&&remainingReady(a));
  const changed=placed.filter(a=>{const {s,q}=onSheet.get(a.key),o=orientRemaining(a,s.material,s.axis);return a.material!==s.material||(s.material==='card'&&q.rotated?q.w!==a.h||q.h!==a.w:q.w!==o.w||q.h!==o.h)});
- const busy=plan.sheets.filter(s=>remainingSheetActive(s,all).length);
- const gone=busy.filter(s=>s.stock&&stockUnavailable(s)),stockMoved=busy.some(s=>!s.stock&&(()=>{const [w,h,axis]=remainingStock(s.material),[sw,sh]=s.stockSize||s.size;return sw!==w||sh!==h||s.axis!==axis})());
- const lines=[],they=n=>n>1?'them':'it';
- if(notPlaced.length)lines.push(ids(notPlaced)+(notPlaced.length>1?' are':' is')+' not on a sheet yet. Repack to place '+they(notPlaced.length)+'; this layout is kept under Previous layouts.');
- if(unfit.length)lines.push(ids(unfit)+' didn’t fit your stock. Add a bigger scrap or new-wood size, then Repack.');
- if(changed.length)lines.push(ids(changed)+' changed size since this layout. Don’t cut from these marks; Repack.');
- for(const s of gone)lines.push('Scrap '+esc(s.stock.id)+' is marked used. Repack to move its pieces.');
- if(stockMoved)lines.push('Your new-wood size changed. Repack to use it.');
- if(kind==='wood'&&globalThis.PrintBatch&&!plan.scrapSignature&&busy.length)lines.push('This layout doesn’t use your labeled scraps. Repack to use them first.');
- return {lines,onSheets:placed.length,off:left.length-placed.length};
+ const frozenChanged=changed.filter(a=>remainingSheetFrozen(onSheet.get(a.key).s,all));
+ const open=plan.sheets.filter(s=>!remainingSheetFrozen(s,all)&&remainingSheetActive(s,all).length);
+ const stale=changed.length>frozenChanged.length||open.some(s=>s.stock?stockUnavailable(s):(()=>{const [w,h,axis]=remainingStock(s.material),[sw,sh]=s.stockSize||s.size;return sw!==w||sh!==h||s.axis!==axis})())||kind==='wood'&&!!globalThis.PrintBatch&&!plan.scrapSignature&&open.some(s=>!s.stock);
+ const noCard=kind==='card'&&!validSize(...remainingStock('card').slice(0,2)),n=notPlaced.length,lines=[];
+ if(n)lines.push(ids(notPlaced)+(n>1?' need sheets. ':' needs a sheet. ')+(noCard?'Enter your cardstock sheet size below.':'Placing '+(n>1?'them':'it')+' now.'));
+ if(unfit.length)lines.push(ids(unfit)+(unfit.length>1?' don’t':' doesn’t')+' fit on any free scrap or your new-wood size. Add a bigger scrap or new-wood size.');
+ if(frozenChanged.length)lines.push(ids(frozenChanged)+' changed size after cutting started. Don’t cut '+(frozenChanged.length>1?'them':'it')+' from these marks.');
+ if(stale&&!noCard)lines.push('Updating sheets for your changes now.');
+ const measure=left.filter(a=>!onSheet.has(a.key)&&!a.existingBlank&&!remainingReady(a)).length;
+ return {lines,heal:!noCard&&(n>0||stale),onSheets:placed.length,measure,off:left.length-placed.length-measure};
+}
+// Unplaced or out-of-date pieces resolve themselves: pack unfrozen sheets once per
+// distinct input. Frozen sheets are never touched (remainingRepackInput keeps them).
+const remainingHealTried={wood:'',card:''};
+function remainingAutoHeal(){
+ if(page!=='remaining')return;
+ const all=remainingItems();
+ for(const kind of ['wood','card']){
+  const job=remainingJobs[kind];if(job.busy)continue;
+  const left=remainingMaterialItems(all,kind).filter(remainingScopedNeedsCut);if(!left.length)continue;
+  if(!remainingPlanIssues(saved.remainingPlans?.[kind],all,left,kind).heal)continue;
+  const key=JSON.stringify(remainingRepackInput(kind).input);if(remainingHealTried[kind]===key)continue;
+  remainingHealTried[kind]=key;runRemainingRepack(kind);
+ }
 }
 function remainingPage(){
  const all=remainingItems(),kind=remainingMaterial,list=remainingMaterialItems(all,kind),materialName=kind==='card'?'cardstock':'wood',matches=a=>!remainingSearch||(a.id+' '+a.name+' '+a.unit).toLowerCase().includes(remainingSearch.toLowerCase());
  const left=list.filter(remainingScopedNeedsCut),deferred=list.filter(a=>remainingNeedsCut(a)&&!remainingInScope(a)),done=list.filter(a=>a.cut&&!a.notUsing),optional=list.filter(a=>!a.include&&!a.cut&&!a.notUsing),excluded=list.filter(a=>a.notUsing);
  const plan=saved.remainingPlans?.[kind],history=saved.remainingHistory?.[kind]||[];
- const issues=plan?remainingPlanIssues(plan,all,left,kind):null;
+ const issues=remainingPlanIssues(plan,all,left,kind);
  const mats=kind==='card'?['card']:['thick','thin'];
  const materialTotal=left.length+deferred.length,hasWork=left.length>0;
  return '<div class="page-title"><h2>Pieces to cut</h2><p>Check a piece off or mark Not using. It disappears from the to-cut list without moving your layout.</p></div><div class="links">'+['wood','card'].map(m=>'<button data-remaining-material="'+m+'" aria-pressed="'+(kind===m)+'" class="'+(kind===m?'active':'')+'">'+(m==='wood'?'Wood':'Cardstock')+' ('+remainingMaterialItems(all,m).filter(remainingScopedNeedsCut).length+')</button>').join('')+'</div>'+
  '<div class="cut-summary"><strong>'+(materialTotal?(hasWork?left.length+' still to cut':'0 selected to cut · '+materialTotal+' '+materialName+' remaining'):'No '+materialName+' pieces left to cut')+'</strong><span>'+[done.length+' checked off',excluded.length?excluded.length+' not using':'',deferred.length?deferred.length+' not selected':'',left.filter(a=>!a.existingBlank&&!remainingReady(a)).length?left.filter(a=>!a.existingBlank&&!remainingReady(a)).length+' need measurements':''].filter(Boolean).join(' · ')+'</span><small class="remaining-save-status" role="status"'+(remainingSaveResult===false?' data-save-error':'')+'>'+(remainingSaveResult===false?'Not saved to this browser — export progress before closing.':remainingSaveResult===true?'✓ Saved automatically in this browser':'Changes save automatically in this browser')+'</small><progress value="'+done.length+'" max="'+Math.max(1,done.length+left.length+deferred.length)+'"></progress></div>'+
- remainingFurnitureFilter(list)+(kind==='wood'&&globalThis.PrintBatch?scrapInventoryPanel():'')+(hasWork?'<div class="next-card"><div><h3>Your cutting layout</h3><p>'+(plan?'Saved · <b>'+issues.onSheets+'</b> on sheets'+(issues.off?' · <b>'+issues.off+'</b> not on a sheet':'')+' · '+normalizeGap(plan.gap)+' mm gaps · checks never move pieces':'Make a new layout when you are ready.')+'</p>'+gapSelector()+'</div><button class="primary" data-repack="'+kind+'">Repack remaining pieces</button></div>':'')+
- (plan?(issues.lines.length?'<div class="notice remaining-plan-issues">'+issues.lines.map(v=>'<p>'+v+'</p>').join('')+'</div>':'')+(plan.sheets.length?(()=>{let n=0;return plan.sheets.map((s,i)=>remainingSheet(s,i,remainingSheetActive(s,all).length?n++:-1,all)).join('')})():'<p>No measured uncut parts fit this plan.</p>'):'')+
+ remainingFurnitureFilter(list)+(kind==='wood'&&globalThis.PrintBatch?scrapInventoryPanel():'')+(hasWork?'<div class="next-card"><div><h3>Your cutting layout</h3><p>'+(plan?'Saved · <b>'+issues.onSheets+'</b> on sheets'+(issues.off?' · <b>'+issues.off+'</b> not on a sheet':'')+(issues.measure?' · <b>'+issues.measure+'</b> need measuring':'')+' · '+normalizeGap(plan.gap)+' mm gaps · checks never move pieces':'No layout yet.')+'</p>'+gapSelector()+remainingPackStatus(kind)+'</div><button class="primary" data-repack="'+kind+'"'+(remainingJobs[kind].busy?' aria-busy="true"'+whyOff('Packing… one moment.'):'')+'>'+(remainingJobs[kind].busy?'Packing…':'Repack remaining pieces')+'</button></div>':'')+
+ (issues.lines.length?'<div class="notice remaining-plan-issues">'+issues.lines.map(v=>'<p>'+v+'</p>').join('')+'</div>':'')+(plan?.sheets.length?(()=>{let n=0;return plan.sheets.map((s,i)=>remainingSheet(s,i,remainingSheetActive(s,all).length?n++:-1,all)).join('')})():'')+
  '<details class="cut-fold" '+(!hasWork?'hidden ':'')+(kind==='card'&&!validSize(...remainingStock('card').slice(0,2))?'open':'')+'><summary>'+(kind==='wood'?'New wood sizes (optional)':'Cardstock sheet size')+'</summary><p>'+(kind==='wood'?'Only used when no available labeled scrap fits. Enter the largest blank sheet you have, or leave the defaults.':'Measure your blank cardstock sheet. Trace the actual C1–C3 blanks before entering their cut sizes; see the build guide for folds and openings.')+'</p>'+mats.map(m=>{const s=remainingStock(m);return '<form class="remaining-stock" data-remaining-stock="'+m+'"><b>'+esc(remainingMaterials[m])+'</b><label>Width (mm)<input type="number" name="w" min="2" max="2000" required value="'+(s[0]||'')+'"></label><label>Height (mm)<input type="number" name="h" min="2" max="2000" required value="'+(s[1]||'')+'"></label>'+(m==='card'?'':'<label>Grain <select name="axis"><option value="x" '+(s[2]==='x'?'selected':'')+'>↔ left to right</option><option value="y" '+(s[2]==='y'?'selected':'')+'>↕ top to bottom</option></select></label>')+'<button type="submit">Save size</button></form>'}).join('')+'</details>'+
  '<details class="cut-fold" '+(!hasWork?'hidden ':'')+'open><summary>Still to cut ('+left.length+')</summary><label>Find in this list <input id="remainingSearch" type="search" value="'+esc(remainingSearch)+'" placeholder="Piece ID or name"></label><div id="remainingList">'+left.filter(matches).map(remainingCard).join('')+'</div></details>'+
  (deferred.length?'<details class="cut-fold"><summary>Not selected ('+deferred.length+')</summary>'+deferred.map(a=>'<div>'+esc(a.id+' · '+a.name)+'<small> · '+esc(a.unit)+'</small></div>').join('')+'</details>':'')+'<details class="cut-fold"><summary>Optional pieces ('+optional.length+')</summary>'+optional.map(remainingCard).join('')+'</details>'+
@@ -2568,25 +2612,25 @@ function refreshRemaining(){
 $('panel').addEventListener('click',e=>{
  const d=e.target.closest('button')?.dataset;if(!d)return;
  if(d.coachCut){rememberView();page='remaining';remainingMaterial='card';remainingSearch=d.coachCut.split(':')[1];guideMode='';animationFocus=false;render();$('remainingList')?.scrollIntoView?.({block:'start'});return}if(d.remainingMaterial){remainingMaterial=d.remainingMaterial;remainingSearch='';render();return}
- if(d.remainingScopeOnly){setRemainingScope('only',d.remainingScopeOnly);return}
- if(d.remainingScopeAll){setRemainingScope(d.remainingScopeAll==='yes'?'all':'none');return}
- if(d.repack){
-  if(!remainingMaterialItems(remainingItems(),d.repack).some(remainingScopedNeedsCut))return;
-  if(d.repack==='card'&&!validSize(...remainingStock('card').slice(0,2))){alert('Enter the size of your cardstock sheet first.');return}
-  if(saved.remainingPlans?.[d.repack]&&!confirm('Make a NEW layout using available scraps first? The current layout will be saved for reference. Do not repack already marked stock; first confirm any scrap you have cut from.'))return;
-  repackRemaining(d.repack);render();return;
+ if(d.remainingScopeOnly){scheduleRemainingRepack();setRemainingScope('only',d.remainingScopeOnly);return}
+ if(d.remainingScopeAll){scheduleRemainingRepack();setRemainingScope(d.remainingScopeAll==='yes'?'all':'none');return}
+ if(d.repack){if(!remainingJobs[d.repack].busy)runRemainingRepack(d.repack,{manual:true});return}
+ if(d.remainingUnlock){
+  const [kind,i]=d.remainingUnlock.split(':'),sh=saved.remainingPlans?.[kind]?.sheets[Number(i)];if(!sh||remainingJobs[kind].busy)return;
+  if(confirm(remainingSheetFrozen(sh)==='printed'?'Unlock '+remainingSheetName(sh,Number(i))+'? Its printed template will no longer match.':'Unlock '+remainingSheetName(sh,Number(i))+'? Its uncut pieces move; cut pieces stay checked off.'))runRemainingRepack(kind,{unlock:Number(i)});
+  return;
  }
  if(d.remainingNotUsing){openRemainingDecision(d.remainingNotUsing);return}
- if(d.remainingRestore){restoreRemainingUse(d.remainingRestore);refreshRemaining();return}
+ if(d.remainingRestore){restoreRemainingUse(d.remainingRestore);scheduleRemainingRepack();refreshRemaining();return}
  if(d.copyRemainingNotes){const field=$('remainingNotes'),feedback=$('remainingNotesFeedback');field.select();if(navigator.clipboard?.writeText)navigator.clipboard.writeText(field.value).then(()=>{feedback.textContent='Copied. Paste into ChatGPT whenever you want.'}).catch(()=>{feedback.textContent='Selected. Press Ctrl/Cmd+C to copy.'});else feedback.textContent='Selected. Press Ctrl/Cmd+C to copy.';return}
- if(d.remainingRemove&&confirm('Remove this extra piece from your list? Saved layouts will stay unchanged.')){saved.remainingExtras=(saved.remainingExtras||[]).filter(v=>v.key!==d.remainingRemove);save();refreshRemaining()}
+ if(d.remainingRemove&&confirm('Remove this extra piece from your list?')){saved.remainingExtras=(saved.remainingExtras||[]).filter(v=>v.key!==d.remainingRemove);save();scheduleRemainingRepack();refreshRemaining()}
 });
 $('panel').addEventListener('change',e=>{
  const d=e.target.dataset;
- if(d.remainingScope){setRemainingInScope(d.remainingScope,e.target.checked);refreshRemaining();$('panel').querySelector('[data-remaining-scope="'+CSS.escape(d.remainingScope)+'"]')?.focus({preventScroll:true});return}
+ if(d.remainingScope){setRemainingInScope(d.remainingScope,e.target.checked);scheduleRemainingRepack();refreshRemaining();$('panel').querySelector('[data-remaining-scope="'+CSS.escape(d.remainingScope)+'"]')?.focus({preventScroll:true});return}
  if(d.remainingCut){setRemainingCut(d.remainingCut,e.target.checked);refreshRemaining()}
- if(d.remainingInclude){(saved.remainingInclude??={})[d.remainingInclude]=e.target.checked;save();refreshRemaining()}
- if(d.remainingChoice){(saved.remainingMaterialChoice??={})[d.remainingChoice]=e.target.value;save();refreshRemaining()}
+ if(d.remainingInclude){(saved.remainingInclude??={})[d.remainingInclude]=e.target.checked;save();scheduleRemainingRepack();refreshRemaining()}
+ if(d.remainingChoice){(saved.remainingMaterialChoice??={})[d.remainingChoice]=e.target.value;save();scheduleRemainingRepack();refreshRemaining()}
 });
 $('panel').addEventListener('input',e=>{if(e.target.id==='remainingSearch'){remainingSearch=e.target.value;const list=remainingItems().filter(a=>remainingScopedNeedsCut(a)&&(remainingMaterial==='card')===(a.material==='card')&&(a.id+' '+a.name+' '+a.unit).toLowerCase().includes(remainingSearch.toLowerCase()));$('remainingList').innerHTML=list.map(remainingCard).join('')}});
 $('panel').addEventListener('submit',e=>{
@@ -2595,7 +2639,7 @@ $('panel').addEventListener('submit',e=>{
  if(d.remainingMeasure)(saved.remainingSizes??={})[d.remainingMeasure]=[w,h];
  if(d.remainingStock)(saved.remainingStock??={})[d.remainingStock]=[w,h,f.get('axis')||'none'];
  if('remainingAdd'in d){const id='EX'+((saved.remainingExtraCounter??=0)+1);saved.remainingExtraCounter++;const key='C:'+id;(saved.remainingExtras??=[]).push({key,id,name:String(f.get('name')).trim(),w,h,material:f.get('material'),grain:f.get('grain')});(saved.remainingSizes??={})[key]=[w,h]}
- save();refreshRemaining();
+ save();scheduleRemainingRepack();refreshRemaining();
 });
 
 function suggestedTask(key=''){
@@ -2973,7 +3017,7 @@ $('panel').addEventListener('click',e=>{
   if(!added&&!blocked&&!printError){goPrimary('print');return}
   updatePrintAddButtons();reportPrintAddition(added+' parts added',button);return
  }
- if(d.printRetire){const s=scrapInventory().find(v=>PrintBatch.stockKey(v)===d.printRetire);if(s&&confirm('Confirm you physically cut from scrap '+s.id+'. It will not be suggested again until you send a new ruler photo. This does not mark any furniture pieces complete.'))retireScrap(d.printRetire);printError='';if(page==='remaining')refreshRemaining();else if(page==='print')refreshPrintBatch();return}
+ if(d.printRetire){const s=scrapInventory().find(v=>PrintBatch.stockKey(v)===d.printRetire);if(s&&confirm('Confirm you physically cut from scrap '+s.id+'. It will not be suggested again until you send a new ruler photo. This does not mark any furniture pieces complete.')&&retireScrap(d.printRetire)&&page==='remaining')scheduleRemainingRepack();printError='';if(page==='remaining')refreshRemaining();else if(page==='print')refreshPrintBatch();return}
  if(d.printSheet!==undefined||d.batchSheet!==undefined||d.plainSheet!==undefined){
   const index=Number(d.printSheet??d.batchSheet??d.plainSheet),sh=saved.remainingPlans?.[remainingMaterial]?.sheets[index];if(page!=='remaining'||!sh)return;
   if(d.batchSheet!==undefined){
@@ -2983,7 +3027,7 @@ $('panel').addEventListener('click',e=>{
    const button=e.target.closest('button');button.textContent='View print batch';updatePrintAddButtons();reportPrintAddition(count.added+' parts added',button);return
   }
   const target=d.plainSheet!==undefined?'plain':'jadens';
-  try{const output=remainingSheetPdf(sh,index);downloadPrintPdf(output,'mb-'+(sh.stock?'scrap-'+sh.stock.id:'sheet-'+(index+1)),target)}catch(err){alert(err.message)}return;
+  try{const output=remainingSheetPdf(sh,index);downloadPrintPdf(output,'mb-'+(sh.stock?'scrap-'+sh.stock.id:'sheet-'+(index+1)),target);if(markRemainingSheetPrinted(remainingMaterial,index))refreshRemaining()}catch(err){alert(err.message)}return;
  }
  if(page!=='print')return;
  const st=printState();

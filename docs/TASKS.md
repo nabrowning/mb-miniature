@@ -33,12 +33,12 @@ Each session edits only its own section. Log bugs found in another area under th
 
 ## Packing
 - [ ] (from nav, Pieces → To cut) The page heading "Pieces to cut" repeats the active "To cut" tab right above it, and the intro sentence restates what the buttons do; consider dropping both. Nav left them alone.
-- [x] Part 1 (Natalie, CUT-17): saved sheets draw only selected, still-to-cut pieces; others stay as faint outlines in place; empty sheets collapse to one line; header/table/"on sheets · not on a sheet" agree with "still to cut"; banner only for real problems, plain words. Test: `tests/remaining-selection.mjs`.
-- [x] Repack diagnosis (live app, copy of Natalie's state): no feedback, 80–635 ms main-thread freeze, no console errors; a repeat click returns the identical cached layout, so it looks frozen.
-- [ ] Part 2 (approved): sheets freeze when their PDF is downloaded or a piece on them is cut; unfrozen sheets regenerate automatically on furniture/material/gap change, in a Web Worker with busy state; "Unlock and repack" per frozen sheet.
-- [ ] `packing.js` (new, loaded before app.js): guillotine + shelf candidates, wood/length/compact objectives, validated cache. Not wired in yet.
-- [ ] Scrap entry (custom sizes) and "fit a few pieces" compact finder.
-- Print session: `saved.remainingPlans[kind]` shape is unchanged. Part 2 adds optional `sheet.printedAt` (set when its PDF downloads) and `plan.retiredStock`.
+- [x] Part 1 (Natalie, CUT-17): saved sheets draw only selected, still-to-cut pieces; others stay as faint outlines in place; empty sheets collapse to one line; header/table/"on sheets · not on a sheet · need measuring" agree with "still to cut"; banner only for real problems, plain words. Test: `tests/remaining-selection.mjs`.
+- [x] Repack diagnosis (live app, copy of Natalie's state): no feedback, 80–635 ms main-thread freeze, no console errors; a repeat click returned the identical cached layout, so it looked frozen. Fixed: busy state, status line, "Same layout" message, Web Worker.
+- [x] Part 2 (CUT-18): sheets freeze on PDF download or first cut; unfrozen sheets regenerate automatically (selection, material, gap, stock, scrap use) in `packing-worker.js`; unplaced pieces place themselves on free scraps; "Unlock and repack" per frozen sheet. Tests: `tests/remaining-autopack.mjs`.
+- [x] `packing.js`: guillotine + shelf candidates, wood/length/compact objectives, validated cache (`mb-miniature-pack-cache-v1`). On real pieces a 304 mm thick sheet now uses 8208 mm² instead of 24624 mm². Tests: `tests/packing.mjs`.
+- [ ] Scrap entry (custom sizes) and "fit a few pieces" compact finder (`Packing.compact` is ready).
+- Print session: `saved.remainingPlans[kind]` shape unchanged. New optional fields: `sheet.printedAt` (set when a remaining-sheet PDF downloads) and `plan.retiredStock`. HANDOFF's "no repack except the button" rule now applies to frozen sheets only.
 
 ## Build content
 - [x] Missing build number 10: on Dec 14 (2d60101) #10 was the kitchen right wall, which the default cutaway view hid with its label; the later UI-15 fix added the picker but never the label. Now all 25 numbered components label the cutaway and full-wall 3D scene (`tests/build-integrity.mjs`). The no-walls view still hides wall labels on purpose; the picker covers them.
