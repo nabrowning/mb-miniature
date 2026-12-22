@@ -1275,12 +1275,18 @@ function catalogContext(a){
  if(a.uid==='G')return '<p>Already-built garden bed. '+esc(a.name)+' is a historical draft piece; individual installed geometry is not verified. Do not dismantle or recut.</p>';
  if(a.uid==='M'){const lines=[['M1',200,0,200,150],['M2',200,0,400,0],['M3',400,0,400,150]];return '<svg class="catalog-context" viewBox="-18 -18 436 194" role="img" aria-label="'+esc(a.name)+' location"><rect width="200" height="150" fill="#d9e5c9"/><rect x="200" width="200" height="150" fill="#e4d2b7"/>'+lines.map(([k,x,y,X,Y])=>'<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+(k===a.id?'#b56a24':'#918a7b')+'" stroke-width="'+(k===a.id?7:3)+'"/>').join('')+txt(100,75,'Garden',13)+txt(300,75,'Kitchen',13)+txt(200,166,'Open front',11)+'</svg><p class="muted">Amber = selected wall blank. Window and door holes and trim can wait.</p>'}
  const target=catalogGeometry(a);if(!target)return '<p>No individual installed geometry recorded.</p>';
- const P=catalogProjection(catalogAngle),faces=[];
- for(const q of assemblyShapes(a.uid).filter(q=>!q.hardware))shapeGeometry(q,(vs,i)=>{const pts=vs.map(P),n=(pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]);if(n>0)faces.push({q:pts,key:q.key,c:['#c68a43','#dfad66','#f0cd94'][i],d:pts.reduce((n,v)=>n+v[2],0)/pts.length})});
- const pts=faces.flatMap(f=>f.q),xs=pts.map(v=>v[0]),ys=pts.map(v=>v[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),scale=Math.min(232/Math.max(1,x1-x0),185/Math.max(1,y1-y0)),ox=180-(x0+x1)*scale/2,oy=112-(y0+y1)*scale/2;
- const xy=v=>[ox+v[0]*scale,oy+v[1]*scale],path=f=>f.q.map(v=>xy(v).join(',')).join(' '),center=xy(P([target.x+target.size[0]/2,target.y+target.size[1]/2,target.z+target.size[2]/2])),lx=center[0]<180?318:42;
- const art=faces.filter(f=>f.key!==a.id).map(f=>'<polygon points="'+path(f)+'" fill="#b6c6b7" fill-opacity=".11" stroke="#8ba096" stroke-opacity=".65" stroke-width=".65"/>').join('')+depthOrder(faces.filter(f=>f.key===a.id)).map(f=>'<polygon data-catalog-highlight="'+esc(a.key)+'" points="'+path(f)+'" fill="'+f.c+'" stroke="#87551f" stroke-width="1.1"/>').join('');
- return '<svg class="catalog-context" viewBox="0 0 360 244" role="img" aria-label="'+esc(a.unit+' with '+a.id+' highlighted')+'">'+art+'<path d="M'+center.join(' ')+' L'+lx+' 25" stroke="#985c25" stroke-width="1.3" fill="none"/><circle cx="'+center[0]+'" cy="'+center[1]+'" r="2.6" fill="#985c25"/><rect x="'+(lx-34)+'" y="14" width="68" height="22" rx="5" fill="#fff0ce" stroke="#985c25"/><text x="'+lx+'" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#4b2a09">'+esc(a.id)+'</text></svg><div class="controls"><button data-catalog-rotate="-45">↶ Rotate</button><button data-catalog-rotate="45">Rotate ↷</button></div><p class="muted">Amber = this piece in its final orientation. Other wood is ghosted to reveal hidden parts. Schematic; verify actual fit.</p>';
+ return pieceLocationSvg(assemblyShapes(a.uid).filter(q=>!q.hardware),q=>q.key===a.id,a.key,a.unit+' with '+a.id+' highlighted',catalogAngle)+ '<div class="controls"><button data-catalog-rotate="-45">↶ Rotate</button><button data-catalog-rotate="45">Rotate ↷</button></div><p class="muted">Amber = this piece in its final orientation. Other wood is ghosted to reveal hidden parts. Schematic; verify actual fit.</p>';
+}
+// Shared installed-piece view. Draw the selected part LAST, in its actual
+// model position, so a rear upright or buried shelf never disappears.
+function pieceLocationSvg(objects,selected,key,label,angle=-32){
+ const P=catalogProjection(angle),faces=[];
+ for(const q of objects)shapeGeometry(q,(vs,i)=>{const pts=vs.map(P),n=(pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]);if(n>0)faces.push({q:pts,key:q.key,highlight:selected(q),c:['#c68a43','#dfad66','#f0cd94'][i],d:pts.reduce((n,v)=>n+v[2],0)/pts.length})});
+ const hit=faces.filter(f=>f.highlight);if(!hit.length)return '';
+ const pts=faces.flatMap(f=>f.q),xs=pts.map(v=>v[0]),ys=pts.map(v=>v[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),scale=Math.min(254/Math.max(1,x1-x0),184/Math.max(1,y1-y0)),ox=180-(x0+x1)*scale/2,oy=123-(y0+y1)*scale/2;
+ const xy=v=>[ox+v[0]*scale,oy+v[1]*scale],path=f=>f.q.map(v=>xy(v).join(',')).join(' '),hp=hit.flatMap(f=>f.q),center=xy([(Math.min(...hp.map(v=>v[0]))+Math.max(...hp.map(v=>v[0])))/2,(Math.min(...hp.map(v=>v[1]))+Math.max(...hp.map(v=>v[1])))/2]),lx=center[0]<180?304:56,id=key.split(':').at(-1),w=Math.max(52,Math.min(165,id.length*8+16)),labelX=Math.max(w/2+5,Math.min(355-w/2,lx));
+ const art=faces.filter(f=>!f.highlight).map(f=>'<polygon points="'+path(f)+'" fill="#b6c6b7" fill-opacity=".11" stroke="#8ba096" stroke-opacity=".65" stroke-width=".65"/>').join('')+depthOrder(hit).map(f=>'<polygon data-catalog-highlight="'+esc(key)+'" data-location-part="'+esc(f.key)+'" points="'+path(f)+'" fill="'+f.c+'" stroke="#87551f" stroke-width="1.2"/>').join('');
+ return '<svg class="catalog-context" viewBox="0 0 360 244" role="img" aria-label="'+esc(label)+'">'+art+'<path d="M'+center.join(' ')+' L'+labelX+' 25" stroke="#985c25" stroke-width="1.5" fill="none"/><circle cx="'+center[0]+'" cy="'+center[1]+'" r="2.6" fill="#985c25"/><rect x="'+(labelX-w/2)+'" y="14" width="'+w+'" height="22" rx="5" fill="#fff0ce" stroke="#985c25"/><text x="'+labelX+'" y="29" text-anchor="middle" font-size="'+Math.min(13,155/id.length)+'" font-weight="700" fill="#4b2a09">'+esc(id)+'</text></svg>';
 }
 function catalogBoards(a){
  const result=[],original=board;
@@ -1647,7 +1653,7 @@ function cutting(){
 }
 function fit(){let issues=[];const us=units().filter(u=>u.id!=='W');for(const u of us){const garden=u.id==='P'||['G','T','E','AC'].includes(u.id),min=garden?-6:200,max=garden?197:402;if(u.x<min||u.x+u.w>max||u.y<0||u.y+u.d>150)issues.push(u.name+' extends outside its floor.')}for(let i=0;i<us.length;i++)for(let j=i+1;j<us.length;j++){let a=us[i],b=us[j];if(a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.d&&b.y<a.y+a.d)issues.push(a.name+' overlaps '+b.name)}return issues}
 function render(){
- rememberPlace();
+ hideRemainingHover();rememberPlace();
  $('nav').innerHTML=primaryNav();
  let s='';if(page==='full'&&p.architecture.groups[sceneSelection]){s=guideMode==='architecture'?architectureGuide(sceneSelection):objectDetails();}else if(page==='full'&&p.buildGuide.guides[sceneSelection]){if(guideMode==='active'&&workDone(sceneSelection+':'+guideIndex(sceneSelection)))guideMode=routeApplying?'reference':'';s=guideMode?assemblyGuide(sceneSelection):objectDetails();}
 else if(page==='full'){s=(sceneSelection?'':nextTask())+structureControls()+'<details class="view-options"><summary>Rotate, zoom & view options</summary>'+(structureView?'':buttons([['cutaway','Cutaway'],['full','Full walls'],['none','No walls']],'mode',mode))+'<label>Rotation <input id="angle" type="range" min="-180" max="180" value="'+angle+'"></label><label>Tilt <input id="tilt" type="range" min="8" max="85" value="'+tilt+'"></label><label>Zoom <input id="zoom" type="range" min=".6" max="1.6" step=".05" value="'+zoom+'"></label><button data-resetview>Reset view</button><label><input id="labels" type="checkbox" '+(labels?'checked':'')+'> Labels</label>'+(structureView?'':'<label><input id="doors" type="checkbox" '+(doors?'checked':'')+'> Open doors and drawers</label><label>Cabinet color <input id="finish" type="color" value="'+finish+'"></label>')+'</details>'+objectPicker()+'<div id="drawing">'+scene()+'</div>'+(structureView?structureLegend():'<p class="muted scene-key">Numbered circles = suggested build order · fractions = completed / required steps · ✓ Done</p>')+objectDetails()+projectBuildOrder()}
@@ -2140,17 +2146,63 @@ function remainingInfoMarkup(info,detail=false){
  const inSize=inch16(info.w)+' × '+inch16(info.h),t=info.thickness!=null?' · '+info.thickness+' mm thick':'';
  return '<strong>'+esc(info.id+' · '+info.name)+'</strong><small>'+esc(info.unit+' · '+info.material+t)+'</small><div><b>'+info.w+' × '+info.h+' mm</b> ('+esc(inSize)+')</div><div>From left: <b>'+info.x+'–'+(info.x+info.w)+' mm</b> · from top: <b>'+info.y+'–'+(info.y+info.h)+' mm</b></div><div>Grain: '+esc(info.grain)+' · Sheet '+info.sheet+' · '+info.gap+' mm gaps</div><small>'+esc(info.archived?'Previous layout · reference only':info.retired?'No longer on current cut list':info.cut?'✓ Already cut':'Still to cut')+'</small>'+(info.grainNote?'<small>'+esc(info.grainNote)+'</small>':'')+(info.note?'<small>'+esc(info.note)+'</small>':'')+(info.paint?'<small><b>Paint:</b> '+esc(info.paint)+'</small>':'')+(detail?'':'<small class="cut-tip-action">Click for the full piece details ↗</small>');
 }
+// Resolve the cut-list stable key to canonical furniture/architecture geometry.
+// Never substitute a same-named part from a different unit, or imply a custom
+// scrap/temporary guide has a permanent installed position.
+function remainingLocation(info){
+ const a=findItem(info.key),id=info.id,uid=info.key.split(':')[0];
+ if(a?.retired||info.retired)return {note:'No current installed model for this old piece.'};
+ let objects=[],pick=q=>q.key===id,note='Amber = this piece',angle=-32;
+ if(a&&p.buildGuide.guides[uid])objects=assemblyShapes(uid).filter(q=>!q.hardware);
+ else if(uid==='M'&&/^(GL|GB)[1-4]$/.test(id)){
+  const left=id.startsWith('GL');objects=gardenInstalledFrames(false).filter(q=>q.owner===(left?'gardenLeft':'gardenBack'));angle=left?45:-32;
+ }else if(uid==='M'&&/^M[123]$/.test(id)){
+  objects=finishShell(14,false).filter(q=>['wall','floor','base'].includes(q.kind));pick=q=>q.owner===info.key;note='Amber = this wall · model only';
+ }else if(uid==='M'&&/^BASE[12]$/.test(id)){
+  objects=structureShapes('inPlace','full').filter(q=>['base','backing','floor'].includes(q.kind));
+ }else if(uid==='M'&&id==='BD1'||uid==='C'&&/^BIRD-FRAME[12]$/.test(id)){
+  objects=makeBirdDoor(0,0,0,'y');pick=q=>q.key===(id==='BD1'?'BD1':id==='BIRD-FRAME1'?'Kitchen face trim':'Garden face trim');note='Amber = selected door part · model only';
+ }else if(uid==='C'&&/^WIN-(KITCHEN|OUTSIDE)-(LEFT|RIGHT|TOP|BOTTOM)$/.test(id)){
+  const [,side,edge]=/^WIN-(KITCHEN|OUTSIDE)-(LEFT|RIGHT|TOP|BOTTOM)$/.exec(id);
+  const all=finishShell(14,false).filter(q=>q.owner==='M:M2'||q.owner==='kitchenWindow'&&q.kind!=='backsplash'),trims=all.filter(q=>q.kind==='trim'),face=trims.filter(q=>side==='KITCHEN'?q.y===0:q.y<0);
+  const sorted=face.filter(q=>q.key===(edge==='LEFT'||edge==='RIGHT'?'Window side trim':'Window rail trim')).sort((a,b)=>edge==='LEFT'||edge==='RIGHT'?a.x-b.x:a.z-b.z);
+  const exact=sorted[edge==='LEFT'||edge==='BOTTOM'?0:1];objects=all;pick=q=>q===exact;note='Amber = trim on the '+(side==='KITCHEN'?'kitchen':'outside')+' face';
+ }else if(uid==='C'&&/^C[123]$/.test(id)){
+  objects=finishShell(14,false).filter(q=>['wall','floor','card'].includes(q.kind)&&!q.key.startsWith('C4'));
+  pick=q=>id==='C1'?q.key.startsWith('C1')||q.key.startsWith('M1 liner')&&q.x>=bg.kitchenX:id==='C2'?q.key.startsWith('C2')||q.key==='M3 kitchen liner':q.key==='Garden floor backing'||q.key.startsWith('M1 liner')&&q.x<bg.kitchenX;
+  note='Amber = folded liner and floor flap · model only';
+ }else if(uid==='C'&&id==='C4'){
+  objects=finishShell(12,false).filter(q=>q.kind==='wall'&&['M:M1','M:M2'].includes(q.owner));
+  objects.push(gardenBox('C4 on M2','M:M2',bg.kitchenX,.5,3.5,[10,.5,45]),gardenBox('C4 on M1','M:M1',bg.kitchenX,1,3.5,[.5,9.5,45]));
+  pick=q=>q.key.startsWith('C4 on');note='Amber = rear folded tie · fit to real corner';
+ }else if(uid==='C'&&id==='CARD-BASE'){
+  objects=structureShapes('inPlace','full').filter(q=>['base','backing','floor'].includes(q.kind));pick=q=>q.kind==='backing';
+ }else if(uid==='C'&&/^GARDEN-(LEFT|BACK)-TRI[12]$/.test(id)){
+  const left=id.includes('LEFT'),prefix=left?'GL':'GB',corner=id.endsWith('1')?'3':'4';
+  objects=gardenInstalledFrames(true).filter(q=>q.owner===(left?'gardenLeft':'gardenBack'));pick=q=>q.key.startsWith(prefix+corner+' ')&&q.kind==='frameReinforcement';angle=left?45:-32;note='Example pair of interchangeable corner cards';
+ }else if(uid==='C'&&/^GARDEN-BRACE[12]$/.test(id)){
+  objects=[...finishShell(18,false).filter(q=>q.kind==='frame'||q.owner==='M:M2'),...gardenInstalledBraces()];
+  pick=q=>id.endsWith('1')?q.key.startsWith('Fold ·'):q.key.startsWith('Flat GB4');note='Amber = joining strip · fit to real wood';
+ }else if(uid==='C'&&id==='ROOF-CARD'){
+  objects=finishShell(23,false);pick=q=>q.kind==='roof';note='Amber = optional removable roof';
+ }
+ const svg=objects.length?pieceLocationSvg(objects,pick,info.key,info.unit+' with '+id+' highlighted',angle):'';
+ return svg?{svg,note}:{note:uid==='J'?'Temporary guide — not part of finished furniture.':'No exact installed location is recorded for this piece.'};
+}
+function remainingLocationMarkup(info){
+ const m=remainingLocation(info);return '<div class="cut-location" data-hover-location="'+esc(info.key)+'">'+(m.svg||'')+'<small>'+esc(m.note)+'</small></div>';
+}
 let remainingHover=null;
 function hideRemainingHover(){if(remainingHover)remainingHover.hidden=true;}
 function positionRemainingHover(x,y){if(!remainingHover)return;const r=remainingHover.getBoundingClientRect();remainingHover.style.left=Math.max(8,Math.min(x+14,window.innerWidth-r.width-8))+'px';remainingHover.style.top=Math.max(8,Math.min(y+14,window.innerHeight-r.height-8))+'px';}
 function showRemainingHover(target,x,y){
  if(!remainingHover){remainingHover=document.createElement('div');remainingHover.id='remainingHover';remainingHover.setAttribute('role','tooltip');remainingHover.className='cut-hover-tip';document.body.append(remainingHover);}
- const info=JSON.parse(target.dataset.remainingDetail);remainingHover.innerHTML=remainingInfoMarkup(info);remainingHover.hidden=false;positionRemainingHover(x,y);
+ const info=JSON.parse(target.dataset.remainingDetail);remainingHover.innerHTML='<div class="cut-hover-content">'+remainingLocationMarkup(info)+'<div class="cut-hover-info">'+remainingInfoMarkup(info)+'</div></div>';remainingHover.hidden=false;positionRemainingHover(x,y);
 }
 function openRemainingDetail(target){
  hideRemainingHover();const info=JSON.parse(target.dataset.remainingDetail),a=findItem(info.key);
  if(a){openFind(info.key);results.insertAdjacentHTML('afterbegin','<section class="saved-layout-info">'+remainingInfoMarkup(info,true)+'</section>');}
- else{input.value='';if(!finder.open)finder.showModal();results.innerHTML='<section class="saved-layout-info">'+remainingInfoMarkup(info,true)+'</section><p>'+esc(info.archived?'This piece is from a previous layout.':info.retired?'This piece is not in the current cut list.':'Use the recorded layout dimensions and actual fit. This piece is listed in Pieces to cut.')+'</p>';finder.scrollTop=0;}
+ else{input.value='';if(!finder.open)finder.showModal();results.innerHTML='<section class="saved-layout-info">'+remainingLocationMarkup(info)+remainingInfoMarkup(info,true)+'</section><p>'+esc(info.archived?'This piece is from a previous layout.':info.retired?'This piece is not in the current cut list.':'Use the recorded layout dimensions and actual fit. This piece is listed in Pieces to cut.')+'</p>';finder.scrollTop=0;}
 }
 $('panel').addEventListener('pointerover',e=>{const el=e.target.closest?.('[data-remaining-detail]');if(el&&!el.contains(e.relatedTarget))showRemainingHover(el,e.clientX,e.clientY)});
 $('panel').addEventListener('pointermove',e=>{if(e.target.closest?.('[data-remaining-detail]'))positionRemainingHover(e.clientX,e.clientY)});
@@ -2168,7 +2220,7 @@ function remainingSheet(sh,i,index,all,archived=false){
  if(sh.axis!=='none')art+=txt(w/2,-3,'Grain '+(sh.axis==='x'?'↔':'↕'),5);
  const marks=[...new Set(sh.pieces.flatMap(a=>[a.y,a.y+a.h]))].sort((a,b)=>a-b);
  return '<details class="remaining-sheet" '+(i===0&&!archived?'open':'')+'><summary>'+esc(remainingMaterials[sh.material])+' · Sheet '+(i+1)+' · '+w+' × '+h+' mm · '+sh.pieces.filter(a=>!all.find(v=>v.key===a.key)?.cut).length+' left</summary>'+
- '<p class="muted">Use the top-left corner as zero. '+(sh.axis==='none'?'No wood grain.':'Grain must run '+(sh.axis==='x'?'left to right.':'top to bottom.'))+' Gaps: '+normalizeGap(sh.gap)+' mm. Hover or tap any piece for details. Screen is not a ruler.</p>'+
+ '<p class="muted">Use the top-left corner as zero. '+(sh.axis==='none'?'No wood grain.':'Grain must run '+(sh.axis==='x'?'left to right.':'top to bottom.'))+' Gaps: '+normalizeGap(sh.gap)+' mm. Hover over a piece to see where it goes; click for details. Screen is not a ruler.</p>'+
  '<div class="remaining-svg"><svg viewBox="-3 -9 '+(w+6)+' '+(h+12)+'" role="group" aria-label="Saved cutting layout · select any piece for details">'+art+'</svg></div><p><b>Marks down from top (mm):</b> '+marks.join(' · ')+'</p><div class="scroller"><table><tr><th>Cut</th><th>Piece</th><th>Size (mm)</th><th>From left</th><th>From top</th></tr>'+sh.pieces.map(a=>{
   const now=all.find(v=>v.key===a.key),done=!!now?.cut,bracket=/^WB[5-8]$/.test(a.id)||a.shape==='diagonal';
   return '<tr><td>'+(archived||!now?(done?'✓':'—'):'<input type="checkbox" aria-label="Mark '+esc(a.id)+' cut" data-remaining-cut="'+esc(a.key)+'" '+(done?'checked':'')+'>')+'</td><td><button class="remaining-piece-link" data-remaining-detail="'+esc(JSON.stringify(remainingLayoutInfo(a,now,sh,i,archived)))+'"><b>'+esc(a.id)+'</b> '+esc(a.name)+' ↗</button>'+(!now&&!archived?' · retired / no longer needed':'')+(bracket?' · cut square then diagonal':a.shape==='arched-frame'?' · rectangular blank, trace actual arch':'')+(a.fitNote?'<br><small>'+esc(a.fitNote)+'</small>':'')+'</td><td>'+a.w+' × '+a.h+'</td><td>'+a.x+'–'+(a.x+a.w)+'</td><td>'+a.y+'–'+(a.y+a.h)+'</td></tr>';
