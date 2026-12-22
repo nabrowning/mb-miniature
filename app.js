@@ -2297,7 +2297,7 @@ function packOffThread(input){
   packWorker.postMessage({id,input,cache:Object.fromEntries(packCacheKeys.map(k=>[k,localStorage.getItem(k)]))});
  });
 }
-const remainingRefreshIfShown=()=>{if(page==='remaining')refreshRemaining()};
+const remainingRefreshIfShown=()=>{if(page==='remaining')refreshRemaining({keepEdits:true})};
 async function runRemainingRepack(kind,{manual=false,unlock=-1}={}){
  const job=remainingJobs[kind],seq=++job.seq;
  const prep=remainingRepackInput(kind,unlock);
@@ -2491,7 +2491,8 @@ document.addEventListener('focusin',e=>{const el=hoverTarget(e.target);if(el){co
 document.addEventListener('focusout',e=>{if(hoverTarget(e.target)===hoverSource)hideRemainingHover()});
 document.addEventListener('click',e=>{const el=e.target.closest?.('[data-remaining-detail],[data-piece-ref]');if(el&&!el.closest('#remainingHover')){e.preventDefault();e.stopPropagation();openRemainingDetail(el)}},true);
 document.addEventListener('keydown',e=>{const el=e.target.closest?.('g[data-remaining-detail],g[data-piece-ref]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();openRemainingDetail(el)}if(e.key==='Escape')hideRemainingHover()},true);
-window.addEventListener('scroll',hideRemainingHover,true);
+// A pointer tooltip hides on scroll; a keyboard-focused one follows its element, since focusing often scrolls it into view.
+window.addEventListener('scroll',()=>{if(hoverSource?.isConnected&&hoverSource===document.activeElement){const r=hoverSource.getBoundingClientRect();positionRemainingHover(r.right,r.top)}else hideRemainingHover()},true);
 finder.addEventListener('close',hideRemainingHover);
 
 function stockUnavailable(sh){
@@ -2594,7 +2595,8 @@ function remainingSheet(sh,i,index,all,archived=false){
  }
  let art=sh.stock?'<rect width="'+w+'" height="'+h+'" fill="#f1f0eb" stroke="#aaa" stroke-dasharray="2 2" stroke-width=".5"/>'+sh.stock.zones.map(z=>rect(...z,'#f5ead8')).join(''):rect(0,0,w,h,'#f5ead8');
  for(const a of sh.pieces){const now=all.find(v=>v.key===a.key);
-  if(!active.has(a.key)){art+='<rect class="remaining-piece-faint" aria-hidden="true" x="'+a.x+'" y="'+a.y+'" width="'+a.w+'" height="'+a.h+'" fill="none" stroke="#344c55" stroke-opacity=".2" stroke-width=".35" stroke-dasharray="1 1"/>';continue}
+  // Cut, not-using and unselected pieces stay as faint outlines; hovering one still shows its tooltip with its status (UI-25).
+  if(!active.has(a.key)){art+='<g class="remaining-piece-faint" aria-hidden="true" data-remaining-detail="'+esc(JSON.stringify(remainingLayoutInfo(a,now,sh,i,archived)))+'"><rect x="'+a.x+'" y="'+a.y+'" width="'+a.w+'" height="'+a.h+'" fill="none" pointer-events="all" stroke="#344c55" stroke-opacity=".2" stroke-width=".35" stroke-dasharray="1 1"/></g>';continue}
   art+=remainingPieceArt(a,now,remainingLayoutInfo(a,now,sh,i,archived));
  }
  art+=remainingGrainArt(sh.axis,w);
@@ -2663,13 +2665,29 @@ function remainingPage(){
  '<details class="cut-fold"><summary>Add another piece</summary><form data-remaining-add><label>Name <input name="name" required maxlength="80"></label><label>First side (mm)<input type="number" name="w" required min="2" max="2000"></label><label>Second side (mm)<input type="number" name="h" required min="2" max="2000"></label><label>Material <select name="material">'+Object.entries(remainingMaterials).map(([k,v])=>'<option value="'+k+'" '+(k===(kind==='card'?'card':'thick')?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><label>Wood grain along <select name="grain"><option value="x">First side</option><option value="y">Second side</option></select></label><button type="submit">Add piece</button></form></details>'+
  (history.length?'<details class="cut-fold"><summary>Previous layouts ('+history.length+') · reference only</summary>'+history.map((v,j)=>'<details><summary>Previous plan '+(j+1)+' · '+v.sheets.length+' sheets · '+normalizeGap(v.gap)+' mm gaps</summary>'+v.sheets.map((s,i)=>remainingSheet(s,i,i,all,true)).join('')+'</details>').join('')+'</details>':'');
 }
-function refreshRemaining(){
+// An element's identity across re-renders: its id, or its form's and its own data/name attributes.
+function fieldKey(el){
+ if(el.id)return '#'+el.id;
+ const attrs=e=>[...e.attributes].filter(a=>/^(data-|name$|type$|aria-label$)/.test(a.name)).map(a=>a.name+'='+a.value).join(' ');
+ const form=el.closest('form');return (form?attrs(form):'')+'|'+el.tagName+' '+attrs(el);
+}
+function refreshRemaining({keepEdits=false}={}){
  const foldEntries=()=>{const counts=new Map(),keys=new Map();return [...$('panel').querySelectorAll('details')].map(d=>{
   const label=(d.querySelector(':scope > summary')?.textContent||'').replace(/ · \d+ of \d+ selected$/,'').replace(/\(\d+\)/g,'()').replace(/ · \d+ left$/,'');
   const base=(keys.get(d.parentElement?.closest('details'))||'')+'/'+label,n=counts.get(base)||0,key=base+'#'+n;counts.set(base,n+1);keys.set(d,key);return [key,d];
  })};
  const folds=new Map(foldEntries().map(([key,d])=>[key,d.open])),y=scrollY;
- render();for(const [key,d] of foldEntries())if(folds.has(key))d.open=folds.get(key);window.scrollTo(0,y);
+ // An automatic pack finishing must not take keyboard focus or half-typed sizes away from the builder.
+ const panel=$('panel');keepEdits&&=typeof panel.contains==='function';
+ const active=document.activeElement,focusKey=keepEdits&&panel.contains(active)?fieldKey(active):'',range=focusKey&&typeof active.selectionStart==='number'?[active.selectionStart,active.selectionEnd]:null;
+ const typed=keepEdits?[...panel.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea')].filter(el=>el.value!==el.defaultValue).map(el=>[fieldKey(el),el.value]):[];
+ render();for(const [key,d] of foldEntries())if(folds.has(key))d.open=folds.get(key);
+ if(keepEdits){
+  const fields=[...panel.querySelectorAll('button,input,select,textarea,[tabindex]')],find=k=>fields.find(el=>fieldKey(el)===k);
+  for(const [k,v] of typed){const el=find(k);if(el)el.value=v}
+  const el=focusKey&&find(focusKey);if(el){el.focus({preventScroll:true});if(range)try{el.setSelectionRange(...range)}catch{}}
+ }
+ window.scrollTo(0,y);
 }
 $('panel').addEventListener('click',e=>{
  const d=e.target.closest('button')?.dataset;if(!d)return;

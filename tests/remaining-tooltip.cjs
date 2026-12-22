@@ -7,13 +7,17 @@ const assert=require('node:assert/strict');
   const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
   await page.goto(process.env.TEST_URL||'http://127.0.0.1:8765/');
   await page.locator('[data-primary-nav="remaining"]').click();
-  await page.locator('[data-repack="wood"]').click();
+  // Sheets pack automatically (CUT-18); hover only after the worker is done so the rows are not re-rendered under the mouse.
+  const settle=async()=>{await page.waitForTimeout(250);await page.waitForFunction(()=>!document.querySelector('.pack-spinner,[data-repack][aria-busy="true"]'))};
+  await settle();await page.locator('[data-repack="wood"]').click();await settle();
   const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mb-miniature-v1')));
   const baseline=await read();
   const target=(key,tag='button')=>page.locator(tag+'[data-remaining-detail]').filter({has:page.locator('b',{hasText:new RegExp('^'+key.split(':')[1]+'$')})});
+  // Scrolling hides the tooltip, so bring the element into view before the pointer arrives (as a person would).
+  const hover=async el=>{await el.scrollIntoViewIfNeeded();await page.waitForTimeout(120);await el.hover()};
   // Repacked wood includes the documented replacement uprights.
   const link=page.locator('button[data-remaining-detail]').filter({has:page.locator('b',{hasText:/^E3$/})}).first();
-  await link.locator('xpath=ancestor::details[1]').evaluate(el=>el.open=true);await link.hover();
+  await link.locator('xpath=ancestor::details[1]').evaluate(el=>el.open=true);await hover(link);
   const tip=page.locator('#remainingHover');await tip.waitFor();
   assert.ok(await tip.locator('[data-catalog-highlight="E:E3"][data-location-part="E3"]').count()>0);
   assert.equal(await tip.locator('[data-catalog-highlight]:not([data-location-part="E3"])').count(),0);
@@ -38,12 +42,16 @@ const assert=require('node:assert/strict');
   await page.locator('#dismiss').click();
   const after=await read();
   for(const k of ['remainingPlans','remainingHistory','cut','rework','work','cutLayouts'])assert.deepEqual(after[k],baseline[k],k);
-  // The saved layout remains exact even after a checked piece is hovered.
-  const row=link.locator('xpath=ancestor::tr[1]');await row.locator('input[type=checkbox]').check();
-  await link.locator('xpath=ancestor::details[1]').evaluate(el=>el.open=true);await link.hover();
+  // The saved layout remains exact after a piece is checked off; its faint outline still explains itself.
+  const row=link.locator('xpath=ancestor::tr[1]');await row.locator('input[type=checkbox]').click();
+  const faint=page.locator('g.remaining-piece-faint[data-remaining-detail*=\'"key":"E:E3"\']').first();
+  await faint.locator('xpath=ancestor::details[1]').evaluate(el=>el.open=true);await hover(faint);await tip.waitFor();
   assert.ok((await tip.innerText()).includes('Already cut'));
   assert.ok(await tip.locator('[data-catalog-highlight="E:E3"]').count()>0);
-  assert.deepEqual((await read()).remainingPlans,baseline.remainingPlans);
+  // Only the cut record is new (CUT-20); every piece keeps its place.
+  const geometry=plans=>JSON.stringify(Object.values(plans).map(p=>p.sheets.map(s=>[s.stock?.id,s.size,s.pieces.map(({key,x,y,w,h})=>[key,x,y,w,h])])));
+  const now=(await read()).remainingPlans;assert.equal(geometry(now),geometry(baseline.remainingPlans));
+  assert.ok(now.wood.sheets.some(s=>s.cutFrom?.keys.includes('E:E3')),'the check in the sheet table records the cut on that sheet');
   await page.mouse.move(3,3);
   // Cardstock with installed geometry and an unmodeled custom piece.
   await page.locator('[data-remaining-material="card"]').click();
@@ -52,10 +60,10 @@ const assert=require('node:assert/strict');
   const form=page.locator('[data-remaining-add]');await form.locator('xpath=ancestor::details[1]').evaluate(el=>el.open=true);
   await form.locator('[name=name]').fill('Loose extra');await form.locator('[name=w]').fill('20');await form.locator('[name=h]').fill('25');await form.locator('button').click();
   await page.locator('[data-repack="card"]').click();
-  const tri=target('C:GARDEN-LEFT-TRI1').first();await tri.locator('xpath=ancestor::details[1]').evaluate(el=>el.open=true);await tri.hover();
+  const tri=target('C:GARDEN-LEFT-TRI1').first();await tri.locator('xpath=ancestor::details[1]').evaluate(el=>el.open=true);await hover(tri);
   assert.ok(await tip.locator('[data-catalog-highlight="C:GARDEN-LEFT-TRI1"]').count()>0);
   assert.ok((await tip.innerText()).includes('interchangeable'));
-  const custom=target('C:EX1').first();await custom.locator('xpath=ancestor::details[1]').evaluate(el=>el.open=true);await custom.hover();
+  const custom=target('C:EX1').first();await custom.locator('xpath=ancestor::details[1]').evaluate(el=>el.open=true);await hover(custom);
   assert.equal(await tip.locator('svg').count(),0);assert.ok((await tip.innerText()).includes('No exact installed location'));
   await page.setViewportSize({width:390,height:844});await custom.focus();await tip.waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
