@@ -177,8 +177,6 @@ function structureShapes(floors=structureFloors,walls=structureWalls){
  }
  // A single flat layer beneath each floor, folded up the side walls. 
  out.push(...linerShapes(walls,baseZ,3));
- const brace=(owner,x,dir)=>{add('Garden corner wall tab',owner,dir>0?x:x-th,0,baseZ+4,[th,7,100],'corner',card);add('Garden corner rear tab',owner,dir>0?x+th:x-10,0,baseZ+4,[9.5,th,100],'corner',card);};
- if(walls==='full')brace('gardenLeft',bg.gardenX,1);brace('gardenBack',bg.dividerX,-1);
  if(floors!=='hidden'){
   add('Garden floor','gardenFloor',bg.gardenX,0,baseZ+th+lift,[bg.gardenW,bg.depth,bg.floorThickness],'floor','#a6bc8c');
   add('Kitchen floor','kitchenFloor',bg.kitchenX,0,baseZ+th+lift,[bg.originalKitchenW,bg.depth,bg.floorThickness],'floor','#bf976c');add('Craft-stick floor extension','kitchenFloor',bg.kitchenX+bg.originalKitchenW,0,baseZ+th+lift,[bg.extensionW,bg.depth,bg.floorThickness],'floor','#c9a175');
@@ -2052,7 +2050,7 @@ function remainingItems(){
  const base=catalogItems().filter(a=>!a.retired&&a.status!=='existing'&&a.stock!=='plastic'&&a.stock!=='existing'&&!(a.uid==='S'&&a.id==='S4'))
  .map(a=>({...a,u:by(a.uid)||{id:a.uid,name:a.unit,parts:[]},material:a.t===3?'thick':'thin',grain:p.grain[a.key]?.axis||'x',
  measure:a.uid==='M'&&(/^(M[123]|GL[1-4]|GB[1-4])$/.test(a.id)),optional:false,reported:archReports.has(a.key)}));
- const extra=(p.architecture.remainingCuts||[]).filter(v=>!v.retired).map(v=>({...v,key:'C:'+v.id,uid:'C',unit:'Walls & openings',material:v.allowedMaterials?.includes(saved.remainingMaterialChoice?.['C:'+v.id])?saved.remainingMaterialChoice['C:'+v.id]:v.material,grain:v.grain||'x',measure:true,reported:archReports.has('C:'+v.id),u:{id:'C',parts:[]},choice:!!v.allowedMaterials}));
+ const extra=(p.architecture.remainingCuts||[]).filter(v=>!v.retired).map(v=>({...v,key:'C:'+v.id,uid:'C',unit:'Walls & openings',material:v.allowedMaterials?.includes(saved.remainingMaterialChoice?.['C:'+v.id])?saved.remainingMaterialChoice['C:'+v.id]:v.material,grain:v.grain||'x',measure:v.measure!==false,reported:archReports.has('C:'+v.id),u:{id:'C',parts:[]},choice:!!v.allowedMaterials}));
  const prev=board;let jigs=[];try{board='spacers';jigs=rawParts().out.map(a=>({...a,uid:'J',unit:'Reusable spacers',material:'thick',grain:a.grain.axis,measure:false,optional:true,w:a.originalW,h:a.originalH}))}finally{board=prev}
  const custom=(saved.remainingExtras||[]).map(v=>({...v,grain:v.grain||'x',unit:'Extra pieces',uid:'C',u:{id:'C',parts:[]},measure:true,custom:true}));
  return [...base,...extra,...jigs,...custom].map(a=>{const d=saved.remainingSizes?.[a.key];return {...a,...(d?{w:d[0],h:d[1],...(a.choice&&!a.grain?{grain:d[0]>=d[1]?'x':'y'}:{})}:{}),cut:remainingCut(a),include:!a.optional||!!saved.remainingInclude?.[a.key]}});
@@ -2131,7 +2129,7 @@ function remainingCard(a){
  return '<div class="remaining-row" data-remaining-id="'+esc(a.key)+'"><label class="remaining-check"><input type="checkbox" data-remaining-cut="'+esc(a.key)+'" '+(a.cut?'checked':'')+'><span><b>'+esc(a.id)+'</b> · '+esc(a.name)+'<small>'+esc(size)+' · '+esc(a.unit||'')+' · '+esc(remainingMaterials[a.material])+(reworkKeys.has(a.key)?' · replacement':'')+'</small></span></label>'+printBatchButton(a.key)+
  (a.optional&&!a.cut?'<label><input type="checkbox" data-remaining-include="'+esc(a.key)+'" '+(a.include?'checked':'')+'> Need this piece</label>':'')+
  (a.choice&&!a.cut?'<label>Material <select data-remaining-choice="'+esc(a.key)+'">'+Object.entries(remainingMaterials).filter(([k])=>a.allowedMaterials.includes(k)).map(([k,v])=>'<option value="'+k+'" '+(a.material===k?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>':'')+
- (!a.cut&&a.existingBlank?'<p class="cut-hint">'+esc(a.note)+'</p>':!a.cut&&(a.measure||a.custom)?'<form class="remaining-measure" data-remaining-measure="'+esc(a.key)+'"><span>'+esc(a.note||'Enter your real size.')+'</span><label>First side (mm) <input type="number" min="2" max="2000" step="1" name="w" required value="'+esc(d?.[0]??a.w??'')+'"></label><label>Second side (mm) <input type="number" min="2" max="2000" step="1" name="h" required value="'+esc(d?.[1]??a.h??'')+'"></label><button type="submit">'+(d?'Update size':'Save measured size')+'</button>'+(a.custom?'<button type="button" data-remaining-remove="'+esc(a.key)+'">Remove</button>':'')+'</form>':'')+'</div>';
+ (!a.cut&&a.existingBlank?'<p class="cut-hint">'+esc(a.note)+'</p>':!a.cut&&(a.measure||a.custom)?'<form class="remaining-measure" data-remaining-measure="'+esc(a.key)+'"><span>'+esc(a.note||'Enter your real size.')+'</span><label>First side (mm) <input type="number" min="2" max="2000" step="1" name="w" required value="'+esc(d?.[0]??a.w??'')+'"></label><label>Second side (mm) <input type="number" min="2" max="2000" step="1" name="h" required value="'+esc(d?.[1]??a.h??'')+'"></label><button type="submit">'+(d?'Update size':'Save measured size')+'</button>'+(a.custom?'<button type="button" data-remaining-remove="'+esc(a.key)+'">Remove</button>':'')+'</form>':!a.cut&&a.measure===false&&a.note?'<p class="cut-hint">'+esc(a.note)+'</p>':'')+'</div>';
 }
 function remainingLayoutInfo(a,now,sh,i,archived){
  const grain=sh.axis==='none'?'None (cardstock)':sh.axis==='x'?'Left to right ↔':'Top to bottom ↕';
@@ -2520,9 +2518,17 @@ function cardstockGuide(id){
  const c=p.architecture.cardstockPlan;
  return '<details class="cut-fold"><summary>Cardstock liners · actual progress</summary><p>'+esc(c.note)+'</p><ul>'+c.parts.map(v=>'<li><b>'+esc(v.id+' · '+v.name)+'</b> — '+esc(v.status)+'. '+esc(v.estimate)+'</li>').join('')+'</ul><p>Use the actual pieces as templates. Off-white card; aim for one flat thickness beneath each floor, edge-to-edge where possible.</p></details>';
 }
+function gardenPieceName(k){return ({GL1:'Left bottom',GL2:'Left top',GL3:'Left rear side',GL4:'Left front side',GB1:'Back bottom',GB2:'Back top',GB3:'Back left side',GB4:'Back kitchen side',M2:'Kitchen back wall'})[k]||k;}
+function gardenInches(mm){const n=Math.round(mm*16/25.4),w=Math.floor(n/16);let a=n%16,b=16;while(a&&a%2===0){a/=2;b/=2;}return (w?w+(a?' ':''):'')+(a?a+'/'+b:w?'':'0')+' in';}
+function gardenGather(id){
+ const card=p.architecture.remainingCuts.filter(v=>v.id.startsWith('GARDEN-')&&!v.optional&&(id==='gardenFrame'||!/-TRI/.test(v.id)||v.id.includes(id==='gardenLeft'?'LEFT':'BACK')));
+ const item=(key,name,note,art='')=>'<label class="prep-piece"><input type="checkbox" data-garden-gather="'+esc(key)+'" '+(saved.collected[key]?'checked':'')+'>'+art+'<strong>'+esc(name)+'</strong><small>'+esc(note)+'</small></label>';
+ return '<div class="prep-grid">'+card.map(v=>item('C:'+v.id,v.name,v.shape==='diagonal'?'18 × 18 mm (11/16 in) square · cut diagonally into two triangles':v.note,v.shape==='diagonal'?svg('0 0 18 18',rect(0,0,18,18,'#b7cdb6')+line(0,0,18,18,'#597957',.5)):svg('0 0 16 32',rect(0,0,16,32,'#b7cdb6')+(v.id==='GARDEN-BRACE1'?line(8,0,8,32,'#597957',.5):'')))).join('')+item('HARDWARE:garden-foot','Existing wood cube / scrap','Fit to the real ledge; no new cut')+item('HARDWARE:garden-plastic','Unbaked plastic','Trace both frames; keep loose until the strength check')+'</div>';
+}
 function architectureGuide(id){
  const A=p.architecture,ids=architectureIndices(id),g=A.groups[id],i=saved.architectureStep?.[id],active=guideMode==='architecture'&&ids.includes(i),s=A.steps[i];
- const gather='<details class="prep-guide"><summary>Gather pieces ('+g.length+')</summary><div class="prep-grid">'+p.wallParts.filter(v=>g.includes(v[0])).map(v=>'<label class="prep-piece"><input type="checkbox" data-arch-gather="'+v[0]+'" '+(saved.collected['M:'+v[0]]?'checked':'')+'>'+svg('0 0 '+v[2]+' '+v[3],rect(0,0,v[2],v[3],v[6]==='plastic'?'#b8dce0':'#e4d2b7'))+'<strong>'+v[0]+'</strong><span>'+esc(v[1])+'</span><small>'+v[2]+' × '+v[3]+' mm ('+approxIn(v[2])+' × '+approxIn(v[3])+') · check fit</small></label>').join('')+'</div><p>Get both floors, thick balsa, actual baked artwork, unshrunk plastic, card, metal L-square, knife, glue, clear tape, scrap blocks and pencil. BD1 was cut from a planned 58 × 108 mm (2.28 × 4.25 in) blank. Already-cut walls are reference only; match the real artwork and finished floor.</p></details>';
+ const frameGather=['gardenFrame','gardenLeft','gardenBack'].includes(id)?gardenGather(id):isGardenFrameStep(i)?gardenGather('gardenFrame'):'';
+ const gather='<details class="prep-guide"><summary>'+(frameGather?'Gather wood, card &amp; tools':'Gather pieces ('+g.length+')')+'</summary><div class="prep-grid">'+p.wallParts.filter(v=>g.includes(v[0])).map(v=>'<label class="prep-piece"><input type="checkbox" data-arch-gather="'+v[0]+'" '+(saved.collected['M:'+v[0]]?'checked':'')+'>'+svg('0 0 '+v[2]+' '+v[3],rect(0,0,v[2],v[3],v[6]==='plastic'?'#b8dce0':'#e4d2b7'))+'<strong>'+v[0]+'</strong><span>'+esc(v[1])+'</span><small>'+v[2]+' × '+v[3]+' mm ('+(/^G[LB][1-4]$/.test(v[0])?gardenInches(v[2]):approxIn(v[2]))+' × '+(/^G[LB][1-4]$/.test(v[0])?gardenInches(v[3]):approxIn(v[3]))+') · check fit</small></label>').join('')+'</div>'+frameGather+'<p>Get both floors, thick balsa, actual baked artwork, unshrunk plastic, card, metal L-square, knife, glue, clear tape, scrap blocks and pencil. BD1 was cut from a planned 58 × 108 mm (2.28 × 4.25 in) blank. Already-cut walls are reference only; match the real artwork and finished floor.</p></details>';
  const snapshot=id==='facade'?'<details class="cut-fold"><summary>Build status · '+esc(A.buildSnapshot.date)+'</summary><ul>'+A.buildSnapshot.summary.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></details>':'';
  const next=ids.find(n=>(id==='roof'||!A.steps[n].optional)&&!saved.architectureDone?.[n]&&!saved.architectureSkip?.[n]&&!architecturePrerequisites(n).length);
  if(!active)return '<div class="assembly-guide architecture-overview" id="assemblyGuide"><div class="component-actions">'+(next===undefined?'':'<button class="primary" data-arch-open-step="'+next+'" data-arch-owner="'+esc(id)+'">Build next →</button>')+(ids.length?'<button data-arch-open-step="'+ids[0]+'" data-arch-owner="'+esc(id)+'">View steps from beginning →</button>':'')+'</div>'+(next===undefined&&ids.some(n=>(id==='roof'||!A.steps[n].optional)&&!saved.architectureDone?.[n])?'<p>Some steps are waiting for earlier work. Open any guide to see why.</p><button data-order-object="facade">See full architecture order</button>':'')+architectureChecklist(id)+snapshot+cardstockGuide(id)+referenceGallery(id)+gather+'</div>';
@@ -2533,14 +2539,14 @@ function architectureGuide(id){
  return '<div class="assembly-guide redesigned-guide" id="assemblyGuide"><div class="assembly-header"><button class="quiet" data-arch-back>← '+esc(sceneObject(id).name)+' checklist</button><small>Step '+(pos+1)+' of '+ids.length+'</small></div><label class="guide-step-select">All steps <select data-arch-jump aria-label="Go to a step">'+options+'</select></label><div class="guide-progress-line"><b class="status-tag '+(done?'done':'check')+'">'+(done?'✓ Done':saved.architectureSkip?.[i]?'Saved for later':architecturePrerequisites(i).length?'Waiting':'Not done')+'</b>'+progressMeter(id)+'</div><div class="animation-stage '+(animationFocus?'is-focused':'')+'">'+nav+'<div class="guide-task"><div><h2>'+esc(name)+'</h2><p class="guide-why">'+esc(c.why||'')+'</p></div><button class="quiet" data-animation-focus aria-pressed="'+animationFocus+'">'+(animationFocus?'Exit focus':'Focus view')+'</button></div>'+architectureOrderWarning(i)+
  '<div class="guide-workspace"><div class="guide-visual"><div class="visual-player"><div class="visual-prompt"><strong>What to do</strong><small>'+esc(c.doNow||s.action)+'</small></div>'+cameraControls()+'<div data-guide-art>'+withGuideCamera(()=>architectureVisual(i))+'</div>'+(i>=1&&i<=3?architectureMarks(s.parts[0]):'')+'</div></div><aside class="guide-side">'+fitCoach(c)+architecturePartList(i,s)+
  '<div class="guide-completion"><p><b>Done when:</b> '+esc(c.done||s.check)+'</p><label class="check-action"><input type="checkbox" data-arch-done="'+i+'" '+(done?'checked':'')+' '+(!done&&architecturePrerequisites(i).length?'disabled':'')+'> '+(done?'Completed':'Mark step complete')+'</label><label><input type="checkbox" data-arch-skip="'+i+'" '+(saved.architectureSkip?.[i]?'checked':'')+'> Skip for now</label></div></aside></div>'+
- '<details class="cut-fold"><summary>Full instructions &amp; measurements</summary><p>'+esc(s.action)+'</p><p><b>Check:</b> '+esc(s.check)+'</p>'+(i===62?'<h3>Where this corner is in the miniature</h3>'+architectureDrawing(s.object,'',false,i):'')+'</details>'+
+ '<details class="cut-fold"><summary>Full instructions &amp; measurements</summary><p>'+esc(s.action)+'</p><p><b>Check:</b> '+esc(s.check)+'</p>'+(s.detail?'<p>'+esc(s.detail)+'</p>':'')+(i===62?'<h3>Where this corner is in the miniature</h3>'+architectureDrawing(s.object,'',false,i):'')+(i===37?'<h3>All eight matching strips</h3>'+gardenFrameCutOverview():'')+(i===63?'<h3>Keep the rear join bare</h3>'+gardenRearCardDetail():'')+(i===64?'<h3>Both rear joins and the foot</h3>'+gardenBraceDetails():'')+'</details>'+
  '<details class="cut-fold"><summary>Other step options &amp; project references</summary><button data-arch-done-next="'+i+'" '+(architecturePrerequisites(i).length?'disabled':'')+'>Mark complete &amp; go to next available step</button><p class="notice">'+esc(A.status)+'</p>'+snapshot+cardstockGuide(id)+referenceGallery(id)+gather+'</details><p class="guide-nav-note">Back and Next only show instructions. Check off the step after the physical work.</p></div></div>';
 }
 function architecturePartList(i,s){
  const extras={22:[],36:['C3'],55:['C1'],56:['C1','C2'],57:['C3'],59:['C1','C2','C3'],60:['C1'],61:['C1','C2'],62:['C4'],41:[],42:[],43:[]},names={M1:'Shared kitchen/garden wall',M2:'Kitchen back wall',M3:'Kitchen right wall',C1:'Kitchen wallpaper + floor flap',C2:'Right-wall wallpaper + floor flap',C3:'Garden wallpaper + floor flap',C4:'Folded cardstock corner reinforcement',BD1:'Wooden bird door'};
- const keys=[...new Set([...s.parts,...(extras[i]||[])])];if(!keys.length)return '';
- const groups=new Map();for(const key of keys){const part=p.wallParts.find(v=>v[0]===key);let name=names[key]||part?.[1]||key;if(/^G[LB][12]$/.test(key))name=(key[1]==='L'?'Left':'Back')+' frame horizontal rails';if(/^G[LB][34]$/.test(key))name=(key[1]==='L'?'Left':'Back')+' frame vertical posts';if(!groups.has(name))groups.set(name,[]);groups.get(name).push({key,part});}
- return '<details class="named-parts" open><summary>Pieces in this step ('+keys.length+')</summary><div class="named-piece-grid">'+[...groups].map(([name,vs])=>'<div><b>'+esc(name)+'</b><span>'+vs.map(({key,part})=>part?'<button data-inspect="M:'+esc(key)+'" title="'+esc(name+' · open piece details')+'">'+esc(key)+'</button>':'<button data-coach-cut="C:'+esc(key)+'" title="'+esc(name+' · see cardstock cut list')+'">'+esc(key)+'</button>').join('')+'</span></div>').join('')+'</div></details>';
+ const keys=[...new Set([...s.parts,...(extras[i]||[]),...(s.cardParts||[])])];if(!keys.length&&!s.hardware?.length)return '';
+ const groups=new Map();for(const key of keys){const part=p.wallParts.find(v=>v[0]===key);let name=names[key]||part?.[1]||p.architecture.remainingCuts.find(v=>v.id===key)?.name||key;if(/^G[LB][12]$/.test(key))name=(key[1]==='L'?'Left':'Back')+' frame horizontal rails';if(/^G[LB][34]$/.test(key))name=(key[1]==='L'?'Left':'Back')+' frame vertical posts';if(!groups.has(name))groups.set(name,[]);groups.get(name).push({key,part});}
+ return '<details class="named-parts" open><summary>Pieces in this step ('+keys.length+')</summary><div class="named-piece-grid">'+[...groups].map(([name,vs])=>'<div><b>'+esc(name)+'</b><span>'+vs.map(({key,part})=>part?'<button data-inspect="M:'+esc(key)+'" title="'+esc(name+' · open piece details')+'">'+esc(key)+'</button>':'<button data-coach-cut="C:'+esc(key)+'" title="'+esc(name+' · see cardstock cut list')+'">'+esc(key)+'</button>').join('')+'</span></div>').join('')+(s.hardware||[]).map(name=>'<div><b>'+esc(name)+'</b></div>').join('')+'</div></details>';
 }
 function architectureVisual(i){
  const s=p.architecture.steps[i];
@@ -2553,6 +2559,8 @@ function architectureVisual(i){
 $('panel').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.orderObject){page='full';selectScene(d.orderObject);return}if(d.architectureOpen){page='full';selectScene(d.architectureOpen);return}if(d.archOpenStep!==undefined){resetGuideCamera();sceneSelection=d.archOwner;page='full';guideMode='architecture';(saved.architectureStep??={})[sceneSelection]=+d.archOpenStep;save();render();$('assemblyGuide')?.scrollIntoView?.({block:'start'});return}if(!p.architecture.groups[sceneSelection])return;if(d.archDoneNext!==undefined){resetGuideCamera();const i=+d.archDoneNext;if(architecturePrerequisites(i).length)return;(saved.architectureDone??={})[i]=true;(saved.architectureSkip??={})[i]=false;const next=architectureIndices(sceneSelection).find(n=>n!==i&&!p.architecture.steps[n].optional&&!saved.architectureDone?.[n]&&!saved.architectureSkip?.[n]&&!architecturePrerequisites(n).length);if(next===undefined)guideMode='';else(saved.architectureStep??={})[sceneSelection]=next;save();render();$('assemblyGuide')?.scrollIntoView?.({block:'start'});return;}if(d.archBack!==undefined){guideMode='';animationFocus=false;render();window.scrollTo(0,0);return}if(d.archStep!==undefined||d.archReset!==undefined||d.archReplay!==undefined){const id=sceneSelection,ids=architectureIndices(id),old=saved.architectureStep[id];if(d.archStep==='1'&&ids.indexOf(old)===ids.length-1){guideMode='';animationFocus=false;render();window.scrollTo(0,0);return}if(d.archReplay===undefined)resetGuideCamera();const y=$('assemblyGuide')?.querySelector('[data-arch-step="1"]')?.getBoundingClientRect().top;saved.architectureStep[id]=d.archReset!==undefined?ids[0]:ids[Math.max(0,Math.min(ids.length-1,ids.indexOf(old)+Number(d.archStep||0)))];save();refreshAssembly();const next=$('assemblyGuide')?.querySelector('[data-arch-step="1"]');if(next&&Number.isFinite(y))window.scrollBy(0,next.getBoundingClientRect().top-y);}});
 $('panel').addEventListener('change',e=>{const d=e.target.dataset;if('archJump'in d){resetGuideCamera();const i=Number(e.target.value);if(architectureIndices(sceneSelection).includes(i)){saved.architectureStep[sceneSelection]=i;save();refreshAssembly()}return}if(d.archGather){saved.collected['M:'+d.archGather]=e.target.checked;save()}if(d.archDone!==undefined){if(e.target.checked&&architecturePrerequisites(+d.archDone).length){e.target.checked=false;alert('Finish the earlier steps first, or record them if already physically done.');return;}(saved.architectureDone??={})[d.archDone]=e.target.checked;if(e.target.checked)(saved.architectureSkip??={})[d.archDone]=false;guideMode='';animationFocus=false;save();refreshProgressChecklist();}if(d.archSkip!==undefined){(saved.architectureSkip??={})[d.archSkip]=e.target.checked;save();refreshProgressChecklist();}});
 
+
+$('panel').addEventListener('change',e=>{if(e.target.dataset.gardenGather){saved.collected[e.target.dataset.gardenGather]=e.target.checked;save();}});
 
 /* Current-build visuals: physical parts determine final cuts. */
 function makeBirdDoor(x,y,z,axis='y',stage='finished',owner='gardenDoor'){
@@ -2591,17 +2599,179 @@ function finishShell(n=22,openDoor=doors){
  if(n>=13)add('M3','M:M3',bg.rightWallX,0,0,[3,d,H]);
  if(n>=11&&n<=14)out.push(...linerShapes('full',0,n<12?1:n<13?2:3));
  if(n>=18){
-  for(const id of ['GL1','GL2'])add(id,'gardenLeft',-9,-3,id==='GL1'?0:H-10,[3,d+3,10],'frame','#b58e60');
-  for(const [id,y] of [['GL3',-3],['GL4',d-10]])add(id,'gardenLeft',-9,y,10,[3,10,H-20],'frame','#b58e60');
-  for(const id of ['GB1','GB2'])add(id,'gardenBack',bg.gardenX,-3,id==='GB1'?0:H-10,[bg.gardenW,3,10],'frame','#b58e60');
-  for(const [id,x] of [['GB3',bg.gardenX],['GB4',bg.dividerX-10]])add(id,'gardenBack',x,-3,10,[10,3,H-20],'frame','#b58e60');
-  if(n>=20)add('Left plastic','gardenLeft',-9.4,0,4,[.4,d-3,H-8],'glass','#b5d9de');
-  if(n>=21)add('Back plastic','gardenBack',bg.gardenX+3,-3.4,4,[bg.gardenW-6,.4,H-8],'glass','#b5d9de');
+  out.push(...gardenInstalledFrames(true));
+  if(n>=20)out.push(...gardenInstalledBraces());
+  if(n>=20)add('Left plastic','gardenLeft',bg.gardenX-3.4,-3+p.architecture.gardenFramePlan.panelInsetExample,p.architecture.gardenFramePlan.panelInsetExample,[.4,d+3-2*p.architecture.gardenFramePlan.panelInsetExample,H-2*p.architecture.gardenFramePlan.panelInsetExample],'glass','#b5d9de');
+  if(n>=21)add('Back plastic','gardenBack',bg.gardenX+p.architecture.gardenFramePlan.panelInsetExample,-3.4,p.architecture.gardenFramePlan.panelInsetExample,[bg.gardenW-2*p.architecture.gardenFramePlan.panelInsetExample,.4,H-2*p.architecture.gardenFramePlan.panelInsetExample],'glass','#b5d9de');
  }
  if(n>=23)add('Removable top','roof',bg.x,-3,H,[baseW,d+3,.6],'roof','#c7dce0');
  return out;
 }
+// Garden frame audit: the panels are independent of structure and the corner
+// plates on GL3 must stay outside the back frame's bare wood contact strip.
+function isGardenFrameStep(i){return [37,38,39,63,41,40,64,42,43].includes(i);}
+function gardenDimensions(left){
+ const n=p.architecture.finishToday.nominal;
+ return {L:left?bg.depth+3:bg.gardenW,H:n.H,R:n.stripWidth,T:3,owner:left?'gardenLeft':'gardenBack',prefix:left?'GL':'GB'};
+}
+function gardenBox(key,owner,x,y,z,size,kind='frame',color='#b58e60'){
+ return {key,owner,x,y,z,size,shape:'box',kind,palette:[color,color,color]};
+}
+function gardenTriangles(left){
+ const {L,H,T,owner,prefix}=gardenDimensions(left),a=p.architecture.gardenFramePlan.triangleSquare;
+ // GL3's two plates are clipped by the actual thickness of the back frame.
+ // Here the three-mm example leaves 15-mm triangle legs and a bare 3-mm join.
+ return [false,true].flatMap(top=>[false,true].map(far=>{
+  const clip=left&&!far?T:0,side=a-clip,u=far?L-a:clip,v=top?H-side:0;
+  const profile=[[far?side:0,top?side:0],[far?0:side,top?side:0],[far?side:0,top?0:side]];
+  const key=prefix+(far?4:3)+(top?' top':' bottom')+' card';
+  return {key,owner,u,v,side,profile,clip};
+ }));
+}
+function gardenInstalledFrames(withCards=false){
+ const out=[];
+ for(const left of [true,false]){
+  const {L,H,R,T,owner,prefix}=gardenDimensions(left);
+  const make=(key,u,v,w,h)=>left?gardenBox(key,owner,bg.gardenX-T,-3+u,v,[T,w,h]):gardenBox(key,owner,bg.gardenX+u,-3,v,[w,T,h]);
+  out.push(make(prefix+'1',0,0,L,R),make(prefix+'2',0,H-R,L,R),make(prefix+'3',0,R,R,H-2*R),make(prefix+'4',L-R,R,R,H-2*R));
+  if(withCards)for(const q of gardenTriangles(left)){
+   const t=.5,c='#78a98a',u=q.u,v=q.v,g=q.side;
+   out.push({...gardenBox(q.key,owner,left?bg.gardenX:bg.gardenX+u,left?-3+u:0,v,left?[t,g,g]:[g,t,g],'frameReinforcement',c),profileAxis:left?'x':'y',profile:q.profile});
+  }
+ }
+ return out;
+}
+function gardenInstalledBraces(){
+ const {H}=gardenDimensions(true),t=.5,z=20,h=H-40,leg=p.architecture.gardenFramePlan.foldedStripWidth/2,flat=p.architecture.gardenFramePlan.flatStripWidth,card='#78a98a';
+ // The true left/back intersection is a 90-degree fold. GB4 and M2 are
+ // coplanar on the rear face; this flat strap uses only their bare border.
+ const out=[
+  gardenBox('Fold · GL3','gardenLeft',bg.gardenX,0,z,[t,leg,h],'corner',card),
+  gardenBox('Fold · GB3','gardenLeft',bg.gardenX+t,0,z,[leg-t,t,h],'corner',card),
+  gardenBox('Flat GB4–M2','gardenBack',bg.dividerX-flat/2,-3-t,z,[flat,t,h],'corner',card)
+ ];
+ const ledge=bg.y+baseD-bg.depth,foot=Math.min(6,ledge);
+ if(foot>=3)out.push(gardenBox('Foot block (fit)','gardenLeft',bg.gardenX-3,bg.depth,0,[6,foot,6],'corner','#a4774f'));
+ return out;
+}
+function gardenBenchFrame(left,x=0,cards=false){
+ const {L,H,R,T,owner,prefix}=gardenDimensions(left),out=[
+  gardenBox(prefix+'1',owner,x,0,0,[L,R,T]),gardenBox(prefix+'2',owner,x,H-R,0,[L,R,T]),
+  gardenBox(prefix+'3',owner,x,R,0,[R,H-2*R,T]),gardenBox(prefix+'4',owner,x+L-R,R,0,[R,H-2*R,T])
+ ];
+ if(cards)for(const q of gardenTriangles(left)){
+  const t=.5,base=q.profile.map(([u,v])=>[x+q.u+u,q.v+v,T]),top=base.map(([u,v,z])=>[u,v,z+t]);
+  const sides=base.map((v,i)=>[v,base[(i+1)%3],top[(i+1)%3],top[i]]);
+  out.push({...gardenBox(q.key,owner,x+q.u,q.v,T,[q.side,q.side,t],'frameReinforcement','#78a98a'),ribbon:[base,top,...sides]});
+ }
+ return out;
+}
+function gardenPanelTape(left){
+ const {L,H,owner}=gardenDimensions(left),inset=p.architecture.gardenFramePlan.panelInsetExample,t=.2,tab=8,wide=10,out=[];
+ const add=(u,v,w,h)=>out.push(left?gardenBox('Tape tab',owner,bg.gardenX-3.4-t,-3+u,v,[t,w,h],'tape','#8ab9cb'):gardenBox('Tape tab',owner,bg.gardenX+u,-3.4-t,v,[w,t,h],'tape','#8ab9cb'));
+ // Across the upper and lower plastic border, centred on solid rail.
+ for(const u of [L*.25,L*.75]){add(u-wide/2,inset-tab/2,wide,tab);add(u-wide/2,H-inset-tab/2,wide,tab);}
+ // Left/back side tabs stay between the corner cards. The rear panel's
+ // kitchen-side edge has a flat strip on the OUTER 4 mm; tape must land
+ // only on unoccupied wood there, so use the top/bottom tabs instead.
+ for(const v of [H*.32,H*.68]){add(inset-tab/2,v-wide/2,tab,wide);if(left)add(L-inset-tab/2,v-wide/2,tab,wide);}
+ return out;
+}
+function gardenFrameScene(stage){
+ const objects=[],patches=[],selected=[],links=[],{L,H,R,T}=gardenDimensions(true);
+ const nominate=q=>{selected.push(q.key);return q};
+ const contact=(q,face,range)=>{if(!q)return;const [a,b]=faceAxes[face];patches.push({key:q.key+' '+face,v:facePatch(q,face,range||[0,0,q.size[a],q.size[b]])})};
+ const context=()=>finishShell(14,false).filter(q=>['base','floor','wall'].includes(q.kind));
+ const frames=gardenInstalledFrames(true),find=k=>objects.find(q=>q.key===k);
+ let footer='Schematic · confirm real fit',camera={angle:-28,tilt:34};
+ if(stage===37){
+  objects.push(...context(),...frames.filter(q=>['GL1','GB1'].includes(q.key)).map(q=>nominate({...q,ghost:true})));
+  footer='Fit GL1 and GB1 on the real base · no glue';
+ }else if(stage===38||stage===39){
+  const left=stage===38,{L,H,T,prefix}=gardenDimensions(left),f=gardenBenchFrame(left);
+  objects.push(...f);
+  for(const q of f)nominate(q);
+  for(const q of f.filter(q=>q.key.endsWith('3')||q.key.endsWith('4'))){contact(q,'y-');contact(q,'y+')}
+  objects.push(gardenBox('Dry L-square',left?'gardenLeft':'gardenBack',-8,-8,0,[8,H+8,T],'guide','#6997b2'),gardenBox('Square arm',left?'gardenLeft':'gardenBack',0,-8,0,[L,8,T],'guide','#6997b2'));
+  footer='Red: glue four upright ends · blue: dry square';
+  camera={angle:-14,tilt:62};
+ }else if(stage===63||stage===41){
+  const gap=16,x=L+gap;
+  objects.push(...gardenBenchFrame(true,0,true),...gardenBenchFrame(false,x,true));
+  if(stage===63){
+   for(const q of objects.filter(q=>q.kind==='frameReinforcement')){
+    const points=q.ribbon[0];patches.push({key:q.key+' underside',v:points.map(([x,y,z])=>[x,y,z+.01])});
+   }
+   selected.push('GL3 bottom card','GB3 bottom card');
+   footer='Eight cards · trim both GL3 cards clear of GB';
+  }else{
+   const inset=p.architecture.gardenFramePlan.panelInsetExample;
+   // Ghost panels hover above the opening; the actual panels are fit with the
+   // frames flipped so the plain exterior face is upward (cards face down).
+   // Remove cards from the illustration to avoid suggesting plastic on the card face.
+   for(let i=objects.length-1;i>=0;i--)if(objects[i].kind==='frameReinforcement')objects.splice(i,1);
+   for(const [left,u] of [[true,0],[false,x]]){
+    const d=gardenDimensions(left);
+    objects.push(nominate({...gardenBox(left?'Left raw plastic':'Back raw plastic',d.owner,u+inset,inset,T+4,[d.L-2*inset,H-2*inset,.4],'glass','#b5d9de'),ghost:true}));
+   }
+   footer='Outside faces up · trace and test fit · no glue';
+  }
+  camera={angle:-10,tilt:65};
+ }else{
+  objects.push(...context(),...frames);
+  if(stage===40){
+   for(const k of ['GL1','GB1']){const q=nominate(find(k));contact(q,'z-')}
+   for(const k of ['GB1','GB2','GB3'])contact(find(k),'x-');
+   for(const k of ['GB1','GB2','GB4'])contact(find(k),'x+');
+   objects.push(gardenBox('Dry square block','gardenLeft',bg.gardenX+.5,bg.depth-24,3.5,[12,12,12],'guide','#6997b2'));
+   footer='Red: bottom rails + real meeting edges only';
+  }else{
+   const braces=gardenInstalledBraces();objects.push(...braces);
+   if(stage===64){
+    for(const q of braces)nominate(q);
+    contact(braces[0],'x-');contact(braces[1],'y-');contact(braces[2],'y+');
+    const block=braces[3];if(block){contact(block,'z-');contact(block,'y-',[0,0,3,6])}
+    footer='Fold left corner · flat rear join · foot (example only)';
+   }else{
+    const inset=p.architecture.gardenFramePlan.panelInsetExample,d=bg.depth;
+    objects.push(nominate(gardenBox('Left plastic','gardenLeft',bg.gardenX-3.4,-3+inset,inset,[.4,d+3-2*inset,H-2*inset],'glass','#b5d9de')));
+    objects.push(...gardenPanelTape(true));
+    if(stage===43){objects.push(nominate(gardenBox('Back plastic','gardenBack',bg.gardenX+inset,-3.4,inset,[bg.gardenW-2*inset,.4,H-2*inset],'glass','#b5d9de')));objects.push(...gardenPanelTape(false));}
+    footer='Tape hidden borders only · no glue on plastic';
+    camera={angle:145,tilt:32};
+   }
+  }
+ }
+ return {objects,patches,selected,links,footer,camera};
+}
+function gardenFrameDrawing(stage,view={}){
+ const model=gardenFrameScene(stage),{objects,patches,selected,links,footer,camera}=model;
+ return isoView(objects,{...camera,...view,patches,selected,links,footer,title:'',allLabels:saved.assemblyAllIds});
+}
+function gardenFrameCutOverview(){
+ const {L}=gardenDimensions(true),parts=[...gardenBenchFrame(true),...gardenBenchFrame(false,L+16)];
+ return isoView(parts,{angle:-8,tilt:65,selected:parts.map(q=>q.key),footer:'Two matched rail pairs · four matching upright strips',allLabels:false,dimensioned:true});
+}
+function gardenRearCardDetail(){
+ const parts=gardenBenchFrame(true,0,true).filter(q=>['GL1','GL3','GL3 bottom card'].includes(q.key));
+ // Show a short GB rail as a loose gauge to expose the unglued mating strip.
+ const frame=parts.map(q=>q.key==='GL1'?{...q,size:[35,10,3]}:q.key==='GL3'?{...q,size:[10,35,3]}:q);
+ frame.push({...gardenBox('GB contact strip','gardenBack',0,0,3,[3,35,3],'guide','#6997b2'),ghost:true});
+ return isoView(frame,{angle:-24,tilt:60,selected:['GL1','GL3','GL3 bottom card','GB contact strip'],footer:'Blue: keep this contact strip bare',allLabels:false});
+}
+function gardenBraceDetails(){
+ const f=gardenInstalledFrames(false),br=gardenInstalledBraces(),get=k=>f.find(q=>q.key===k);
+ const [a,b,flat,foot]=br,H=gardenDimensions(true).H;
+ const left=isoView([get('GL3'),get('GB3'),a,b],{angle:-24,tilt:30,selected:[a.key,b.key],footer:'Fold over the right-angle inside faces',allLabels:false});
+ const wall=gardenBox('M2', 'M:M2',bg.dividerX,-3,0,[25,3,H],'wall','#e6dbca');
+ const rear=isoView([get('GB4'),wall,flat],{angle:145,tilt:28,selected:['GB4','M2',flat.key],footer:'Flat card across the straight rear join',allLabels:false});
+ const base=gardenBox('Base (example top)', 'mainBase',bg.gardenX-3,bg.depth-25,-3,[22,25+Math.max(0,Math.min(6,bg.y+baseD-bg.depth)),3],'base','#c5a27b');
+ const rail={...get('GL1'),y:bg.depth-25,size:[3,25,10]},upright={...get('GL4'),size:[3,10,24]};
+ const front=isoView([base,rail,upright,...(foot?[foot]:[])],{angle:-30,tilt:35,selected:foot?[foot.key]:['GL1'],footer:'Fit existing block to real support · no cut size',allLabels:false});
+ return left+rear+front;
+}
 function finishArchitectureDrawing(id,stage){
+ if(isGardenFrameStep(stage))return gardenFrameDrawing(stage);
  const A=p.architecture,H=A.finishToday.nominal.H,d=bg.depth,w=A.finishToday.preview.window,b=A.finishToday.preview.bird,n=stage<0?22:stage-A.finishToday.first,s=stage<0?null:A.steps[stage],objects=[],patches=[],selected=[];
  const add=(key,x,y,z,size,col='#d8bc92')=>{if(size.some(v=>v<=0))return null;const q={key,x,y,z,size,shape:'box',palette:[col,col,col]};objects.push(q);return q;};
  const contact=(q,f,r)=>{if(!q||q.profile)return;const [a,b]=faceAxes[f];patches.push({key:q.key,v:facePatch(q,f,r||[0,0,q.size[a],q.size[b]])});};

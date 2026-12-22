@@ -17,7 +17,7 @@
 1. Let the kitchen glue set. Check whether C4 is already in the M1/M2 corner. If missing, fit and attach the separate folded tie from above; do not lift the floor or pry walls apart.
 2. Put the garden floor in place without glue, checking C3 lies flat and the future left/back frame rails have full support on the remaining balsa ledge. Glue garden flap and floor if not already attached.
 3. Test the bird door against both actual floor heights with a temporary hinge; expose only the actual hinge landing if necessary.
-4. Measure garden frame spans from the fixed shell and actual base. Fit the wood frames and plastic, window/door trim, and other finishing work using real measurements. Do not detach the kitchen.
+4. Use the garden frame guide: check fully supported ledges, fit both bottom rails and copy their matching top rails, cut four matching uprights, glue both flat, add eight garden-facing card triangles (clip the rear GL3 pair clear of GB contact), trace/test loose plastic, mount both frames, reinforce their rear joints and front-left foot, then test strength before attaching plastic. If already mounted, fit panels in place. Use real measurements and do not detach the kitchen.
 
 ## Constraints to carry forward
 

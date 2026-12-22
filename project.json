@@ -18813,13 +18813,13 @@
         "title": "Fit and glue the garden floor",
         "object": "gardenFloor",
         "parts": [],
-        "action": "Leave the kitchen untouched. Put the garden floor on C3 without glue. Check it sits flat and the future left and back frame rails fit on the exposed base. Glue C3 flat to the base if still loose, then glue the underside of the garden floor to the card and press gently flat. If already glued, only check its fit.",
-        "check": "Garden floor sits flat and leaves room for garden frame rails. Check the bird door against the higher floor; do not force or lift the kitchen floor.",
+        "action": "Put the garden floor in place without glue. Use a scrap of the actual 3 mm (1/8 in) wood along its left and back edges to check that each future frame sits fully on the balsa base. Leave a little room outside for plastic. Glue C3 flat if loose, then glue the garden floor to the card. If already glued, check only.",
+        "check": "Floor is flat and both rails have full support. Test the door clearance against the higher floor. If a rail would overhang, stop and fit a support to the actual ledge; do not move the fixed kitchen or pry up either floor.",
         "visual": "floors",
         "optional": false
       },
       {
-        "title": "Gather and mark the two garden frames",
+        "title": "Fit and cut the eight frame strips",
         "object": "gardenFrame",
         "parts": [
           "GL1",
@@ -18831,10 +18831,12 @@
           "GB3",
           "GB4"
         ],
-        "action": "Use thick balsa, 10 mm-wide strips, grain along each strip. Left frame runs from the BACK of M2 to the front garden edge (about 154 mm / 6 in). Rear frame runs from the inside face of the left frame to M2 left edge (about 203 mm / 8 in). Transfer these actual spans with the wood laid on the base. Both frames use common height H. Two full-length rails per frame; two uprights each, H minus 20 mm (about 120). Example only: at H=140 mm the upright cut is 120 mm; if your H differs, subtract the actual two rail widths. All 8 strips are 10 mm wide, cut pairs together, grain along their length.",
-        "check": "Check spare base ledge under each frame. Cut a matched pair of each length from straight stock, whole mm only; sand to fit. Do not use nominal lengths if your real box differs. Fit rails to the actual base; nominal spans are not cuts.",
+        "action": "Fit the two bottom strips on the real base. Copy each to make its matching top strip. Cut four matching upright strips.",
+        "check": "Both bottom strips are fully supported; the back strip fits between the inside face of the left frame and the left edge of M2. All eight strips have grain along their length.",
         "visual": "frameParts",
-        "optional": false
+        "optional": false,
+        "why": "Matching pairs make square frames without measuring every strip.",
+        "detail": "Use 3 mm (1/8 in) balsa; strips are 10 mm (about 3/8 in) wide. GL1/GL2 run from the rear face of M2 to the front garden edge; GB1/GB2 fit between the inside face of GL and the left edge of M2. Lay a scrap of real frame thickness at the left edge as a stop for GB1. Nominal lengths only: GL 154 mm (6 1/16 in), GB 203 mm (8 in). Transfer the real spans to the wood, cut whole-mm blanks and sand to fit. Use GL1 and GB1 as patterns for GL2 and GB2. Stand two rails flat on a paper strip traced to the actual wall height from the base; mark the space between them for all four uprights. At H=140 mm (5 1/2 in), two 10 mm (3/8 in) rails give 120 mm (4 3/4 in) uprights. Check the real height; cut grain along every length. No glue yet. If already cut, fit the existing strips instead of recutting."
       },
       {
         "title": "Glue the left frame flat",
@@ -18845,13 +18847,15 @@
           "GL3",
           "GL4"
         ],
-        "action": "On a flat mat put GL1 and GL2 across the top and bottom, parallel. Fit GL3 and GL4 BETWEEN their ends, edges even. Put a small amount of wood glue on all four short upright ends. Push against the rails; use a dry L-square and blocks. Glue small card triangles onto the outside corner faces (not over the open view).",
-        "check": "Measure or compare both corner-to-corner distances; they should match. Wait for glue to set before lifting. The frame stands on its bottom rail, not on plastic.",
+        "action": "Put GL3 and GL4 between GL1 and GL2. Glue the four short upright ends. Hold the corners square on the mat.",
+        "check": "Outer edges line up. Compare the diagonals with a paper strip. Leave flat until glue sets.",
         "visual": "leftFrame",
-        "optional": false
+        "optional": false,
+        "why": "A flat, square frame makes the shell easy to install.",
+        "detail": "Put GL1 at the bottom, GL2 at the top, GL3 at the rear and GL4 at the front. The rails run the full span; each 10 × 3 mm (about 3/8 × 1/8 in) upright end touches a rail. Use a thin film of suitable wood glue according to its label; do not glue the L-square, scraps or mat. Use a verified square and padded blocks to hold the pieces. Do not lift until the joints are set. Corner cards follow separately; existing cards that are already correctly attached can stay."
       },
       {
-        "title": "Glue the rear frame flat",
+        "title": "Glue the back frame flat",
         "object": "gardenBack",
         "parts": [
           "GB1",
@@ -18859,13 +18863,15 @@
           "GB3",
           "GB4"
         ],
-        "action": "Repeat the same rectangle with GB1 and GB2 full-width, GB3 and GB4 between the rails. Glue only the four upright ends first; hold square. Add small card corner triangles to the outside faces after checking it sits flat.",
-        "check": "Match height to the left frame and kitchen walls. Let glue set before lifting.",
+        "action": "Repeat with GB3 and GB4 between GB1 and GB2. Glue the four short upright ends.",
+        "check": "Match the left frame height and compare the diagonals. Let both frames set flat.",
         "visual": "backFrame",
-        "optional": false
+        "optional": false,
+        "why": "Both frame tops must meet the kitchen wall height.",
+        "detail": "GB1 is the bottom, GB2 the top, GB3 the left side and GB4 the kitchen side. Use the same square and paper strip. Glue only the upright ends; leave temporary guides unglued. Both rectangles can dry at the same time."
       },
       {
-        "title": "Stand both garden frames",
+        "title": "Glue both frames to the base",
         "object": "gardenFrame",
         "parts": [
           "GL1",
@@ -18878,37 +18884,45 @@
           "GB4",
           "M2"
         ],
-        "action": "Put left frame outside the left garden floor edge; rear frame outside its back edge. Their tops meet the kitchen wall height. Rear frame left end butts against the inside face of the left frame; right end butts against M2 left edge. Glue left bottom rail and rear bottom rail to base; glue those two vertical meeting edges. Add folded card at the two solid rear corners and a small wood cube/foot at the front-left base if needed. Hold square with blocks.",
-        "check": "Both frames touch the base and each other; check they do not rack or lean. Let glue set. No front wall or front rail required. If the front-left foot or rear corners still move, add a glued wood block against the wood frame and base before fitting plastic.",
+        "action": "Stand and test both frames. Glue their bottom edges to the base, then the two vertical wood-to-wood joins. Hold square until set.",
+        "check": "Left frame stands from base to wall height; the rear frame fits between its inner face and M2. Neither rail overhangs.",
         "visual": "standFrames",
-        "optional": false
+        "optional": false,
+        "why": "The base and kitchen shell carry the frames, not the plastic.",
+        "detail": "Dry-fit GL1 on the left ledge and GB1 on the rear ledge. Check GL3 clears the rear frame: trim only any card in GB's actual contact footprint. The left frame extends to the rear face of M2, and the rear frame butts into its inside face at GL3; GB4 butts against the left edge of M2. Glue the undersides of GL1 and GB1 to bare supported balsa and the actual touching wooden vertical end edges. Do not glue to unsupported cardboard, plastic, or the loose door. Use an L-square and blocks to keep the frames standing straight. Let set before adding the braces. If already mounted, check existing joins instead."
       },
       {
-        "title": "Fit the two unshrunk plastic garden sheets",
+        "title": "Trace and test the plastic panels",
         "object": "gardenFrame",
         "parts": [],
-        "action": "Hold the raw plastic against the OUTSIDE of each frame. Mark the frame's outer outline with paper first. Trim plastic so it overlaps the opening on all four sides and stays inside the outer frame. If a sheet is too small, join two behind a thin wood upright that you add between the rails. Do not bake the sheets.",
-        "check": "The plastic stays flat without being forced, and no seam floats in the opening. No glue or heat on plastic.",
+        "action": "While the frames are loose, hold the unbaked plastic on their flat OUTSIDE faces. Trace, trim and test each panel without glue.",
+        "check": "Plastic overlaps the openings on all four sides, lies flat, and leaves the outer wood edges free for tape and the rear join.",
         "visual": "plasticFit",
-        "optional": false
+        "optional": false,
+        "why": "It is easier to fit flat panels before the frames are fixed.",
+        "detail": "Keep about 4–5 mm (3/16 in) overlap on the wood as a starting point; keep the outer edge of each 10 mm strip free. Leave at least 4 mm (3/16 in) of bare outer GB4 for the strip that joins GB4 to M2. Lay paper on the real frame, trace the opening and outer edges, and test the template before trimming the actual plastic. Do not bake. If a sheet is too small, add a fitted upright behind the seam before installation. If frames are already mounted, fit the panels in place without prying anything up. Leave panels loose until the strength check."
       },
       {
-        "title": "Attach the garden left plastic",
+        "title": "Attach the left plastic panel",
         "object": "gardenLeft",
         "parts": [],
-        "action": "Put the left sheet against the outside face of the left wood frame. Use small pieces of clear tape across the hidden border onto wood. If tape fails a scrap test, glue thin card retaining tabs to the wood only, overlapping the plastic edge with a same-thickness card shim. Keep adhesive out of the visible panel.",
-        "check": "Plastic is held by wood/tape, not holding the frame upright. No bowing or visible glue.",
+        "action": "Tape the fitted left plastic onto the outside wood border. Keep tape off the visible opening.",
+        "check": "Only the wood holds the plastic; no bowing or visible glue.",
         "visual": "leftPlastic",
-        "optional": false
+        "optional": false,
+        "why": "Plastic is decoration, not a structural support.",
+        "detail": "Test clear tape on spare plastic and wood. If tape fails, glue small card tabs to wood only; overlap the plastic using a shim of the same thickness. Do not glue or bake the plastic. Leave the front open."
       },
       {
-        "title": "Attach the garden back plastic",
+        "title": "Attach the back plastic panel",
         "object": "gardenBack",
         "parts": [],
-        "action": "Repeat on the outside face of the rear frame. Tape or trap the edges behind the rails. If using a joined panel, hide the seam behind its added upright. Let all glue on wood set.",
-        "check": "Both plastic panels are secure and the garden front stays open.",
+        "action": "Tape the fitted back plastic onto its outside wood border, clear of the flat rear connecting strip.",
+        "check": "Both panels are held flat and the front is open.",
         "visual": "backPlastic",
-        "optional": false
+        "optional": false,
+        "why": "Finishing the panels last keeps them safe while the glue sets.",
+        "detail": "Use the same tape or card-tab method. Tape to bare wood around the top, bottom and left border; keep the kitchen-side flat strap clear. If that panel edge bows, test a retaining tab on the firmly glued strap or spare wood before attaching; do not pry the strap or glue the plastic. A joined panel seam must sit behind a fitted upright. Keep the door swing and front opening clear."
       },
       {
         "title": "Place furniture and finish the open box",
@@ -19120,6 +19134,58 @@
         "check": "Corner is reinforced and steady. If C4 is already fitted, check it off; do not add another strip.",
         "visual": "rearTie",
         "optional": false
+      },
+      {
+        "title": "Reinforce all eight flat frame corners",
+        "object": "gardenFrame",
+        "parts": [
+          "GL1",
+          "GL2",
+          "GL3",
+          "GL4",
+          "GB1",
+          "GB2",
+          "GB3",
+          "GB4"
+        ],
+        "action": "Cut four card squares in half diagonally. Glue one triangle across each of the eight joints on the GARDEN-facing side.",
+        "check": "The cards join both pieces without covering the opening. The outside stays flat for plastic. Let glue set.",
+        "why": "The triangles spread the load over both strips so the rectangle cannot easily twist.",
+        "detail": "Use four 18 × 18 mm (about 11/16 × 11/16 in) thick-card squares, one diagonal cut each. Check that the legs fit the real 10 mm (3/8 in) strips. IMPORTANT: dry place GB1/GB2 against GL3 first; mark the real 3 mm (about 1/8 in) rear-frame contact strip on the two GL rear triangles. Trim those two triangles along that line so no card enters the wood-to-wood joint. Glue the underside of each triangle to both wood faces. If cards were already attached, check and correct only where necessary; do not double them.",
+        "visual": "frameTriangles",
+        "optional": false,
+        "cardParts": [
+          "GARDEN-LEFT-TRI1",
+          "GARDEN-LEFT-TRI2",
+          "GARDEN-BACK-TRI1",
+          "GARDEN-BACK-TRI2"
+        ]
+      },
+      {
+        "title": "Anchor the corners and test strength",
+        "object": "gardenFrame",
+        "parts": [
+          "GL1",
+          "GL3",
+          "GL4",
+          "GB1",
+          "GB3",
+          "GB4",
+          "M2"
+        ],
+        "action": "Add a folded card strip at the left/back corner, a flat strip across GB4–M2, and a fitted wooden block at the front-left foot.",
+        "check": "Once glue sets, gently push the front-left top in both directions. Nothing lifts, twists, separates or leans. Stop and reinforce any weak spot before adding plastic.",
+        "why": "The front-left foot is exposed, and the rear connections stop the frames moving sideways.",
+        "detail": "At GL3–GB3, fold a card strip (start 16 mm / 5/8 in wide, two 8 mm / 5/16 in legs) and glue one leg on each inside wood face. Trace the actual solid height between the corner cards. At GB4–M2, use a FLAT card strip across the straight outer seam (start 8 mm / 5/16 in wide, about 4 mm / 3/16 in on each side); keep clear of the rear panel. If a real perpendicular M1 wood landing is accessible, an inside folded strip can bridge GB4 and M1 instead. Reuse an existing cube or solid scrap as the front-left foot—no new cut dimension. Fit it where both the fixed base and exposed frame touch; if the base ledge is too small, use a solid attached garden-floor landing with real wood contact or stop and fit a supported extension. Do not glue to an overhang or loose card. Do not lift the box by the frames. Check the actual door swings freely.",
+        "visual": "frameStrength",
+        "optional": false,
+        "cardParts": [
+          "GARDEN-BRACE1",
+          "GARDEN-BRACE2"
+        ],
+        "hardware": [
+          "Existing wooden cube or solid scrap block"
+        ]
       }
     ],
     "floorFit": {
@@ -19161,8 +19227,10 @@
       37,
       38,
       39,
-      40,
+      63,
       41,
+      40,
+      64,
       42,
       43,
       48,
@@ -19200,7 +19268,7 @@
         62
       ],
       "37": [
-        35
+        36
       ],
       "38": [
         37
@@ -19210,17 +19278,16 @@
       ],
       "40": [
         36,
-        38,
-        39
+        41
       ],
       "41": [
-        40
+        63
       ],
       "42": [
-        41
+        64
       ],
       "43": [
-        41
+        64
       ],
       "44": [
         42,
@@ -19283,6 +19350,13 @@
       ],
       "62": [
         61
+      ],
+      "63": [
+        38,
+        39
+      ],
+      "64": [
+        40
       ]
     },
     "base": {
@@ -19736,65 +19810,69 @@
       {
         "id": "GARDEN-LEFT-TRI1",
         "name": "Left garden frame corner triangles (pair)",
-        "w": null,
-        "h": null,
-        "step": 38,
+        "w": 18,
+        "h": 18,
+        "step": 63,
         "material": "card",
-        "note": "Measure a square that fits the corner without covering the opening. Cut diagonally to make two triangles; glue to outside faces only.",
+        "note": "One 18 × 18 mm (about 11/16 in) card square makes TWO triangles. Check they fit the actual strips. Glue across joints on the garden-facing side; leave the two GL3 rear joining contacts bare.",
         "optional": false,
-        "shape": "diagonal"
+        "shape": "diagonal",
+        "measure": false
       },
       {
         "id": "GARDEN-LEFT-TRI2",
         "name": "Left garden frame corner triangles (pair)",
-        "w": null,
-        "h": null,
-        "step": 38,
+        "w": 18,
+        "h": 18,
+        "step": 63,
         "material": "card",
-        "note": "Measure a square that fits the corner without covering the opening. Cut diagonally to make two triangles; glue to outside faces only.",
+        "note": "One 18 × 18 mm (about 11/16 in) card square makes TWO triangles. Check they fit the actual strips. Glue across joints on the garden-facing side; leave the two GL3 rear joining contacts bare.",
         "optional": false,
-        "shape": "diagonal"
+        "shape": "diagonal",
+        "measure": false
       },
       {
         "id": "GARDEN-BACK-TRI1",
         "name": "Back garden frame corner triangles (pair)",
-        "w": null,
-        "h": null,
-        "step": 39,
+        "w": 18,
+        "h": 18,
+        "step": 63,
         "material": "card",
-        "note": "Measure a square that fits the corner without covering the opening. Cut diagonally to make two triangles; glue to outside faces only.",
+        "note": "One 18 × 18 mm (about 11/16 in) card square makes TWO triangles. Check they fit the actual strips. Glue across joints on the garden-facing side; leave the two GL3 rear joining contacts bare.",
         "optional": false,
-        "shape": "diagonal"
+        "shape": "diagonal",
+        "measure": false
       },
       {
         "id": "GARDEN-BACK-TRI2",
         "name": "Back garden frame corner triangles (pair)",
-        "w": null,
-        "h": null,
-        "step": 39,
+        "w": 18,
+        "h": 18,
+        "step": 63,
         "material": "card",
-        "note": "Measure a square that fits the corner without covering the opening. Cut diagonally to make two triangles; glue to outside faces only.",
+        "note": "One 18 × 18 mm (about 11/16 in) card square makes TWO triangles. Check they fit the actual strips. Glue across joints on the garden-facing side; leave the two GL3 rear joining contacts bare.",
         "optional": false,
-        "shape": "diagonal"
+        "shape": "diagonal",
+        "measure": false
       },
       {
         "id": "GARDEN-BRACE1",
-        "name": "Garden rear corner folded card brace 1",
-        "w": null,
+        "name": "Folded card strip · left/back frame corner",
+        "w": 16,
         "h": null,
-        "step": 40,
+        "step": 64,
         "material": "card",
-        "note": "Measure the solid corner; fold to right angle and fit without covering the plastic opening.",
+        "note": "Starting width 16 mm (5/8 in); fold into two 8 mm (5/16 in) legs. Trace height between the actual corner triangles. Glue to solid inside wood faces only.",
         "optional": false
       },
       {
         "id": "GARDEN-BRACE2",
-        "name": "Garden rear corner folded card brace 2",
-        "w": null,
+        "name": "Flat card strip · rear frame to kitchen wall",
+        "w": 8,
         "h": null,
-        "step": 40,
+        "step": 64,
         "material": "card",
-        "note": "Measure the solid corner; fold to right angle and fit without covering the plastic opening.",
+        "note": "Starting width 8 mm (5/16 in), about 4 mm (3/16 in) on each side of the straight GB4–M2 seam. Trace height and leave room for the plastic. A real perpendicular M1 landing may use a folded strip instead; reuse or trim existing card.",
         "optional": false
       },
       {
@@ -20020,6 +20098,13 @@
         }
       ],
       "note": "Kitchen floor and wall shell are fixed. Do not lift the floor or cut new liners. Check that the separate C4 corner tie is in place; add it if still missing. Put the garden floor in place without glue and check C3 lies flat, clear of door and frame rails."
+    },
+    "gardenFramePlan": {
+      "triangleSquare": 18,
+      "foldedStripWidth": 16,
+      "flatStripWidth": 8,
+      "panelInsetExample": 5,
+      "note": "All sizes are nominal or fit-dependent; verify the fixed shell and actual stock. Use card triangles on the garden-facing side, clear the GL3 rear contact before attaching. Trace actual panels before mounting, attach only after strength check. No new wood cuts or repack."
     }
   },
   "referencePhotos": [
@@ -20943,60 +21028,60 @@
         "done": "Right wall is fixed to base and back wall."
       },
       "36": {
-        "why": "The garden floor hides the card flap and creates the surface for the outdoor furniture.",
-        "doNow": "Set the garden floor down without glue. If it fits, glue the loose flap flat, then glue the floor onto it.",
-        "align": "Slide the floor against the shared wall; check that rails still have a ledge on the left and back. Press it flat.",
-        "precision": "Eyeball the floor placement; check actual rail space and door clearance before glue.",
-        "done": "Floor is flat, leaves a rail ledge and does not block the door."
+        "why": "A solid floor leaves each wooden frame a firm place to sit.",
+        "doNow": "Test the loose garden floor and hold 3 mm (1/8 in) wood scraps along the left and back edges before gluing.",
+        "align": "Use the real balsa base, not the uneven floor or backing.",
+        "precision": "Both rails need full wood support; stop if a strip overhangs.",
+        "done": "Floor is flat and both rails have full support. Test the door clearance against the higher floor. If a rail would overhang, stop and fit a support to the actual ledge; do not move the fixed kitchen or pry up either floor."
       },
       "37": {
-        "why": "These eight wood strips form the two open garden wall frames that will hold the clear plastic.",
-        "doNow": "Cut eight 10 mm (3/8 in) wide strips from thick balsa: two long rails and two upright posts per frame. Grain runs along the strips.",
-        "align": "Lay wood on the base to mark actual left and rear spans. Match the frame tops to the kitchen walls using the same height reference.",
-        "precision": "Transfer spans: left ~154 mm (6 in), rear ~203 mm (8 in). Upright = real wall height minus both rail widths (~120 mm / 4 3/4 in at 140 mm). Cut matched pairs, whole mm.",
-        "done": "Eight matching strips fit the real remaining base; both frames reach the same height."
+        "why": "Matching pairs make straight, square frames.",
+        "doNow": "Fit GL1 and GB1 on the base, copy each top rail, then cut four matching sides.",
+        "align": "Use the actual bottom strip as the pattern for its top; mark upright gaps from the existing kitchen wall height.",
+        "precision": "10 × 3 mm (3/8 × 1/8 in) stock, grain lengthwise. Nominal GL 154 mm (6 1/16 in), GB 203 mm (8 in), uprights 120 mm (4 3/4 in); fit the real lengths.",
+        "done": "Both bottom strips are fully supported; the back strip fits between the inside face of the left frame and the left edge of M2. All eight strips have grain along their length."
       },
       "38": {
-        "why": "The left wood rectangle supports the clear plastic without making it carry the frame.",
-        "doNow": "Lay the two long rails flat, with two uprights between their ends. Glue the four short ends, then add small card triangles outside the corners.",
-        "align": "Use a metal L-square and straight blocks; compare diagonals with a strip of paper.",
-        "precision": "Matching diagonals and flat joints matter; transfer lengths rather than measure twice.",
-        "done": "Frame is square and flat; glue set before lifting."
+        "why": "Gluing flat gives the left wall two straight edges.",
+        "doNow": "Put GL3 and GL4 between GL1 and GL2. Glue just the four ends.",
+        "align": "Push edges even against the dry L-square; compare diagonals with paper.",
+        "precision": "Use the same fitted pieces; no new ruler marks.",
+        "done": "Outer edges line up. Compare the diagonals with a paper strip. Leave flat until glue sets."
       },
       "39": {
-        "why": "The rear rectangle carries the back garden plastic.",
-        "doNow": "Repeat the same rectangle with the rear strips; glue four short ends, then add card triangles outside.",
-        "align": "Lay it beside the left frame and compare heights; check corners with the same square.",
-        "precision": "Both frame heights must match.",
-        "done": "Rear frame is flat and square; glue set."
+        "why": "The back wall must reach the same height as the left.",
+        "doNow": "Repeat with GB3 and GB4 between GB1 and GB2. Glue just the four ends.",
+        "align": "Use the same square; lay both frames side by side to match tops.",
+        "precision": "Compare diagonals with the same paper strip.",
+        "done": "Match the left frame height and compare the diagonals. Let both frames set flat."
       },
       "40": {
-        "why": "Joining the frames to the base and kitchen wall makes the garden enclosure stable.",
-        "doNow": "Stand the left and rear frames on the exposed base. Glue bottom rails and their vertical meeting edges; add folded card/wood supports only if needed.",
-        "align": "Line up their tops with the kitchen walls. Rear frame meets inside of left frame and back wall. Hold with square blocks.",
-        "precision": "Fit actual base/edges; check leaning and rocking, don't force.",
-        "done": "Frames touch base, meet each other, stand square and steady. Front stays open."
+        "why": "The base and kitchen, not plastic, carry the frames.",
+        "doNow": "Stand and test both frames, then glue bottom rails and the actual vertical wood joins.",
+        "align": "Left rear edge lines up with M2 back. Rear frame meets inside of GL3 and left edge of M2. Hold square.",
+        "precision": "Use real supported base ledges and matching wood edges; trim card from the join if needed.",
+        "done": "Left frame stands from base to wall height; the rear frame fits between its inner face and M2. Neither rail overhangs."
       },
       "41": {
-        "why": "The clear sheets fill the openings without carrying the wall's weight.",
-        "doNow": "Hold raw plastic on the outside of each wood frame. Trace with paper first, then trim; do not bake it.",
-        "align": "Use the frame outline and check overlap on all four solid rails. If joining sheets, hide seam behind a wood upright.",
-        "precision": "Trace actual dimensions; allow border for attachment without forcing.",
-        "done": "Plastic sits flat and overlaps all rails; no unsupported seam."
+        "why": "It is easier to fit the panels before the frames are fixed.",
+        "doNow": "Trace and test both sheets against the flat outside wood faces. Leave the panels loose.",
+        "align": "Use paper first; overlap all four rails. Reserve bare wood for the flat rear strip, and hide any panel seam behind an upright.",
+        "precision": "Trace real spans; no baking and no glue. If already mounted, fit in place.",
+        "done": "Plastic overlaps the openings on all four sides, lies flat, and leaves the outer wood edges free for tape and the rear join."
       },
       "42": {
-        "why": "Tape or small tabs hold the left clear panel without visible glue.",
-        "doNow": "Tape the sheet to the back of the left frame along its hidden wood border. If tape fails a scrap test, use card tabs glued only to wood.",
-        "align": "Follow the outer rail edges; press gently so the sheet lies flat.",
-        "precision": "Fit by eye; adhesive stays out of the opening and off clear art.",
-        "done": "Panel secure, flat, no visible glue."
+        "why": "The left panel fills the frame without supporting it.",
+        "doNow": "Tape the tested left panel to its hidden outside wood border.",
+        "align": "Use clear tape on bare wood; keep the visible opening clear.",
+        "precision": "Test tape on scrap; use wood-glued card tabs if tape fails.",
+        "done": "Only the wood holds the plastic; no bowing or visible glue."
       },
       "43": {
-        "why": "The rear clear panel completes the garden enclosure.",
-        "doNow": "Attach the back sheet the same way along its hidden wood borders.",
-        "align": "Align it against the rear frame; hide any seam behind an upright.",
-        "precision": "Fit by eye; keep the panel flat.",
-        "done": "Both panels secure; garden front open."
+        "why": "The final panel closes the back while leaving the front open.",
+        "doNow": "Tape the tested rear panel to its outer wood border; leave the flat rear join clear.",
+        "align": "Use the top, bottom and left border. Hide any seam behind its fitted upright.",
+        "precision": "If an edge bows, fit a tested retaining tab; no glue on plastic.",
+        "done": "Both panels are held flat and the front is open."
       },
       "44": {
         "why": "Placing everything loose lets you check how the whole miniature works before fixing anything.",
@@ -21130,6 +21215,20 @@
         "align": "Push the fold into the inside back corner. Both wings should lie flat; avoid the window, floor and door.",
         "precision": "By eye is fine. About 20 mm (13/16 in) wide, folded into two roughly 10 mm (3/8 in) wings, is just an example.",
         "done": "One strip joins both walls; no duplicate if already fitted."
+      },
+      "63": {
+        "why": "Card triangles stop the frames twisting at their small glue joints.",
+        "doNow": "Cut four card squares diagonally; glue eight triangles across the joints on the garden-facing side.",
+        "align": "Trace GB contact on the two GL3 cards and trim only those cards before gluing. Leave the outside flat.",
+        "precision": "18 × 18 mm (11/16 in) squares; check fit on the real strips.",
+        "done": "The cards join both pieces without covering the opening. The outside stays flat for plastic. Let glue set."
+      },
+      "64": {
+        "why": "Rear reinforcements and a front foot stop the frames rocking sideways.",
+        "doNow": "Fold card at the left/back corner; use a flat strip at GB4–M2. Fit an existing wood block at the front-left foot.",
+        "align": "Glue only where card meets real wood, and the block meets supported base and frame. Check the door swing after glue sets.",
+        "precision": "Folded strip starts 16 mm (5/8 in) wide; flat strip 8 mm (5/16 in) wide. Trace heights; block is fit-only.",
+        "done": "Once glue sets, gently push the front-left top in both directions. Nothing lifts, twists, separates or leans. Stop and reinforce any weak spot before adding plastic."
       }
     }
   }

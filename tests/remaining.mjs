@@ -62,7 +62,7 @@ setRemainingCut(key,false);assert.ok(remainingItems().find(a=>a.key===key&&!a.cu
 saved.remainingStock={...saved.remainingStock,card:[200,280,'none'],thick:[304,304,'y']};
 saved.remainingSizes={...saved.remainingSizes,'C:C1':[151,260],'C:C2':[151,260],'C:C3':[151,260],'C:C4':[20,130],'M:M1':[151,140],'M:GL1':[153,10]};
 plan=repackRemaining('card');checkPlan(plan,'card');
-assert.equal(plan.sheets.flatMap(s=>s.pieces).length,1);assert.ok(!plan.sheets.flatMap(s=>s.pieces).some(a=>['C:C1','C:C2','C:C3'].includes(a.key)));
+assert.equal(plan.sheets.flatMap(s=>s.pieces).length,5);assert.equal(plan.sheets.flatMap(s=>s.pieces).filter(a=>a.key.startsWith('C:GARDEN-')&&a.shape==='diagonal'&&a.w===18&&a.h===18).length,4);assert.ok(!plan.sheets.flatMap(s=>s.pieces).some(a=>['C:C1','C:C2','C:C3'].includes(a.key)));
 next=repackRemaining('wood');checkPlan(next,'wood');
 assert.ok(!next.sheets.flatMap(s=>s.pieces).some(a=>a.key==='M:M1'));
 assert.ok(!next.sheets.flatMap(s=>s.pieces).some(a=>a.key==='M:BD1'));

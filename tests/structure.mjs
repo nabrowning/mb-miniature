@@ -23,7 +23,7 @@ assert.ok(scene().includes('data-scene-object="F"'));
 assert.ok($('panel').innerHTML.includes('Walls &amp; floors'));
 const click=(key,value)=>{
  const button={dataset:{key,value},closest:s=>s==='[data-key]'||s==='button'?button:null,hasAttribute:()=>false,matches:()=>false};
- $('panel').events.click[0]({target:button});
+ for (const handler of $('panel').events.click) handler({target:button});
 };
 click('structureView','structure');
 assert.equal(structureView,true);
