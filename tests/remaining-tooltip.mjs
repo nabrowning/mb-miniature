@@ -43,7 +43,10 @@ const top=gardenInstalledFrames(false).find(v=>v.key==='GL2'),bottom=gardenInsta
 assert.ok(top.z>bottom.z);
 assert.equal(top.owner,'gardenLeft');
 assert.equal(top.z+top.size[2],p.architecture.finishToday.nominal.H);
-assert.ok(catalogContext(gl2).includes('left garden frame · top rail'));
+assert.ok(catalogContext(gl2).includes('Left garden frame top rail'));
+assert.ok(!catalogContext(gl2).includes('Schematic; check the actual fit.'));
+assert.ok(!catalogContext(gl2).includes('Illustration only'));
+assert.ok(!catalogContext(gl2).includes('Amber =')); 
 const panel=$('catalogResults'),hit1={dataset:{catalogPiece:'M:GL1'},classList:{toggle:(_k,on)=>{hit1.active=on}},setAttribute:(_k,v)=>{hit1.pressed=v}},hit2={dataset:{catalogPiece:'M:GL2'},classList:{toggle:(_k,on)=>{hit2.active=on}},setAttribute:(_k,v)=>{hit2.pressed=v}};
 let writes=0;
 Object.defineProperty(panel,'innerHTML',{get:()=>'',set:()=>{writes++}});

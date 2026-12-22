@@ -345,3 +345,7 @@ Run `node tests/scrap-print.mjs` plus the existing print, cutting and progress r
 
 #### Scrap-first remaining cuts
 In **Pieces → To cut**, choose the furniture for this cutting session (uncheck items you are saving for later), then explicitly repack. Matching, available lettered scraps A–K are tried first. An unlisted-stock board shows the minimum required footprint; **New wood sizes (optional)** limits that fallback. Check the actual scrap's fit/grain, then use the sheet's **Print sheet PDF** for the saved positions or **Add remaining to print batch** for individual templates. Filtering and cut checks do not move saved marks; excluded furniture is not printed. Confirm **I cut from [letter]** when you use a scrap, and send a new labeled ruler photo before using that letter again. Photo-derived measurements are estimates; print at actual size and verify the calibration line.
+
+### All pieces: selection and placement (UI-28)
+
+Select a part without losing the list's scroll position or keyboard focus. Back/Forward restores the catalog list and search; a direct piece link reveals its row. The location drawing highlights the exact selected part with its ID, including the garden's left and rear frame strips. Surrounding geometry stays faint; for frame parts an optional full-box view highlights the same part. No generic illustration caption; fit requirements remain in the piece details and build steps. Viewing parts does not modify physical progress or move saved cuts.
