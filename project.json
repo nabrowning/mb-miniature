@@ -18469,6 +18469,283 @@
       },
       "style": "Simple cottage: warm ivory walls, sage door and reveals, muted brass knob, stained-glass bird focal point. Open front; no roof, ornate mouldings or extra cladding. Proposed paint-only façade."
     },
+    "remainingCuts": [
+      {
+        "id": "CARD-BASE",
+        "name": "Backing under the base",
+        "w": null,
+        "h": null,
+        "step": 19,
+        "material": "card",
+        "note": "Already used if your main base is finished. Enter actual panel sizes if you still need to cut backing.",
+        "optional": false
+      },
+      {
+        "id": "CARD-FOOT1",
+        "name": "Divider foot 1",
+        "w": 30,
+        "h": null,
+        "step": 32,
+        "material": "card",
+        "note": "Fold down the middle: two 15 mm flaps. Match length to solid wall ends.",
+        "optional": false
+      },
+      {
+        "id": "CARD-FOOT2",
+        "name": "Divider foot 2",
+        "w": 30,
+        "h": null,
+        "step": 32,
+        "material": "card",
+        "note": "Fold down the middle: two 15 mm flaps. Match length to solid wall ends.",
+        "optional": false
+      },
+      {
+        "id": "CARD-FOOT3",
+        "name": "Divider foot 3",
+        "w": 30,
+        "h": null,
+        "step": 32,
+        "material": "card",
+        "note": "Fold down the middle: two 15 mm flaps. Match length to solid wall ends.",
+        "optional": false
+      },
+      {
+        "id": "CARD-FOOT4",
+        "name": "Divider foot 4",
+        "w": 30,
+        "h": null,
+        "step": 32,
+        "material": "card",
+        "note": "Fold down the middle: two 15 mm flaps. Match length to solid wall ends.",
+        "optional": false
+      },
+      {
+        "id": "CARD-CORNER1",
+        "name": "Rear corner brace 1",
+        "w": 20,
+        "h": null,
+        "step": 34,
+        "material": "card",
+        "note": "Fold down the middle: two 10 mm flaps. Measure solid corner height; do not cover the artwork.",
+        "optional": false
+      },
+      {
+        "id": "CARD-CORNER2",
+        "name": "Rear corner brace 2",
+        "w": 20,
+        "h": null,
+        "step": 35,
+        "material": "card",
+        "note": "Fold down the middle: two 10 mm flaps. Measure solid corner height; do not cover the artwork.",
+        "optional": false
+      },
+      {
+        "id": "BIRD-FRAME1",
+        "name": "Kitchen face frame for BD1",
+        "w": 58,
+        "h": 108,
+        "step": 48,
+        "material": "card",
+        "note": "Trace the real fitted door outline twice. Cut the arched opening to overlap the art by about 3 mm; keep glue off the plastic.",
+        "optional": false,
+        "allowedMaterials": [
+          "card",
+          "thin"
+        ],
+        "grain": "y",
+        "shape": "arched-frame"
+      },
+      {
+        "id": "BIRD-FRAME2",
+        "name": "Garden face frame for BD1",
+        "w": 58,
+        "h": 108,
+        "step": 48,
+        "material": "card",
+        "note": "Trace the real fitted door outline twice. Cut the arched opening to overlap the art by about 3 mm; keep glue off the plastic.",
+        "optional": false,
+        "allowedMaterials": [
+          "card",
+          "thin"
+        ],
+        "grain": "y",
+        "shape": "arched-frame"
+      },
+      {
+        "id": "WIN-KITCHEN-LEFT",
+        "name": "Kitchen window trim \u00b7 left",
+        "w": 6,
+        "h": null,
+        "step": 52,
+        "material": "thin",
+        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "optional": false,
+        "grain": "y"
+      },
+      {
+        "id": "WIN-KITCHEN-RIGHT",
+        "name": "Kitchen window trim \u00b7 right",
+        "w": 6,
+        "h": null,
+        "step": 52,
+        "material": "thin",
+        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "optional": false,
+        "grain": "y"
+      },
+      {
+        "id": "WIN-KITCHEN-TOP",
+        "name": "Kitchen window trim \u00b7 top",
+        "w": 6,
+        "h": null,
+        "step": 52,
+        "material": "thin",
+        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "optional": false,
+        "grain": "y"
+      },
+      {
+        "id": "WIN-KITCHEN-BOTTOM",
+        "name": "Kitchen window trim \u00b7 bottom",
+        "w": 6,
+        "h": null,
+        "step": 52,
+        "material": "thin",
+        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "optional": false,
+        "grain": "y"
+      },
+      {
+        "id": "WIN-OUTSIDE-LEFT",
+        "name": "Outside window trim \u00b7 left",
+        "w": 6,
+        "h": null,
+        "step": 52,
+        "material": "thin",
+        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "optional": false,
+        "grain": "y"
+      },
+      {
+        "id": "WIN-OUTSIDE-RIGHT",
+        "name": "Outside window trim \u00b7 right",
+        "w": 6,
+        "h": null,
+        "step": 52,
+        "material": "thin",
+        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "optional": false,
+        "grain": "y"
+      },
+      {
+        "id": "WIN-OUTSIDE-TOP",
+        "name": "Outside window trim \u00b7 top",
+        "w": 6,
+        "h": null,
+        "step": 52,
+        "material": "thin",
+        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "optional": false,
+        "grain": "y"
+      },
+      {
+        "id": "WIN-OUTSIDE-BOTTOM",
+        "name": "Outside window trim \u00b7 bottom",
+        "w": 6,
+        "h": null,
+        "step": 52,
+        "material": "thin",
+        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "optional": false,
+        "grain": "y"
+      },
+      {
+        "id": "GARDEN-LEFT-TRI1",
+        "name": "Left garden frame corner triangles (pair)",
+        "w": null,
+        "h": null,
+        "step": 38,
+        "material": "card",
+        "note": "Measure a square that fits the corner without covering the opening. Cut diagonally to make two triangles; glue to outside faces only.",
+        "optional": false,
+        "shape": "diagonal"
+      },
+      {
+        "id": "GARDEN-LEFT-TRI2",
+        "name": "Left garden frame corner triangles (pair)",
+        "w": null,
+        "h": null,
+        "step": 38,
+        "material": "card",
+        "note": "Measure a square that fits the corner without covering the opening. Cut diagonally to make two triangles; glue to outside faces only.",
+        "optional": false,
+        "shape": "diagonal"
+      },
+      {
+        "id": "GARDEN-BACK-TRI1",
+        "name": "Back garden frame corner triangles (pair)",
+        "w": null,
+        "h": null,
+        "step": 39,
+        "material": "card",
+        "note": "Measure a square that fits the corner without covering the opening. Cut diagonally to make two triangles; glue to outside faces only.",
+        "optional": false,
+        "shape": "diagonal"
+      },
+      {
+        "id": "GARDEN-BACK-TRI2",
+        "name": "Back garden frame corner triangles (pair)",
+        "w": null,
+        "h": null,
+        "step": 39,
+        "material": "card",
+        "note": "Measure a square that fits the corner without covering the opening. Cut diagonally to make two triangles; glue to outside faces only.",
+        "optional": false,
+        "shape": "diagonal"
+      },
+      {
+        "id": "GARDEN-BRACE1",
+        "name": "Garden rear corner folded card brace 1",
+        "w": null,
+        "h": null,
+        "step": 40,
+        "material": "card",
+        "note": "Measure the solid corner; fold to right angle and fit without covering the plastic opening.",
+        "optional": false
+      },
+      {
+        "id": "GARDEN-BRACE2",
+        "name": "Garden rear corner folded card brace 2",
+        "w": null,
+        "h": null,
+        "step": 40,
+        "material": "card",
+        "note": "Measure the solid corner; fold to right angle and fit without covering the plastic opening.",
+        "optional": false
+      },
+      {
+        "id": "GARDEN-RETAINER",
+        "name": "Garden plastic retaining tab (if needed)",
+        "w": null,
+        "h": null,
+        "step": 42,
+        "material": "card",
+        "note": "Only if tape fails a scrap test. Use the measured overlap and add extra tabs as needed; glue to wood only.",
+        "optional": true
+      },
+      {
+        "id": "ROOF-CARD",
+        "name": "Optional removable card roof / sky",
+        "w": null,
+        "h": null,
+        "step": 45,
+        "material": "card",
+        "note": "Trace the actual wall/frame tops. Include only if you choose card for the removable top.",
+        "optional": true
+      }
+    ],
+    "reportedCutKeys": ["C:CARD-BASE"],
     "finishToday": {
       "revision": 2,
       "first": 22,
