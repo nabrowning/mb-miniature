@@ -9,6 +9,7 @@
       304.8
     ],
     "gap": 1,
+    "allowedGaps": [1, 2, 3],
     "margin": 0,
     "dimensions": "Six large sheets measure about 17 mm stacked (~2.8 mm each); plan at 3 mm. Assumed to be the existing 12 × 12 in stock; confirm face size before marking. Earlier ten-sheet sample measured about 15 mm stacked (~1.5 mm each); user now reports at least 20 small sheets, in both grain directions. The separate 12 × 8 in thin sheet appears to match the small sheets in thickness (~1.5 mm); one previously recorded, reserved for future projects. All new cut marks use whole mm and 1 mm waste gaps. Dry-fit to actual stock; historical appliance cuts unchanged.",
     "thinBalsa": {

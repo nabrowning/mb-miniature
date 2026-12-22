@@ -22,7 +22,7 @@
 
 ## Constraints to carry forward
 
-- **Never repack automatically.** Only on explicit Repack remaining pieces request; do not move marked/cut stock or reset progress. Whole-mm hand cuts; no wood strip narrower than 2 mm; 1 mm cutting gaps. Give both mm and inches (nearest 1/16 in where sensible).
+- **Never repack automatically.** Only on explicit Repack remaining pieces request; do not move marked/cut stock or reset progress. Whole-mm hand cuts; no wood strip narrower than 2 mm; 1 mm default cutting gap, selectable 2 or 3 mm for explicit new repacks; existing layouts unchanged. Give both mm and inches (nearest 1/16 in where sensible).
 - Keep old cut geometry, stable part IDs, completed steps and prior requests. Do not guess actual dimensions or mark unconfirmed work complete. Use physical parts as templates and test fit before irreversible cuts/glue.
 - One short, clear action at a time, with visual guidance and exact glue surfaces. Function before decoration. No front wall; optional removable top. Existing build gallery is authorized; do not commit unrelated personal photos.
 - Browser-local checks/edited sizes/layouts are not automatically synced through Git; export from Progress or Design & fit if needed. The committed snapshot seeds the reported physical progress; device-specific later edits remain separate.
