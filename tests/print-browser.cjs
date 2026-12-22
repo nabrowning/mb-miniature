@@ -35,6 +35,15 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
  await page.locator('[data-print-optimize]').click();assert.equal((await st()).layout.options.gap,0);
  await page.locator('[data-print-remove="T:TL1"]').click();
  assert.ok(await page.locator('[data-print-download]').isDisabled());assert.equal((await st()).layout.pieces.length,22);
+ await page.locator('[data-print-clear]').click();
+ await page.locator('#printGroup').selectOption('S');
+ for(const id of ['SN1','SN2','SN3','SN4','SN5','SN6']){const input=page.locator('[data-print-select="S:'+id+'"]');assert.ok(await input.isEnabled());await input.check()}
+ await page.locator('#printBoth').uncheck();
+ await page.locator('[data-print-optimize]').click();
+ assert.equal((await st()).layout.pieces.length,6);
+ assert.ok(await page.locator('[data-print-download]').isEnabled());
+ const sinkDownload=page.waitForEvent('download');await page.locator('[data-print-download]').click();const sinkPdf=await sinkDownload;await sinkPdf.saveAs('/tmp/mb-sink-print.pdf');
+ assert.ok(fs.readFileSync('/tmp/mb-sink-print.pdf','ascii').includes('SN1'));
  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('mb-miniature-v1')));
  assert.deepEqual(after,prior,'print work leaves all build data intact');
  await page.goBack();await page.locator('h2').filter({hasText:'Pieces to cut'}).waitFor();await page.goForward();await page.locator('h2').filter({hasText:'Print batch'}).waitFor();

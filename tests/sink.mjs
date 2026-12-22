@@ -26,7 +26,7 @@ assert.ok(!unitBuilt('S'));
 const old=p.sink.historical.retired;
 for(const k of old){assert.ok(findItem('S:'+k).retired);assert.ok(!remainingItems().some(a=>a.key==='S:'+k));}
 const all=remainingItems();
-for(const k of p.sink.upgradeBoard.parts){const a=all.find(a=>a.key==='S:'+k);assert.ok(a&&!a.cut&&a.measure&&!remainingReady(a),k);}
+for(const k of p.sink.upgradeBoard.parts){const a=all.find(a=>a.key==='S:'+k);assert.ok(a&&!a.cut&&!a.measure&&remainingReady(a),k);}
 board='sinkUpgrade';const pack=rawParts(),[w,h]=stock();assert.equal(pack.out.length,6);
 for(const a of pack.out){assert.ok(Math.min(a.w,a.h)>=2&&[a.w,a.h,a.x,a.y].every(Number.isInteger));assert.ok(a.x+a.w<=w&&a.y+a.h<=h);assert.equal(a.grain.axis,'x');for(const b of pack.out)if(a!==b)assert.ok(a.x+a.w+1<=b.x||b.x+b.w+1<=a.x||a.y+a.h+1<=b.y||b.y+b.h+1<=a.y);}
 const sh=assemblyShapes('S'),q=k=>sh.find(v=>v.key===k),zTop=k=>q(k).z+q(k).size[2];

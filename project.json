@@ -736,7 +736,7 @@
           39,
           27,
           3,
-          "Nominal 39 × 27 mm (1 9/16 × 1 1/16 in). Trace the real inside width/depth; sand to fit between S1–S3.",
+          "39 × 27 mm (1 9/16 × 1 1/16 in). Same size as S5; sand to fit between S1–S3 if needed.",
           "sinkUpgrade"
         ],
         [
@@ -745,7 +745,7 @@
           39,
           14,
           3,
-          "Nominal 39 × 14 mm (1 9/16 × 9/16 in). Fit on SN1, between sides; top even with S1–S3. Leave the door space clear.",
+          "39 × 14 mm (1 9/16 × 9/16 in). Fit on SN1, between sides; top even with S1–S3. Leave the door space clear.",
           "sinkUpgrade"
         ],
         [
@@ -1918,7 +1918,7 @@
     "2026-12-21: Finish-today architecture supersedes separate bird window and swinging garden door. Old opening parts are historical; use actual artwork, fixed trim, card feet, wood frames with raw plastic, open front and optional removable top. Architecture step indices 0–21 are historical; new steps start at 22. Furniture dimensions and old cut records unchanged.",
     "2026-12-21 live build: M1/M3 ~151 × 140, M2 height 140 and nominal width 226; three blanks cut, M2 actual window hole cut and fits. Both artworks trimmed; kitchen inset trim both sides and floral backsplash. Working arched bird door replaces fixed plan; BD1 58 × 108 × 3 with 48 × 81 artwork inset, swing garden. Confirm real opening and clearances before cutting M1. Kitchen extension two glued craft sticks, approx 18 mm; exact width and placement not measured. Floors remain loose. Shelves cut, sink partly built, kitchen mostly assembled; no inferred step completions.",
     "2026-12-21 later build: BD1 cut (nominal 58×108×3), arch cut and bird fits; M1 doorway cut down to base, first line 12 mm from front, width actual door + about 2 mm, 1 mm top gap. Flat fit confirmed photograph. No hinge, trim, permanent door art, or wall glue. User wants function first; all build measurements mm AND inches. Off-white structural wallpaper liners under entire floors, C1/C2 butt joint if card short, C3 garden; rear M2 ties proposed and not cut. Confirm real sheets and corner folds.",
-    "2026-12-22: User/Meredith requested a cabinet-wide clay-lined sink, divider and decorative pipe. Sink not basically assembled; no assumed progress. Preserve cabinet, doors and previous cut marks. SN1–SN6 isolated new 3 mm scrap design; existing small basin and S4 frame retired. Nominal 39 × 24 mm opening, about 37 × 22 mm with 1 mm lining before corner rounding. Fit actual stock and magnetic catches; no real water."
+    "2026-12-22: User/Meredith requested a cabinet-wide clay-lined sink, divider and decorative pipe. Sink not basically assembled; no assumed progress. Preserve cabinet, doors and previous cut marks. SN1–SN6 isolated new 3 mm scrap design; user approved the original-dimension sizes for printing and cutting without measuring first. Existing small basin and S4 frame retired. Nominal 39 × 24 mm opening, about 37 × 22 mm with 1 mm lining before corner rounding. Fit actual stock and magnetic catches; no real water."
   ],
   "wallParts": [
     [
@@ -8874,7 +8874,7 @@
         "defer": "Assemble shelves on the bench now. Do not glue to wall until the window, wall and fit are confirmed."
       },
       "S:3": {
-        "title": "Check the big basin inside the cabinet",
+        "title": "Fit the divider and front wall",
         "requires": [
           "S:2"
         ],
@@ -8883,10 +8883,9 @@
           "S:SN2"
         ],
         "aids": [
-          "paper",
           "square"
         ],
-        "defer": "Trace the actual box before any new cut."
+        "defer": "Cut from the printed sizes; sand to fit if needed."
       },
       "S:4": {
         "title": "Glue the divider SN1",
@@ -10313,15 +10312,15 @@
           "visualNote": "Glue exposed rear edges · seat S1"
         },
         {
-          "title": "Check the big basin inside the cabinet",
+          "title": "Fit the divider and front wall",
           "parts": [],
           "scene": "main",
-          "text": "After the cabinet body is square, put a paper rectangle inside the box. Trace between S2 and S3, from S1 to the front of the sides. This is SN1 (nominal 39 × 27 mm (1 9/16 × 1 1/16 in)). SN2 is 14 mm (9/16 in) tall and fits across the same width. Leave 14 mm from divider top to cabinet top; test the doors at the front. No glue; do not use SB1–SB5 or old S4.",
+          "text": "Put cut SN1 (39 × 27 mm / 1 9/16 × 1 1/16 in) and SN2 (39 × 14 mm / 1 9/16 × 9/16 in) in the cabinet without glue. Sand tight edges if needed. Do not use SB1–SB5 or old S4.",
           "glue": [],
           "glueInstruction": "No structural glue.",
           "sinkAction": "upgradeFit",
           "fitCheck": true,
-          "visualNote": "39 × 24 mm bare opening; verify actual cabinet."
+          "visualNote": "39 × 24 mm bare opening."
         },
         {
           "title": "Glue the divider SN1",
@@ -12676,7 +12675,7 @@
       },
       "S": {
         "extras": [
-          "New SN1–SN6 are 3 mm wood; confirm actual cabinet fit before cutting. Old S4 and SB pieces are retired.",
+          "SN1–SN6 are 3 mm wood. Print or cut using their listed sizes. Old S4 and SB pieces are retired.",
           "Air-dry clay, compatible sealer and glossy white paint. Test on scrap; keep clay thin and dry fully.",
           "Pipe: short straw or bent wire, actual fit only. Drain dot above, pipe glued underneath.",
           "Two equal 14 mm tall scrap/card supports, no glue. Use with cabinet upside down.",
@@ -13594,7 +13593,7 @@
       "reach": 6,
       "material": "Optional bent craft wire. Rear rail is only 3 mm wide; check base, use rear-wall mounting if needed."
     },
-    "note": "Builder confirmed cabinet is not assembled. Integrated clay-lined bowl uses cabinet sides/back, SN1 divider, SN2 fixed front wall, four narrow rim rails. Existing cuts and cabinet footprint preserved. All new sizes nominal; trace real wood before cutting. Decorative only, never fill with water.",
+    "note": "Builder confirmed cabinet is not assembled. Integrated clay-lined bowl uses cabinet sides/back, SN1 divider, SN2 fixed front wall, four narrow rim rails. Existing cuts and cabinet footprint preserved. User approved SN1–SN6 based on original cabinet dimensions for immediate printing and cutting; adjust during assembly if needed. Decorative only, never fill with water.",
     "frame": {
       "stock": [
         92,
@@ -20622,9 +20621,9 @@
         "done": ""
       },
       "S:3": {
-        "why": "We are checking how big the new sink bowl can be without replacing the cabinet.",
-        "align": "Hold the divider and short front wall inside the actual cabinet; trace their fit from the real edges.",
-        "precision": "Measure or trace the actual opening before cutting. Nominal sizes are examples.",
+        "why": "The divider and front wall make the new, larger bowl inside the existing cabinet.",
+        "align": "Put the divider and front wall inside the cabinet without glue.",
+        "precision": "Use the printed sizes based on the original cabinet. Sand tight edges if needed.",
         "done": ""
       },
       "S:4": {
