@@ -18131,8 +18131,8 @@
           "M2",
           "M3"
         ],
-        "action": "Stand M1, M2 and M3 on the MAIN BALSA BASE with the two loose floors and kitchen extension. Bare wood bottoms must touch base directly, not sit on floors or card. Check square and aligned tops; M2 rear flap faces inside. Mark wall locations, then lift floors out. Do not glue until this fits. Separate C4 tie can be fitted after M2 is standing.",
-        "check": "Both floors fit without pushing walls; doorway and window clear; no raised card seams. Keep hinge and artwork loose.",
+        "action": "On the actual MAIN BALSA BASE (not the white backing), dry-fit M1, M2, M3, both loose floors and the kitchen extension. Align both floor fronts. Reserve the actual 3 mm (1/8 in) thickness of the future garden left/back frame rails, using scrap balsa as temporary placeholders, plus room for the outside plastic if it projects. Center the entire outer footprint side-to-side and front-to-back; measure the exposed margins from the outer walls/placeholder edges to the balsa base. Shift the whole assembly until opposite margins are roughly equal, without changing internal fit. Keep walls square and all wood bottoms directly on base. Mark wall positions, then lift floors out. No glue yet.",
+        "check": "Future garden frame bottom rails fully supported by balsa. Both floors fit without forcing walls; fronts aligned; margins visually even; doorway and window clear. Actual margin sizes and final position unconfirmed. Keep hinge and artwork loose.",
         "visual": "linerRear",
         "optional": false
       },
@@ -18343,7 +18343,8 @@
         "floorThickness": 3,
         "originalKitchenW": 202,
         "extensionW": 18
-      }
+      },
+      "centeringNote": "Center the whole kitchen and garden footprint including the future left and rear garden frames (use actual 3 mm / 1/8 in rail thickness as spacer), not the kitchen alone or white backing. Measure physical base gaps; actual margins not reported. Do not alter existing floor dimensions or cut layouts."
     },
     "reinforcement": {
       "material": "Existing thick cardstock; exact thickness and stiffness unknown",
