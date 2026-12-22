@@ -2312,12 +2312,17 @@ function setRemainingScope(mode,only){
 function remainingSheetActive(sh,all=remainingItems()){return sh.pieces.filter(a=>remainingScopedNeedsCut(all.find(v=>v.key===a.key)))}
 function remainingSheetTools(sh,i,all,archived){
  const active=remainingSheetActive(sh,all),unavailable=stockUnavailable(sh);
+ // A filtered sheet is not a freshly optimized layout. Offer the existing explicit
+ // repack action at the point of confusion, but never move physical coordinates.
+ const hidden=sh.pieces.filter(q=>{const a=all.find(v=>v.key===q.key);return remainingNeedsCut(a)&&!remainingInScope(a)}).length;
+ const filteredRepack=!archived&&hidden&&active.length?'<button data-repack="'+(sh.material==='card'?'card':'wood')+'" title="Repack all selected unfinished pieces on available fresh stock">Repack selection</button><small class="muted">'+hidden+' hidden · saved positions</small>':'';
+
 
  const disabled=!active.length||unavailable?'disabled':'';
  return '<div class="sheet-tools"><span class="sheet-gap" title="Spacing between cutouts">'+normalizeGap(sh.gap)+' mm gap</span>'+
  (archived?'<small>Previous layout · reference only</small>':(!globalThis.PrintBatch?'':'<button class="primary" data-print-sheet="'+i+'" '+disabled+'>Print sheet PDF (JADENS)</button><button data-batch-sheet="'+i+'" '+(!active.length?'disabled':'')+'>Add remaining to print batch</button><details class="sheet-more"><summary>More</summary><button data-nominal-sheet="'+i+'" '+disabled+' title="Actual size, without your JADENS horizontal offset">PDF without JADENS offset</button><small>Print at 100% · 100 mm calibration line. Exact saved positions; cut and deferred pieces omitted. Screen is not a ruler.</small></details>')+
  (sh.stock?(unavailable?'<small class="scrap-status">Scrap unavailable · saved reference only</small>':'<button data-print-retire="'+esc(sh.stock.id+'@'+sh.stock.revision)+'">I cut from '+esc(sh.stock.id)+'</button>'):'')+
- (sh.unlisted?'<small>Minimum rectangular footprint · find suitable scrap with matching grain.</small>':''))+'</div>';
+ (sh.unlisted?'<small>Minimum rectangular footprint · find suitable scrap with matching grain.</small>':'')+filteredRepack)+'</div>';
 }
 function remainingSheetPdf(sh,i){
  if(stockUnavailable(sh))throw Error('This scrap is used or re-cataloged. Repack using available stock.');

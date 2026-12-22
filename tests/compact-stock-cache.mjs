@@ -1,0 +1,48 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const source=fs.readFileSync('print-batch.js','utf8'),p=JSON.parse(fs.readFileSync('project.json','utf8'));
+const store=new Map(),localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+const boot=()=>{const context=vm.createContext({localStorage});vm.runInContext(source,context);return context.PrintBatch};
+let B=boot();
+const K=p.scrapInventory.scraps.find(s=>s.id==='K'),inv=[K],mk=(key,w,h)=>({key,id:key,w,h,material:'thick',grain:'x',count:1});
+const sink=p.units.find(u=>u.id==='S').parts.filter(a=>['SN3','SN5','SN6'].includes(a[0])).map(a=>({...mk('S:'+a[0],a[2],a[3]),id:a[0],grain:p.grain['S:'+a[0]].axis}));
+const asJSON=v=>JSON.parse(JSON.stringify(v));
+const geometry=plan=>asJSON(plan.groups.map(g=>[g.stock.id,g.pieces.map(a=>[a.token,a.x,a.y,a.w,a.h,a.rotated])]));
+const bounds=ps=>[Math.max(...ps.map(a=>a.x+a.w))-Math.min(...ps.map(a=>a.x)),Math.max(...ps.map(a=>a.y+a.h))-Math.min(...ps.map(a=>a.y))];
+const first=B.planStock(sink,inv,{},2),ps=first.groups[0].pieces;
+assert.equal(first.cacheHit,false);
+assert.equal(first.unassigned.length,0);
+assert.deepEqual(bounds(ps),[97,3]);
+assert.equal(Math.min(...ps.map(a=>a.x)),2);
+assert.ok(ps.every(a=>a.y===2&&a.h===3&&!a.rotated));
+assert.equal(B.planStock([...sink].reverse(),inv,{},2).cacheHit,true);
+B=boot(); // simulated reload; new module, same derived localStorage cache
+const hit=B.planStock(sink.map(a=>({...a,name:'Updated '+a.id})),inv,{},2);
+assert.equal(hit.cacheHit,true);
+assert.deepEqual(geometry(hit),geometry(first));
+assert.ok(hit.groups[0].pieces.every(a=>a.name.startsWith('Updated ')));
+assert.equal(B.planStock(sink,inv,{},3).cacheHit,false);
+assert.equal(B.planStock(sink.slice(1),inv,{},2).cacheHit,false);
+assert.equal(B.planStock(sink.map((a,i)=>i===0?{...a,w:a.w+1}:a),inv,{},2).cacheHit,false);
+assert.equal(B.planStock(sink.map((a,i)=>i===0?{...a,count:2}:a),inv,{},2).cacheHit,false);
+assert.equal(B.planStock(sink.map((a,i)=>i===0?{...a,grain:'y'}:a),inv,{},2).cacheHit,false);
+assert.equal(B.planStock(sink.map((a,i)=>i===0?{...a,material:'thin'}:a),inv,{},2).cacheHit,false);
+const consumed=B.planStock(sink,inv,{'K@1':true},2);
+assert.equal(consumed.cacheHit,false);assert.equal(consumed.groups.length,0);assert.equal(consumed.unassigned.length,3);
+const revision=B.planStock(sink,[{...K,revision:2}],{},2);assert.equal(revision.cacheHit,false);
+assert.equal(B.planStock(sink,[{...K,zones:[[2,2,80,55]]}],{},2).cacheHit,false);
+// A distant shared-edge arrangement used to occupy 98 x 34 mm. Prefer compact, edge-based placement.
+const mixed=[[44,5],[10,3],[5,5],[4,3],[42,5],[52,3],[16,5]].map(([w,h],i)=>mk('p'+i,w,h));
+const compact=B.planStock(mixed,inv,{},2);
+assert.equal(compact.unassigned.length,0);
+assert.ok(bounds(compact.groups[0].pieces).reduce((n,v)=>n*v,1)<=1140);
+for(const a of compact.groups[0].pieces)for(const b of compact.groups[0].pieces)if(a!==b)assert.ok(a.x+a.w+2<=b.x||b.x+b.w+2<=a.x||a.y+a.h+2<=b.y||b.y+b.h+2<=a.y);
+// Reject corrupt stored geometry even if the exact key matches.
+const cacheKey=[...store.keys()][0],cache=JSON.parse(store.get(cacheKey));
+const before=cache.find(e=>e.groups.some(g=>g.pieces.some(q=>q.token==='S:SN3#1'))&&e.groups[0].pieces.length===3&&e.groups[0].stock==='K@1'&&e.groups[0].pieces.every(a=>a.y===2)&&e.groups[0].pieces.some(a=>a.w===45)&&e.key===JSON.stringify([B.stockSignature(inv,{},2),[...sink].sort((a,b)=>a.key.localeCompare(b.key)).map(a=>[a.key+'#1',a.w,a.h,a.material,a.grain])]));
+assert.ok(before);before.groups[0].pieces[0].x=-100;store.set(cacheKey,JSON.stringify(cache));B=boot();
+const repaired=B.planStock(sink,inv,{},2);assert.equal(repaired.cacheHit,false);assert.deepEqual(geometry(repaired),geometry(first));
+for(let i=0;i<20;i++)B.planStock([mk('extra'+i,5,3)],inv,{},2);
+assert.ok(JSON.parse(store.get(cacheKey)).length<=16);
+console.log('Passed K sink strip, mixed compactness, repeat selection, reload cache, updated metadata, invalidation, invalid cached geometry rejection and bounded storage.');

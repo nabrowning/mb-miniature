@@ -22,16 +22,73 @@ globalThis.PrintBatch=(()=>{
    area+=(xs[i]-xs[i-1])*h;
   }return area;
  }
+ // Compact safe-zone placements, not just shared ruler marks.
+ const bounds=ps=>ps.length?[Math.min(...ps.map(a=>a.x)),Math.min(...ps.map(a=>a.y)),Math.max(...ps.map(a=>a.x+a.w)),Math.max(...ps.map(a=>a.y+a.h))]:null;
+ const boxArea=b=>b?(b[2]-b[0])*(b[3]-b[1]):0;
+ const extend=(b,x,y,w,h)=>b?[Math.min(x,b[0]),Math.min(y,b[1]),Math.max(x+w,b[2]),Math.max(y+h,b[3])]:[x,y,x+w,y+h];
+ // Conservative largest undisturbed straight-edge rectangle in any safe zone.
+ // Using the occupied bounding box leaves the whole cut group removable.
+ function clearStrip(zones,b){
+  let best=0;
+  for(const [x,y,w,h] of zones){
+   if(!b||b[2]<=x||b[0]>=x+w||b[3]<=y||b[1]>=y+h)best=Math.max(best,w*h);
+   else best=Math.max(best,Math.max(0,b[0]-x)*h,Math.max(0,x+w-b[2])*h,Math.max(0,b[1]-y)*w,Math.max(0,y+h-b[3])*w);
+  }
+  return best;
+ }
+ function stockScore(groups,unassigned){
+  return [unassigned.length,unassigned.reduce((n,a)=>n+a.w*a.h,0),groups.length,groups.reduce((n,g)=>n+g.stock.area,0),
+   groups.reduce((n,g)=>n+boxArea(bounds(g.pieces)),0),-groups.reduce((n,g)=>n+clearStrip(g.stock.zones,bounds(g.pieces)),0),
+   groups.reduce((n,g)=>n+new Set(g.pieces.flatMap(a=>[a.x,a.x+a.w])).size+new Set(g.pieces.flatMap(a=>[a.y,a.y+a.h])).size,0)];
+ }
+ // The cache is derived geometry only, never a physical-progress or saved-layout record.
+ const stockCacheKey='mb-miniature-stock-layout-cache-v1',stockCacheLimit=16;
+ let memoryStockCache=[];
+ function readStockCache(){
+  try{const raw=globalThis.localStorage?.getItem(stockCacheKey);if(raw){const data=JSON.parse(raw);if(Array.isArray(data))memoryStockCache=data.slice(0,stockCacheLimit)}}catch{}
+  return memoryStockCache;
+ }
+ function cacheStock(key,plan){
+  const entry={key,groups:plan.groups.map(g=>({stock:stockKey(g.stock),pieces:g.pieces.map(({token,x,y,w,h,rotated})=>({token,x,y,w,h,rotated}))})),unassigned:plan.unassigned.map(a=>a.token)};
+  memoryStockCache=[entry,...readStockCache().filter(v=>v?.key!==key)].slice(0,stockCacheLimit);
+  try{globalThis.localStorage?.setItem(stockCacheKey,JSON.stringify(memoryStockCache))}catch{}
+ }
+ function cachedStock(key,wood,active,gap){
+  const entry=readStockCache().find(v=>v?.key===key);
+  if(!entry||!Array.isArray(entry.groups)||!Array.isArray(entry.unassigned))return null;
+  const byToken=new Map(wood.map(a=>[a.token,a])),seen=new Set(),groups=[],stocks=new Set();
+  for(const g of entry.groups){
+   if(!g||!Array.isArray(g.pieces)||!g.pieces.length||stocks.has(g.stock))return null;
+   const s=active.find(v=>stockKey(v)===g.stock);if(!s)return null;stocks.add(g.stock);
+   const pieces=[];
+   for(const q of g.pieces){
+    const a=byToken.get(q?.token);if(!a||seen.has(q.token)||a.material!==s.material||!['x','y'].includes(a.grain))return null;
+    const rotated=a.grain!==s.grain,w=rotated?a.h:a.w,h=rotated?a.w:a.h;
+    if(q.w!==w||q.h!==h||q.rotated!==rotated||![q.x,q.y].every(Number.isInteger)||!s.zones.some(z=>inside(q,z))||pieces.some(b=>!separated(q,b,gap)))return null;
+    seen.add(q.token);pieces.push({...a,x:q.x,y:q.y,w,h,rotated,originalW:a.w,originalH:a.h});
+   }
+   groups.push({stock:s,pieces});
+  }
+  const unassigned=[];
+  for(const token of entry.unassigned){const a=byToken.get(token);if(!a||seen.has(token))return null;seen.add(token);unassigned.push(a)}
+  if(seen.size!==wood.length)return null;
+  return {groups,unassigned,score:stockScore(groups,unassigned)};
+ }
  function planStock(items,inventory,used={},gap=1){
   gap=stockGap(gap);
   const instances=items.flatMap(a=>Array.from({length:Math.max(1,Math.min(20,Math.floor(a.count||1)))},(_,i)=>({...a,copy:i+1,token:a.key+'#'+(i+1)})));
-  const wood=instances.filter(a=>a.material!=='card'),cards=instances.filter(a=>a.material==='card');
+  const wood=instances.filter(a=>a.material!=='card').sort((a,b)=>a.token.localeCompare(b.token)),cards=instances.filter(a=>a.material==='card');
   if(instances.length>600)throw Error('Too many pieces. Split into smaller batches.');
   if(instances.some(a=>!valid(a)))throw Error('One or more pieces need whole-mm dimensions.');
   const active=inventory.filter(s=>!used[stockKey(s)]&&['x','y'].includes(s.grain)).map(s=>({...s,area:stockArea(s.zones)}));
+  const signature=stockSignature(inventory,used,gap);
+  // Exact same selection/geometry, available stock revisions, grain and gap; display metadata is rehydrated.
+  const key=JSON.stringify([signature,wood.map(a=>[a.token,a.w,a.h,a.material,a.grain])]);
+  const cached=cachedStock(key,wood,active,gap);
+  if(cached){cacheStock(key,cached);return {...cached,cards,gap,signature,cacheHit:true}}
   let best;
   const orderings=[(a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h)||b.w*b.h-a.w*a.h,(a,b)=>b.w*b.h-a.w*a.h,(a,b)=>Math.min(b.w,b.h)-Math.min(a.w,a.h)];
-  for(const order of orderings){
+  for(const compact of [true,false])for(const order of orderings){
    const groups=active.map(s=>({stock:s,pieces:[]})),unassigned=[];
    for(const a of [...wood].sort(order)){
     let choice;
@@ -44,23 +101,25 @@ globalThis.PrintBatch=(()=>{
      if(!zones.length)continue;
      const xs=[...new Set([...zones.flatMap(z=>[z[0],z[0]+z[2]-w]),...ps.flatMap(b=>[b.x,b.x+b.w-w,b.x+b.w+gap,b.x-w-gap])])];
      const ys=[...new Set([...zones.flatMap(z=>[z[1],z[1]+z[3]-h]),...ps.flatMap(b=>[b.y,b.y+b.h-h,b.y+b.h+gap,b.y-h-gap])])];
+     const previous=bounds(ps),previousArea=boxArea(previous);
      for(const x of xs)for(const y of ys){
       const q={...a,x,y,w,h,rotated,originalW:a.w,originalH:a.h};
       if(!zones.some(z=>inside(q,z))||ps.some(b=>!separated(q,b,gap)))continue;
       const shared=ps.reduce((n,b)=>n+Number(x===b.x||x+w===b.x+b.w)+Number(y===b.y||y+h===b.y+b.h),0);
-      const minX=Math.min(x,...ps.map(b=>b.x)),minY=Math.min(y,...ps.map(b=>b.y));
-      const footprint=(Math.max(x+w,...ps.map(b=>b.x+b.w))-minX)*(Math.max(y+h,...ps.map(b=>b.y+b.h))-minY);
-      const score=[ps.length?0:1,ps.length?0:s.area,-shared,footprint,y,x];
+      const box=extend(previous,x,y,w,h),footprint=boxArea(box);
+      // Never reward a distant shared edge ahead of actual compactness.
+      const score=compact?[ps.length?0:1,ps.length?0:s.area,footprint-previousArea,-clearStrip(s.zones,box),-shared,footprint,y,x]:[ps.length?0:1,ps.length?0:s.area,-shared,footprint,y,x];
       if(!choice||less(score,choice.score))choice={group,q,score};
      }
     }
     if(choice)choice.group.pieces.push(choice.q);else unassigned.push(a);
    }
    const usedGroups=groups.filter(g=>g.pieces.length);
-   const score=[unassigned.length,unassigned.reduce((n,a)=>n+a.w*a.h,0),usedGroups.length,usedGroups.reduce((n,g)=>n+g.stock.area,0)];
+   const score=stockScore(usedGroups,unassigned);
    if(!best||less(score,best.score))best={groups:usedGroups,unassigned,score};
   }
-  return {...best,cards,gap,signature:stockSignature(inventory,used,gap)};
+  cacheStock(key,best);
+  return {...best,cards,gap,signature,cacheHit:false};
  }
  function pack(items,settings,stockPlan=null){
   const options=config(settings),{gap,margin,both}=options,avail=width-2*margin;
