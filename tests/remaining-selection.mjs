@@ -26,7 +26,9 @@ const sheetsHtml=saved.remainingPlans.wood.sheets.map((s,i)=>remainingSheet(s,i,
 assert.ok(html.includes(sheetsHtml.slice(0,200)),'page renders the same sheet markup');
 for(const k of ovenKeys){
  assert.ok(!sheetsHtml.includes('data-remaining-cut="'+k+'"'),k+' has no table row');
- assert.ok(!sheetsHtml.includes('&quot;key&quot;:&quot;'+k+'&quot;'),k+' is not drawn as an active piece');
+ // A cut piece may only appear as a faint outline (it can share a sheet with a selected piece), never as an active one.
+ const detail='data-remaining-detail="{&quot;key&quot;:&quot;'+k+'&quot;',faint='<g class="remaining-piece-faint" aria-hidden="true" '+detail;
+ assert.equal(sheetsHtml.split(detail).length,sheetsHtml.split(faint).length,k+' is not drawn as an active piece');
 }
 // Sheets with nothing selected collapse to one line; others list exactly their selected pieces.
 const left=all.filter(a=>a.material!=='card'&&remainingScopedNeedsCut(a));

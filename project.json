@@ -19341,7 +19341,7 @@
         "parts": [
           "M2"
         ],
-        "action": "With M2 fixed upright, fit 6 mm-wide thin wood trim (about 1/4 in) to the actual hole, with about 3 mm (1/8 in) over wood and 3 mm over plastic. Glue first face trim to bare M2 wood only; support it and let it set. From the opposite side, insert the art with hidden paper shims if needed. Glue opposite face trim to M2 wood only. Do not remove the wall.",
+        "action": "With M2 fixed upright, use the 6 mm-wide thin wood trim (about 1/4 in): two 79 mm side strips and two 92 mm top and bottom strips per face, with about 3 mm (1/8 in) over wood and 3 mm over plastic. The side strips run the full height; the top and bottom strips fit between them. Glue first face trim to bare M2 wood only; support it and let it set. From the opposite side, insert the art with hidden paper shims if needed. Glue opposite face trim to M2 wood only. Do not remove the wall.",
         "check": "Window sits inside M2. Keep clear area free of glue and support trim until set.",
         "visual": "windowInset",
         "optional": true
@@ -20059,89 +20059,97 @@
         "id": "WIN-KITCHEN-LEFT",
         "name": "Kitchen window trim · left",
         "w": 6,
-        "h": null,
+        "h": 79,
         "step": 52,
         "material": "thin",
-        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "note": "6 × 79 mm: the 73 mm M2 hole height plus 3 mm past each end. Runs the full height; the top and bottom strips fit between the two side strips (butt corners). About 3 mm over wood and 3 mm over art, on BOTH faces. Sand to fit. Do not recut M2.",
         "optional": false,
-        "grain": "y"
+        "grain": "y",
+        "measure": false
       },
       {
         "id": "WIN-KITCHEN-RIGHT",
         "name": "Kitchen window trim · right",
         "w": 6,
-        "h": null,
+        "h": 79,
         "step": 52,
         "material": "thin",
-        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "note": "6 × 79 mm: the 73 mm M2 hole height plus 3 mm past each end. Runs the full height; the top and bottom strips fit between the two side strips (butt corners). About 3 mm over wood and 3 mm over art, on BOTH faces. Sand to fit. Do not recut M2.",
         "optional": false,
-        "grain": "y"
+        "grain": "y",
+        "measure": false
       },
       {
         "id": "WIN-KITCHEN-TOP",
         "name": "Kitchen window trim · top",
         "w": 6,
-        "h": null,
+        "h": 92,
         "step": 52,
         "material": "thin",
-        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "note": "6 × 92 mm: the 98 mm M2 hole width minus 6 mm. Fits between the two side strips (butt corners). About 3 mm over wood and 3 mm over art, on BOTH faces. Sand to fit. Do not recut M2.",
         "optional": false,
-        "grain": "y"
+        "grain": "y",
+        "measure": false
       },
       {
         "id": "WIN-KITCHEN-BOTTOM",
         "name": "Kitchen window trim · bottom",
         "w": 6,
-        "h": null,
+        "h": 92,
         "step": 52,
         "material": "thin",
-        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "note": "6 × 92 mm: the 98 mm M2 hole width minus 6 mm. Fits between the two side strips (butt corners). About 3 mm over wood and 3 mm over art, on BOTH faces. Sand to fit. Do not recut M2.",
         "optional": false,
-        "grain": "y"
+        "grain": "y",
+        "measure": false
       },
       {
         "id": "WIN-OUTSIDE-LEFT",
         "name": "Outside window trim · left",
         "w": 6,
-        "h": null,
+        "h": 79,
         "step": 52,
         "material": "thin",
-        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "note": "6 × 79 mm: the 73 mm M2 hole height plus 3 mm past each end. Runs the full height; the top and bottom strips fit between the two side strips (butt corners). About 3 mm over wood and 3 mm over art, on BOTH faces. Sand to fit. Do not recut M2.",
         "optional": false,
-        "grain": "y"
+        "grain": "y",
+        "measure": false
       },
       {
         "id": "WIN-OUTSIDE-RIGHT",
         "name": "Outside window trim · right",
         "w": 6,
-        "h": null,
+        "h": 79,
         "step": 52,
         "material": "thin",
-        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "note": "6 × 79 mm: the 73 mm M2 hole height plus 3 mm past each end. Runs the full height; the top and bottom strips fit between the two side strips (butt corners). About 3 mm over wood and 3 mm over art, on BOTH faces. Sand to fit. Do not recut M2.",
         "optional": false,
-        "grain": "y"
+        "grain": "y",
+        "measure": false
       },
       {
         "id": "WIN-OUTSIDE-TOP",
         "name": "Outside window trim · top",
         "w": 6,
-        "h": null,
+        "h": 92,
         "step": 52,
         "material": "thin",
-        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "note": "6 × 92 mm: the 98 mm M2 hole width minus 6 mm. Fits between the two side strips (butt corners). About 3 mm over wood and 3 mm over art, on BOTH faces. Sand to fit. Do not recut M2.",
         "optional": false,
-        "grain": "y"
+        "grain": "y",
+        "measure": false
       },
       {
         "id": "WIN-OUTSIDE-BOTTOM",
         "name": "Outside window trim · bottom",
         "w": 6,
-        "h": null,
+        "h": 92,
         "step": 52,
         "material": "thin",
-        "note": "6 mm-wide thin wood. Measure the actual M2 hole and fit trim on BOTH faces; about 3 mm over wood and 3 mm over art. Do not recut M2.",
+        "note": "6 × 92 mm: the 98 mm M2 hole width minus 6 mm. Fits between the two side strips (butt corners). About 3 mm over wood and 3 mm over art, on BOTH faces. Sand to fit. Do not recut M2.",
         "optional": false,
-        "grain": "y"
+        "grain": "y",
+        "measure": false
       },
       {
         "id": "GARDEN-LEFT-TRI1",
@@ -20313,9 +20321,9 @@
         },
         "window": {
           "start": 103,
-          "width": 108,
-          "height": 76,
-          "sill": 52
+          "width": 98,
+          "height": 73,
+          "sill": 54
         }
       },
       "source": "https://www.nmra.org/beginners-guide-part-7-structures",
@@ -20399,9 +20407,9 @@
           8,
           10
         ],
-        "widthApprox": 108,
-        "heightApprox": 76,
-        "location": "Above back counter, right of range; shelves to left. No new cutting dimensions approved.",
+        "widthApprox": 98,
+        "heightApprox": 73,
+        "location": "Above back counter, right of range; shelves to left. Hole size read from ruler photos on 2026-12-22: about 98 × 73 mm (±2 mm); trim sizes are final.",
         "backsplashNote": "5–6 mm visible before trim in dry placement. Bottom trim may cover part of that row; fit the paper to actual gap."
       }
     },
