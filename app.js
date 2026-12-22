@@ -1270,10 +1270,17 @@ function catalogGeometry(a){if(a.uid==='S'&&p.sink.frame.parts.includes(a.id))re
 function catalogContext(a){
  if(a.uid==='S'&&p.sink.frame.parts.includes(a.id))return isoView(assemblyShapes('S','sinkFrame'),{selected:[a.id],title:'S4 frame · '+a.id,footer:'Retired old frame · do not cut',dimensioned:true});
  if(a.uid==='M'&&a.retired)return '<p class="notice">Old plan only. Do not cut or install this part.</p>';
- if(a.uid==='M')return architectureDrawing(architectureObject(a.id),a.id);
+ if(a.uid==='M'){
+  // The architecture overview ignores a selected part in the current finish-today
+  // renderer. Use the very same exact installed-part resolver as the tooltips.
+  const location=remainingLocation(a),frame=/^(GL|GB)[1-4]$/.test(a.id);
+  if(!location.svg)return '<p class="muted">'+esc(location.note)+'</p><details><summary>Box overview (unhighlighted)</summary>'+architectureDrawing(architectureObject(a.id))+'</details>';
+  const context=frame?pieceLocationSvg(finishShell(18,false).filter(q=>['base','floor','wall','frame'].includes(q.kind)),q=>q.key===a.id&&q.owner===architectureObject(a.id),a.key,'Full miniature with '+a.id+' highlighted',-32):'';
+  return location.svg+'<p class="muted">'+esc(location.note)+' · Schematic; check the actual fit.</p>'+(context?'<details class="catalog-frame-context"><summary>See '+esc(a.id)+' in the full box</summary>'+context+'</details>':'');
+ }
  if(a.retired)return '<p class="notice">Superseded — not installed in the current model.</p>';
  if(a.uid==='G')return '<p>Already-built garden bed. '+esc(a.name)+' is a historical draft piece; individual installed geometry is not verified. Do not dismantle or recut.</p>';
- if(a.uid==='M'){const lines=[['M1',200,0,200,150],['M2',200,0,400,0],['M3',400,0,400,150]];return '<svg class="catalog-context" viewBox="-18 -18 436 194" role="img" aria-label="'+esc(a.name)+' location"><rect width="200" height="150" fill="#d9e5c9"/><rect x="200" width="200" height="150" fill="#e4d2b7"/>'+lines.map(([k,x,y,X,Y])=>'<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+(k===a.id?'#b56a24':'#918a7b')+'" stroke-width="'+(k===a.id?7:3)+'"/>').join('')+txt(100,75,'Garden',13)+txt(300,75,'Kitchen',13)+txt(200,166,'Open front',11)+'</svg><p class="muted">Amber = selected wall blank. Window and door holes and trim can wait.</p>'}
+
  const target=catalogGeometry(a);if(!target)return '<p>No individual installed geometry recorded.</p>';
  return pieceLocationSvg(assemblyShapes(a.uid).filter(q=>!q.hardware),q=>q.key===a.id,a.key,a.unit+' with '+a.id+' highlighted',catalogAngle)+ '<div class="controls"><button data-catalog-rotate="-45">↶ Rotate</button><button data-catalog-rotate="45">Rotate ↷</button></div><p class="muted">Amber = this piece in its final orientation. Other wood is ghosted to reveal hidden parts. Schematic; verify actual fit.</p>';
 }
@@ -1332,7 +1339,19 @@ function catalogPage(){
  return '<h2>All pieces</h2><p>Search by ID, part name or furniture. Select a result to see where it goes and how to attach it.</p><div class="catalog-search"><label for="catalogSearch">Search pieces</label><input id="catalogSearch" type="search" placeholder="e.g. B11, fridge, drawer front" value="'+esc(catalogQuery)+'" autocomplete="off"><label for="catalogUnit">Furniture <select id="catalogUnit"><option value="all">All furniture</option>'+list.map(([k,v])=>'<option value="'+esc(k)+'" '+(k===catalogUnit?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label></div><div class="catalog-layout"><div id="catalogResults">'+catalogResults()+'</div><div id="catalogDetail">'+catalogDetail()+'</div></div>';
 }
 function refreshCatalogResults(){const el=$('catalogResults');if(el)el.innerHTML=catalogResults();if($('catalogDetail')&&!catalogKey)$('catalogDetail').innerHTML=catalogDetail()}
-function selectCatalogPiece(key){catalogKey=key;catalogStep=-1;catalogAction=0;catalogAngle=-32;refreshCatalogResults();$('catalogDetail').innerHTML=catalogDetail();syncRoute();const crumb=document.querySelector('.breadcrumb-bar');if(crumb)crumb.outerHTML=breadcrumbs();if(typeof matchMedia==='function'&&matchMedia('(max-width: 720px)').matches)$('catalogDetail').scrollIntoView({block:'start'});}
+function selectCatalogPiece(key){
+ catalogKey=key;catalogStep=-1;catalogAction=0;catalogAngle=-32;
+ // Keep the existing scrolling list (and focused row) in the DOM.
+ // Rebuilding its innerHTML on each selection reset scrollTop to zero.
+ const el=$('catalogResults');
+ if(el)for(const hit of el.querySelectorAll('[data-catalog-piece]')){
+  const active=hit.dataset.catalogPiece===key;
+  hit.classList.toggle('active',active);hit.setAttribute('aria-pressed',String(active));
+ }
+ $('catalogDetail').innerHTML=catalogDetail();syncRoute();
+ const crumb=document.querySelector('.breadcrumb-bar');if(crumb)crumb.outerHTML=breadcrumbs();
+ if(typeof matchMedia==='function'&&matchMedia('(max-width: 720px)').matches)$('catalogDetail').scrollIntoView({block:'start'});
+}
 
 let distressFilter='distress';
 function distressGuide(){
@@ -2195,7 +2214,7 @@ function remainingLocation(info){
  let objects=[],pick=q=>q.key===id,note='Amber = this piece',angle=-32;
  if(a&&p.buildGuide.guides[uid])objects=assemblyShapes(uid).filter(q=>!q.hardware);
  else if(uid==='M'&&/^(GL|GB)[1-4]$/.test(id)){
-  const left=id.startsWith('GL');objects=gardenInstalledFrames(false).filter(q=>q.owner===(left?'gardenLeft':'gardenBack'));angle=left?45:-32;
+  const left=id.startsWith('GL');objects=gardenInstalledFrames(false).filter(q=>q.owner===(left?'gardenLeft':'gardenBack'));angle=left?45:-32;note='Amber = '+id+' · '+(left?'left':'rear')+' garden frame · '+({'1':'bottom rail','2':'top rail','3':'first upright','4':'second upright'}[id.at(-1)]);
  }else if(uid==='M'&&/^M[123]$/.test(id)){
   objects=finishShell(14,false).filter(q=>['wall','floor','base'].includes(q.kind));pick=q=>q.owner===info.key;note='Amber = this wall · model only';
  }else if(uid==='M'&&/^BASE[12]$/.test(id)){
