@@ -19,6 +19,8 @@ if(saved.architectureSnapshot!=='2026-12-21-liner-2'){
  for(const k of (seen?['M:BD1']:report.confirmedCutKeys))saved.cut[k]=true;
  saved.architectureSnapshot='2026-12-21-liner-2';save();
 }
+// The new confirmation is for the C1 trace/fold only; preserve every other record.
+if(saved.cardstockFoldSnapshot!=='2026-12-21-c1-fold-1'){(saved.architectureDone??={})[55]=true;(saved.architectureSkip??={})[55]=false;saved.cardstockFoldSnapshot='2026-12-21-c1-fold-1';save();}
 const units=()=>p.units.map(u=>({...u,...saved.edits[u.id]})),by=id=>units().find(u=>u.id===id);
 let page='full',wall='back',board='structure',sheet=0,row='all',unit='all',angle=-25,tilt=32,zoom=1,mode='cutaway',labels=true,doors=false,finish='#a8bfaa';
 let sceneSelection='',guideMode='';
@@ -176,7 +178,7 @@ function structureControls(){
  (structureView?'<div class="structure-options">'+choices([['lifted','Lift floors & backing'],['hidden','Hide floors'],['fitted','Floors in place']],'structureFloors',structureFloors)+choices([['full','All walls'],['open','Open sides']],'structureWalls',structureWalls)+'</div>':'');
 }
 function structureLegend(){
- return '<div class="structure-legend"><span><i style="background:#78bad5"></i> Cardstock</span><span><i style="background:#c7a57c"></i> Wood base and walls</span><span><i style="background:#bf976c"></i> Kitchen floor</span><span><i style="background:#a6bc8c"></i> Garden floor</span></div><p class="muted scene-key">Blue shows proposed off-white wall liners and a single even layer under the loose floors. C1 and C2 meet edge-to-edge (seam is illustrative); rear ties onto M2 are still a fit-check proposal. Lift or hide floors to see the liners. The original backing stays beneath the wood base. The right-side craft-stick extension is already made. Its width (shown ~18 mm), exact window size and doorway position are estimates.</p>';
+ return '<div class="structure-legend"><span><i style="background:#78bad5"></i> Cardstock</span><span><i style="background:#c7a57c"></i> Wood base and walls</span><span><i style="background:#bf976c"></i> Kitchen floor</span><span><i style="background:#a6bc8c"></i> Garden floor</span></div><p class="muted scene-key">Blue shows proposed off-white wall liners and a single even layer under the loose floors. C1 and C2 meet edge-to-edge (seam is illustrative); C1 is folded; its lost rear wrap needs a separate tie to M2. Fit before trimming. Lift or hide floors to see the liners. The original backing stays beneath the wood base. The right-side craft-stick extension is already made. Its width (shown ~18 mm), exact window size and doorway position are estimates.</p>';
 }
 function elevation(){const group=wall==='back'?['L','O','B']:wall==='left'?['S']:wall==='right'?['D','F','R']:wall==='garden'?['P','G','E','T','AC']:[wall];const whole=['back','left','right','garden'].includes(wall);let W=whole?(wall==='garden'?group.reduce((n,id)=>n+fw(by(id)),0):wall==='back'?bg.kitchenW:bg.depth):fw(by(wall)),H=whole?137:Math.max(80,by(wall).h+15),s=whole?rect(0,0,W,H,'#eee6d7'):'';
 function cab(u,x){let w=fw(u),h=u.h,y=H-h,b=rect(x,y,w,h,color(u));if(u.id==='W'){return rect(x,H-55,w,u.h,'#c6a37a')+rect(x,H-25,w,u.h,'#c6a37a')}
@@ -1953,7 +1955,7 @@ function setRemainingCut(key,on){
  save();
 }
 function validSize(w,h){return Number.isInteger(w)&&Number.isInteger(h)&&w>=2&&h>=2}
-function remainingReady(a){return a.include&&!a.cut&&remainingMeasured(a)&&validSize(a.w,a.h)}
+function remainingReady(a){return a.include&&!a.cut&&!a.existingBlank&&remainingMeasured(a)&&validSize(a.w,a.h)}
 function orientRemaining(a,m,axis){
  const rotate=m==='card'?false:a.grain!==axis;
  return {...a,w:rotate?a.h:a.w,h:rotate?a.w:a.h,rotated:rotate};
@@ -2012,7 +2014,7 @@ function remainingCard(a){
  return '<div class="remaining-row" data-remaining-id="'+esc(a.key)+'"><label class="remaining-check"><input type="checkbox" data-remaining-cut="'+esc(a.key)+'" '+(a.cut?'checked':'')+'><span><b>'+esc(a.id)+'</b> · '+esc(a.name)+'<small>'+esc(size)+' · '+esc(a.unit||'')+' · '+esc(remainingMaterials[a.material])+(reworkKeys.has(a.key)?' · replacement':'')+'</small></span></label>'+
  (a.optional&&!a.cut?'<label><input type="checkbox" data-remaining-include="'+esc(a.key)+'" '+(a.include?'checked':'')+'> Need this piece</label>':'')+
  (a.choice&&!a.cut?'<label>Material <select data-remaining-choice="'+esc(a.key)+'">'+Object.entries(remainingMaterials).filter(([k])=>a.allowedMaterials.includes(k)).map(([k,v])=>'<option value="'+k+'" '+(a.material===k?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>':'')+
- (!a.cut&&(a.measure||a.custom)?'<form class="remaining-measure" data-remaining-measure="'+esc(a.key)+'"><span>'+esc(a.note||'Enter your real size.')+'</span><label>First side (mm) <input type="number" min="2" max="2000" step="1" name="w" required value="'+esc(d?.[0]??a.w??'')+'"></label><label>Second side (mm) <input type="number" min="2" max="2000" step="1" name="h" required value="'+esc(d?.[1]??a.h??'')+'"></label><button type="submit">'+(d?'Update size':'Save measured size')+'</button>'+(a.custom?'<button type="button" data-remaining-remove="'+esc(a.key)+'">Remove</button>':'')+'</form>':'')+'</div>';
+ (!a.cut&&a.existingBlank?'<p class="cut-hint">'+esc(a.note)+'</p>':!a.cut&&(a.measure||a.custom)?'<form class="remaining-measure" data-remaining-measure="'+esc(a.key)+'"><span>'+esc(a.note||'Enter your real size.')+'</span><label>First side (mm) <input type="number" min="2" max="2000" step="1" name="w" required value="'+esc(d?.[0]??a.w??'')+'"></label><label>Second side (mm) <input type="number" min="2" max="2000" step="1" name="h" required value="'+esc(d?.[1]??a.h??'')+'"></label><button type="submit">'+(d?'Update size':'Save measured size')+'</button>'+(a.custom?'<button type="button" data-remaining-remove="'+esc(a.key)+'">Remove</button>':'')+'</form>':'')+'</div>';
 }
 function remainingSheet(sh,i,index,all,archived=false){
  const [w,h]=sh.size;let art=rect(0,0,w,h,'#f5ead8');
@@ -2036,7 +2038,7 @@ function remainingPage(){
  const changed=plan&&plan.sheets.some(s=>s.size[0]!==remainingStock(s.material)[0]||s.size[1]!==remainingStock(s.material)[1]||s.axis!==remainingStock(s.material)[2]||s.pieces.some(q=>{const a=all.find(v=>v.key===q.key);if(!a)return true;if(a.cut)return false;const o=orientRemaining(a,s.material,s.axis);return a.material!==s.material||(!q.rotated||s.material!=='card'?q.w!==o.w||q.h!==o.h:q.w!==a.h||q.h!==a.w)}));
  const mats=kind==='card'?['card']:['thick','thin'];
  return '<div class="page-title"><h2>Pieces to cut</h2><p>Check off what you already cut. Nothing moves unless you choose to repack.</p></div><div class="links">'+['wood','card'].map(m=>'<button data-remaining-material="'+m+'" aria-pressed="'+(kind===m)+'" class="'+(kind===m?'active':'')+'">'+(m==='wood'?'Wood':'Cardstock')+'</button>').join('')+'<button data-key="page" data-value="pieces">Find any piece</button><button data-key="page" data-value="cut">Original cutting boards</button></div>'+
- '<div class="cut-summary"><strong>'+left.length+' still to cut</strong><span>'+done.length+' checked off · '+left.filter(a=>!remainingReady(a)).length+' need measurements</span><progress value="'+done.length+'" max="'+Math.max(1,done.length+left.length)+'"></progress></div>'+
+ '<div class="cut-summary"><strong>'+left.length+' still to cut</strong><span>'+done.length+' checked off · '+left.filter(a=>!a.existingBlank&&!remainingReady(a)).length+' need measurements</span><progress value="'+done.length+'" max="'+Math.max(1,done.length+left.length)+'"></progress></div>'+
  '<div class="next-card"><div><h3>Your cutting layout</h3><p>'+(plan?'Saved layout · checks do not move pieces.':'Make a new layout when you are ready.')+'</p></div><button class="primary" data-repack="'+kind+'">Repack remaining pieces</button></div>'+
  '<details class="cut-fold" '+(!plan?'open':'')+'><summary>Stock sizes &amp; grain</summary><p>Use an unmarked sheet or measure a clean rectangular offcut. Wood defaults are planning sizes; check real stock. For C1–C3 enter measured rectangular net blank sizes only after tracing actual parts; fold/doorway/rear relief cuts follow the architecture guide.</p>'+mats.map(m=>{const s=remainingStock(m);return '<form class="remaining-stock" data-remaining-stock="'+m+'"><b>'+esc(remainingMaterials[m])+'</b><label>Width (mm)<input type="number" name="w" min="2" max="2000" required value="'+(s[0]||'')+'"></label><label>Height (mm)<input type="number" name="h" min="2" max="2000" required value="'+(s[1]||'')+'"></label>'+(m==='card'?'':'<label>Grain <select name="axis"><option value="x" '+(s[2]==='x'?'selected':'')+'>↔ left to right</option><option value="y" '+(s[2]==='y'?'selected':'')+'>↕ top to bottom</option></select></label>')+'<button type="submit">Save size</button></form>'}).join('')+'</details>'+
  (plan?((mismatch||changed)?'<p class="notice">There are new or changed pieces or stock sizes. The saved layout has not moved. Check dimensions before cutting; repack only on fresh stock.</p>':'')+(plan.unfit.length?'<p class="notice">These did not fit the chosen stock: '+esc(plan.unfit.join(', '))+'. Use larger stock or measure another offcut and repack.</p>':'')+(plan.sheets.length?plan.sheets.map((s,i)=>remainingSheet(s,i,i,all)).join(''):'<p>No measured uncut parts fit this plan.</p>'):'')+
@@ -2269,14 +2271,14 @@ function architectureChecklist(id,preview=true){
 function approxIn(mm){return (mm/25.4).toFixed(2)+' in';}
 function referenceGallery(id){
  const group=id==='facade'?null:({'M:M1':['gardenDoor','cardstock'],'M:M2':['kitchenWindow','cardstock'],'M:M3':['cardstock','layout'],'gardenDoor':['gardenDoor'],'birdWindow':['gardenDoor'],'kitchenWindow':['kitchenWindow'],'kitchenFloor':['layout','cardstock'],'gardenFloor':['layout','cardstock'],'mainBase':['layout','cardstock']}[id]||[]);
- const photos=(p.referencePhotos||[]).slice().sort((a,b)=>(b.id==='cardstock-layout')-(a.id==='cardstock-layout')).filter(v=>!group||group.includes(v.group));
+ const photos=(p.referencePhotos||[]).slice().sort((a,b)=>(b.id==='cardstock-m1-trimmed')-(a.id==='cardstock-m1-trimmed')||(b.id==='cardstock-layout')-(a.id==='cardstock-layout')).filter(v=>!group||group.includes(v.group));
  if(!photos.length)return '';
  return '<details class="cut-fold"><summary>Actual build photos ('+photos.length+')</summary><div class="reference-grid">'+photos.map(v=>'<figure><a href="./'+esc(v.src)+'" target="_blank" rel="noopener"><img loading="lazy" src="./'+esc(v.src)+'" alt="'+esc(v.caption)+'"></a><figcaption>'+esc(v.caption)+'</figcaption></figure>').join('')+'</div></details>';
 }
 function cardstockGuide(id){
  if(!['facade','M:M1','M:M2','M:M3','kitchenFloor','gardenFloor','mainBase'].includes(id))return '';
  const c=p.architecture.cardstockPlan;
- return '<details class="cut-fold" '+(id==='facade'?'open':'')+'><summary>Proposed cardstock liners · not cut yet</summary><p>'+esc(c.note)+'</p><ul>'+c.parts.map(v=>'<li><b>'+esc(v.id+' · '+v.name)+'</b> — '+esc(v.status)+'. '+esc(v.estimate)+'</li>').join('')+'</ul><p>Use the actual pieces as templates. Off-white card; one thickness beneath each floor, edge-to-edge without overlap.</p></details>';
+ return '<details class="cut-fold" '+(id==='facade'?'open':'')+'><summary>Cardstock liners · actual progress</summary><p>'+esc(c.note)+'</p><ul>'+c.parts.map(v=>'<li><b>'+esc(v.id+' · '+v.name)+'</b> — '+esc(v.status)+'. '+esc(v.estimate)+'</li>').join('')+'</ul><p>Use the actual pieces as templates. Off-white card; one thickness beneath each floor, edge-to-edge without overlap.</p></details>';
 }
 function architectureGuide(id){
  const A=p.architecture,ids=architectureIndices(id),g=A.groups[id],i=saved.architectureStep?.[id],active=guideMode==='architecture'&&ids.includes(i),s=A.steps[i];
@@ -2358,15 +2360,22 @@ function finishArchitectureDrawing(id,stage){
    select(add('Liner solid',0,Math.min(W,110),0,[left,H,t],c));
    select(add('Liner solid',left+b.width,Math.min(W,110),0,[d-left-b.width,H,t],c));
    select(add('Liner above doorway',left,Math.min(W,110)+b.height,0,[b.width,H-b.height,t],c));
-   add('Rear excess — keep',garden?-20:d,Math.min(W,110),0,[20,H,t],'#9bd0e4');
+   if(garden)add('Rear excess — keep',-20,Math.min(W,110),0,[20,H,t],'#9bd0e4');else add('Rear floor excess — keep',d,0,0,[40,Math.min(W,110),t],'#9bd0e4');
    footer='Trace actual wall and floor · fold at 140 mm (5.51 in) · doorway stops at fold';
   };
   if(stage===55||stage===57)net(stage===57);
+  else if(stage===60){
+   objects.push(...finishShell(12,false).filter(q=>q.kind==='base'||q.kind==='wall'&&['M:M1','M:M2'].includes(q.owner)));
+   objects.push(...linerShapes('full',0,1).filter(q=>q.key.startsWith('C1')||q.owner==='M:M1'&&q.x>=bg.kitchenX));
+   select(add('Loose kitchen floor',bg.kitchenX,0,.5,[bg.kitchenW,d,bg.floorThickness],'#bf976c'));
+   add('Dry support block',bg.dividerX-20,10,0,[20,20,20],'#78bad5');
+   footer='Stand M2 behind M1 · check rear surplus · no cuts or glue';selected.push('C1 · kitchen backing');
+  }
   else {
    const shell=finishShell(stage===58?13:11,false).filter(q=>q.kind==='wall'&&(stage===58||q.owner==='M:M1'));
    objects.push(...shell,...linerShapes('full',0,stage===58?3:3));
    if(stage===56){footer='C1 + C2 meet edge-to-edge · add matching infill if needed';selected.push('C1 · kitchen backing','C2 · even kitchen backing');}
-   if(stage===58){footer='Test rear tabs on solid M2 · relief slit at fold · keep window clear';selected.push('C4 · rear tie (example)');}
+   if(stage===58){footer='Separate C4 tie at M1 rear · match solid real corner · no glue yet';selected.push('C4 · rear tie (example)');}
    if(stage===59){footer='Glue to flat wall faces first · leave floor flaps and rear tabs loose';selected.push('M1 liner rear','M1 liner front','M1 liner header','M3 kitchen liner');}
   }
  }else if(stage>=46){

@@ -61,7 +61,7 @@ setRemainingCut(key,false);assert.ok(remainingItems().find(a=>a.key===key&&!a.cu
 saved.remainingStock={...saved.remainingStock,card:[200,280,'none'],thick:[304,304,'y']};
 saved.remainingSizes={...saved.remainingSizes,'C:C1':[151,260],'C:C2':[151,260],'C:C3':[151,260],'M:M1':[151,140],'M:GL1':[153,10]};
 plan=repackRemaining('card');checkPlan(plan,'card');
-assert.equal(plan.sheets.flatMap(s=>s.pieces).length,3);
+assert.equal(plan.sheets.flatMap(s=>s.pieces).length,2);assert.ok(!plan.sheets.flatMap(s=>s.pieces).some(a=>a.key==='C:C1'));
 next=repackRemaining('wood');checkPlan(next,'wood');
 assert.ok(!next.sheets.flatMap(s=>s.pieces).some(a=>a.key==='M:M1'));
 assert.ok(!next.sheets.flatMap(s=>s.pieces).some(a=>a.key==='M:BD1'));
@@ -73,7 +73,7 @@ assert.ok(!woodTrim.sheets.flatMap(s=>s.pieces).some(a=>p.architecture.buildSnap
 const tooSmall=packRemainingGroup(remainingItems().filter(a=>a.key==='M:M1'),'thick',[50,50,'x']);
 assert.equal(tooSmall.unfit.length,1);
 assert.equal(tooSmall.sheets.length,0);
-let task=suggestedTask();assert.equal(task.key,'55');assert.ok(nextTask().includes('Mark completed'));
+let task=suggestedTask();assert.equal(task.key,'60');assert.ok(nextTask().includes('Mark completed'));
 assert.ok(actOnSuggestion('arch',task.key,'done'));assert.equal(suggestedTask().key,'56');
 assert.ok(actOnSuggestion('arch','56','skip'));assert.equal(saved.architectureSkip[56],true);assert.ok(!saved.architectureDone[56]);
 assert.notEqual(suggestedTask().key,'58');assert.ok(skippedTasks().includes('Trace M3 kitchen liner'));

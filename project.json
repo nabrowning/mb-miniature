@@ -17419,7 +17419,7 @@
     "verification": "All 29 rectangular pieces, no volume overlaps, connected explicit glue graph. Stock thickness and actual floor fit remain provisional. Side template has 7:24 slope; calibrate printing before use."
   },
   "architecture": {
-    "status": "Current work: trace and fit off-white cardstock liners for M1/M3 and both floors; tie in M2 at the rear. Base, walls, kitchen window hole, bird door and M1 doorway are cut. Keep loose until the lining fits.",
+    "status": "M1 kitchen liner upright dry-fit with floor loose, cardstock doorway clear. Next stand M2 to check rear surplus; no glue or further cuts yet.",
     "stock": [
       98,
       148
@@ -17852,7 +17852,7 @@
           "M1",
           "M2"
         ],
-        "action": "M2 sits behind M1 with bottom on base. Glue M2 bottom to base and M1 rear edge to M2 inside face, wood-to-wood. Fold retained cardstock tabs onto solid M2 inside surface; use relief slits where folds meet, keep clear of window. If tabs fail to reach, add a separate folded card strip. Keep art loose for now.",
+        "action": "M2 sits behind M1 with bottom on base. Glue M2 bottom to base and M1 rear edge to M2 inside face, wood-to-wood. Use the separate fitted C4 folded tie to replace C1 missing vertical wrap; glue to solid M1/M2 faces or firmly bonded liner. Keep clear of window and below-floor layers. Fold only any other tabs that fit. Keep art loose for now.",
         "check": "Check square and even tops; no overlap under floor, no card blocking window. Let set.",
         "visual": "standM2",
         "optional": false
@@ -18085,19 +18085,19 @@
           "M1",
           "BD1"
         ],
-        "action": "After walls and floors set, remove loose artwork for handling. Hold bare BD1 in doorway with 1 mm (0.04 in) paper spacers and check higher floor. Choose garden-side hinge edge after checking swing. Attach two fabric tabs to solid BD1 and M1 wood/firm card landing; leave dry flexible bridge. Use temporary taped mock-up first.",
+        "action": "After walls and floors set, remove loose artwork for handling. Hold bare BD1 in doorway with 1 mm (0.04 in) paper spacers and check higher floor. Choose garden-side hinge edge after checking swing. Attach two fabric tabs to solid BD1 and bare M1 wood landing; leave dry flexible bridge. Use temporary taped mock-up first.",
         "check": "Door swings into garden without rubbing; no furniture collision. Add art/trim later, keep hinge bridge free.",
         "visual": "doorHinge",
         "optional": false
       },
       {
-        "title": "Trace M1 kitchen cardstock liner",
+        "title": "M1 kitchen liner — traced and folded",
         "object": "M:M1",
         "parts": [
           "M1"
         ],
-        "action": "Lay M1 on off-white card and trace actual face. Mark fold at 140 mm (5 1/2 in) from top. Place extended kitchen floor below it, touching fold. Keep as much card under it as available. Trace doorway down to fold only; do not cut floor backing. Keep the excess along the rear edge. Photo shows sheet is too short to span the entire floor; leave M3 and infill for next step.",
-        "check": "Do not cut until orientation and rear fold are checked. Actual sheet size and floor dimensions win. Nominal full net 151 × 360 mm (5 15/16 × 14 3/16 in).",
+        "action": "The existing C1 sheet has been traced and folded. Its rear vertical flap was accidentally trimmed off; M1 wood is intact. Keep the remaining large floor flap and any rear floor excess.",
+        "check": "Before the next step verify the paper doorway rectangle was fully removed to the fold, with no upright card across the hole. Do not recut the blank or glue.",
         "visual": "linerTrace",
         "optional": false
       },
@@ -18124,15 +18124,15 @@
         "optional": false
       },
       {
-        "title": "Plan rear cardstock ties to M2",
+        "title": "Fit separate rear tie and any remaining tabs",
         "object": "M:M2",
         "parts": [
           "M1",
           "M2",
           "M3"
         ],
-        "action": "Keep rear-side card excess before trimming. Mark where M2 sits behind M1 and M3. Test a rear flap about 20 mm (13/16 in) wide, then fold onto solid inside M2 wood. At the intersection of the floor and wall folds, cut a relief slit to allow each flap to fold independently. Fit floor-back tab to lower solid M2; shorten tabs if they would cover the window. Keep horizontal backing edge-to-edge, never doubled.",
-        "check": "Proposed wrap is not yet approved for outside M2. Test the real corners before cutting. No vertical card across doorway or window.",
+        "action": "M1 C1 rear vertical wrap is gone; do not recut C1. Stand M2 and M1 on actual base without glue. Test a separate card L-strip against their solid inside faces, starting at 20 mm (0.79 in) wide, folded into two 10 mm (0.39 in) legs if fit allows. Measure height on the real corner; keep window and flooring clear. Fit remaining rear tabs only after confirming actual contact; trim floor excess from the base reference.",
+        "check": "No guessed cut size, no overlaps below floors, no blocking artwork or hinge. Use bare wood or firmly bonded liner for corner strip. Keep all parts loose until checked.",
         "visual": "linerRear",
         "optional": false
       },
@@ -18143,9 +18143,21 @@
           "M1",
           "M3"
         ],
-        "action": "After all templates fit: cut card lining outlines, doorway cut to fold (floor stays intact), and rear relief slits. Score folds with a blunt tool. With M1 flat, glue card to bare wall face in a thin even layer, press flat with gentle weight, repeat opposite face. Glue M3 wall face lining similarly. Leave underfloor sections and rear tabs unglued until walls are standing.",
-        "check": "Door opening remains clear, wall faces flat, matching card thickness under full floors. No permanent door art attachment or decoration yet.",
+        "action": "After all templates fit: finish only the remaining liner outlines and doorway/relief cuts; do not recut existing C1. Score folds with a blunt tool. With M1 flat, glue card to bare wall face in a thin even layer, press flat with gentle weight, repeat opposite face. Glue M3 wall face lining similarly. Leave underfloor sections and rear tabs unglued until walls are standing.",
+        "check": "Door opening remains clear, wall faces flat, matching card thickness under full floors. No permanent door art attachment or decoration yet. Keep garden-side hinge landing bare wood.",
         "visual": "linerFold",
+        "optional": false
+      },
+      {
+        "title": "Stand M2 to check C1 rear surplus",
+        "object": "M:M1",
+        "parts": [
+          "M1",
+          "M2"
+        ],
+        "action": "M1, folded C1 and the loose kitchen floor are already positioned without glue. Keep them there. Stand M2 at the back of the kitchen, with bottom on bare main balsa baseboard and inside face touching M1 rear wood edge. Keep the extra cardstock intact for now; use dry blocks or square as needed. Photograph rear fit before cutting or gluing.",
+        "check": "Check real wall contact and square, doorway clear, floor flat; see if surplus can fold upward on solid M2 without blocking window or causing overlap. No trim or glue until rear fit is verified.",
+        "visual": "linerFit",
         "optional": false
       }
     ],
@@ -18173,6 +18185,7 @@
       50,
       51,
       55,
+      60,
       56,
       57,
       58,
@@ -18286,10 +18299,10 @@
         51
       ],
       "56": [
-        55
+        60
       ],
       "57": [
-        55
+        60
       ],
       "58": [
         56,
@@ -18297,6 +18310,9 @@
       ],
       "59": [
         58
+      ],
+      "60": [
+        55
       ]
     },
     "base": {
@@ -18837,8 +18853,9 @@
         "h": null,
         "step": 55,
         "material": "card",
-        "note": "Trace the actual wall and floor. Leave rear excess; cut the doorway only down to the fold. Enter measured net blank dimensions after fitting, not nominal dimensions.",
-        "optional": false
+        "note": "Existing partially cut and folded C1 only. Do not repack or recut. Test upright against M1 with floor loose, keep rear excess; check off after actual fit and required trimming.",
+        "optional": false,
+        "existingBlank": true
       },
       {
         "id": "C2",
@@ -18862,13 +18879,13 @@
       },
       {
         "id": "C4",
-        "name": "Separate rear cardstock tie if needed",
+        "name": "Separate M1–M2 rear cardstock tie",
         "w": null,
         "h": null,
         "step": 58,
         "material": "card",
-        "note": "Retain rear excess on C1/C2 before measuring. Only cut a separate tie if integrated tabs cannot reach solid M2. Test folds; measure actual need.",
-        "optional": true
+        "note": "Required replacement for trimmed C1 wrap. Measure actual solid corner; suggested 20 mm (0.79 in) width folded into 10 mm (0.39 in) legs only if fit allows. No overlap under floor or obstruction.",
+        "optional": false
       },
       {
         "id": "C-INFILL",
@@ -18925,7 +18942,8 @@
         46,
         47,
         50,
-        51
+        51,
+        55
       ],
       "confirmedCutKeys": [
         "M:BASE1",
@@ -18944,7 +18962,7 @@
         "Kitchen artwork: trimmed and fitted inside the cut hole in M2. No glue or trim confirmed. Floral backsplash tested below it.",
         "Bird artwork trimmed, 48 × 81 mm (1 7/8 × 3 3/16 in); BD1 cut, arched opening cut and artwork fits. M1 doorway cut to base; door fits when laid flat. No hinge, permanent artwork attachment or decorative trim confirmed.",
         "Kitchen furniture mostly assembled; sink partly assembled; wall shelf boards cut but shelves unassembled. Individual remaining furniture steps must be checked.",
-        "Current work: off-white cardstock as structural wallpaper and continuous even underfloor backing. Photo shows M1 and kitchen floor laid on a sheet; card does not reach entire floor. Use M1 and M3 floor sections butt joined with same-thickness infill if needed. Discussed using excess at back to tie M2; actual sheet sizes, folds and cuts are NOT confirmed. No glue yet.",
+        "Current work: C1 off-white M1 kitchen liner traced, cut to clear doorway and folded. Rear vertical wrap removed; broad floor flap and rear floor excess retained. Latest photo confirms M1 standing with C1 against kitchen face and loose kitchen floor atop flap; doorway visibly clear. Actual M2 rear fit, floor level and square check not yet confirmed. No glue. Separate folded card tie replaces lost rear wrap.",
         "Builder prefers function before decoration. Skip decorative trim until the structure is stable. Give BOTH mm and inches in every new build measurement."
       ],
       "door": {
@@ -18986,15 +19004,15 @@
       }
     },
     "cardstockPlan": {
-      "status": "planned; cardstock acquired and placed, not cut",
+      "status": "C1 folded and standing dry-fit with loose kitchen floor. Doorway clear. Rear floor surplus still present; test M2 before trimming. Other liners not cut.",
       "color": "off-white",
       "floorThickness": "actual card thickness unknown; same thickness everywhere under each floor; no overlapping seams",
       "parts": [
         {
           "id": "C1",
           "name": "M1 kitchen liner + floor flap",
-          "status": "trace next",
-          "estimate": "151 × 360 mm (5 15/16 × 14 3/16 in) only if sheet spans the entire floor; current sheet is short. Trace real M1 and as much floor as available, retain rear excess."
+          "status": "standing dry-fit photographed; check M2 fit next",
+          "estimate": "Existing C1 blank only. M1 face approximately 151 × 140 mm (5.94 × 5.51 in), not a new cut. Rear vertical wrap removed; keep the rear floor-flap excess. Test on base and trace actual fit."
         },
         {
           "id": "C2",
@@ -19011,11 +19029,11 @@
         {
           "id": "C4",
           "name": "Rear tabs / M2 ties",
-          "status": "proposal; actual fit unconfirmed",
-          "estimate": "Keep about 20 mm (13/16 in) excess if it clears actual window/trim; cut relief slits at intersecting folds. Fold onto solid interior M2 wood; wrapping around exterior is not yet confirmed."
+          "status": "separate tie required for M1 rear; fit unconfirmed",
+          "estimate": "Use a separate off-white cardstock strip to connect solid M1 and M2 faces. A 20 mm (0.79 in) wide strip folded into 10 mm (0.39 in) legs is a starting option, only if actual corner permits. Keep it above floor; avoid window and hinge. Retain other tabs only where fit allows."
         }
       ],
-      "note": "Physical templates win. For M1 cut card doorway only down to fold; keep floor section intact and below floor. Do not place a vertical flap across doorway. Check floor height and direction before glue."
+      "note": "Physical templates win. C1 folded; verify doorway card rectangle is completely removed down to fold. Stand M1 and test C1 with the real loose floor on base. Keep rear floor excess until M2 is positioned. Do not overlap underfloor layers, block doorway, cover hinge landing, or glue yet."
     }
   },
   "referencePhotos": [
@@ -19132,6 +19150,12 @@
       "src": "photos/floor-footprint.jpg",
       "caption": "Earlier floor footprint measurement",
       "group": "layout"
+    },
+    {
+      "id": "cardstock-m1-trimmed",
+      "src": "photos/cardstock-m1-trimmed.jpg",
+      "caption": "C1 after the rear vertical flap was trimmed: traced doorway and large floor flap remain. Later confirmed folded; final fit not yet confirmed.",
+      "group": "cardstock"
     }
   ]
 }
