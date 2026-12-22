@@ -21,7 +21,14 @@ const assert=require('node:assert/strict');
   assert.equal(await page.evaluate(()=>document.activeElement?.closest('[data-scrap-add]')&&document.activeElement.name),'w','focus kept');
   await page.keyboard.type('0');
   assert.equal(await w.inputValue(),'120','typing continues where it was');
+  // Adding a scrap changes "My scraps · N/M available": the panel stays open, and the
+  // repacked sheets keep their open/closed state (QA 2026-12-22: the count change closed it).
+  const sheet=page.locator('details.remaining-sheet').first();await sheet.evaluate(d=>d.open=true);
+  await page.locator('[data-scrap-add] [name=h]').fill('100');await page.locator('[data-scrap-add] button[type=submit]').click();await settle();
+  assert.equal(await page.locator('.scrap-inventory').evaluate(d=>d.open),true,'My scraps stays open after adding a scrap');
+  assert.match(await page.locator('.scrap-inventory > summary').innerText(),/12\/12 available/);
+  assert.equal(await page.locator('details.remaining-sheet').first().evaluate(d=>d.open),true,'the open sheet stays open');
   assert.deepEqual(errors,[]);
-  console.log('Passed: an automatic pack keeps focus and half-typed values.');
+  console.log('Passed: an automatic pack keeps focus, half-typed values and open panels.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
