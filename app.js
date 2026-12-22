@@ -1,5 +1,23 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Unavailable controls: say why, once, for every surface. Use whyOff(reason) in place of the
+// `disabled` attribute. The control stays focusable (aria-disabled) so hover, keyboard focus and touch
+// can all show the reason; a click on it does nothing except show the reason.
+const whyReasons=new Map();
+function whyOff(reason){
+ reason=String(reason??'').trim();if(!reason)throw Error('Every unavailable control needs a reason');
+ let id=whyReasons.get(reason);
+ if(!id){id='why'+(whyReasons.size+1);whyReasons.set(reason,id);$('whyReasons').innerHTML=[...whyReasons].map(([t,i])=>'<span id="'+i+'">'+esc(t)+'</span>').join('')}
+ return ' aria-disabled="true" data-why="'+esc(reason)+'" title="'+esc(reason)+'" aria-describedby="'+id+'"';
+}
+const whyIf=(unavailable,reason)=>unavailable?whyOff(reason):'';
+let whyTimer=0;
+document.addEventListener('click',e=>{
+ const el=e.target.closest?.('[aria-disabled="true"][data-why]');if(!el)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const r=el.getBoundingClientRect();showRemainingHover(el,r.left+r.width/2,r.bottom);
+ clearTimeout(whyTimer);whyTimer=setTimeout(()=>{if(hoverSource===el)hideRemainingHover()},4000);
+},true);
 let p;try{const r=await fetch('./project.json',{cache:'no-cache'});if(!r.ok)throw Error(r.status);p=await r.json()}catch(e){$('panel').textContent='Could not load project: '+e.message;throw e}
 let saved={};try{saved=JSON.parse(localStorage.getItem('mb-miniature-v1')||'{}')}catch{}
 saved.edits??={};saved.cut??={};saved.done??={};saved.assemblySteps??={};saved.hingeSteps??={};saved.hingeDoor??={};saved.visualPhase??={};saved.collected??={};saved.distressSorted??={};saved.work??={};saved.work.steps??={};saved.work.availability??={};if(saved.glueContextRevision!==2){saved.visualPhase={};saved.glueContextRevision=2;}
@@ -1585,7 +1603,7 @@ function refreshAssembly(keepNav=false){hideRemainingHover();
  if(keepNav&&next&&Number.isFinite(oldTop)&&!animationFocus){
   const delta=next.getBoundingClientRect().top-oldTop;if(Math.abs(delta)>.5)window.scrollBy({top:delta,behavior:'instant'});
  }
- if(keepNav&&step!==undefined){const button=$('assemblyGuide')?.querySelector('[data-visual-step="'+step+'"]');if(button&&!button.disabled)button.focus({preventScroll:true});}
+ if(keepNav&&step!==undefined){const button=$('assemblyGuide')?.querySelector('[data-visual-step="'+step+'"]');if(button&&button.getAttribute('aria-disabled')!=='true')button.focus({preventScroll:true});}
 }
 function objectDetails(){
  if(!sceneSelection)return '';
@@ -2352,11 +2370,11 @@ function remainingLocationMarkup(info){
  const m=remainingLocation(info);return '<div class="cut-location" data-hover-location="'+esc(info.key)+'">'+(m.svg||'')+(m.note?'<small>'+esc(m.note)+'</small>':'')+'</div>';
 }
 let remainingHover=null,hoverSource=null,highlighted=[];
-const pieceHoverSelector='[data-remaining-detail],[data-inspect],[data-catalog-piece],[data-card-link],[data-piece-ref],[data-piece-face],[data-part]';
+const pieceHoverSelector='[data-remaining-detail],[data-inspect],[data-catalog-piece],[data-card-link],[data-piece-ref],[data-piece-face],[data-part],[data-why]';
 function clearPieceHighlight(){for(const el of highlighted)el.classList.remove('piece-hovered');highlighted=[]}
-function hideRemainingHover(){if(remainingHover)remainingHover.hidden=true;hoverSource?.removeAttribute?.('aria-describedby');hoverSource=null;clearPieceHighlight()}
+function hideRemainingHover(){if(remainingHover)remainingHover.hidden=true;if(hoverSource?.getAttribute?.('aria-describedby')==='remainingHover')hoverSource.removeAttribute('aria-describedby');hoverSource=null;clearPieceHighlight()}
 function positionRemainingHover(x,y){if(!remainingHover||remainingHover.hidden)return;const r=remainingHover.getBoundingClientRect();remainingHover.style.left=Math.max(8,Math.min(x+14,window.innerWidth-r.width-8))+'px';remainingHover.style.top=Math.max(8,Math.min(y+14,window.innerHeight-r.height-8))+'px';}
-function hoverTarget(target){if(target?.closest?.('input,select,textarea'))return null;return target?.closest?.(pieceHoverSelector)}
+function hoverTarget(target){if(target?.closest?.('input,select,textarea')&&!target.closest('[data-why]'))return null;return target?.closest?.(pieceHoverSelector)}
 function pieceInfoFor(target){
  if(target.dataset.remainingDetail)return JSON.parse(target.dataset.remainingDetail);
  const key=target.dataset.pieceRef||target.dataset.pieceFace||target.dataset.inspect||target.dataset.catalogPiece||target.dataset.cardLink||target.dataset.part;
@@ -2371,11 +2389,13 @@ function pieceInfoFor(target){
 function showRemainingHover(target,x,y){
  if(hoverSource===target){positionRemainingHover(x,y);return}
  hideRemainingHover();
- const info=pieceInfoFor(target);if(!info)return;
+ const why=target.dataset.why,info=why?null:pieceInfoFor(target);if(!why&&!info)return;
  if(!remainingHover){remainingHover=document.createElement('div');remainingHover.id='remainingHover';remainingHover.setAttribute('role','tooltip');remainingHover.className='cut-hover-tip';}
  // A modal is in the browser top layer; put the tooltip inside it when needed.
  (target.closest?.('dialog[open]')||document.body).append(remainingHover);
- hoverSource=target;target.setAttribute?.('aria-describedby','remainingHover');
+ hoverSource=target;
+ if(why){remainingHover.innerHTML='<div class="cut-hover-info"><strong>Not available right now</strong><small>'+esc(why)+'</small></div>';remainingHover.hidden=false;positionRemainingHover(x,y);return}
+ target.setAttribute?.('aria-describedby','remainingHover');
  remainingHover.innerHTML='<div class="cut-hover-content">'+remainingLocationMarkup(info)+'<div class="cut-hover-info">'+remainingInfoMarkup(info,!!target.dataset.pieceFace&&!target.dataset.pieceRef)+'</div></div>';
  remainingHover.hidden=false;positionRemainingHover(x,y);
  const scope=target.closest?.('svg')||target.closest?.('.guide-workspace,.architecture-task,.progress-task')||target.closest?.('#assemblyGuide');

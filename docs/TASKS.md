@@ -1,5 +1,7 @@
 # MB Miniature task board
 
+**Unavailable controls (all sessions):** never write the `disabled` attribute. Use `whyOff('plain reason')` (or `whyIf(condition,'reason')`) from app.js inside the tag, e.g. `'<button data-x'+whyIf(!ready,'Optimize the layout first.')+'>Download</button>'`. It gives aria-disabled, a title, a hover/focus/touch tooltip and aria-describedby. Reasons say what is wrong and what to do. `tests/unavailable-reasons.mjs` fails if a control has no reason.
+
 **Baseline pushed** (2026-12-22, fed274d): main plus test fixes; all node tests in `tests/*.mjs` pass.
 **Shared components pushed**: already on main (e3a4cd5 and earlier); API in docs/HANDOFF.md.
 
