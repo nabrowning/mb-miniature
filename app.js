@@ -2345,7 +2345,7 @@ function addRemainingSheetToBatch(sh){
 }
 function downloadPrintPdf(sheet,name,shift){
  const blob=new Blob([PrintBatch.pdf(sheet,{shift})],{type:'application/pdf'}),url=URL.createObjectURL(blob),link=document.createElement('a');
- link.href=url;link.download=name+'-'+Math.ceil(sheet.length)+'mm.pdf';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ link.href=url;link.download=name+'-'+Math.ceil(PrintBatch.printLength(sheet))+'mm.pdf';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function remainingSheet(sh,i,index,all,archived=false){
  const [w,h]=sh.size;let art=sh.stock?'<rect width="'+w+'" height="'+h+'" fill="#f1f0eb" stroke="#aaa" stroke-dasharray="2 2" stroke-width=".5"/>'+sh.stock.zones.map(z=>rect(...z,'#f5ead8')).join(''):rect(0,0,w,h,'#f5ead8');
@@ -2686,7 +2686,7 @@ function printBatchPage(){
  const st=printState(),all=printableItems(),selected=selectedPrintItems(all),invalid=Object.keys(st.selection).filter(k=>!selected.some(a=>a.key===k));
  const groups=[...new Map(all.map(a=>[a.uid,a.unit]))],layout=st.layout,stale=layout&&printLayoutStale(st,selected);
  const count=selected.reduce((n,a)=>n+a.count,0);
- const ready=!!layout&&!stale&&!invalid.length&&!!selected.length;
+ const ready=!!layout&&!stale&&!invalid.length&&!!selected.length,rollLength=layout?PrintBatch.printLength(layout):0;
  const settings='<details class="cut-fold print-settings" data-print-fold="settings"><summary>Layout &amp; printer settings</summary><div class="print-settings-fields">'+
  '<label>Wood gap <select id="printWoodGap">'+[1,2,3].map(n=>'<option value="'+n+'" '+(st.woodGap===n?'selected':'')+'>'+n+' mm</option>').join('')+'</select></label> <label>Paper gap <select id="printGap">'+[0,1,2,3].map(n=>'<option value="'+n+'" '+(st.settings.gap===n?'selected':'')+'>'+n+' mm</option>').join('')+'</select></label> <label>Edge margin (mm) <input id="printMargin" type="number" min="5" max="12" step=".5" value="'+st.settings.margin+'"></label></div>'+
  '<p class="muted">0 mm shares paper cut lines only. Scrap groups keep at least the larger wood/paper gap.</p>'+
@@ -2701,7 +2701,7 @@ function printBatchPage(){
  '<label class="print-side-option"><input id="printBoth" type="checkbox" '+(st.settings.both?'checked':'')+'> <b>Front + mirrored back</b></label>'+(st.settings.both?'<small class="muted">Flip each wood board left to right, keeping the matching top ticks up. Cardstock prints once.</small>':'')+
  (printError?'<p role="alert" class="notice">'+esc(printError)+'</p>':'')+
  (stale?'<p class="notice">Selection, settings or scrap availability changed. Optimize again to print the current parts.</p>':!layout?'<p class="muted">Optimize to choose your available scraps and arrange the paper templates.</p>':'')+
- (layout?'<div class="print-layout-meta"><b>'+layout.pieces.length+' templates</b><span>'+layout.length.toFixed(1)+' mm ('+(layout.length/25.4).toFixed(2)+' in) of roll</span><span>'+layout.options.gap+' mm paper gap</span></div>'+scrapPlanPanel(layout.stockPlan,stale)+'<details class="print-paper-preview" data-print-fold="paper" open><summary>Paper preview'+(stale?' · previous layout':'')+'</summary><div class="print-paper">'+PrintBatch.svg(layout)+'</div><p class="muted">Rectangular blanks may need actual curves or holes traced. Check the 100 mm reference line after printing.</p></details>':'')+
+ (layout?'<div class="print-layout-meta"><b>'+layout.pieces.length+' templates</b><span>'+rollLength.toFixed(1)+' mm ('+(rollLength/25.4).toFixed(2)+' in) of roll</span><span>'+layout.options.gap+' mm paper gap</span></div>'+scrapPlanPanel(layout.stockPlan,stale)+'<details class="print-paper-preview" data-print-fold="paper" open><summary>Paper preview'+(stale?' · previous layout':'')+'</summary><div class="print-paper">'+PrintBatch.svg(layout)+'</div><p class="muted">Rectangular blanks may need actual curves or holes traced. Check the 100 mm reference line after printing.</p></details>':'')+
  settings+scrapInventoryPanel()+'</section></div>';
 }
 function refreshPrintBatch(){
