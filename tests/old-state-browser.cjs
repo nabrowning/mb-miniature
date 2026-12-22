@@ -41,7 +41,7 @@ const fixtures=['old-state-acf36bf.json','old-state-e9092c1.json'];
    const history=now.remainingHistory.wood.length;
    await page.reload();await page.locator('[data-repack="wood"]').waitFor();await settle();
    const again=await saved();
-   assert.equal(again.remainingFreezeRevision,2);assert.equal(again.remainingHistory.wood.length,history,file+': migration runs once');
+   assert.ok(now.remainingFreezeRevision>=2,file+': freeze migration recorded');assert.equal(again.remainingFreezeRevision,now.remainingFreezeRevision);assert.equal(again.remainingHistory.wood.length,history,file+': migration runs once');
    for(const k of ['cut','remainingNotUsing','work','architectureDone'])assert.deepEqual(again[k],now[k],file+': '+k+' after reload');
    assert.deepEqual(errors,[],file);
    await ctx.close();

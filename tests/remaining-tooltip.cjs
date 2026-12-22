@@ -22,7 +22,8 @@ const assert=require('node:assert/strict');
   assert.ok(await tip.locator('[data-catalog-highlight="E:E3"][data-location-part="E3"]').count()>0);
   assert.equal(await tip.locator('[data-catalog-highlight]:not([data-location-part="E3"])').count(),0);
   assert.ok((await tip.innerText()).includes('Outdoor standing shelves'));
-  assert.ok((await tip.innerText()).includes('58 × 3 mm'));
+  // Placed size (UI-25): E3 is 58 × 3 mm, shown turned when its sheet's grain runs the other way.
+  assert.match(await tip.innerText(),/\b(58 × 3|3 × 58) mm\b/);
   const desktopBounds=await tip.boundingBox();
   assert.ok(desktopBounds.x>=0&&desktopBounds.y>=0&&desktopBounds.x+desktopBounds.width<=1100&&desktopBounds.y+desktopBounds.height<=850);
   if(process.env.TIP_SCREENSHOT)await tip.screenshot({path:process.env.TIP_SCREENSHOT});
