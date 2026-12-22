@@ -23,6 +23,8 @@ if(saved.architectureSnapshot!=='2026-12-21-liner-2'){
 if(saved.cardstockFoldSnapshot!=='2026-12-21-c1-fold-1'){(saved.architectureDone??={})[55]=true;(saved.architectureSkip??={})[55]=false;saved.cardstockFoldSnapshot='2026-12-21-c1-fold-1';save();}
 // Record confirmed rear flap trim only, preserving every other device record.
 if(saved.cardstockRearFlapSnapshot!=='2026-12-21-c1-rear-1'){(saved.architectureDone??={})[60]=true;(saved.architectureSkip??={})[60]=false;saved.cardstockRearFlapSnapshot='2026-12-21-c1-rear-1';save();}
+// Confirmed kitchen face gluing only; preserve later device edits and all layouts.
+if(saved.cardstockKitchenFaceSnapshot!=='2026-12-21-c1-c2-glue-1'){(saved.architectureDone??={})[56]=true;(saved.architectureSkip??={})[56]=false;saved.cut['C:C1']=true;saved.cut['C:C2']=true;saved.cardstockKitchenFaceSnapshot='2026-12-21-c1-c2-glue-1';save();}
 const units=()=>p.units.map(u=>({...u,...saved.edits[u.id]})),by=id=>units().find(u=>u.id===id);
 let page='full',wall='back',board='structure',sheet=0,row='all',unit='all',angle=-25,tilt=32,zoom=1,mode='cutaway',labels=true,doors=false,finish='#a8bfaa';
 let sceneSelection='',guideMode='';

@@ -18102,13 +18102,13 @@
         "optional": false
       },
       {
-        "title": "Trace M3 kitchen liner and even floor backing",
+        "title": "Fit and glue the kitchen-facing liners C1 and C2",
         "object": "M:M3",
         "parts": [
           "M3"
         ],
-        "action": "Stand M1, M2 and M3 on the MAIN BALSA BASEBOARD with both kitchen floor pieces and C1 fitted loose. Put M3 outside the extended kitchen floor, back edge touching M2, top even with other walls. No cuts or glue until actual fit and furniture clearance are checked. Lift the kitchen floor and use C1 free floor edge to locate C2. Trace the actual M3 kitchen face (nominal 151 × 140 mm / 5.94 × 5.51 in) and fold line at its actual bottom. Fit the C2 floor flap edge-to-edge with C1; use same-thickness infill only for a real uncovered gap. Do not overlap.",
-        "check": "Check bare wood bottom contacts, square/even wall tops, floor extension and furniture fit; one uniform layer beneath kitchen floor. Preserve inside M2 flap and window clearance.",
+        "action": "Confirmed: C1 on M1 and C2 on M3 are cut, folded, and glued on their vertical kitchen faces only. Leave floor flaps, C1 inside-M2 rear flap, wall bottoms and joints unglued.",
+        "check": "Actual C2 net not measured. Recheck actual base fit, wall square, clearance and floor level before structural gluing in step 58.",
         "visual": "linerRight",
         "optional": false
       },
@@ -18118,8 +18118,8 @@
         "parts": [
           "M1"
         ],
-        "action": "Flip M1 so garden-facing side is traced. Mark 140 mm (5 1/2 in) fold. Place garden floor below it and trace; use same-thickness card infill if needed. Nominal full net 151 × 343 mm (5 15/16 × 13 1/2 in). Cut doorway down to fold only.",
-        "check": "Garden floor card does not overlap; correct mirrored doorway. The horizontal section stays flat.",
+        "action": "Flip M1 so garden-facing side is traced. Mark 140 mm (5 1/2 in) fold. Place garden floor below and trace; matching infill if needed. Nominal full net 151 × 343 mm (5 15/16 × 13 1/2 in). Cut mirrored doorway down to fold only. Leave C3 loose; temporarily test BD1 swinging toward garden and choose hinge edge. Rearward jamb (toward M2) is the first option to test, not a confirmed decision. Mark actual hinge landings on bare wood before gluing.",
+        "check": "Correct mirrored doorway, flat floor backing, no card over future fabric hinge landings; no permanent hinge installation yet.",
         "visual": "linerGarden",
         "optional": false
       },
@@ -18131,20 +18131,20 @@
           "M2",
           "M3"
         ],
-        "action": "M1 C1 rear vertical wrap is gone; do not recut C1. Stand M2 and M1 on actual base without glue. Test a separate card L-strip against their solid inside faces, starting at 20 mm (0.79 in) wide, folded into two 10 mm (0.39 in) legs if fit allows. Measure height on the real corner; keep window and flooring clear. Fit remaining rear tabs only after confirming actual contact; trim floor excess from the base reference.",
-        "check": "No guessed cut size, no overlaps below floors, no blocking artwork or hinge. Use bare wood or firmly bonded liner for corner strip. Keep all parts loose until checked.",
+        "action": "Dry stand M1, M2 and M3 on the actual main balsa base with both loose floors and right extension. Check square, bare wall bottoms, furniture and door clearance; aim for one flat layer beneath floors (small overlap only if floor stays flat). M1 C1 rear vertical wrap is gone; do not recut. Fit a separate folded card tie at solid M1/M2 inside corner: start with 20 mm (13/16 in) wide, two 10 mm (3/8 in) legs if fit allows. Measure height from actual corner. Keep window, hinge and floor clear; trim only actual surplus.",
+        "check": "No guessed dimensions, no raised floor seams, no blocked opening or hinge. Use bare wood or firmly bonded liner for tie. Keep structural contacts and flaps loose until checked.",
         "visual": "linerRear",
         "optional": false
       },
       {
-        "title": "Cut, fold and glue wall faces flat",
+        "title": "Glue the remaining garden face liner flat",
         "object": "facade",
         "parts": [
           "M1",
           "M3"
         ],
-        "action": "After all templates fit: finish only the remaining liner outlines and doorway/relief cuts; do not recut existing C1. Score folds with a blunt tool. With M1 flat, glue card to bare wall face in a thin even layer, press flat with gentle weight, repeat opposite face. Glue M3 wall face lining similarly. Leave underfloor sections and rear tabs unglued until walls are standing.",
-        "check": "Door opening remains clear, wall faces flat, matching card thickness under full floors. No permanent door art attachment or decoration yet. Keep garden-side hinge landing bare wood.",
+        "action": "C1 and C2 kitchen faces already glued. With M1 flat, attach C3 garden face in a thin even coat, leaving bare wood at the selected fabric hinge landings. Leave underfloor sections and rear tabs unglued until walls stand.",
+        "check": "Doors and window clear, faces flat, floor backing lies flat; no art attachment or decoration yet.",
         "visual": "linerFold",
         "optional": false
       },
@@ -18156,7 +18156,7 @@
           "M2"
         ],
         "action": "Completed: folded existing C1 rear underfloor excess up against inside face of M2 and shortened the top clear of window. Target was 5 mm (0.20 in) below window opening; actual clear space not measured. Preserve this flap. No glue.",
-        "check": "Photo shows window clear and M1/M2 with loose floor. Check M2 bottom sits on bare base, all walls square and full floor flat on actual base in step 56 and before glue.",
+        "check": "Photo shows window clear and M1/M2 with loose floor. Check M2 bottom sits on bare base, all walls square and full floor flat on actual base in step 58 before structural glue.",
         "visual": "linerFit",
         "optional": false
       }
@@ -18853,7 +18853,7 @@
         "h": null,
         "step": 55,
         "material": "card",
-        "note": "Existing C1 only: doorway cut, broad floor flap folded, rear floor excess folded inside M2 and trimmed clear of window. Do not repack or recut. Check off after final fit on actual base.",
+        "note": "Already cut, folded and glued on M1 kitchen face. Rear and floor flaps loose; final fit pending. Do not recut or repack.",
         "optional": false,
         "existingBlank": true
       },
@@ -18864,7 +18864,7 @@
         "h": null,
         "step": 56,
         "material": "card",
-        "note": "Place M3 on real base beside extended kitchen floor; match C2 flap to existing C1 free edge, no overlap. Enter real rectangular net only after fit. No guessed cuts.",
+        "note": "Already cut, folded and glued on M3 kitchen face. Actual net unmeasured; floor flap loose. Do not recut or repack.",
         "optional": false
       },
       {
@@ -18874,7 +18874,7 @@
         "h": null,
         "step": 57,
         "material": "card",
-        "note": "Trace opposite wall face and actual garden floor; mirror doorway. Measure real net after fitting.",
+        "note": "Trace opposite wall face and actual garden floor; mirror doorway. Measure real net after fitting. Dry-test hinge location and keep bare wood landing before gluing.",
         "optional": false
       },
       {
@@ -18899,7 +18899,9 @@
       }
     ],
     "reportedCutKeys": [
-      "C:CARD-BASE"
+      "C:CARD-BASE",
+      "C:C1",
+      "C:C2"
     ],
     "finishToday": {
       "revision": 3,
@@ -18944,7 +18946,8 @@
         50,
         51,
         55,
-        60
+        60,
+        56
       ],
       "confirmedCutKeys": [
         "M:BASE1",
@@ -18963,8 +18966,8 @@
         "Kitchen artwork: trimmed and fitted inside the cut hole in M2. No glue or trim confirmed. Floral backsplash tested below it.",
         "Bird artwork trimmed, 48 × 81 mm (1 7/8 × 3 3/16 in); BD1 cut, arched opening cut and artwork fits. M1 doorway cut to base; door fits when laid flat. No hinge, permanent artwork attachment or decorative trim confirmed.",
         "Kitchen furniture mostly assembled; sink partly assembled; wall shelf boards cut but shelves unassembled. Individual remaining furniture steps must be checked.",
-        "C1 off-white M1 kitchen liner cut and folded; doorway clear. Rear vertical wrap was accidentally removed earlier, so rear underfloor excess was folded upward against INSIDE face of M2 and trimmed clear of window, target 5 mm (0.20 in) below opening. Photo confirms flap is clear; exact clearance and square/base contact still need actual fit check. The wide underfloor portion is intact, kitchen floor loose. No glue. Separate vertical folded C4 tie replaces lost upright wrap.",
-        "Builder prefers function before decoration. Skip decorative trim until the structure is stable. Give BOTH mm and inches in every new build measurement."
+        "C1 kitchen-facing M1 liner and C2 kitchen-facing M3 liner cut, folded and their vertical faces glued to the wood, confirmed by builder. C1 rear vertical wrap was accidentally removed; its underfloor excess folds up inside M2 and is trimmed clear of the window. Exact clearance and actual C2 net not measured. Only the vertical kitchen faces are glued; floor flaps, M2 flap, wall bases and wall joints remain loose. Fit on main base before structural glue. C3 not confirmed cut or glued; C4 separate rear tie still needed.",
+        "Builder prefers function before decoration, quick manageable steps, whole mm and inches rounded to nearest 1/16. Minor cardstock overlap is acceptable only if the floor remains flat and stable; aim for edge-to-edge. Skip trim until structure stable."
       ],
       "door": {
         "blank": [
@@ -19005,27 +19008,27 @@
       }
     },
     "cardstockPlan": {
-      "status": "C1 folded and trimmed; M2 interior bottom reinforcement flap in place loose, window clear. M3/C2 and C3 not cut. Final base fit pending.",
+      "status": "C1 and C2 kitchen wall faces glued; all floor and rear flaps remain loose. C3 garden liner and C4 rear tie pending. Final base fit pending.",
       "color": "off-white",
-      "floorThickness": "actual card thickness unknown; same thickness everywhere under each floor; no overlapping seams",
+      "floorThickness": "Use same thickness; aim for edge-to-edge, minor overlap acceptable only if it creates no rocking or raised floor.",
       "parts": [
         {
           "id": "C1",
           "name": "M1 kitchen liner + floor flap",
-          "status": "cut, folded and rear flap trimmed; final base fit pending",
+          "status": "cut, folded, vertical face glued; final base fit pending",
           "estimate": "Existing C1 blank only; M1 face approximately 151 × 140 mm (5.94 × 5.51 in), not a new cut. Preserve broad floor flap and newly folded inside-M2 bottom flap, clear of window. Actual C1 free floor edge determines C2."
         },
         {
           "id": "C2",
           "name": "M3 kitchen liner + remaining floor flap",
-          "status": "not cut",
+          "status": "cut, folded, vertical face glued; actual net not measured",
           "estimate": "Trace real 151 × 140 mm (5 15/16 × 5 1/2 in) wall; its underfloor flap meets C1 without overlap. Same-thickness infill if gap remains."
         },
         {
           "id": "C3",
           "name": "M1 garden liner + garden floor flap",
           "status": "not cut",
-          "estimate": "151 × 343 mm (5 15/16 × 13 1/2 in) if full sheet; otherwise use matching infill. Flip M1 for opposite face."
+          "estimate": "151 × 343 mm (5 15/16 × 13 1/2 in) if full sheet; otherwise use matching infill. Flip M1 for opposite face. Before gluing, trial-fit the door toward garden and reserve bare wood at chosen fabric-hinge landing."
         },
         {
           "id": "C4",
@@ -19034,7 +19037,7 @@
           "estimate": "Use a separate off-white cardstock strip to connect solid M1 and M2 faces. A 20 mm (0.79 in) wide strip folded into 10 mm (0.39 in) legs is a starting option, only if actual corner permits. Keep it above floor; avoid window and hinge. Retain other tabs only where fit allows."
         }
       ],
-      "note": "Use actual pieces and main balsa base. C1 rear floor excess has been folded up inside M2 and shortened clear of window. Do not recut C1 or run card under wall bottom; confirm actual base contact and loose floor level before glue. Fit C2 to the existing C1 free floor edge, edge-to-edge. Keep the garden hinge landing bare."
+      "note": "Do not recut C1 or C2. Their kitchen-facing vertical sections are attached. All underfloor and rear flaps remain loose. Use actual main balsa base and fitted floor extension. Test a gardenward swing and keep garden hinge landing bare before attaching C3. Aim for flat, single-thickness floor support."
     }
   },
   "referencePhotos": [
