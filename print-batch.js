@@ -7,7 +7,62 @@ globalThis.PrintBatch=(()=>{
  const material=a=>a.material==='card'?'card':(a.t??(a.material==='thick'?3:1.5))+'mm';
  const config=s=>({gap:[0,1,2,3].includes(+s.gap)?+s.gap:1,margin:Math.max(5,Math.min(12,Number.isFinite(+s.margin)?+s.margin:5)),both:!!s.both});
  const pieceSignature=(items,s)=>JSON.stringify([config(s),items.map(a=>[a.key,a.name,a.unit,a.w,a.h,a.material,a.t,a.grain,a.shape,a.count]).sort((a,b)=>a[0].localeCompare(b[0]))]);
- function pack(items,settings){
+ // Photo-catalogued safe rectangles are inset from doubtful edges; outside them is never stock.
+ const stockKey=s=>s.id+'@'+s.revision;
+ const stockGap=n=>[1,2,3].includes(+n)?+n:1;
+ const stockSignature=(inventory,used,gap)=>JSON.stringify([stockGap(gap),inventory.map(s=>[stockKey(s),s.material,s.grain,s.size,s.zones,!!used[stockKey(s)]])]);
+ const less=(a,b)=>!b||a.some((v,i)=>v<b[i]&&a.slice(0,i).every((x,j)=>x===b[j]));
+ const separated=(a,b,g)=>a.x+a.w+g<=b.x||b.x+b.w+g<=a.x||a.y+a.h+g<=b.y||b.y+b.h+g<=a.y;
+ const inside=(a,z)=>a.x>=z[0]&&a.y>=z[1]&&a.x+a.w<=z[0]+z[2]&&a.y+a.h<=z[1]+z[3];
+ function stockArea(zones){
+  const xs=[...new Set(zones.flatMap(z=>[z[0],z[0]+z[2]]))].sort((a,b)=>a-b);
+  let area=0;for(let i=1;i<xs.length;i++){
+   const spans=zones.filter(z=>z[0]<=xs[i-1]&&z[0]+z[2]>=xs[i]).map(z=>[z[1],z[1]+z[3]]).sort((a,b)=>a[0]-b[0]);
+   let end=-Infinity,h=0;for(const [a,b] of spans){h+=Math.max(0,b-Math.max(a,end));end=Math.max(end,b)}
+   area+=(xs[i]-xs[i-1])*h;
+  }return area;
+ }
+ function planStock(items,inventory,used={},gap=1){
+  gap=stockGap(gap);
+  const instances=items.flatMap(a=>Array.from({length:Math.max(1,Math.min(20,Math.floor(a.count||1)))},(_,i)=>({...a,copy:i+1,token:a.key+'#'+(i+1)})));
+  const wood=instances.filter(a=>a.material!=='card'),cards=instances.filter(a=>a.material==='card');
+  if(instances.length>600)throw Error('Too many pieces. Split into smaller batches.');
+  if(instances.some(a=>!valid(a)))throw Error('One or more pieces need whole-mm dimensions.');
+  const active=inventory.filter(s=>!used[stockKey(s)]&&['x','y'].includes(s.grain)).map(s=>({...s,area:stockArea(s.zones)}));
+  let best;
+  const orderings=[(a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h)||b.w*b.h-a.w*a.h,(a,b)=>b.w*b.h-a.w*a.h,(a,b)=>Math.min(b.w,b.h)-Math.min(a.w,a.h)];
+  for(const order of orderings){
+   const groups=active.map(s=>({stock:s,pieces:[]})),unassigned=[];
+   for(const a of [...wood].sort(order)){
+    let choice;
+    for(const group of groups){
+     const {stock:s,pieces:ps}=group;
+     if(a.material!==s.material||!['x','y'].includes(a.grain))continue;
+     // Rotation is determined by grain, including square blanks with a named axis.
+     const rotated=a.grain!==s.grain,w=rotated?a.h:a.w,h=rotated?a.w:a.h;
+     const zones=s.zones.filter(z=>w<=z[2]&&h<=z[3]);
+     if(!zones.length)continue;
+     const xs=[...new Set([...zones.flatMap(z=>[z[0],z[0]+z[2]-w]),...ps.flatMap(b=>[b.x,b.x+b.w-w,b.x+b.w+gap,b.x-w-gap])])];
+     const ys=[...new Set([...zones.flatMap(z=>[z[1],z[1]+z[3]-h]),...ps.flatMap(b=>[b.y,b.y+b.h-h,b.y+b.h+gap,b.y-h-gap])])];
+     for(const x of xs)for(const y of ys){
+      const q={...a,x,y,w,h,rotated,originalW:a.w,originalH:a.h};
+      if(!zones.some(z=>inside(q,z))||ps.some(b=>!separated(q,b,gap)))continue;
+      const shared=ps.reduce((n,b)=>n+Number(x===b.x||x+w===b.x+b.w)+Number(y===b.y||y+h===b.y+b.h),0);
+      const minX=Math.min(x,...ps.map(b=>b.x)),minY=Math.min(y,...ps.map(b=>b.y));
+      const footprint=(Math.max(x+w,...ps.map(b=>b.x+b.w))-minX)*(Math.max(y+h,...ps.map(b=>b.y+b.h))-minY);
+      const score=[ps.length?0:1,ps.length?0:s.area,-shared,footprint,y,x];
+      if(!choice||less(score,choice.score))choice={group,q,score};
+     }
+    }
+    if(choice)choice.group.pieces.push(choice.q);else unassigned.push(a);
+   }
+   const usedGroups=groups.filter(g=>g.pieces.length);
+   const score=[unassigned.length,unassigned.reduce((n,a)=>n+a.w*a.h,0),usedGroups.length,usedGroups.reduce((n,g)=>n+g.stock.area,0)];
+   if(!best||less(score,best.score))best={groups:usedGroups,unassigned,score};
+  }
+  return {...best,cards,gap,signature:stockSignature(inventory,used,gap)};
+ }
+ function pack(items,settings,stockPlan=null){
   const options=config(settings),{gap,margin,both}=options,avail=width-2*margin;
   if(!items.length)throw Error('Choose at least one piece.');
   const templates=[];
@@ -17,10 +72,52 @@ globalThis.PrintBatch=(()=>{
    for(let i=1;i<=count;i++){
     const tag=(a.id&&a.id.length>1?a.id:a.key)+(count>1?' #'+i:'');
     const pair=templates.length+1;
-    for(const face of both&&a.material!=='card'?['F','B']:[''])templates.push({...a,tag,pair,face,serial:templates.length+1});
+    for(const face of both&&a.material!=='card'?['F','B']:[''])templates.push({...a,tag,pair,face,copy:i,token:a.key+'#'+i,serial:templates.length+1});
    }
   }
   if(templates.length>600)throw Error('Too many templates for one batch. Split into smaller batches.');
+  let pieces,headers=[];
+  if(stockPlan){
+   const assigned=new Map(stockPlan.groups.flatMap(g=>g.pieces.map(a=>[a.token,{stock:g.stock,a}])));
+   const blocks=[];
+   for(const g of stockPlan.groups){
+    const minX=Math.min(...g.pieces.map(a=>a.x)),minY=Math.min(...g.pieces.map(a=>a.y));
+    const W=Math.max(...g.pieces.map(a=>a.x+a.w))-minX,H=Math.max(...g.pieces.map(a=>a.y+a.h))-minY;
+    for(const face of both?['F','B']:['']){
+     const members=templates.filter(a=>a.face===face&&assigned.get(a.token)?.stock.id===g.stock.id);
+     if(!members.length)continue;
+     const rotate=W>avail&&H<=avail;
+     if(Math.min(W,H)>avail)throw Error('Scrap '+g.stock.id+' group exceeds roll width; split the batch.');
+     const label='Scrap '+g.stock.id+' | '+g.stock.material+(face?' | '+face:'');
+     const parts=members.map(a=>{
+      const q=assigned.get(a.token).a, x=q.x-minX,y=q.y-minY;
+      return {...a,stockLabel:g.stock.id,tag:a.tag+' ['+g.stock.id+']',
+       x:rotate?H-y-q.h:x,y:rotate?x:y,w:rotate?q.h:q.w,h:rotate?q.w:q.h,
+       originalW:a.w,originalH:a.h,rotated:rotate?!q.rotated:q.rotated};
+     });
+     blocks.push({label,w:Math.max(36,rotate?H:W),h:(rotate?W:H)+5,parts,fixedOrientation:true});
+    }
+   }
+   // Unmatched stock is clearly labelled. Cards are never put on balsa.
+   for(const m of ['thick','thin','card']){
+    const members=templates.filter(a=>a.material===m&&!assigned.has(a.token));
+    if(!members.length)continue;
+    const label=m==='card'?'Cardstock':'New / unlisted '+m+' stock';
+    const packed=placePaper(members,avail,gap).map(a=>({...a,stockLabel:m==='card'?'CARD':'NEW '+m.toUpperCase(),tag:a.tag+(m==='card'?' [CARD]':' [NEW]')}));
+    blocks.push({label,w:Math.max(36,...packed.map(a=>a.x+a.w)),h:5+Math.max(...packed.map(a=>a.y+a.h)),parts:packed,fixedOrientation:true});
+   }
+   // A whole scrap's template block keeps its relative wood positions; blocks nest independently on the roll.
+   const arranged=placePaper(blocks,avail,Math.max(2,gap));
+   pieces=arranged.flatMap(b=>b.parts.map(a=>({...a,x:num(a.x+b.x+margin),y:num(a.y+b.y+7)})));
+   headers=arranged.map(b=>({x:b.x+margin+b.w/2,y:b.y+4,w:b.w,label:b.label}));
+  }else pieces=placePaper(templates,avail,gap).map(a=>({...a,x:num(a.x+margin),y:num(a.y+2)}));
+  const sheet={width,options,pieces,signature:pieceSignature(items,settings),...(stockPlan?{stockPlan,headers}:{})};
+  const drawing=art(sheet);
+  sheet.length=Math.max(minLength,num(drawing.end+2));
+  if(sheet.length>maxLength)throw Error('This batch needs '+Math.ceil(sheet.length)+' mm. Split it into smaller batches (limit '+maxLength+' mm).');
+  return sheet;
+ }
+ function placePaper(templates,avail,gap){
   // Bottom-left candidates with both rotations; choose shortest of several deterministic orders.
   let best=null;
   for(const sort of [
@@ -33,7 +130,7 @@ globalThis.PrintBatch=(()=>{
    const placed=[];let bottom=0;
    for(const a of [...templates].sort(sort)){
     let choice=null;
-    for(const rotated of a.w===a.h?[false]:[false,true]){
+    for(const rotated of a.fixedOrientation||a.w===a.h?[false]:[false,true]){
      const w=rotated?a.h:a.w,h=rotated?a.w:a.h;
      if(w>avail+1e-7)continue;
      const xs=[0,avail-w,...placed.flatMap(r=>[r.x+r.w+gap,r.x-w-gap])].filter(x=>x>=-1e-7&&x+w<=avail+1e-7);
@@ -51,11 +148,27 @@ globalThis.PrintBatch=(()=>{
    }
    if(!best||bottom<best.bottom)best={placed,bottom};
   }
-  const pieces=best.placed.map(a=>({...a,x:num(a.x+margin),y:num(a.y+2)}));
-  const sheet={width,options,pieces,signature:pieceSignature(items,settings)};
-  const drawing=art(sheet);
-  sheet.length=Math.max(minLength,num(drawing.end+2));
-  if(sheet.length>maxLength)throw Error('This batch needs '+Math.ceil(sheet.length)+' mm. Split it into smaller batches (limit '+maxLength+' mm).');
+  return best.placed;
+
+ }
+ // Exact saved wood coordinates; crop only unused trailing space, never rearrange.
+ function fixedSheet(items,stock,settings={}){
+  const options=config({...settings,gap:stock.gap,both:false}),{margin}=options,avail=width-2*margin;
+  if(!items.length)throw Error('No remaining pieces to print.');
+  const [bw,bh]=stock.size;
+  if(!items.every(a=>valid(a)&&[a.x,a.y].every(Number.isInteger)&&a.x>=0&&a.y>=0&&a.x+a.w<=bw&&a.y+a.h<=bh))throw Error('Saved marks do not fit the recorded stock.');
+  if(items.some((a,i)=>items.slice(i+1).some(b=>!separated(a,b,options.gap))))throw Error('Saved marks overlap or do not preserve the saved gap.');
+  const W=Math.max(...items.map(a=>a.x+a.w)),H=Math.max(...items.map(a=>a.y+a.h));
+  if(Math.min(W,H)>avail)throw Error('This exact layout is wider than the roll. Add its pieces to Print batch to optimize separate templates.');
+  // Choose shortest feed length while keeping the original orientation if tied.
+  const turn=H<=avail&&(W>avail||W<H);
+  const pieces=items.map((a,i)=>({...a,tag:a.id||a.key,pair:i+1,serial:i+1,face:'',
+   originalW:a.rotated?a.h:a.w,originalH:a.rotated?a.w:a.h,
+   x:num(margin+(turn?H-a.y-a.h:a.x)),y:num(10+(turn?a.x:a.y)),
+   w:turn?a.h:a.w,h:turn?a.w:a.h,rotated:turn?!a.rotated:!!a.rotated}));
+  const sheet={width,options,pieces,fixed:{label:stock.label,turn,origin:[margin+(turn?H:0),10],footprint:[W,H],axis:stock.axis}};
+  sheet.length=Math.max(minLength,num(art(sheet).end+2));
+  if(sheet.length>maxLength)throw Error('This exact layout exceeds the roll length. Add pieces to Print batch instead.');
   return sheet;
  }
  function art(sheet){
@@ -64,6 +177,8 @@ globalThis.PrintBatch=(()=>{
   const line=(x,y,X,Y,weight=.2)=>paths.push({points:[[x,y],[X,Y]],weight});
   const text=(x,y,s,size,vertical=false)=>texts.push({x,y,s:ascii(s),size,vertical});
   const fits=(s,len,size)=>ascii(s).length*size*.64<=len;
+  for(const h of sheet.headers||[])text(h.x,h.y,h.label,2.1);
+  if(sheet.fixed){const f=sheet.fixed,[x,y]=f.origin;const g=f.axis==='none'?'cardstock':'grain '+((f.axis==='x')!==f.turn?'horizontal':'vertical');text(width/2,3.6,f.label+' | '+g+(f.turn?' | rotated 90 deg':''),2.25);line(x,y-3,x,y,.25);line(x,y-3,x+(f.turn?-3:3),y-3,.25);text(Math.max(17,Math.min(width-17,x+(f.turn?-10:10))),y-1.5,'0 / datum',1.8);}
   for(const a of sheet.pieces){
    const {x,y,w,h,rotated,originalW:W,originalH:H}=a;
    const map=([u,v])=>{if(a.face==='B')u=W-u;return rotated?[x+H-v,y+u]:[x+u,y+v]};
@@ -135,10 +250,10 @@ globalThis.PrintBatch=(()=>{
   }
   // Fit a vertical 20 mm check in an existing 9×23 mm space if possible.
   let verticalRef=false;
-  const xs=[margin,...sheet.pieces.map(a=>a.x+a.w+1)],ys=[2,...sheet.pieces.map(a=>a.y+a.h+1)];
+  const xs=[margin,...sheet.pieces.map(a=>a.x+a.w+1)],ys=[sheet.fixed?10:2,...sheet.pieces.map(a=>a.y+a.h+1)];
   for(const x of xs){
    for(const y of ys){
-    if(x+9>width-margin||y+23>end||sheet.pieces.some(a=>x<a.x+a.w+0.5&&x+9>a.x-.5&&y<a.y+a.h+.5&&y+23>a.y-.5))continue;
+    if(x+9>width-margin||y+23>end||sheet.pieces.some(a=>x<a.x+a.w+0.5&&x+9>a.x-.5&&y<a.y+a.h+.5&&y+23>a.y-.5)||(sheet.headers||[]).some(h=>x<h.x+h.w/2&&x+9>h.x-h.w/2&&y<h.y+2&&y+23>h.y-2))continue;
     line(x+2,y+1.5,x+2,y+21.5,.17);line(x+1,y+1.5,x+3,y+1.5);line(x+1,y+21.5,x+3,y+21.5);
     text(x+5,y+11.5,'20 mm check',1.8,true);verticalRef=true;break;
    }
@@ -199,5 +314,5 @@ globalThis.PrintBatch=(()=>{
   result+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R /Info 6 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
   return new TextEncoder().encode(result);
  }
- return {width,valid,material,config,pieceSignature,pack,art,svg,pdf};
+ return {width,valid,material,config,pieceSignature,stockSignature,stockKey,planStock,pack,fixedSheet,art,svg,pdf};
 })();

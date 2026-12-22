@@ -2,6 +2,323 @@
   "version": 11,
   "title": "MB Miniature",
   "scale": 19,
+  "scrapInventory": {
+    "catalogDate": "2026-12-22",
+    "note": "A–K from builder ruler photographs. Thickness class explicitly confirmed: E, H, I, J thin; others thick. Grain and enclosing dimensions photo estimates, not exact measurements. Safe zones are manually estimated inset whole-mm rectangles (may overlap); all other area is excluded. Align as photographed, verify actual edge and grain before cutting. No photos are published. Each re-catalog replaces the shape and increments only its revision; a consumed revision stays retired.",
+    "scraps": [
+      {
+        "id": "A",
+        "revision": 1,
+        "material": "thick",
+        "grain": "y",
+        "size": [
+          80,
+          165
+        ],
+        "zones": [
+          [
+            2,
+            2,
+            16,
+            158
+          ],
+          [
+            2,
+            109,
+            74,
+            53
+          ]
+        ],
+        "note": "L-shaped; long narrow stem and wider foot."
+      },
+      {
+        "id": "B",
+        "revision": 1,
+        "material": "thick",
+        "grain": "x",
+        "size": [
+          46,
+          203
+        ],
+        "zones": [
+          [
+            2,
+            2,
+            41,
+            70
+          ],
+          [
+            18,
+            2,
+            25,
+            198
+          ]
+        ],
+        "note": "Stepped strip; wide top and narrow right leg."
+      },
+      {
+        "id": "C",
+        "revision": 1,
+        "material": "thick",
+        "grain": "x",
+        "size": [
+          72,
+          102
+        ],
+        "zones": [
+          [
+            2,
+            2,
+            68,
+            98
+          ]
+        ],
+        "note": "Rectangle."
+      },
+      {
+        "id": "D",
+        "revision": 1,
+        "material": "thick",
+        "grain": "y",
+        "size": [
+          105,
+          305
+        ],
+        "zones": [
+          [
+            18,
+            2,
+            73,
+            121
+          ],
+          [
+            5,
+            103,
+            48,
+            60
+          ],
+          [
+            7,
+            105,
+            12,
+            196
+          ],
+          [
+            5,
+            205,
+            49,
+            97
+          ]
+        ],
+        "note": "Long stepped offcut; avoid narrow cut-outs and scored edges."
+      },
+      {
+        "id": "E",
+        "revision": 1,
+        "material": "thin",
+        "grain": "x",
+        "size": [
+          198,
+          127
+        ],
+        "zones": [
+          [
+            2,
+            2,
+            193,
+            101
+          ],
+          [
+            48,
+            2,
+            147,
+            111
+          ],
+          [
+            80,
+            2,
+            115,
+            119
+          ]
+        ],
+        "note": "Broad stepped sheet with missing lower-left corner."
+      },
+      {
+        "id": "F",
+        "revision": 1,
+        "material": "thick",
+        "grain": "y",
+        "size": [
+          140,
+          305
+        ],
+        "zones": [
+          [
+            2,
+            2,
+            135,
+            299
+          ]
+        ],
+        "note": "Large rectangle; reserve for long parts when possible."
+      },
+      {
+        "id": "G",
+        "revision": 1,
+        "material": "thick",
+        "grain": "x",
+        "size": [
+          150,
+          150
+        ],
+        "zones": [
+          [
+            2,
+            2,
+            45,
+            144
+          ],
+          [
+            2,
+            2,
+            132,
+            59
+          ],
+          [
+            82,
+            2,
+            51,
+            103
+          ]
+        ],
+        "note": "Notched lower edge and right step."
+      },
+      {
+        "id": "H",
+        "revision": 1,
+        "material": "thin",
+        "grain": "x",
+        "size": [
+          150,
+          100
+        ],
+        "zones": [
+          [
+            2,
+            2,
+            43,
+            55
+          ],
+          [
+            2,
+            18,
+            94,
+            14
+          ],
+          [
+            2,
+            49,
+            105,
+            9
+          ],
+          [
+            2,
+            73,
+            143,
+            24
+          ],
+          [
+            2,
+            65,
+            60,
+            32
+          ],
+          [
+            2,
+            2,
+            20,
+            95
+          ]
+        ],
+        "note": "Comb-shaped scrap; avoid all finger gaps."
+      },
+      {
+        "id": "I",
+        "revision": 1,
+        "material": "thin",
+        "grain": "x",
+        "size": [
+          100,
+          150
+        ],
+        "zones": [
+          [
+            2,
+            2,
+            44,
+            145
+          ],
+          [
+            2,
+            54,
+            94,
+            93
+          ]
+        ],
+        "note": "L-shaped broad lower panel with narrow upper extension."
+      },
+      {
+        "id": "J",
+        "revision": 1,
+        "material": "thin",
+        "grain": "x",
+        "size": [
+          148,
+          207
+        ],
+        "zones": [
+          [
+            2,
+            2,
+            33,
+            140
+          ],
+          [
+            10,
+            2,
+            25,
+            192
+          ],
+          [
+            10,
+            173,
+            132,
+            22
+          ]
+        ],
+        "note": "L-shaped, narrow upright and bottom rail; small tabs excluded."
+      },
+      {
+        "id": "K",
+        "revision": 1,
+        "material": "thick",
+        "grain": "x",
+        "size": [
+          114,
+          59
+        ],
+        "zones": [
+          [
+            2,
+            2,
+            110,
+            55
+          ]
+        ],
+        "note": "Rectangle."
+      }
+    ]
+  },
   "material": {
     "thickness": 3,
     "board": [

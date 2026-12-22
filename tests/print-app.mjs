@@ -51,4 +51,31 @@ assert.ok(printableItems().some(a=>a.key==='S:SN1'));
 page='print';render();assert.ok($('panel').innerHTML.includes('Print batch'));
 assert.equal(routeHash(currentRoute()),'#/print');
 console.log('Passed print app canonical selection, holds, reprints, persistence, frozen layout and route; construction state untouched.');
+{
+const stock=PrintBatch.planStock(selectedPrintItems(),scrapInventory(),scrapUsed(),currentStockGap());
+assert.ok(stock.groups.length);
+printState().layout=PrintBatch.pack(selectedPrintItems(),printState().settings,stock);
+persistPrint();
+assert.equal(printLayoutStale(printState(),selectedPrintItems()),false);
+assert.ok(printBatchPage().includes('Wood placement'));
+assert.ok(printBatchPage().includes('My scraps'));
+const target=stock.groups[0].stock, token=PrintBatch.stockKey(target);
+const frozen=JSON.stringify(printState().layout);
+assert.equal(retireScrap(token),true);
+assert.equal(retireScrap(token),false);
+assert.equal(JSON.stringify(printState().layout),frozen);
+assert.equal(printLayoutStale(printState(),selectedPrintItems()),true);
+assert.ok(printBatchPage().includes('Used · needs new photo'));
+printBatchData=undefined;
+assert.equal(JSON.stringify(printState().layout),frozen);
+assert.ok(scrapUsed()[token].used);
+const repacked=PrintBatch.planStock(selectedPrintItems(),scrapInventory(),scrapUsed(),currentStockGap());
+assert.ok(!repacked.groups.some(g=>g.stock.id===target.id));
+printState().layout=PrintBatch.pack(selectedPrintItems(),printState().settings,repacked);
+assert.equal(printLayoutStale(printState(),selectedPrintItems()),false);
+const after=JSON.parse(JSON.stringify(saved));delete after.scrapUsage;
+assert.deepEqual(after,JSON.parse(prior),'consumption changes only scrap usage');
+console.log('Passed app stock diagram, explicit consumption, stale download guard, frozen layout, persistence and non-reuse.');
+}
+
 })()`)(assert);
