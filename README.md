@@ -2,6 +2,8 @@
 
 A browser-based 1:19 kitchen and garden miniature planner. Open the GitHub Pages site, or serve this directory locally (e.g. `python3 -m http.server 8000`). The JSON is loaded over HTTP, not file://.
 
+**Resuming in a new session?** Read [HANDOFF.md](HANDOFF.md) for the latest confirmed physical state, the next no-glue step, pending work and preserved constraints.
+
 ## Where everything belongs
 
 | File / location | Purpose |
@@ -300,3 +302,5 @@ Kitchen liner follow-up: builder confirmed C1 and C2 vertical kitchen faces glue
 December 22: builder reports all wood walls wallpapered. Record C3 cut and all face gluing complete, not structural adhesive or hinge work. Next dry-fit and mark on main base, lift floors, stand M1 then M2 then M3, attach each wall's flaps, let joints set and only then glue floors. C4 fits the actual seated rear corner; exact footprint and hinge side unmeasured. Existing cuts/layouts unchanged.
 
 Centering guidance (Dec 22): center the joint kitchen/garden footprint on the actual balsa base, including future garden left/rear frame thickness and any projected plastic. Align the front edges and balance the remaining base margins before marking M1/M2/M3. Exact margins and placement not yet confirmed.
+
+December 22 handoff: corrected the stale architecture status banner and consolidated the already-confirmed C1/C2/C3 cuts in the canonical snapshot. The centering target of roughly 3–5 mm (1/8–3/16 in) is conditional on full garden-frame support, never a new cut dimension. See HANDOFF.md; no changes to existing geometry, cutting coordinates or saved progress.

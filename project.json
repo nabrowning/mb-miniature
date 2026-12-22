@@ -17419,7 +17419,7 @@
     "verification": "All 29 rectangular pieces, no volume overlaps, connected explicit glue graph. Stock thickness and actual floor fit remain provisional. Side template has 7:24 slope; calibrate printing before use."
   },
   "architecture": {
-    "status": "C1 is folded, rear underfloor excess folded up inside M2 and shortened clear of window. Next place M3 on actual main base beside the extended kitchen floor. No glue.",
+    "status": "December 22 checkpoint: all wall wallpaper is glued. Both floors remain loose. Center the complete kitchen and garden on the main balsa base before marking wall positions. Do not glue until the fit check passes.",
     "stock": [
       98,
       148
@@ -18131,8 +18131,8 @@
           "M2",
           "M3"
         ],
-        "action": "On the actual MAIN BALSA BASE (not the white backing), dry-fit M1, M2, M3, both loose floors and the kitchen extension. Align both floor fronts. Reserve the actual 3 mm (1/8 in) thickness of the future garden left/back frame rails, using scrap balsa as temporary placeholders, plus room for the outside plastic if it projects. Center the entire outer footprint side-to-side and front-to-back; measure the exposed margins from the outer walls/placeholder edges to the balsa base. Shift the whole assembly until opposite margins are roughly equal, without changing internal fit. Keep walls square and all wood bottoms directly on base. Mark wall positions, then lift floors out. No glue yet.",
-        "check": "Future garden frame bottom rails fully supported by balsa. Both floors fit without forcing walls; fronts aligned; margins visually even; doorway and window clear. Actual margin sizes and final position unconfirmed. Keep hinge and artwork loose.",
+        "action": "On the actual MAIN BALSA BASE (not the white backing), dry-fit M1, M2, M3, both loose floors and the kitchen extension. Align both floor fronts. Reserve the actual 3 mm (1/8 in) thickness of the future garden left/back frame rails, using scrap balsa as temporary placeholders, plus room for the outside plastic if it projects. Center the entire outer footprint side-to-side and front-to-back; measure the exposed margins from the outer walls/placeholder edges to the balsa base. Shift the whole assembly until opposite margins are roughly equal, without changing internal fit. Aim for about 3–5 mm (1/8–3/16 in) of exposed base if the real footprint allows; full support for the garden frame is more important than that target. Keep walls square and all wood bottoms directly on base. Mark wall positions, then lift floors out. No glue yet.",
+        "check": "Future garden frame bottom rails fully supported by balsa. Both floors fit without forcing walls; fronts aligned; margins visually even; doorway and window clear. The border target is only a guide, not a cutting dimension. Actual margin sizes and final position are unconfirmed. Keep hinge and artwork loose.",
         "visual": "linerRear",
         "optional": false
       },
@@ -18344,7 +18344,7 @@
         "originalKitchenW": 202,
         "extensionW": 18
       },
-      "centeringNote": "Center the whole kitchen and garden footprint including the future left and rear garden frames (use actual 3 mm / 1/8 in rail thickness as spacer), not the kitchen alone or white backing. Measure physical base gaps; actual margins not reported. Do not alter existing floor dimensions or cut layouts."
+      "centeringNote": "Center the whole kitchen and garden footprint including the future left and rear garden frames (use actual 3 mm / 1/8 in rail thickness as spacer), not the kitchen alone or white backing. Aim for about 3–5 mm (1/8–3/16 in) of exposed base if the real footprint allows; prioritize full frame support. Measure physical base gaps; actual margins not reported. Do not alter existing floor dimensions or cut layouts."
     },
     "reinforcement": {
       "material": "Existing thick cardstock; exact thickness and stiffness unknown",
@@ -18961,7 +18961,10 @@
         "M:M3",
         "W:W1",
         "W:W2",
-        "M:BD1"
+        "M:BD1",
+        "C:C1",
+        "C:C2",
+        "C:C3"
       ],
       "summary": [
         "Main base: finished and sturdy.",
@@ -18970,7 +18973,7 @@
         "Kitchen artwork: trimmed and fitted inside the cut hole in M2. No glue or trim confirmed. Floral backsplash tested below it.",
         "Bird artwork trimmed, 48 × 81 mm (1 7/8 × 3 3/16 in); BD1 cut, arched opening cut and artwork fits. M1 doorway cut to base; door fits when laid flat. No hinge, permanent artwork attachment or decorative trim confirmed.",
         "Kitchen furniture mostly assembled; sink partly assembled; wall shelf boards cut but shelves unassembled. Individual remaining furniture steps must be checked.",
-        "Builder reports all wood walls now wallpapered. Treat C1, C2 and C3 face liners as cut and glued; C1 rear excess remains folded up inside M2 and trimmed clear of window. C2/C3 actual net measurements unknown. M2 wallpaper now reported too; exact coverage and rear joint contact still need checking. All structural glue and floor flaps unconfirmed; C4 not confirmed. Next dry-fit all walls and both floors on the main base, mark positions, then lift floors out. Hinge side/landing and swing not yet confirmed.",
+        "Builder reports all wood walls now wallpapered. Treat C1, C2 and C3 face liners as cut and glued; C1 rear excess remains folded up inside M2 and trimmed clear of window. C2/C3 actual net measurements unknown. M2 wallpaper now reported too; exact coverage and rear joint contact still need checking. All structural glue and floor flaps unconfirmed; C4 not confirmed. Next dry-fit all walls and both floors on the main base, including the future garden left and back frames; aim for equal margins of about 3–5 mm (1/8–3/16 in) only if the real footprint allows. Mark the wall positions, then lift floors out. Exact margins, hinge side/landing and swing not yet confirmed.",
         "Builder prefers function before decoration, quick manageable steps, whole mm and inches rounded to nearest 1/16. Minor cardstock overlap is acceptable only if the floor remains flat and stable; aim for edge-to-edge. Skip trim until structure stable."
       ],
       "door": {

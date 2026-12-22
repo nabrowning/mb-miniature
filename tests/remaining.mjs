@@ -75,6 +75,10 @@ const tooSmall=packRemainingGroup(remainingItems().filter(a=>a.key==='M:M1'),'th
 assert.equal(tooSmall.unfit.length,1);
 assert.equal(tooSmall.sheets.length,0);
 let task=suggestedTask();assert.equal(task.key,'58');assert.ok(nextTask().includes('Mark completed'));
+assert.match(p.architecture.status,/all wall wallpaper is glued/);
+assert.ok(p.architecture.steps[58].action.includes('3–5 mm (1/8–3/16 in)'));
+assert.ok(!saved.architectureDone[58]&&!saved.architectureDone[33]&&!saved.architectureDone[36]);
+for(const k of ['C:C1','C:C2','C:C3'])assert.ok(p.architecture.buildSnapshot.confirmedCutKeys.includes(k));
 assert.ok(actOnSuggestion('arch','58','skip'));assert.equal(saved.architectureSkip[58],true);assert.ok(!saved.architectureDone[58]);
 assert.notEqual(suggestedTask().key,'33');assert.ok(skippedTasks().includes('Dry-fit walls and mark the main base'));
 assert.equal(actOnSuggestion('arch','33','done'),false);
