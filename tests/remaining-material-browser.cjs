@@ -61,6 +61,10 @@ const assert = require('node:assert/strict');
   await page.locator('[data-remaining-material="wood"]').click();
   assert.equal(await groupTotal(),initialWood);
   assert.equal(await page.locator('.remaining-furniture').isVisible(),true);
+  // Each sheet drawing's box hugs the drawing, so a tall scrap has no wide empty band beside it (UI-08).
+  await page.evaluate(()=>document.querySelectorAll('.remaining-sheet').forEach(d=>d.open=true));
+  for(const [w,h,vw,vh] of await page.locator('.remaining-sheet .remaining-svg svg').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect(),v=e.viewBox.baseVal;return [r.width,r.height,v.width,v.height]})))
+   assert.ok(Math.abs(w/h-vw/vh)<.03,'sheet drawing box matches its aspect: '+[w,h,vw,vh]);
   await page.setViewportSize({width:390,height:844});
   await page.locator('[data-remaining-material="card"]').click();
   assert.equal(await page.locator('.remaining-furniture').isVisible(),false);

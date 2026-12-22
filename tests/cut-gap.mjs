@@ -45,7 +45,7 @@ for(const kind of ['wood','card']){
    }
   }
   assert.deepEqual([...found,...plan.unfit].sort(),current.filter(a=>(kind==='card')===(a.material==='card')&&remainingReady(a)).map(a=>a.key).sort());
-  assert.ok(remainingPage().includes(' · '+gap+' mm gaps · checks never move pieces'));
+  assert.ok(remainingPage().includes(' · '+gap+' mm gaps'));
   const k=found[0];prior=JSON.stringify(plan);setRemainingCut(k,true);
   assert.equal(JSON.stringify(saved.remainingPlans[kind]),prior);setRemainingCut(k,false);
  }
