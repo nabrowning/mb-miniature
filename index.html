@@ -180,5 +180,34 @@ button.quiet{background:transparent;border-color:#d3dddf;color:#435b61;box-shado
 .redesigned-guide .holds{max-height:none;margin:4px 0;padding:2px 5px}.redesigned-guide .holds summary{padding:5px;font-size:13px}.redesigned-guide .work-warning{font-size:13px;margin:4px 0;color:#8f492a}
 .redesigned-guide .animation-stage.is-focused{padding:8px max(10px,calc((100vw - 1000px)/2));display:block;overflow:auto}.redesigned-guide .animation-stage.is-focused .stable-nav{position:sticky;top:0}.redesigned-guide .animation-stage.is-focused .visual-player{overflow:visible}.redesigned-guide .animation-stage.is-focused [data-guide-art] svg{max-height:64vh}
 @media(max-width:650px){#panel{padding:8px}.guide-task h2{font-size:21px}.guide-task .guide-why{font-size:14px}.redesigned-guide .stable-nav button{font-size:12px;height:44px}.camera-bar small{flex-basis:100%;margin-left:0}.redesigned-guide [data-guide-art] svg{max-height:48vh}.guide-task{gap:5px}.guide-task button{padding:5px;font-size:11px}.guide-completion .check-action{flex:1}.piece-tabs button{flex:1 1 auto}.redesigned-guide .guide-step-select{flex-direction:row;align-items:center}.redesigned-guide .guide-step-select select{width:auto}}
-.architecture-task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0}.architecture-task-body{min-width:0}.architecture-task-body label{margin:0;font-size:15px}.architecture-task-body small{display:block;line-height:1.35;margin:4px 0}.architecture-task .progress-help{grid-column:1/-1}.architecture-task .progress-help svg{max-width:420px;display:block;margin:auto}</style></head><body><header><h1>MB Miniature</h1><p>Kitchen & garden · 1:19 · thick &amp; thin balsa · cut in whole mm</p></header><main><div id="bench"><button id="returnView" hidden>← Return</button><button id="findOpen">⌕　Find a piece, furniture or step…</button></div>
-<dialog id="finder" aria-label="Project search"><div class="findTop"><input id="findInput" type="search" placeholder="B7, sink, hinges…" aria-label="Search project"><button id="dismiss">Close</button></div><div id="matches"></div></dialog><nav id="nav"></nav><section id="panel">Loading project…</section></main><script src="./print-batch.js?v=20261222-print-batch-1"></script><script type="module" src="./app.js?v=20261222-sink-print-1"></script></body></html>
+.architecture-task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0}.architecture-task-body{min-width:0}.architecture-task-body label{margin:0;font-size:15px}.architecture-task-body small{display:block;line-height:1.35;margin:4px 0}.architecture-task .progress-help{grid-column:1/-1}.architecture-task .progress-help svg{max-width:420px;display:block;margin:auto}
+/* Keep the work surface, not the chrome, in view. */
+body:has(.redesigned-guide) header{display:none}
+body:has(.redesigned-guide) #bench{position:relative;top:auto;margin:0 0 5px}
+body:has(.redesigned-guide) #bench button{min-height:34px;padding:5px 9px}
+body:has(.redesigned-guide) nav{margin:4px 0 7px}
+body:has(.redesigned-guide) nav button{min-height:35px;padding:5px 9px}
+body:has(.redesigned-guide) .breadcrumb-bar{padding:0 0 4px;margin-bottom:5px}
+.redesigned-guide{max-width:1160px}
+.redesigned-guide .assembly-header button{min-height:27px;padding:2px 7px}
+.redesigned-guide .guide-step-select{margin:2px 0}
+.redesigned-guide .guide-progress-line{margin:0;min-height:20px}
+.redesigned-guide .guide-task{margin:3px 0 6px}
+.redesigned-guide .holds{margin:3px 0 5px;padding:2px 5px}
+.redesigned-guide .holds summary{padding:5px 4px}
+.guide-workspace{display:grid;gap:10px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}
+.guide-side,.guide-visual{min-width:0}.guide-side .fit-coach{margin-top:0}.guide-side .named-piece-grid{grid-template-columns:1fr}.guide-side .guide-completion{margin-top:8px}
+.redesigned-guide .guide-workspace [data-guide-art] svg{max-height:min(44vh,460px);max-width:100%}
+.redesigned-guide .guide-workspace .camera-bar small{margin-left:0;flex-basis:100%;font-size:11px}
+.redesigned-guide .animation-stage.is-focused .guide-workspace [data-guide-art] svg{max-height:min(58vh,540px)}
+.redesigned-guide .stable-nav{top:0!important}
+@media(max-width:760px){.guide-workspace{grid-template-columns:minmax(0,1fr)}.guide-side .named-piece-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}.redesigned-guide .guide-workspace [data-guide-art] svg{max-height:42vh}.redesigned-guide .guide-workspace .camera-bar small{flex-basis:auto}.redesigned-guide .stable-nav{top:0!important}}
+/* Saved cutting layouts: pointer, keyboard and touch piece inspection. */
+.remaining-svg svg .remaining-piece{cursor:pointer;outline:none}
+.remaining-svg svg .remaining-piece:is(:hover,:focus-visible) rect{fill:#86bebd;stroke:#1f666d;stroke-width:1.2}
+.remaining-svg svg .remaining-piece text{pointer-events:none}
+.remaining-piece-link{border:0;background:transparent;color:#345e69;text-align:left;text-decoration:underline;text-underline-offset:3px;padding:2px 3px;min-height:30px}
+.cut-hover-tip{position:fixed;z-index:1201;max-width:min(370px,calc(100vw - 16px));padding:10px 13px;border:1px solid #7e969c;border-radius:8px;background:#fff;color:#293b40;box-shadow:0 5px 18px #20343a26;pointer-events:none;line-height:1.42;font-size:13px;overflow-wrap:anywhere}
+.cut-hover-tip[hidden]{display:none}.cut-hover-tip strong,.saved-layout-info strong{display:block;font-size:15px}.cut-hover-tip small,.saved-layout-info small{display:block;margin-top:4px;font-size:12px;color:#52676e}.cut-hover-tip .cut-tip-action{margin-top:7px;font-weight:650;color:#245b61}.saved-layout-info{background:#eef5f5;border:1px solid #c8dadb;border-radius:8px;padding:10px;margin:3px 0 12px;font-size:14px;line-height:1.45}.saved-layout-info div{margin-top:3px}
+</style></head><body><header><h1>MB Miniature</h1><p>Kitchen & garden · 1:19 · thick &amp; thin balsa · cut in whole mm</p></header><main><div id="bench"><button id="returnView" hidden>← Return</button><button id="findOpen">⌕　Find a piece, furniture or step…</button></div>
+<dialog id="finder" aria-label="Project search"><div class="findTop"><input id="findInput" type="search" placeholder="B7, sink, hinges…" aria-label="Search project"><button id="dismiss">Close</button></div><div id="matches"></div></dialog><nav id="nav"></nav><section id="panel">Loading project…</section></main><script src="./print-batch.js?v=20261222-print-batch-1"></script><script type="module" src="./app.js?v=20261222-visual-guide-3"></script></body></html>

@@ -167,6 +167,6 @@ goGuideStep('E',3,0);assert.equal(guideIndex('E'),3);assert.equal(workStatus('E:
 goGuideStep('E',5,visualFrames('E',5).length-1);
 assert.ok(assemblyGuide('E').includes('Checklist →'));
 advanceVisual('E',1);assert.equal(guideMode,'');assert.equal(physicalSnapshot(),physical);
-console.log(frames,'frames and',locations,'board links');
+const sample=remainingItems().find(a=>a.key==='E:E1');const fixture={size:[304,304],axis:'x',material:'thick',gap:2,pieces:[{key:sample.key,id:sample.id,name:sample.name,w:58,h:3,x:17,y:9}]};const snapshot=JSON.stringify(saved.remainingPlans);const tip=remainingLayoutInfo(fixture.pieces[0],sample,fixture,0,false);assert.equal(tip.w,58);assert.equal(tip.x,17);assert.ok(remainingInfoMarkup(tip).includes('17–75 mm'));assert.ok(remainingSheet(fixture,0,0,[sample]).includes('data-remaining-detail'));assert.equal(JSON.stringify(saved.remainingPlans),snapshot);console.log(frames,'frames and',locations,'board links');
 console.log('Passed workspace checks for',catalogItems().length,'pieces');
 })()`)(assert);

@@ -20621,9 +20621,9 @@
         "done": ""
       },
       "S:3": {
-        "why": "The divider and front wall make the new, larger bowl inside the existing cabinet.",
-        "align": "Put the divider and front wall inside the cabinet without glue.",
-        "precision": "Use the printed sizes based on the original cabinet. Sand tight edges if needed.",
+        "why": "The loose fit checks the new bowl parts against the cabinet you already cut.",
+        "align": "Place the pre-cut divider and short front wall inside the box. Sand any snug edges until they slide in without force.",
+        "precision": "Use the planned cuts; fit the real cabinet by eye and feel. No new measurement gate.",
         "done": ""
       },
       "S:4": {
@@ -20640,8 +20640,8 @@
       },
       "S:6": {
         "why": "The four rim strips make a narrow lip around the large sink opening.",
-        "align": "Lay strips on the real cabinet top. Use the actual opening and opposite strip to match pairs.",
-        "precision": "Trace fit before cutting; no forced gaps. Keep the largest practical bowl opening.",
+        "align": "Lay the pre-cut strips on the cabinet top. Match opposite ends and sand to fit if needed.",
+        "precision": "Use the planned cuts. Check that the rim lies flat and leaves the opening clear.",
         "done": ""
       },
       "S:7": {

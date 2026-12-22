@@ -215,3 +215,6 @@ Local skill report (Dec 22): 215.9 mm roll, target 5 mm physical left/right marg
 
 ### BUILD-07 / PRINT-01 follow-up (2026-12-22)
 User explicitly confirms using the original cut cabinet pieces and wants the six new sink parts printed/cut at the already-designed dimensions, with adjustments made during assembly. SN1–SN6 must be selectable in print batch and remaining cuts without a measurement gate. Preserve all existing dimensions, IDs, grain, cut history, and saved layouts; no automatic repack or print. Replace the redundant tracing task with a normal loose fit during assembly. Other truly unmeasured parts remain blocked.
+
+
+- **UI-25 (2026-12-22):** Every saved remaining-cut layout rectangle and matching table row must show a readable tooltip on hover/focus (human part name, furniture, placed dimensions in mm and inches, marks, material/grain, status, special fit/paint notes). Click/tap or Enter opens the exact piece's inspector, with saved layout dimensions clearly separated from catalog nominal dimensions. Cardstock/custom/old entries get their own detail view. No hover, inspection or navigation may modify or repack a saved layout. In walkthroughs prioritize the actual highlighted joint from an unobstructed default camera; use a two-column work surface on desktop with fit cues and completion beside the 3D drawing, stacking on small screens.
