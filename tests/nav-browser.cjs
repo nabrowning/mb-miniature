@@ -16,6 +16,15 @@ const assert=require('node:assert/strict');
   await page.goto(url+'#/cut/structure/sheet-1');await page.reload();await page.locator('#cutBoard').waitFor();
   assert.equal(await crumbs(),1);assert.match(await page.locator('.breadcrumbs').innerText(),/Sheet 1/);
 
+  // A link pasted into an already-open tab (no reload) opens that page, and Back returns.
+  await page.goto(url+'#/build');await page.reload();await page.locator('.home-grid').waitFor();
+  await page.goto(url+'#/pieces-to-cut/card');await page.locator('#panel h2').filter({hasText:'Pieces to cut'}).waitFor();
+  assert.match(await page.locator('[data-remaining-material="card"]').getAttribute('class'),/active/);
+  await page.goto(url+'#/pieces/M%3AGL2');await page.locator('[data-catalog-piece="M:GL2"][aria-pressed="true"]').waitFor();
+  await page.goBack();await page.locator('#panel h2').filter({hasText:'Pieces to cut'}).waitFor();
+  await page.goBack();await page.locator('.home-grid').waitFor();assert.equal(await hash(),'#/build');
+  await page.goForward();await page.locator('#panel h2').filter({hasText:'Pieces to cut'}).waitFor();
+
   // Search finds a tool, opens its steps, and the step has a real URL.
   await page.goto(url+'#/build');await page.reload();await page.locator('.home-grid').waitFor();
   await page.keyboard.press('Control+k');

@@ -2770,7 +2770,7 @@ function syncRoute(){
  const next=routeSnapshot(),old=history.state?.mb;
  if(old&&JSON.stringify(old.route)===JSON.stringify(next.route)){history.replaceState({...history.state,mb:next},'',location.href);return;}
  if(old)history.replaceState({...history.state,mb:{...old,scrollY:globalThis.scrollY||0,scrollX:globalThis.scrollX||0,cutX:$('cutViewport')?.scrollLeft||0,cutY:$('cutViewport')?.scrollTop||0,catalogView:catalogListView()||old.catalogView}},'',location.href);
- const n=old?(history.state.mbIndex||0)+1:0;maxRouteIndex=n;
+ const n=old?(history.state.mbIndex||0)+1:0;maxRouteIndex=routeIndex=n;
  history[old?'pushState':'replaceState']({mb:next,mbIndex:n},'',routeHash(next.route));
 }
 function routeFromHash(){
@@ -2824,13 +2824,19 @@ function refreshBreadcrumbs(){
  const html=breadcrumbs(),el=document.querySelector('.breadcrumb-bar');
  if(el)el.outerHTML=html;else if(html)$('panel').insertAdjacentHTML('afterbegin',html);
 }
-let maxRouteIndex=globalThis.history?.state?.mbIndex||0;
+let maxRouteIndex=globalThis.history?.state?.mbIndex||0,routeIndex=maxRouteIndex;
 function goPrimary(target){
  resetGuideCamera();animationFocus=false;page=target;guideMode='';sceneSelection='';
  if(target==='cut'){row=unit='all';selectedPart='';sheet=0;}
  render();window.scrollTo(0,0);
 }
-window.addEventListener('popstate',e=>{if(applyRoute(e.state)){$('returnView').hidden=true;}});
+// A link typed, pasted or clicked into an open tab arrives as a popstate with no app state: route it from the hash and give it a place in the app's history.
+function routePopState(state){
+ if(state?.mb){if(!applyRoute(state))return false;routeIndex=state.mbIndex||0;return true}
+ const r=routeFromHash();if(!r||!applyRoute(r))return false;
+ routeIndex=maxRouteIndex=routeIndex+1;history.replaceState({mb:routeSnapshot(),mbIndex:routeIndex},'',location.href);refreshBreadcrumbs();return true;
+}
+window.addEventListener('popstate',e=>{if(routePopState(e.state))$('returnView').hidden=true;});
 // The More menu is an overlay: close it on any outside click or Escape.
 document.addEventListener('click',e=>{const m=$('nav').querySelector?.('details.nav-tools[open]');if(m&&!m.contains(e.target))m.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('nav').querySelector?.('details.nav-tools[open]');if(m)m.open=false}});
