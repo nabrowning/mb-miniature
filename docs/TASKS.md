@@ -23,7 +23,12 @@ Each session edits only its own section. Log bugs found in another area under th
 - (owned by packing session)
 
 ## Build content
-- (owned by build content session)
+- [x] Missing build number 10: on Dec 14 (2d60101) #10 was the kitchen right wall, which the default cutaway view hid with its label; the later UI-15 fix added the picker but never the label. Now all 25 numbered components label the cutaway and full-wall 3D scene (`tests/build-integrity.mjs`). The no-walls view still hides wall labels on purpose; the picker covers them.
+- [x] Integrity test: every guide step names a real piece (cut part, hardware or modeled shape), no retired piece is in an active step, every active piece is installed by a step, architecture prerequisites come earlier in `stepOrder`.
+- [x] Sink redesign (BUILD-07) already implemented: SN1–SN6, clay liner SC1, pipe SP1, 17-step guide, isolated cut board. Dimensions match S5/S1–S3; no recut.
+- [x] Garden frame (ARCH-11) already implemented: 8 whole-mm strips, grain along length, card triangles, strength check before plastic. Model sizes match the cut list.
+- [ ] Sink door hinges: upper fabric tab lands on S2/S3 inside front corner where SN2 is glued. Moving both tabs below SN1 (no new cuts).
+- [ ] Staples as magnet contact (Natalie): record in magnet guidance.
 
 ## Nav/search
 - (owned by nav session)
