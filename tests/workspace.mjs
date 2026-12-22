@@ -1,5 +1,6 @@
 // Render and state smoke test. No layout engine or browser events.
 import fs from 'node:fs';
+import '../print-batch.js';
 import assert from 'node:assert/strict';
 const nodes=new Map(),records=new Map();
 globalThis.localStorage={getItem:k=>records.get(k),setItem:(k,v)=>records.set(k,v)};

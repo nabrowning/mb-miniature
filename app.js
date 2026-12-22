@@ -40,7 +40,7 @@ let sceneSelection='',guideMode='';
 let structureView=false, structureFloors='lifted', structureWalls='full';
 const buildNumber=id=>(p.buildGuide?.projectOrder||p.buildGuide.order.map(id=>({id}))).findIndex(v=>v.id===id)+1;
 const nextBuild=()=> (p.buildGuide?.order||[]).find(id=>!unitBuilt(id));
-const tabs=[['full','Full miniature'],['remaining','Pieces to cut'],['work','What can I do now?'],['floor','Floor plan'],['elev','Front views'],['cut','Cutting plans'],['pieces','All pieces'],['distress','Distress & sort'],['edit','Design & fit'],['progress','Progress'],['notes','Design notes'],['drawers','Drawer build']];
+const tabs=[['full','Full miniature'],['remaining','Pieces to cut'],['print','Print batch'],['work','What can I do now?'],['floor','Floor plan'],['elev','Front views'],['cut','Cutting plans'],['pieces','All pieces'],['distress','Distress & sort'],['edit','Design & fit'],['progress','Progress'],['notes','Design notes'],['drawers','Drawer build']];
 const buttons=(a,key,v)=>'<div class="controls">'+a.map(([k,t])=>'<button data-key="'+key+'" data-value="'+esc(k)+'" class="'+(String(v)===String(k)?'active':'')+'">'+esc(t)+'</button>').join('')+'</div>';
 const rect=(x,y,w,h,c,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" fill="'+c+'" stroke="#817b6d" stroke-width=".55" '+extra+'/>';
 const line=(x,y,X,Y,c='#596e60',w=1)=>'<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';
@@ -1303,7 +1303,7 @@ function catalogDetail(){
  const a=catalogItems().find(v=>v.key===catalogKey);if(!a)return '<p class="muted">Select a result to see exactly where it goes.</p>';
  const grain=p.grain?.[a.key],finish=p.finishes?.distressActions?.pieces[a.key],exposure=p.finishes?.faceSorting?.pieces[a.key],labels={distress:'DISTRESS',check:'CHECK FIT FIRST',optional:'OPTIONAL PAINT WEAR',later:'LATER',skip:'NO DISTRESS'},status=a.retired?'Superseded — do not use':a.status==='existing'?'Already built':a.stock==='plastic'?'Clear plastic':reworkKeys.has(a.key)?'Use sound replacement only':a.stock==='joinery'?'New 3 mm scrap support':a.status==='partial'?'Fridge partly assembled — inspect first':a.uid==='M'?'Walls · test without glue first':'Balsa';
  const q=catalogGeometry(a)||{key:a.id,x:0,y:0,z:0,size:[a.w,a.h,a.t],shape:'box'};
- return '<div class="catalog-detail-card">'+pieceButton(a)+'<h3>'+esc(a.unit+' · '+a.id)+'</h3>'+(!a.retired?'<label class="catalog-availability">Availability <select data-work-availability="'+esc(a.key)+'">'+[['present','Have it'],['missing','Missing'],['unknown','Not checked']].map(([k,t])=>'<option value="'+k+'" '+(workAvailability(a.key)===k?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+'<div class="catalog-overview">'+dimensionThumbnail(q,catalogProjection(-32))+'<div><strong>'+esc(a.name)+'</strong><p>'+a.w+' × '+a.h+' × '+a.t+' mm · '+esc(status)+'</p>'+(grain?'<p><strong>Grain:</strong> '+esc(grain.axis==='x'?'along first dimension ('+a.w+' mm)':'along second dimension ('+a.h+' mm)')+' · '+esc(grain.priority)+'</p>':'')+(a.note?'<small>'+esc(a.note)+'</small>':'')+'</div></div><h3>Where it goes</h3><div id="catalogContext">'+catalogContext(a)+'</div><h3>How it attaches</h3><div id="catalogAssembly">'+catalogAssembly(a)+'</div><h3>Where to find the cutout</h3>'+catalogBoardCards(a)+'<details class="cut-fold" open><summary>Distress, exposed faces &amp; paint</summary>'+(finish?'<p><strong>'+esc(labels[finish.action])+'</strong> · '+esc(finish.note)+'</p>':'')+(exposure?'<p><strong>'+esc(exposure.faces===2?'Both faces / four long faces exposed':exposure.faces===1?'One broad face exposed':'Neither broad face exposed')+'</strong> · '+esc(exposure.note)+'</p>':'')+'<p>'+esc(p.finishes?.paintFaces?.[a.key]||'Check actual exposed faces.')+'</p></details></div>';
+ return '<div class="catalog-detail-card">'+pieceButton(a)+(!a.retired?printBatchButton(a.key):'')+'<h3>'+esc(a.unit+' · '+a.id)+'</h3>'+(!a.retired?'<label class="catalog-availability">Availability <select data-work-availability="'+esc(a.key)+'">'+[['present','Have it'],['missing','Missing'],['unknown','Not checked']].map(([k,t])=>'<option value="'+k+'" '+(workAvailability(a.key)===k?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+'<div class="catalog-overview">'+dimensionThumbnail(q,catalogProjection(-32))+'<div><strong>'+esc(a.name)+'</strong><p>'+a.w+' × '+a.h+' × '+a.t+' mm · '+esc(status)+'</p>'+(grain?'<p><strong>Grain:</strong> '+esc(grain.axis==='x'?'along first dimension ('+a.w+' mm)':'along second dimension ('+a.h+' mm)')+' · '+esc(grain.priority)+'</p>':'')+(a.note?'<small>'+esc(a.note)+'</small>':'')+'</div></div><h3>Where it goes</h3><div id="catalogContext">'+catalogContext(a)+'</div><h3>How it attaches</h3><div id="catalogAssembly">'+catalogAssembly(a)+'</div><h3>Where to find the cutout</h3>'+catalogBoardCards(a)+'<details class="cut-fold" open><summary>Distress, exposed faces &amp; paint</summary>'+(finish?'<p><strong>'+esc(labels[finish.action])+'</strong> · '+esc(finish.note)+'</p>':'')+(exposure?'<p><strong>'+esc(exposure.faces===2?'Both faces / four long faces exposed':exposure.faces===1?'One broad face exposed':'Neither broad face exposed')+'</strong> · '+esc(exposure.note)+'</p>':'')+'<p>'+esc(p.finishes?.paintFaces?.[a.key]||'Check actual exposed faces.')+'</p></details></div>';
 }
 function catalogPage(){
  const list=p.units.filter(u=>u.parts.length).map(u=>[u.id,u.name]).concat([['M','Walls']]);
@@ -1482,7 +1482,7 @@ function refreshAssembly(keepNav=false){
 function objectDetails(){
  if(!sceneSelection)return '';
  const obj=sceneObject(sceneSelection),groups=objectBoards(sceneSelection);
- return '<div class="object-detail" id="objectDetails">'+(by(sceneSelection)&&!p.buildGuide.guides[sceneSelection]?'<button data-browse="'+sceneSelection+'">Pieces & progress</button>':'')+'<div class="object-title"><h3>'+esc((buildNumber(sceneSelection)?buildNumber(sceneSelection)+' · ':'')+obj.name)+'</h3><button data-scene-clear aria-label="Clear selection">×</button></div>'+furnitureDesk(sceneSelection,groups)+(p.buildGuide.installation?.[sceneSelection]?'<details class="cut-fold"><summary>Where this furniture goes</summary>'+placementMap(sceneSelection)+'</details>':'')+(p.buildGuide.guides[sceneSelection]?'':assemblyGuide(sceneSelection))+(obj.note?'<p class="cut-hint">'+esc(obj.note)+'</p>':'')+(groups.length?'<details class="cut-fold" data-board-fold><summary>Cutting boards · '+groups.length+'</summary><p class="cut-hint">Teal highlights pieces left to cut. Green marks completed cuts.</p><div class="object-boards">'+groups.map(g=>{
+ return '<div class="object-detail" id="objectDetails">'+(by(sceneSelection)&&!p.buildGuide.guides[sceneSelection]?'<button data-browse="'+sceneSelection+'">Pieces & progress</button>':'')+'<div class="object-title"><h3>'+esc((buildNumber(sceneSelection)?buildNumber(sceneSelection)+' · ':'')+obj.name)+'</h3>'+(by(sceneSelection)&&by(sceneSelection).parts.length&&by(sceneSelection).status!=='existing'?'<button data-print-furniture="'+esc(sceneSelection)+'">Print this furniture</button>':'')+'<button data-scene-clear aria-label="Clear selection">×</button></div>'+furnitureDesk(sceneSelection,groups)+(p.buildGuide.installation?.[sceneSelection]?'<details class="cut-fold"><summary>Where this furniture goes</summary>'+placementMap(sceneSelection)+'</details>':'')+(p.buildGuide.guides[sceneSelection]?'':assemblyGuide(sceneSelection))+(obj.note?'<p class="cut-hint">'+esc(obj.note)+'</p>':'')+(groups.length?'<details class="cut-fold" data-board-fold><summary>Cutting boards · '+groups.length+'</summary><p class="cut-hint">Teal highlights pieces left to cut. Green marks completed cuts.</p><div class="object-boards">'+groups.map(g=>{
  const keys=new Set(g.hit.map(a=>a.key)),[w,h]=g.size;
  const art='<rect width="'+w+'" height="'+h+'" fill="#f3e6ce" stroke="#94836b" stroke-width=".6"/>'+g.all.map(a=>'<rect x="'+a.x+'" y="'+a.y+'" width="'+a.w+'" height="'+a.h+'" fill="'+(keys.has(a.key)?isCut(a)?'#dce4d6':'#5abdb6':'#e6e1d6')+'" stroke="'+(keys.has(a.key)?'#275b40':'#b9b4a8')+'" stroke-width="'+(keys.has(a.key)?.8:.3)+'"/>').join('');
  return '<button class="object-board" data-object-board="'+esc(g.board)+'" data-object-sheet="'+g.sheet+'" data-object-filter="'+esc(g.filter)+'"><svg viewBox="-2 -2 '+(w+4)+' '+(h+4)+'" aria-hidden="true">'+art+'</svg><span><strong>'+esc(g.title)+'</strong><small>'+g.hit.length+' pieces · '+g.hit.filter(isCut).length+' cut</small><small>'+esc(g.hit.map(a=>a.id).join(' · '))+'</small><span class="object-open">Open cutting plan →</span></span></button>';
@@ -1619,6 +1619,7 @@ else if(page==='floor')s='<h2>Floor plan</h2><label><input id="doors" type="chec
 else if(page==='elev')s='<h2>Front elevations</h2>'+buttons([['back','Back wall'],['left','Sink & bird wall'],['right','Right wall'],['garden','Garden lineup'],...units().map(u=>[u.id,u.name])],'wall',wall)+'<label><input id="doors" type="checkbox" '+(doors?'checked':'')+'> Open doors / storage preview</label>'+elevation()+(wall==='O'?'<p>Rear controls I; open grate K1–K9 on K10–K11. New door G1–G4 with plastic G5; old G is superseded. Dry-fit first.</p>':'');
 else if(page==='cut')s=cutting();
 else if(page==='remaining')s=remainingPage();
+else if(page==='print')s=printBatchPage();
 else if(page==='build')s=buildHome();
 else if(page==='work')s=workQueue();
 else if(page==='pieces')s=catalogPage();
@@ -1840,7 +1841,7 @@ function resume(autostart=false){
  }
 }
 function primaryNav(){
- const section=page==='full'?'full':['remaining','cut','pieces','distress'].includes(page)?'remaining':'build';
+ const section=page==='full'?'full':['remaining','cut','pieces','distress','print'].includes(page)?'remaining':'build';
  return '<div class="main-tabs">'+[['build','Build'],['full','Explore'],['remaining','Pieces']].map(([k,label])=>'<button data-primary-nav="'+k+'" aria-pressed="'+(section===k)+'" class="'+(section===k?'active':'')+'">'+label+'</button>').join('')+'</div><details class="nav-tools"><summary>More tools</summary>'+buttons(tabs.filter(([k])=>!['full','remaining'].includes(k)),'page',page)+'</details>';
 }
 function nextTask(key=''){
@@ -2082,7 +2083,7 @@ function repackRemaining(kind){
 function remainingCard(a){
  const d=saved.remainingSizes?.[a.key],measured=remainingMeasured(a);
  const size=measured&&validSize(a.w,a.h)?a.w+' × '+a.h+' mm ('+(a.w/25.4).toFixed(2)+' × '+(a.h/25.4).toFixed(2)+' in)':a.cut&&a.key==='M:M2'?'140 mm high (5.51 in) · actual width not recorded':a.cut&&validSize(a.w,a.h)?'~'+a.w+' × '+a.h+' mm (~'+(a.w/25.4).toFixed(2)+' × '+(a.h/25.4).toFixed(2)+' in) · cut, reference only':[(a.w??'measure'),(a.h??'measure')].join(' × ')+' mm · measure first';
- return '<div class="remaining-row" data-remaining-id="'+esc(a.key)+'"><label class="remaining-check"><input type="checkbox" data-remaining-cut="'+esc(a.key)+'" '+(a.cut?'checked':'')+'><span><b>'+esc(a.id)+'</b> · '+esc(a.name)+'<small>'+esc(size)+' · '+esc(a.unit||'')+' · '+esc(remainingMaterials[a.material])+(reworkKeys.has(a.key)?' · replacement':'')+'</small></span></label>'+
+ return '<div class="remaining-row" data-remaining-id="'+esc(a.key)+'"><label class="remaining-check"><input type="checkbox" data-remaining-cut="'+esc(a.key)+'" '+(a.cut?'checked':'')+'><span><b>'+esc(a.id)+'</b> · '+esc(a.name)+'<small>'+esc(size)+' · '+esc(a.unit||'')+' · '+esc(remainingMaterials[a.material])+(reworkKeys.has(a.key)?' · replacement':'')+'</small></span></label>'+printBatchButton(a.key)+
  (a.optional&&!a.cut?'<label><input type="checkbox" data-remaining-include="'+esc(a.key)+'" '+(a.include?'checked':'')+'> Need this piece</label>':'')+
  (a.choice&&!a.cut?'<label>Material <select data-remaining-choice="'+esc(a.key)+'">'+Object.entries(remainingMaterials).filter(([k])=>a.allowedMaterials.includes(k)).map(([k,v])=>'<option value="'+k+'" '+(a.material===k?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>':'')+
  (!a.cut&&a.existingBlank?'<p class="cut-hint">'+esc(a.note)+'</p>':!a.cut&&(a.measure||a.custom)?'<form class="remaining-measure" data-remaining-measure="'+esc(a.key)+'"><span>'+esc(a.note||'Enter your real size.')+'</span><label>First side (mm) <input type="number" min="2" max="2000" step="1" name="w" required value="'+esc(d?.[0]??a.w??'')+'"></label><label>Second side (mm) <input type="number" min="2" max="2000" step="1" name="h" required value="'+esc(d?.[1]??a.h??'')+'"></label><button type="submit">'+(d?'Update size':'Save measured size')+'</button>'+(a.custom?'<button type="button" data-remaining-remove="'+esc(a.key)+'">Remove</button>':'')+'</form>':'')+'</div>';
@@ -2108,7 +2109,7 @@ function remainingPage(){
  const mismatch=plan&&left.some(a=>remainingReady(a)&&!planned.has(a.key));
  const changed=plan&&plan.sheets.some(s=>s.size[0]!==remainingStock(s.material)[0]||s.size[1]!==remainingStock(s.material)[1]||s.axis!==remainingStock(s.material)[2]||s.pieces.some(q=>{const a=all.find(v=>v.key===q.key);if(!a)return true;if(a.cut)return false;const o=orientRemaining(a,s.material,s.axis);return a.material!==s.material||(!q.rotated||s.material!=='card'?q.w!==o.w||q.h!==o.h:q.w!==a.h||q.h!==a.w)}));
  const mats=kind==='card'?['card']:['thick','thin'];
- return '<div class="page-title"><h2>Pieces to cut</h2><p>Check off what you already cut. Nothing moves unless you choose to repack.</p></div><div class="links">'+['wood','card'].map(m=>'<button data-remaining-material="'+m+'" aria-pressed="'+(kind===m)+'" class="'+(kind===m?'active':'')+'">'+(m==='wood'?'Wood':'Cardstock')+'</button>').join('')+'<button data-key="page" data-value="pieces">Find any piece</button><button data-key="page" data-value="cut">Original cutting boards</button></div>'+
+ return '<div class="page-title"><h2>Pieces to cut</h2><p>Check off what you already cut. Nothing moves unless you choose to repack.</p></div><div class="links">'+['wood','card'].map(m=>'<button data-remaining-material="'+m+'" aria-pressed="'+(kind===m)+'" class="'+(kind===m?'active':'')+'">'+(m==='wood'?'Wood':'Cardstock')+'</button>').join('')+'<button data-key="page" data-value="print">Print batch →</button><button data-key="page" data-value="pieces">Find any piece</button><button data-key="page" data-value="cut">Original cutting boards</button></div>'+
  '<div class="cut-summary"><strong>'+left.length+' still to cut</strong><span>'+done.length+' checked off · '+left.filter(a=>!a.existingBlank&&!remainingReady(a)).length+' need measurements</span><progress value="'+done.length+'" max="'+Math.max(1,done.length+left.length)+'"></progress></div>'+
  '<div class="next-card"><div><h3>Your cutting layout</h3><p>'+(plan?'Saved layout · '+normalizeGap(plan.gap)+' mm gaps. Checks do not move pieces.':'Make a new layout when you are ready.')+'</p>'+gapSelector()+'</div><button class="primary" data-repack="'+kind+'">Repack remaining pieces</button></div>'+
  '<details class="cut-fold" '+(!plan?'open':'')+'><summary>Stock sizes &amp; grain</summary><p>Use an unmarked sheet or measure a clean rectangular offcut. Wood defaults are planning sizes; check real stock. For C1–C3 enter measured rectangular net blank sizes only after tracing actual parts; fold/doorway/rear relief cuts follow the architecture guide.</p>'+mats.map(m=>{const s=remainingStock(m);return '<form class="remaining-stock" data-remaining-stock="'+m+'"><b>'+esc(remainingMaterials[m])+'</b><label>Width (mm)<input type="number" name="w" min="2" max="2000" required value="'+(s[0]||'')+'"></label><label>Height (mm)<input type="number" name="h" min="2" max="2000" required value="'+(s[1]||'')+'"></label>'+(m==='card'?'':'<label>Grain <select name="axis"><option value="x" '+(s[2]==='x'?'selected':'')+'>↔ left to right</option><option value="y" '+(s[2]==='y'?'selected':'')+'>↕ top to bottom</option></select></label>')+'<button type="submit">Save size</button></form>'}).join('')+'</details>'+
@@ -2245,8 +2246,8 @@ function breadcrumbs(){
  let bits=[];
  if(page==='build')bits=['Build'];
  else if(page==='full'){bits=[nav('full','Explore')];if(sceneSelection){bits.push(guideMode?'<button data-crumb="object">'+esc(sceneObject(sceneSelection).name)+'</button>':esc(sceneObject(sceneSelection).name));if(guideMode)bits.push('Walkthrough'+(currentRoute().step!==undefined?' · step '+((guideMode==='architecture'?architectureOrderNumber(currentRoute().step):currentRoute().step+1)):''));}}
- else if(['cut','remaining','pieces','distress'].includes(page)){
-  bits=[nav('remaining','Pieces')];if(page==='remaining')bits.push(remainingMaterial==='card'?'Cardstock':'Wood');if(page==='cut')bits.push(nav('cut','Original cutting boards'),esc(boardTypes.find(v=>v[0]===board)?.[1]||board),'Sheet '+(sheet+1));if(page==='pieces')bits.push(nav('pieces','All pieces'),...(catalogKey?[esc(catalogKey)]:[]));if(page==='distress')bits.push('Distress & sort');
+ else if(['cut','remaining','pieces','distress','print'].includes(page)){
+  bits=[nav('remaining','Pieces')];if(page==='remaining')bits.push(remainingMaterial==='card'?'Cardstock':'Wood');if(page==='cut')bits.push(nav('cut','Original cutting boards'),esc(boardTypes.find(v=>v[0]===board)?.[1]||board),'Sheet '+(sheet+1));if(page==='pieces')bits.push(nav('pieces','All pieces'),...(catalogKey?[esc(catalogKey)]:[]));if(page==='distress')bits.push('Distress & sort');if(page==='print')bits.push('Print batch');
  }else bits=[nav('build','Build'),esc(tabs.find(v=>v[0]===page)?.[1]||page)];
  const back=globalThis.history?.state?.mbIndex>0?'<button data-browser-back aria-label="Go back">← Back</button>':'';
  const forward=globalThis.history?.state?.mbIndex<maxRouteIndex?'<button data-browser-forward aria-label="Go forward">Forward →</button>':'';
@@ -2286,6 +2287,100 @@ function preserveOriginalLayouts(){
 }
 preserveOriginalLayouts();
 resumePoint=readPoint();
+// Independent print batch: it never edits wood-board layouts, cut checks or build progress.
+let printBatchData; let printFilter='',printGroup='all',printShowCut=false,printError='';
+function printState(){
+ if(!printBatchData){
+  let data={};try{data=JSON.parse(localStorage.getItem('mb-miniature-print-batch-v1')||'{}')||{}}catch{}
+  printBatchData={selection:data.selection&&typeof data.selection==='object'?data.selection:{},settings:PrintBatch.config(data.settings||{}),layout:data.layout||null};
+ }
+ return printBatchData;
+}
+function persistPrint(){try{localStorage.setItem('mb-miniature-print-batch-v1',JSON.stringify(printState()))}catch{}}
+function printableItems(){
+ return remainingItems().filter(a=>!a.existingBlank).map(a=>{
+  const shape=a.uid==='W'&&/^WB[5-8]$/.test(a.id)||a.shape==='diagonal'?'diagonal':a.uid==='E'&&/^ES[1-3]$/.test(a.id)?'notch':
+   a.uid==='M'||a.uid==='C'&&!a.custom||a.uid==='J'?'blank':'rect';
+  const ready=remainingMeasured(a)&&validSize(a.w,a.h)&&Math.min(a.w,a.h)<=PrintBatch.width-2*printState().settings.margin;
+  return {...a,shape,ready};
+ });
+}
+function selectedPrintItems(all=printableItems()){
+ const st=printState();
+ return all.filter(a=>a.ready&&Number(st.selection[a.key])>0).map(a=>({...a,count:Math.min(20,Math.max(1,Math.floor(st.selection[a.key])))}));
+}
+function printAdd(key){const a=printableItems().find(a=>a.key===key);if(a?.ready){printState().selection[key]??=1;persistPrint();return true}return false}
+function printAddGroup(uid,includeCut=false){
+ const st=printState(),all=printableItems().filter(a=>a.uid===uid&&a.include&&(includeCut||!a.cut));
+ for(const a of all.filter(a=>a.ready))st.selection[a.key]??=1;
+ persistPrint();return all.filter(a=>!a.ready).length;
+}
+function printBatchButton(key){return !globalThis.PrintBatch?'':'<button data-print-add="'+esc(key)+'">Add to print batch</button>'}
+function printRows(all){
+ const st=printState(),q=printFilter.toLowerCase().trim(),matches=a=>(printGroup==='all'||a.uid===printGroup)&&(printShowCut||!a.cut||st.selection[a.key])&&[a.key,a.name,a.unit].join(' ').toLowerCase().includes(q);
+ const items=all.filter(matches);
+ const groups=[...new Set(items.map(a=>a.uid))];
+ return groups.map(uid=>{
+  const group=items.filter(a=>a.uid===uid),ready=group.filter(a=>a.ready);
+  return '<details class="cut-fold print-group" '+(printGroup!=='all'||q?'open':'')+'><summary><b>'+esc(group[0].unit)+'</b> · '+ready.filter(a=>st.selection[a.key]).length+' selected / '+ready.length+' printable</summary><div class="links"><button data-print-group="'+esc(uid)+'">Add all remaining</button><button data-print-group="'+esc(uid)+'" data-print-entire="1">Add entire item (incl. cut)</button></div>'+group.map(a=>'<label class="print-choice"><input type="checkbox" data-print-select="'+esc(a.key)+'" '+(st.selection[a.key]?'checked':'')+' '+(!a.ready?'disabled':'')+'><span><b>'+esc(a.key)+'</b> · '+esc(a.name)+'<small>'+esc(a.w+' × '+a.h+' mm · '+PrintBatch.material(a))+(a.cut?' · Cut already (reprint)':'')+(!a.ready?' · Measure or check roll width first':a.shape==='blank'?' · Blank; trace final shape':a.shape==='diagonal'||a.shape==='notch'?' · Includes trim guides':'')+'</small></span></label>').join('')+'</details>';
+ }).join('')||'<p>No matching pieces. Try another search or show already-cut pieces.</p>';
+}
+function printBatchPage(){
+ const st=printState(),all=printableItems(),selected=selectedPrintItems(all),invalid=Object.keys(st.selection).filter(k=>!selected.some(a=>a.key===k));
+ const groups=[...new Map(all.map(a=>[a.uid,a.unit]))],layout=st.layout,stale=layout&&layout.signature!==PrintBatch.pieceSignature(selected,st.settings);
+ const count=selected.reduce((n,a)=>n+a.count,0),copies=selected.reduce((n,a)=>n+a.count*(st.settings.both&&a.material!=='card'?2:1),0);
+ return '<div class="page-title"><h2>Print batch</h2><p>Choose pieces from different furniture and print them together on the JADENS 8½-inch roll. This does not change your wood layouts or cut progress.</p></div>'+
+ '<div class="print-columns"><section class="print-picker"><h3>Choose pieces</h3><label>Furniture <select id="printGroup"><option value="all">All furniture &amp; pieces</option>'+groups.map(([id,n])=>'<option value="'+esc(id)+'" '+(printGroup===id?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label> <label>Find a piece <input id="printSearch" type="search" value="'+esc(printFilter)+'" placeholder="Shelf, B7, sink…"></label><label><input id="printShowCut" type="checkbox" '+(printShowCut?'checked':'')+'> Show already-cut pieces for reprints</label><div id="printRows">'+printRows(all)+'</div></section>'+
+ '<section class="print-basket"><h3>My batch · '+count+' wood/card pieces</h3><p>'+copies+' paper templates'+(st.settings.both?' (front + back for wood)':'')+'</p>'+
+ (selected.length?'<div class="print-queue">'+selected.map(a=>'<div class="print-queued"><span><b>'+esc(a.key)+'</b> '+esc(a.unit+' · '+a.name)+'<small>'+esc(a.w+' × '+a.h+' mm · '+(a.w/25.4).toFixed(2)+' × '+(a.h/25.4).toFixed(2)+' in · '+PrintBatch.material(a))+'</small></span><label>Qty <input aria-label="Quantity '+esc(a.key)+'" type="number" min="1" max="20" step="1" value="'+a.count+'" data-print-count="'+esc(a.key)+'"></label><button aria-label="Remove '+esc(a.key)+'" data-print-remove="'+esc(a.key)+'">×</button></div>').join('')+'</div>':'<p class="muted">Add a whole item or choose individual pieces.</p>')+
+ (invalid.length?'<div class="notice">Some selections need measuring or are no longer active: '+invalid.map(k=>'<button data-print-remove="'+esc(k)+'">Remove '+esc(k)+'</button>').join(' ')+'</div>':'')+
+ '<div class="links"><button data-print-clear '+(!Object.keys(st.selection).length?'disabled':'')+'>Clear batch</button></div><h3>Paper settings</h3>'+
+ '<label>Gap <select id="printGap">'+[0,1,2,3].map(n=>'<option value="'+n+'" '+(st.settings.gap===n?'selected':'')+'>'+n+' mm</option>').join('')+'</select></label> <label>Edge margin (mm) <input id="printMargin" type="number" min="5" max="12" step=".5" value="'+st.settings.margin+'"></label>'+
+ '<label><input id="printBoth" type="checkbox" '+(st.settings.both?'checked':'')+'> Front + back templates for each wood piece</label><p class="muted">0 mm shares paper cut lines only; use 1–3 mm for handling room. Matching F/B templates mirror the cut guides. Flip the wood left to right; keep the top tick aligned. Grain arrows rotate with the pieces (gH = horizontal, gV = vertical). Cardstock prints once.</p>'+
+ '<div class="links"><button class="primary" data-print-optimize '+(!selected.length||invalid.length?'disabled':'')+'>Optimize print layout</button><button data-print-download '+(!layout||stale||invalid.length?'disabled':'')+'>Download printer-ready PDF</button><button data-print-nominal '+(!layout||stale||invalid.length?'disabled':'')+'>Nominal PDF</button></div>'+
+ (printError?'<p role="alert" class="notice">'+esc(printError)+'</p>':'')+
+ '<p class="muted">Printer-ready PDF: 215.9 mm (8½ in) wide, custom length, 100% scale, −4.5 mm X shift once (PD-A4 profile, Dec 22). Send directly to jadens-print; do not run roll_layout.py on it or apply a second offset. Nominal PDF has no correction. Check the 100 mm reference before cutting.</p></section></div>'+
+ (layout?'<section class="print-preview"><h3>Saved print layout</h3>'+(stale?'<p class="notice">Batch or settings changed. Layout remains fixed. Optimize again before downloading.</p>':'')+'<p><b>'+layout.pieces.length+' templates · '+layout.width+' × '+layout.length.toFixed(1)+' mm ('+(layout.length/25.4).toFixed(2)+' in of roll)</b> · '+layout.options.margin+' mm planned margins · '+layout.options.gap+' mm gaps</p><p class="muted">Full-size rectangular blanks are shown where actual final curves or holes must be traced. Verify against the build guide. A 20 mm feed-direction check is added only if it fits without using more paper.</p><div class="print-paper">'+PrintBatch.svg(layout)+'</div></section>':'');
+}
+function refreshPrintBatch(){
+ const open=new Set([...document.querySelectorAll('.print-group[open]')].map(d=>d.querySelector('[data-print-group]')?.dataset.printGroup));
+ const y=window.scrollY||0;
+ render();
+ for(const d of document.querySelectorAll('.print-group'))if(open.has(d.querySelector('[data-print-group]')?.dataset.printGroup))d.open=true;
+ window.scrollTo(0,y);
+}
+$('panel').addEventListener('click',e=>{
+ const d=e.target.closest('button')?.dataset;if(!d||!globalThis.PrintBatch)return;
+ if(d.printAdd){printError=printAdd(d.printAdd)?'':'This part needs a measured size or is retired. Check the Pieces list.';goPrimary('print');return}
+ if(d.printFurniture){const blocked=printAddGroup(d.printFurniture,true);printError=blocked?blocked+' piece(s) need measurements or do not fit the roll. Review their dimensions.':'';printGroup=d.printFurniture;goPrimary('print');return}
+ if(page!=='print')return;
+ const st=printState();
+ if(d.printGroup){const blocked=printAddGroup(d.printGroup,!!d.printEntire);printError=blocked?blocked+' piece(s) need measurements or do not fit; they were not added.':''}
+ else if(d.printRemove){delete st.selection[d.printRemove];printError=''}
+ else if('printClear'in d){st.selection={};printError=''}
+ else if('printOptimize'in d){try{const all=selectedPrintItems();if(all.length!==Object.keys(st.selection).length)throw Error('Remove or measure unavailable pieces first.');st.layout=PrintBatch.pack(all,st.settings);printError=''}catch(err){printError=err.message}}
+ else if('printDownload'in d||'printNominal'in d){
+  if(!st.layout||st.layout.signature!==PrintBatch.pieceSignature(selectedPrintItems(),st.settings))return;
+  const blob=new Blob([PrintBatch.pdf(st.layout,{shift:'printNominal'in d?0:-4.5})],{type:'application/pdf'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='jadens-pda4-miniature-'+('printNominal'in d?'nominal':'printer-ready')+'-'+Math.ceil(st.layout.length)+'mm.pdf';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);return;
+ }else return;
+ persistPrint();refreshPrintBatch();
+});
+$('panel').addEventListener('change',e=>{
+ if(page!=='print')return;
+ const t=e.target,d=t.dataset,st=printState();
+ if(d.printSelect){if(t.checked)printAdd(d.printSelect);else delete st.selection[d.printSelect]}
+ else if(d.printCount){if(!t.checkValidity())return;st.selection[d.printCount]=+t.value}
+ else if(t.id==='printGroup')printGroup=t.value;
+ else if(t.id==='printShowCut')printShowCut=t.checked;
+ else if(t.id==='printGap')st.settings.gap=+t.value;
+ else if(t.id==='printMargin'){if(!t.checkValidity())return;st.settings.margin=+t.value}
+ else if(t.id==='printBoth')st.settings.both=t.checked;
+ else return;
+ printError='';persistPrint();refreshPrintBatch();
+});
+$('panel').addEventListener('input',e=>{if(page==='print'&&e.target.id==='printSearch'){printFilter=e.target.value;$('printRows').innerHTML=printRows(printableItems())}});
+
 const initialRoute=globalThis.history?.state?.mb?globalThis.history.state:routeFromHash();
 if(!applyRoute(initialRoute)){if(resumePoint)resume(true);else {if(globalThis.history?.pushState)page='build';render();}}else if(!globalThis.history?.state?.mb){syncRoute();render();}
 

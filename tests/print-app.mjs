@@ -1,0 +1,36 @@
+import fs from 'node:fs';
+import '../print-batch.js';
+import assert from 'node:assert/strict';
+const nodes=new Map(),records=new Map();
+globalThis.localStorage={getItem:k=>records.get(k),setItem:(k,v)=>records.set(k,v)};
+const noop=()=>{};
+globalThis.document={getElementById(id){if(!nodes.has(id))nodes.set(id,{dataset:{},style:{},value:'',setAttribute:noop,addEventListener:noop,querySelector:noop,querySelectorAll:()=>[],scrollIntoView:noop,scrollTo:noop});return nodes.get(id)},addEventListener:noop,querySelectorAll:()=>[],querySelector:noop};
+Object.assign(globalThis,{window:globalThis,addEventListener:noop,scrollX:0,scrollY:0,scrollTo:noop,fetch:async()=>({ok:true,json:()=>JSON.parse(fs.readFileSync('project.json'))})});
+const source=fs.readFileSync('app.js','utf8');
+await Function('assert','return (async()=>{'+source+`
+
+const prior=JSON.stringify(saved);
+assert.equal(printAddGroup('E',true),0);
+assert.equal(Object.keys(printState().selection).length,9);
+assert.ok(printAdd('T:TL1'));
+assert.ok(printAdd('T:TL1'));
+assert.equal(Object.keys(printState().selection).length,10);
+assert.ok(!printAdd('W:WB1'),'retired piece cannot be added');
+assert.ok(!printAdd('M:M2'),'unmeasured wall cannot be added');
+assert.ok(!printAdd('S:SN1'),'unmeasured sink upgrade cannot be added');
+printState().selection['T:TL1']=2;printState().settings.both=true;
+const sel=selectedPrintItems();assert.equal(sel.length,10);
+printState().layout=PrintBatch.pack(sel,printState().settings);persistPrint();
+const original=JSON.stringify(printState().layout);
+assert.equal(printState().layout.pieces.length,22);
+assert.ok(printBatchPage().includes('Download printer-ready PDF'));
+printBatchData=undefined;
+assert.equal(JSON.stringify(printState().layout),original);
+printState().settings.gap=0;
+assert.ok(printBatchPage().includes('Batch or settings changed'));
+assert.equal(JSON.stringify(printState().layout),original);
+assert.equal(JSON.stringify(saved),prior);
+page='print';render();assert.ok($('panel').innerHTML.includes('Print batch'));
+assert.equal(routeHash(currentRoute()),'#/print');
+console.log('Passed print app canonical selection, holds, reprints, persistence, frozen layout and route; construction state untouched.');
+})()`)(assert);

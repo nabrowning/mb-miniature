@@ -1,0 +1,44 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict'),fs=require('node:fs');
+(async()=>{
+ const browser=await chromium.launch({...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),headless:true,args:['--no-sandbox']});
+ try{
+ const page=await browser.newPage({viewport:{width:1100,height:850},acceptDownloads:true});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(process.env.TEST_URL||'http://127.0.0.1:8765/');
+ await page.locator('h2').filter({hasText:'Build your miniature'}).waitFor();
+ await page.locator('[data-primary-nav="remaining"]').click();
+ const prior=await page.evaluate(()=>JSON.parse(localStorage.getItem('mb-miniature-v1')));
+ await page.locator('[data-value="print"]').last().click();
+ await page.locator('h2').filter({hasText:'Print batch'}).waitFor();
+ await page.locator('#printGroup').selectOption('E');
+ await page.locator('[data-print-group="E"][data-print-entire]').click();
+ let st=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mb-miniature-print-batch-v1')));
+ let state=await st();assert.equal(Object.keys(state.selection).length,9);
+ await page.locator('#printGroup').selectOption('T');
+ await page.locator('[data-print-select="T:TL1"]').check();
+ assert.equal(Object.keys((await st()).selection).length,10);
+ await page.locator('[data-print-count="T:TL1"]').fill('2');
+ await page.locator('[data-print-count="T:TL1"]').press('Tab');
+ await page.locator('#printBoth').check();
+ await page.locator('[data-print-optimize]').click();
+ state=await st();assert.equal(state.layout.pieces.length,22);
+ const layout=state.layout;
+ await page.reload();await page.locator('[data-print-download]').waitFor();
+ assert.deepEqual((await st()).layout,layout);
+ assert.ok(await page.locator('[data-print-download]').isEnabled());
+ const downloadPromise=page.waitForEvent('download');await page.locator('[data-print-download]').click();const download=await downloadPromise;
+ assert.ok(download.suggestedFilename().includes('printer-ready'));await download.saveAs('/tmp/mb-browser-print.pdf');
+ assert.ok(fs.readFileSync('/tmp/mb-browser-print.pdf','ascii').includes('X translation -4.5 mm once'));
+ await page.locator('#printGap').selectOption('0');
+ assert.deepEqual((await st()).layout,layout);assert.ok(await page.locator('[data-print-download]').isDisabled());
+ await page.locator('[data-print-optimize]').click();assert.equal((await st()).layout.options.gap,0);
+ await page.locator('[data-print-remove="T:TL1"]').click();
+ assert.ok(await page.locator('[data-print-download]').isDisabled());assert.equal((await st()).layout.pieces.length,22);
+ const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('mb-miniature-v1')));
+ assert.deepEqual(after,prior,'print work leaves all build data intact');
+ await page.goBack();await page.locator('h2').filter({hasText:'Pieces to cut'}).waitFor();await page.goForward();await page.locator('h2').filter({hasText:'Print batch'}).waitFor();
+ assert.deepEqual(errors,[]);
+ console.log('Passed browser group/individual choices, quantity, pairs, reload, actual PDF download, zero gap, stale layout guard, progress preservation, Back/Forward.');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,0 +1,203 @@
+// Millimetre-native roll templates; no printer-driver scale or offset correction.
+globalThis.PrintBatch=(()=>{
+ const width=215.9, pt=72/25.4, minLength=31.75, maxLength=1000;
+ const num=n=>+n.toFixed(4), ascii=s=>String(s).normalize('NFKD').replace(/[×]/g,'x').replace(/[–—]/g,'-').replace(/[^\x20-\x7e]/g,'');
+ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const valid=a=>Number.isInteger(a.w)&&Number.isInteger(a.h)&&Math.min(a.w,a.h)>=2;
+ const material=a=>a.material==='card'?'card':(a.t??(a.material==='thick'?3:1.5))+'mm';
+ const config=s=>({gap:[0,1,2,3].includes(+s.gap)?+s.gap:1,margin:Math.max(5,Math.min(12,Number.isFinite(+s.margin)?+s.margin:5)),both:!!s.both});
+ const pieceSignature=(items,s)=>JSON.stringify([config(s),items.map(a=>[a.key,a.name,a.unit,a.w,a.h,a.material,a.t,a.grain,a.shape,a.count]).sort((a,b)=>a[0].localeCompare(b[0]))]);
+ function pack(items,settings){
+  const options=config(settings),{gap,margin,both}=options,avail=width-2*margin;
+  if(!items.length)throw Error('Choose at least one piece.');
+  const templates=[];
+  for(const a of items){
+   if(!valid(a)||Math.min(a.w,a.h)>avail)throw Error(a.key+' cannot fit this roll or needs a measured size.');
+   const count=Math.max(1,Math.min(20,Math.floor(a.count||1)));
+   for(let i=1;i<=count;i++){
+    const tag=(a.id&&a.id.length>1?a.id:a.key)+(count>1?' #'+i:'');
+    const pair=templates.length+1;
+    for(const face of both&&a.material!=='card'?['F','B']:[''])templates.push({...a,tag,pair,face,serial:templates.length+1});
+   }
+  }
+  if(templates.length>600)throw Error('Too many templates for one batch. Split into smaller batches.');
+  // Bottom-left candidates with both rotations; choose shortest of several deterministic orders.
+  let best=null;
+  for(const sort of [
+   (a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h),
+   (a,b)=>b.w*b.h-a.w*a.h,
+   (a,b)=>Math.min(b.w,b.h)-Math.min(a.w,a.h),
+   (a,b)=>b.h-a.h,
+   (a,b)=>b.w-a.w
+  ]){
+   const placed=[];let bottom=0;
+   for(const a of [...templates].sort(sort)){
+    let choice=null;
+    for(const rotated of a.w===a.h?[false]:[false,true]){
+     const w=rotated?a.h:a.w,h=rotated?a.w:a.h;
+     if(w>avail+1e-7)continue;
+     const xs=[0,avail-w,...placed.flatMap(r=>[r.x+r.w+gap,r.x-w-gap])].filter(x=>x>=-1e-7&&x+w<=avail+1e-7);
+     for(const x0 of new Set(xs.map(num))){
+      const x=Math.max(0,x0);
+      // Find first gap between the explicitly intersecting horizontal intervals.
+      const cross=placed.filter(r=>x<r.x+r.w+gap-1e-6&&x+w+gap>r.x+1e-6).sort((a,b)=>a.y-b.y);
+      let y=0;for(const r of cross){if(y+h+gap<=r.y+1e-6)break;y=Math.max(y,r.y+r.h+gap)}
+      const score=[Math.max(bottom,y+h),y,x,rotated?1:0];
+      if(!choice||score.some((v,i)=>v<choice.score[i]-1e-6&&score.slice(0,i).every((u,j)=>Math.abs(u-choice.score[j])<1e-6)))choice={...a,x,y,w,h,originalW:a.w,originalH:a.h,rotated,score};
+     }
+    }
+    if(!choice)throw Error('Cannot fit '+a.key);
+    delete choice.score;placed.push(choice);bottom=Math.max(bottom,choice.y+choice.h);
+   }
+   if(!best||bottom<best.bottom)best={placed,bottom};
+  }
+  const pieces=best.placed.map(a=>({...a,x:num(a.x+margin),y:num(a.y+2)}));
+  const sheet={width,options,pieces,signature:pieceSignature(items,settings)};
+  const drawing=art(sheet);
+  sheet.length=Math.max(minLength,num(drawing.end+2));
+  if(sheet.length>maxLength)throw Error('This batch needs '+Math.ceil(sheet.length)+' mm. Split it into smaller batches (limit '+maxLength+' mm).');
+  return sheet;
+ }
+ function art(sheet){
+  const paths=[],texts=[],legend=[],outer=[];
+  let end=2, {margin,both}=sheet.options;
+  const line=(x,y,X,Y,weight=.2)=>paths.push({points:[[x,y],[X,Y]],weight});
+  const text=(x,y,s,size,vertical=false)=>texts.push({x,y,s:ascii(s),size,vertical});
+  const fits=(s,len,size)=>ascii(s).length*size*.64<=len;
+  for(const a of sheet.pieces){
+   const {x,y,w,h,rotated,originalW:W,originalH:H}=a;
+   const map=([u,v])=>{if(a.face==='B')u=W-u;return rotated?[x+H-v,y+u]:[x+u,y+v]};
+   const outline=[[0,0],[W,0],[W,H],[0,H],[0,0]];
+   const edges=outline.map(map);
+   for(let i=1;i<edges.length;i++)outer.push([edges[i-1],edges[i]]);
+   if(a.shape==='diagonal')paths.push({points:[[0,0],[W,H]].map(map),weight:.18});
+   if(a.shape==='notch'){
+    for(const [u,v,s,t] of [[0,0,1,1],[W,0,-1,1],[0,H,1,-1],[W,H,-1,-1]])paths.push({points:[[u+3*s,v],[u+3*s,v+3*t],[u,v+3*t]].map(map),weight:.18});
+   }
+   // Readable upright text; only the geometry and alignment marks are mirrored.
+   const vertical=h>w, long=vertical?h:w, short=vertical?w:h;
+   const id=a.tag+(a.face?' '+a.face:''), desc=a.shape==='diagonal'?'Triangular bracket':a.shape==='notch'?'Shelf panel':a.name.replace(/\s*\([^)]*\)\s*/g,' ').trim(), details=a.originalW+'x'+a.originalH+' '+material(a);
+   const grain=a.material==='card'?'none':a.grain, axis=rotated?(grain==='x'?'y':'x'):grain;
+   const grainText=grain==='x'||grain==='y'?' g'+(axis==='x'?'H':'V'):'';
+   const full=[id+' '+details+grainText,desc], labelSize=Math.min(2.4,(short-1.2)/2.5);
+   let label=full, size=labelSize;
+   if(size<1.5||!label.every(s=>fits(s,long-2,size))){
+    size=Math.min(1.9,(short-.55)/1.2);
+    const choices=[id+' '+desc+' '+details+grainText,id+' '+desc+' '+material(a)+grainText,id+' '+desc+grainText,id+' '+material(a)+grainText,id+grainText,id];
+    label=[choices.find(s=>fits(s,long-.7,size))||('#'+a.pair+a.face)];
+    if(!fits(label[0],long-.5,size))size=Math.max(.8,(long-.5)/(ascii(label[0]).length*.64));
+    if(!label[0].includes(desc)||!label[0].includes(material(a))||!label[0].includes(grainText))legend.push({tag:label[0]===id?id:label[0].startsWith('#')?label[0]:id,description:id+' | '+a.unit+' - '+desc+' | '+details+grainText});
+   }
+   let labelCenter=[x+w/2,y+h/2];
+   if(a.shape==='diagonal'){
+    label=[a.tag+(a.face?a.face:'')];size=Math.min(1.55,(W-1)*.48/(ascii(label[0]).length*.64));
+    if(size<1.2){label=['#'+a.pair+a.face];size=Math.min(1.35,(W-1)*.48/(ascii(label[0]).length*.64))}
+    labelCenter=map([W*.73,H*.23]); // Keep text on one triangle, not on the diagonal.
+    if(!legend.some(l=>l.description.startsWith(id+' | ')))legend.push({tag:label[0],description:id+' | '+a.unit+' - '+desc+' | '+details+grainText});
+   }
+   label.forEach((s,i)=>{
+    const offset=(i-(label.length-1)/2)*size*1.15;
+    text(labelCenter[0]+(vertical?offset:0),labelCenter[1]+(vertical?0:offset),s,size,vertical);
+   });
+   // Grain along original first or second side (rotated with paper geometry).
+   // Place arrow at an interior edge, or encode grain in legend for tiny parts.
+   if(grain==='x'||grain==='y'){
+    const horizontal=axis==='x';
+    if(a.shape!=='diagonal'&&(horizontal?h:w)>=7 && (horizontal?w:h)>=7){
+     const cx=horizontal?x+w/2:x+1.25,cy=horizontal?y+1.25:y+h/2,d=Math.min(4,(horizontal?w:h)/3);
+     if(horizontal){line(cx-d,cy,cx+d,cy,.15);line(cx+d,cy,cx+d-.8,cy-.55,.15);line(cx+d,cy,cx+d-.8,cy+.55,.15)}
+     else{line(cx,cy-d,cx,cy+d,.15);line(cx,cy+d,cx-.55,cy+d-.8,.15);line(cx,cy+d,cx+.55,cy+d-.8,.15)}
+    }else{
+     const msg='grain along '+(grain==='x'?W:H)+' mm'+(W===H?' ('+grain+' axis of original blank)':'');
+     let l=legend.find(v=>v.description.startsWith(id+' | '));
+     if(l)l.description+=' | '+msg;else if(!label.some(v=>v.includes(grainText)))legend.push({tag:id,description:id+' | '+desc+' | '+details+' | '+msg});
+    }
+   }
+   if(a.face){
+    // Same top datum survives left-right flip, even when the packed template rotates 90°.
+    const marks=[[W/2,0],[W/2,Math.min(1,H/3)]].map(map);paths.push({points:marks,weight:.3});
+   }
+   end=Math.max(end,y+h);
+  }
+  // Union touching collinear outlines (especially zero gap) so shared edges print once.
+  const grouped=new Map();
+  for(const [a,b] of outer){
+   const horizontal=Math.abs(a[1]-b[1])<1e-6,k=(horizontal?'h':'v')+':'+num(horizontal?a[1]:a[0]);
+   const t=horizontal?0:1,[lo,hi]=[a[t],b[t]].sort((x,y)=>x-y);
+   if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push([lo,hi]);
+  }
+  for(const [k,spans] of grouped){
+   const [axis,c]=k.split(':'),v=+c;
+   const merged=[];for(const [a,b] of spans.sort((a,b)=>a[0]-b[0])){
+    if(merged.length&&a<=merged.at(-1)[1]+1e-6)merged.at(-1)[1]=Math.max(b,merged.at(-1)[1]);else merged.push([a,b]);
+   }
+   for(const [a,b] of merged)axis==='h'?line(a,v,b,v,.22):line(v,a,v,b,.22);
+  }
+  // Fit a vertical 20 mm check in an existing 9×23 mm space if possible.
+  let verticalRef=false;
+  const xs=[margin,...sheet.pieces.map(a=>a.x+a.w+1)],ys=[2,...sheet.pieces.map(a=>a.y+a.h+1)];
+  for(const x of xs){
+   for(const y of ys){
+    if(x+9>width-margin||y+23>end||sheet.pieces.some(a=>x<a.x+a.w+0.5&&x+9>a.x-.5&&y<a.y+a.h+.5&&y+23>a.y-.5))continue;
+    line(x+2,y+1.5,x+2,y+21.5,.17);line(x+1,y+1.5,x+3,y+1.5);line(x+1,y+21.5,x+3,y+21.5);
+    text(x+5,y+11.5,'20 mm check',1.8,true);verticalRef=true;break;
+   }
+   if(verticalRef)break;
+  }
+  // Compact, conditional key for narrow pieces. Never print an extra full-size page.
+  end+=3;
+  if(both){text(width/2,end+1.3,'F = FRONT / B = BACK. Flip wood left-right; align top ticks and edges.',2.2);end+=4;}
+  const blanks=sheet.pieces.some(a=>['blank','notch','diagonal'].includes(a.shape));
+  if(blanks){text(width/2,end+1.1,'BLANKS: check final trim in build guide. Cut WB diagonals before freeing blanks.',2);end+=3.5;}
+  if(both){
+   // A pair has one piece description; combine identical entries when its
+   // paper orientation is also the same. Keep separate if grain differs.
+   for(let i=0;i<legend.length;i++){
+    const a=sheet.pieces.find(p=>p.face&&legend[i].description.startsWith(p.tag+' '+p.face+' | '));
+    if(!a)continue;
+    const other=a.face==='F'?'B':'F';
+    const normalized=legend[i].description.replace(a.tag+' '+a.face+' | ',a.tag+' F/B | ');
+    const j=legend.findIndex((v,k)=>k>i&&v.description.startsWith(a.tag+' '+other+' | ')&&v.description.replace(a.tag+' '+other+' | ',a.tag+' F/B | ')===normalized);
+    if(j>=0){legend[i]={tag:legend[i].tag.startsWith('#')?'#'+a.pair+' F/B':a.tag+' F/B',description:normalized};legend.splice(j,1)}
+   }
+  }
+  if(legend.length){
+   text(width/2,end+1.1,'Piece key - dimensions in mm; arrows show grain.',2.2);end+=3.5;
+   const cell=(width-2*margin)/2,cap=Math.floor((cell-2)/(1.8*.64));
+   const wrap=s=>{let out=[],row='';for(const word of ascii(s).split(/\s+/)){if(row.length+word.length+1>cap&&row){out.push(row);row=''}row+=(row?' ':'')+word}if(row)out.push(row);return out};
+   for(let i=0;i<legend.length;i+=2){
+    const a=[legend[i],legend[i+1]].filter(Boolean).map(l=>wrap(l.tag+' : '+l.description));
+    a.forEach((rows,j)=>rows.forEach((s,k)=>text(margin+cell*(j+.5),end+1.3+k*2.3,s,1.8)));
+    end+=Math.max(...a.map(r=>r.length))*2.3+1;
+   }
+  }
+  // A short independent across-roll reference verifies file/driver scale on each batch.
+  end+=2;line(margin,end,margin+100,end,.17);line(margin,end-1,margin,end+1);line(margin+100,end-1,margin+100,end+1);
+  text(margin+142,end,'100 mm check | actual size',2);end+=1.5;
+  return {paths,texts,end,verticalRef};
+ }
+ function svg(sheet){
+  const {paths,texts}=art(sheet);
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+sheet.length+'" role="img" aria-label="Optimized print roll preview" style="background:white;width:100%;height:auto;display:block"><g fill="none" stroke="black">'+paths.map(p=>'<polyline points="'+p.points.map(x=>x.join(',')).join(' ')+'" stroke-width="'+p.weight+'"/>').join('')+'</g>'+texts.map(t=>'<text x="'+t.x+'" y="'+t.y+'" dominant-baseline="central" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="'+t.size+'" fill="black"'+(t.vertical?' transform="rotate(90 '+t.x+' '+t.y+')"':'')+'>'+escape(t.s)+'</text>').join('')+'</svg>';
+ }
+ function pdf(sheet,{shift=-4.5}={}){
+  if(![0,-4.5].includes(shift))throw Error('Unsupported printer correction');
+  const {paths,texts}=art(sheet), H=sheet.length, f=v=>num(v*pt), p=([x,y])=>f(x+shift)+' '+f(H-y);
+  const quote=s=>ascii(s).replace(/[\\()]/g,'\\$&');
+  let stream='0 G 0 g\n'+paths.map(a=>f(a.weight)+' w '+a.points.map((v,i)=>p(v)+(i?' l':' m')).join(' ')+' S').join('\n')+'\n';
+  // Helvetica width estimate is intentionally conservative. PDF text stays searchable.
+  for(const t of texts){
+   const size=f(t.size),offset=t.s.length*size*.27;
+   const baseline=-size*.32;
+   const x=f(t.x+shift),y=f(H-t.y);
+   stream+='BT /F1 '+size+' Tf '+(t.vertical?'0 -1 1 0 '+num(x+baseline)+' '+num(y+offset):'1 0 0 1 '+num(x-offset)+' '+num(y+baseline))+' Tm ('+quote(t.s)+') Tj ET\n';
+  }
+  const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+f(width)+' '+f(H)+'] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream','<< /Title (JADENS PD-A4 miniature templates) /Subject ('+(shift?'Printer-ready; X translation -4.5 mm once; X/Y scale 1.0; do not apply correction again':'Nominal; no correction; apply current local printer profile once')+') >>'];
+  let result='%PDF-1.4\n',offsets=[0];
+  objects.forEach((o,i)=>{offsets.push(result.length);result+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+  const start=result.length;
+  result+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R /Info 6 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
+  return new TextEncoder().encode(result);
+ }
+ return {width,valid,material,config,pieceSignature,pack,art,svg,pdf};
+})();
