@@ -40,7 +40,7 @@ Each session edits only its own section. Log bugs found in another area under th
 
 ## Build content
 - [x] Missing build number 10: on Dec 14 (2d60101) #10 was the kitchen right wall, which the default cutaway view hid with its label; the later UI-15 fix added the picker but never the label. Now all 25 numbered components label the cutaway and full-wall 3D scene (`tests/build-integrity.mjs`). The no-walls view still hides wall labels on purpose; the picker covers them.
-- [x] Integrity test: every guide step names a real piece (cut part, hardware or modeled shape), no retired piece is in an active step, every active piece is installed by a step, architecture prerequisites come earlier in `stepOrder`.
+- [x] Integrity test: every guide step names a real piece (cut part, hardware or modeled shape), no retired piece is in an active step, every active piece is installed by a step, furniture steps only wait on earlier steps, architecture prerequisites come earlier in `stepOrder`. Verified live (79369dc): 25/25 labels, sink hinges below SN1, shelves left, no console errors.
 - [x] Sink redesign (BUILD-07) already implemented: SN1–SN6, clay liner SC1, pipe SP1, 17-step guide, isolated cut board. Dimensions match S5/S1–S3; no recut.
 - [x] Garden frame (ARCH-11) already implemented: 8 whole-mm strips, grain along length, card triangles, strength check before plastic. Model sizes match the cut list.
 - [x] Sink door hinges: the upper fabric tab landed on S2/S3's inside front corner exactly where SN2 is glued. Both tabs now sit below SN1 (`tabAt` in `p.hinges.doors.S`), drawn with SN1/SN2 ghosted; no piece sizes changed. Test checks every side-hinge landing is bare wood.

@@ -77,6 +77,12 @@ for(const [id,doors] of Object.entries(p.hinges.doors)){
 }
 assert.ok(landings>=20);
 
+// Furniture steps only wait on earlier steps of the same guide, and every step has a rule.
+for(const [uid,list] of Object.entries(p.buildGuide.guides))list.forEach((_,i)=>{
+ const rule=p.adaptiveBuild.rules[uid+':'+i];assert.ok(rule,uid+':'+i+' has an adaptive rule');
+ for(const d of rule.requires){assert.ok(p.adaptiveBuild.rules[d],uid+':'+i+' requires unknown '+d);const [du,di]=d.split(':');if(du===uid)assert.ok(Number(di)<i,uid+':'+i+' waits on a later step '+d);}
+});
+
 // Wall shelves go LEFT of the kitchen window (ARCH-08); model and text must agree.
 const shelves=by('W'),kitchenWin=p.architecture.finishToday.preview.window;
 assert.ok(shelves.x+shelves.w<=bg.backWallX+kitchenWin.start,'wall shelves sit left of the window');
