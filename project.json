@@ -1861,16 +1861,17 @@
     "2026-12-14: Base cutting is underway. Keep BASE1/BASE2 unchanged. Thick cardstock backing and folded 20 mm wall-corner strips; optional underside seam reinforcement and craft-stick fallback after stiffness check. No new wood cuts.",
     "2026-12-14: User requested S4 as four straight-cut pieces. Default S4a 45 × 8, S4b 45 × 10, S4c 8 × 14, S4d 7 × 14 (3 mm). Same 45 × 32 footprint and opening at (8,8), 30 × 14. Original S4 blank retained; independent scrap board, 1 mm gaps.",
     "2026-12-21: Finish-today architecture supersedes separate bird window and swinging garden door. Old opening parts are historical; use actual artwork, fixed trim, card feet, wood frames with raw plastic, open front and optional removable top. Architecture step indices 0–21 are historical; new steps start at 22. Furniture dimensions and old cut records unchanged.",
-    "2026-12-21 live build: M1/M3 ~151 × 140, M2 height 140 and nominal width 226; three blanks cut, M2 actual window hole cut and fits. Both artworks trimmed; kitchen inset trim both sides and floral backsplash. Working arched bird door replaces fixed plan; BD1 58 × 108 × 3 with 48 × 81 artwork inset, swing garden. Confirm real opening and clearances before cutting M1. Kitchen extension two glued craft sticks, approx 18 mm; exact width and placement not measured. Floors remain loose. Shelves cut, sink partly built, kitchen mostly assembled; no inferred step completions."
+    "2026-12-21 live build: M1/M3 ~151 × 140, M2 height 140 and nominal width 226; three blanks cut, M2 actual window hole cut and fits. Both artworks trimmed; kitchen inset trim both sides and floral backsplash. Working arched bird door replaces fixed plan; BD1 58 × 108 × 3 with 48 × 81 artwork inset, swing garden. Confirm real opening and clearances before cutting M1. Kitchen extension two glued craft sticks, approx 18 mm; exact width and placement not measured. Floors remain loose. Shelves cut, sink partly built, kitchen mostly assembled; no inferred step completions.",
+    "2026-12-21 later build: BD1 cut (nominal 58×108×3), arch cut and bird fits; M1 doorway cut down to base, first line 12 mm from front, width actual door + about 2 mm, 1 mm top gap. Flat fit confirmed photograph. No hinge, trim, permanent door art, or wall glue. User wants function first; all build measurements mm AND inches. Off-white structural wallpaper liners under entire floors, C1/C2 butt joint if card short, C3 garden; rear M2 ties proposed and not cut. Confirm real sheets and corner folds."
   ],
   "wallParts": [
     [
       "M1",
-      "Shared wall blank — cut",
+      "Shared wall — doorway cut and fitted",
       151,
       140,
       3,
-      "Cut to approximately 151 × 140 mm with vertical grain. Door opening NOT cut. Build and fit the actual door first.",
+      "Cut approximately 151 × 140 mm; M1 doorway cut to base, first cut 12 mm from front. Door fits flat; no recut.",
       "walls"
     ],
     [
@@ -2118,11 +2119,11 @@
     ],
     [
       "BD1",
-      "Bird door wood blank",
+      "Bird door blank — cut and arch fitted",
       58,
       108,
       3,
-      "Cut the rectangular blank, vertical grain along 108 mm. Trace the actual 48 × 81 mm arch inside it; snug fit, sand to size. Door blank NOT confirmed cut.",
+      "Nominal 58 × 108 × 3 mm; cut, arch cut, bird fits. No trim or hinge confirmed.",
       "wallTrim"
     ]
   ],
@@ -6945,9 +6946,10 @@
         "M:M2",
         "M:M3",
         "W:W1",
-        "W:W2"
+        "W:W2",
+        "M:BD1"
       ],
-      "condition": "Base complete, all three blanks cut, M2 opening cut and artwork fits. Both artworks trimmed; both floors loose; right floor extension assembled. Shelf boards cut, brackets not individually confirmed. Most kitchen furniture assembled; sink partly assembled; wall shelves unassembled. No door blank or doorway cut confirmed."
+      "condition": "Base, M1/M2/M3 blanks, M2 window opening, BD1 blank and its arch, and M1 doorway cut and fitted flat. Both artworks trimmed. Both floors loose; kitchen extension assembled. Shelf boards cut; brackets individually unconfirmed. Sink partly assembled; kitchen mostly assembled. No cardstock cuts or permanent wall/door glue confirmed."
     }
   },
   "thinSheetPlan": [
@@ -12589,7 +12591,7 @@
       },
       {
         "id": "kitchenFloor",
-        "note": "Extension made from two glued craft sticks; both floors remain loose."
+        "note": "Right extension made. Full even cardstock layer underneath; both floors still loose."
       },
       {
         "id": "gardenFloor",
@@ -12597,15 +12599,15 @@
       },
       {
         "id": "M:M3",
-        "note": "Blank cut; test extended floor and fridge before glue."
+        "note": "Blank cut; fit matching kitchen liner and floor flap before standing."
       },
       {
         "id": "M:M1",
-        "note": "Blank cut; make and fit bird door before opening."
+        "note": "Doorway cut. Trace off-white cardstock wall liner with folded floor backing."
       },
       {
         "id": "M:M2",
-        "note": "Blank and kitchen window opening already cut."
+        "note": "Window opening cut and fits; tie rear cardstock tabs to solid wood. Artwork and trim later."
       },
       {
         "id": "facade",
@@ -12653,7 +12655,7 @@
       },
       {
         "id": "birdWindow",
-        "note": "Same working bird door; 58 × 108 mm wood leaf, actual artwork inset. Fit before cutting divider."
+        "note": "Door and M1 doorway cut; flat fit confirmed. Hang after cardstock/walls/floors are set; art and trim later."
       },
       {
         "id": "kitchenWindow",
@@ -12661,7 +12663,7 @@
       },
       {
         "id": "gardenDoor",
-        "note": "Same working bird door; 58 × 108 mm wood leaf, actual artwork inset. Fit before cutting divider."
+        "note": "Door and M1 doorway cut; flat fit confirmed. Hang after cardstock/walls/floors are set; art and trim later."
       },
       {
         "id": "W",
@@ -17417,7 +17419,7 @@
     "verification": "All 29 rectangular pieces, no volume overlaps, connected explicit glue graph. Stock thickness and actual floor fit remain provisional. Side template has 7:24 slope; calibrate printing before use."
   },
   "architecture": {
-    "status": "Build update: base and wall blanks cut, floor extension made, kitchen window opening cut and fitted. Next: make the hinged bird door before cutting M1.",
+    "status": "Current work: trace and fit off-white cardstock liners for M1/M3 and both floors; tie in M2 at the rear. Base, walls, kitchen window hole, bird door and M1 doorway are cut. Keep loose until the lining fits.",
     "stock": [
       98,
       148
@@ -17429,7 +17431,7 @@
       "glass": "#b8dce0",
       "base": "#ad9578"
     },
-    "style": "Open front; three wood walls; inset kitchen artwork with wood trim both sides and yellow floral backsplash below; one working, outward-swinging bird door with arched artwork in a rectangular wood leaf. Garden left and rear clear plastic on timber frames.",
+    "style": "Open front; three balsa walls with off-white cardstock lining as reinforcement; inset kitchen artwork with two-sided trim and yellow floral backsplash later; working bird door; raw plastic garden left/rear frames.",
     "openings": {
       "M1": [],
       "M2": [],
@@ -17833,46 +17835,46 @@
         "optional": false
       },
       {
-        "title": "Stand M1 on the base",
+        "title": "Stand M1 with lined floor backing",
         "object": "M:M1",
         "parts": [
           "M1"
         ],
-        "action": "Put a thin line of wood-compatible glue on the bottom edge of M1 and place it on the divider mark. Glue the outer upright and horizontal faces of each folded card foot to M1 and the base respectively. Put the square and two dry blocks against M1; keep them free of glue.",
-        "check": "M1 sits on the base, not on either floor. Check it is upright from both directions. Let the glue set before taking the blocks away. Floors remain loose.",
+        "action": "After attaching both M1 face liners and fitting their floor flaps without glue, stand M1 on the base mark. Glue the wood bottom edges to bare base. Glue the horizontal card flaps flat to base on each side (no glue to loose floors yet). Use dry square/blocks until set.",
+        "check": "No card overlaps under the floors, no upright flap across doorway. M1 upright from both directions. Floors remain loose.",
         "visual": "standM1",
         "optional": false
       },
       {
-        "title": "Stand M2 and strengthen the rear corner",
+        "title": "Stand M2 and tie rear corners",
         "object": "M:M2",
         "parts": [
           "M1",
           "M2"
         ],
-        "action": "Put M2 behind the kitchen with its bottom on the base and left section touching the rear edge of M1. Check the tops are even. Glue M2 bottom to base and M1 rear edge to M2 inside face. Fold a 20 mm strip of card into 10 mm flaps; glue to the two inside faces at the solid rear corner. Hold square with dry blocks.",
-        "check": "M2 cannot lean; the window remains clear. Let glue set. The corner brace touches wood only, not artwork.",
+        "action": "M2 sits behind M1 with bottom on base. Glue M2 bottom to base and M1 rear edge to M2 inside face, wood-to-wood. Fold retained cardstock tabs onto solid M2 inside surface; use relief slits where folds meet, keep clear of window. If tabs fail to reach, add a separate folded card strip. Keep art loose for now.",
+        "check": "Check square and even tops; no overlap under floor, no card blocking window. Let set.",
         "visual": "standM2",
         "optional": false
       },
       {
-        "title": "Fit and glue the kitchen right wall",
+        "title": "Stand M3 with the matching liner",
         "object": "M:M3",
         "parts": [
           "M2",
           "M3"
         ],
-        "action": "Place M3 outside the right floor edge. Put the fridge and counters in without glue; open doors/drawers. If needed, shift M3 on the spare base ledge before marking. Glue its bottom to base and back edge to M2 inside face. Add a folded 20 mm card brace in the solid rear corner; hold square.",
-        "check": "Fridge and furniture fit; tops even; no front wall. Let glue set. If the fit fails, adjust the wall before gluing.",
+        "action": "Test M3 against actual extended kitchen floor and loose fridge/counters. Glue M3 bottom to base, back edge to M2 inside wood, and matching liner/flap onto base. Fold rear tab to solid M2 or use separate card tie. Underfloor card meets C1/infill edge-to-edge, not overlapped.",
+        "check": "Door and furniture clearance checked with real pieces; walls square. Let glue set.",
         "visual": "standM3",
         "optional": false
       },
       {
-        "title": "Glue both finished floors",
+        "title": "Glue both loose finished floors",
         "object": "mainBase",
         "parts": [],
-        "action": "Put both floors over the folded feet without glue first. If they rock, add thin card shims to the unraised areas until level. Spread a thin layer of glue on the UNDERSIDE of each floor where it touches base/card. Lower each into its traced position against M1; press flat with gentle even weight.",
-        "check": "Both floors are flat and level and do not push M1 sideways. Keep glue off finished faces and door. Let glue set.",
+        "action": "Fit floors on same-thickness cardstock first. Fill any gap in card coverage with matching card edge-to-edge. Check no rock and recheck door lower clearance. Glue underside of floors onto card after walls set. Press flat gently.",
+        "check": "Both floors secure, not pushing walls apart. Keep door loose and clear.",
         "visual": "floors",
         "optional": false
       },
@@ -17987,70 +17989,70 @@
         "optional": true
       },
       {
-        "title": "Cut the bird door blank",
+        "title": "Bird door blank — cut",
         "object": "gardenDoor",
         "parts": [
           "BD1"
         ],
-        "action": "Cut BD1 from 3 mm balsa: 58 mm wide × 108 mm high. Grain runs along the 108 mm side. Mark FRONT (kitchen) and BACK (garden). Leave M1 untouched.",
-        "check": "Check square corners; actual door blank has not been confirmed cut.",
+        "action": "BD1 is already cut: nominal 58 × 108 × 3 mm (2 5/16 × 4 1/4 × ~1/8 in), grain up the long side. Actual piece wins; do not recut.",
+        "check": "Cut confirmed.",
         "visual": "doorBlank",
         "optional": false
       },
       {
-        "title": "Trace and fit the arched bird artwork",
+        "title": "Bird arch — cut and fitted",
         "object": "gardenDoor",
         "parts": [
           "BD1"
         ],
-        "action": "Set the trimmed 48 × 81 mm bird artwork on BD1. Center left to right (about 5 mm each side); its highest point sits about 5 mm below the top. The solid lower section is about 22 mm. Trace the actual arch. Cut just inside the line, using light passes, then sand only the WOOD until the plastic slots inside without force.",
-        "check": "Keep the bird intact. Narrow wood sides must remain strong. The plastic must fit inside BD1, not on either face.",
+        "action": "Artwork 48 × 81 mm (1 7/8 × 3 3/16 in), top margin target 5 mm (3/16 in), sides about 5 mm (3/16 in), lower panel about 22 mm (7/8 in). Actual arch traced and cut; bird artwork fits inside.",
+        "check": "Fit confirmed in photograph. No further sanding needed.",
         "visual": "doorArch",
         "optional": false
       },
       {
-        "title": "Make two matching thin face frames",
+        "title": "Make two thin decorative face frames (later)",
         "object": "gardenDoor",
         "parts": [
           "BD1"
         ],
-        "action": "Trace the fitted BD1 outline onto thin balsa or stiff card twice. Cut each face frame to the door outline, with an arch that overlaps the artwork by about 3 mm. Use the actual plastic as the template; do not cut the bird. Paint frame pieces and wood if desired; leave wood glue zones and hinge spots bare.",
-        "check": "Each face frame touches bare wood around the arch, hides the uneven plastic edge, and does not project beyond the door rectangle. Check the bird is visible.",
+        "action": "Trace actual BD1 twice onto ~1 mm (0.04 in) balsa or stiff card. Arch opening overlaps art edge by ~3 mm (1/8 in). Keep outside edges even with BD1 and clear of hinge bridge.",
+        "check": "Do after functioning shell; remove loose artwork before handling. Do not recut the door.",
         "visual": "doorMasks",
-        "optional": false
+        "optional": true
       },
       {
-        "title": "Inset the bird and trap it in the door",
+        "title": "Secure the inset bird artwork (later)",
         "object": "gardenDoor",
         "parts": [
           "BD1"
         ],
-        "action": "Glue one face frame to BD1's bare wood only; let it set flat. Turn over, set artwork inside the arch, and use paper shims at the hidden edges if needed to match thickness. Glue the second face frame to BD1 wood only. Keep glue off plastic and visible art.",
-        "check": "Two neat sides, secure plastic, flat outer edges, no glue on art. Let dry flat before handling.",
+        "action": "Glue one thin face frame to bare BD1 wood only, let set, place art inside and shim hidden edge if needed, then glue opposite frame. Keep hinge bridge free; avoid trapping plastic under glue.",
+        "check": "Artwork is retained inside door. Both faces neat. Let glue set.",
         "visual": "doorTrim",
-        "optional": false
+        "optional": true
       },
       {
-        "title": "Find doorway position and check swing",
+        "title": "Doorway placement — checked",
         "object": "gardenDoor",
         "parts": [
           "M1",
           "BD1"
         ],
-        "action": "Stand M1 on the base with both actual floors loose. Mark FRONT and BACK. Place the completed BD1 in the front half; use a paper copy to check the entire swing into the garden, clear of garden furniture and kitchen sink. Use a paper spacer above the higher finished floor so the bottom of the door will not scrape. Mark only after checking both sides.",
-        "check": "Keep at least 10 mm of solid wood at front/back/top. Mark a rectangular doorway around the finished door plus small paper hinge and side gaps. Use actual finished door and floor heights, not preview dimensions.",
+        "action": "M1 opening near front; first cut 12 mm (about 1/2 in) from front edge. Width actual door + 2 mm (5/64 in), 1 mm (0.04 in) each side and top. Clearance under door based on higher floor.",
+        "check": "Actual door positioned on M1 and cut. Swing must be tested when walls/floors stand.",
         "visual": "doorLocation",
         "optional": false
       },
       {
-        "title": "Cut M1 doorway to the finished door",
+        "title": "M1 doorway — cut and fitted flat",
         "object": "gardenDoor",
         "parts": [
           "M1",
           "BD1"
         ],
-        "action": "Lay M1 flat. Use the square to transfer the door edges and checked gap marks. Cut just inside the marked opening with light passes; sand to fit. Choose a sill only if it stays below the swing path; otherwise the opening reaches the base. Save the offcut.",
-        "check": "Door fits without rubbing on both sides or above; lower clearance measured from higher floor. Solid wood beside doorway remains for hinges and card feet. No glue yet.",
+        "action": "Three cuts to base of M1 (no bottom threshold). Door fits with wall laid flat. Leave actual cut untouched. Do not force or sand unnecessarily.",
+        "check": "Flat fit confirmed; door swing and final lower clearance remain untested.",
         "visual": "doorCut",
         "optional": false
       },
@@ -18063,7 +18065,7 @@
         "action": "Paint both wood faces and opening edges if desired, leaving trim glue areas bare. Cut 6 mm-wide thin wood trim to fit the actual hole, with about 3 mm over wood and 3 mm over plastic. Glue first face trim to bare M2 wood only, let it set, turn over, and slot in the artwork. Use hidden paper shims if needed. Glue the opposite face trim to M2 wood only.",
         "check": "The window is inside M2, not stuck behind it. Both faces look neat; clear area stays clean. Keep the narrow top strip intact. Let glue set flat.",
         "visual": "windowInset",
-        "optional": false
+        "optional": true
       },
       {
         "title": "Fit the yellow floral backsplash",
@@ -18074,18 +18076,76 @@
         "action": "Put M2 and the finished back counters in place without glue. Hold yellow floral paper directly above the actual counter and under the bottom window trim. Trim to fit the real gap (5–6 mm was visible before trim; some may be hidden). Glue paper to bare or painted wall only; keep countertop, window and hinge areas free of glue.",
         "check": "Backsplash stops at the window trim, sits level with the counters and does not cover the artwork. Let dry flat.",
         "visual": "backsplash",
-        "optional": false
+        "optional": true
       },
       {
-        "title": "Hang the working bird door",
+        "title": "Hang and test the working bird door",
         "object": "gardenDoor",
         "parts": [
           "M1",
           "BD1"
         ],
-        "action": "After walls and floors are set, hold BD1 in the checked opening with paper spacers under it and at the side. On the garden side use two fabric tabs between solid M1 wood and the adjacent solid BD1 stile. Test tape on scrap. Bond the fixed ends to M1, then door ends to BD1 wood, leaving a flexible dry bridge over the gap. Keep glue off the plastic and moving gap. Remove spacers after glue sets.",
-        "check": "Door opens toward garden without hitting flooring or furniture. Test gently. Optional knob/catch only after the swing works.",
+        "action": "After walls and floors set, remove loose artwork for handling. Hold bare BD1 in doorway with 1 mm (0.04 in) paper spacers and check higher floor. Choose garden-side hinge edge after checking swing. Attach two fabric tabs to solid BD1 and M1 wood/firm card landing; leave dry flexible bridge. Use temporary taped mock-up first.",
+        "check": "Door swings into garden without rubbing; no furniture collision. Add art/trim later, keep hinge bridge free.",
         "visual": "doorHinge",
+        "optional": false
+      },
+      {
+        "title": "Trace M1 kitchen cardstock liner",
+        "object": "M:M1",
+        "parts": [
+          "M1"
+        ],
+        "action": "Lay M1 on off-white card and trace actual face. Mark fold at 140 mm (5 1/2 in) from top. Place extended kitchen floor below it, touching fold. Keep as much card under it as available. Trace doorway down to fold only; do not cut floor backing. Keep the excess along the rear edge. Photo shows sheet is too short to span the entire floor; leave M3 and infill for next step.",
+        "check": "Do not cut until orientation and rear fold are checked. Actual sheet size and floor dimensions win. Nominal full net 151 × 360 mm (5 15/16 × 14 3/16 in).",
+        "visual": "linerTrace",
+        "optional": false
+      },
+      {
+        "title": "Trace M3 kitchen liner and even floor backing",
+        "object": "M:M3",
+        "parts": [
+          "M3"
+        ],
+        "action": "Trace M3's kitchen face, 151 × 140 mm (5 15/16 × 5 1/2 in) nominal, with fold underneath. Lay C1 and C2 against the actual floor edges so their horizontal pieces meet edge-to-edge. If sheet lengths leave a gap, add matching cardstock infill underneath the floor. Do not overlap.",
+        "check": "Both wall faces lined; one uniform layer beneath kitchen floor, no raised seam, preserve the real floor extension.",
+        "visual": "linerRight",
+        "optional": false
+      },
+      {
+        "title": "Trace the M1 garden liner",
+        "object": "M:M1",
+        "parts": [
+          "M1"
+        ],
+        "action": "Flip M1 so garden-facing side is traced. Mark 140 mm (5 1/2 in) fold. Place garden floor below it and trace; use same-thickness card infill if needed. Nominal full net 151 × 343 mm (5 15/16 × 13 1/2 in). Cut doorway down to fold only.",
+        "check": "Garden floor card does not overlap; correct mirrored doorway. The horizontal section stays flat.",
+        "visual": "linerGarden",
+        "optional": false
+      },
+      {
+        "title": "Plan rear cardstock ties to M2",
+        "object": "M:M2",
+        "parts": [
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "action": "Keep rear-side card excess before trimming. Mark where M2 sits behind M1 and M3. Test a rear flap about 20 mm (13/16 in) wide, then fold onto solid inside M2 wood. At the intersection of the floor and wall folds, cut a relief slit to allow each flap to fold independently. Fit floor-back tab to lower solid M2; shorten tabs if they would cover the window. Keep horizontal backing edge-to-edge, never doubled.",
+        "check": "Proposed wrap is not yet approved for outside M2. Test the real corners before cutting. No vertical card across doorway or window.",
+        "visual": "linerRear",
+        "optional": false
+      },
+      {
+        "title": "Cut, fold and glue wall faces flat",
+        "object": "facade",
+        "parts": [
+          "M1",
+          "M3"
+        ],
+        "action": "After all templates fit: cut card lining outlines, doorway cut to fold (floor stays intact), and rear relief slits. Score folds with a blunt tool. With M1 flat, glue card to bare wall face in a thin even layer, press flat with gentle weight, repeat opposite face. Glue M3 wall face lining similarly. Leave underfloor sections and rear tabs unglued until walls are standing.",
+        "check": "Door opening remains clear, wall faces flat, matching card thickness under full floors. No permanent door art attachment or decoration yet.",
+        "visual": "linerFold",
         "optional": false
       }
     ],
@@ -18100,7 +18160,7 @@
       ],
       "extensionApprox": 18,
       "status": "Both floors loose; two craft sticks glued for right-side kitchen floor extension. Level enough, confirmed; exact width not measured.",
-      "note": "Measure from the base, not the uneven floor. Use actual cut walls and actual floor extension; 18 mm is a preview estimate only."
+      "note": "Both floors loose. Off-white card should form one same-thickness layer under each floor (split and butt joint if needed). Verify floor level and actual door clearance after lining."
     },
     "stepOrder": [
       22,
@@ -18110,13 +18170,13 @@
       29,
       46,
       47,
-      48,
-      49,
       50,
       51,
-      52,
-      53,
-      32,
+      55,
+      56,
+      57,
+      58,
+      59,
       33,
       34,
       35,
@@ -18129,6 +18189,10 @@
       41,
       42,
       43,
+      48,
+      49,
+      52,
+      53,
       44,
       45
     ],
@@ -18146,14 +18210,10 @@
       "29": [
         28
       ],
-      "32": [
-        51
-      ],
       "33": [
-        32
+        59
       ],
       "34": [
-        53,
         33
       ],
       "35": [
@@ -18200,18 +18260,19 @@
         46
       ],
       "48": [
-        47
+        54
       ],
       "49": [
         48
       ],
       "50": [
-        49
+        47
       ],
       "51": [
         50
       ],
       "52": [
+        34,
         29
       ],
       "53": [
@@ -18220,6 +18281,22 @@
       "54": [
         36,
         51
+      ],
+      "55": [
+        51
+      ],
+      "56": [
+        55
+      ],
+      "57": [
+        55
+      ],
+      "58": [
+        56,
+        57
+      ],
+      "59": [
+        58
       ]
     },
     "base": {
@@ -18265,8 +18342,11 @@
       "walls": {
         "stripWidthMm": 30,
         "foldAtMm": 15,
-        "position": "Feet on both sides of solid divider before floors; 20 mm folded card in solid rear corners; never across opening.",
-        "note": "Card thickness and floor fit must be checked. No forced removal of glued floors."
+        "position": "Full wall-face cardstock liners fold under the floors. Kitchen M1 and M3 floor flaps meet edge-to-edge, with same-thickness infill if short. Retain rear tabs for M2 and relief-cut folds; garden M1 face folds under garden floor. Keep card clear of doorway and window.",
+        "note": "Card thickness and actual sheet size unknown. No overlap under floor or raised threshold; do not glue before fitting all parts.",
+        "kind": "fullLiners",
+        "color": "off-white",
+        "rearTabExampleMm": 20
       }
     },
     "legacy": {
@@ -18487,8 +18567,9 @@
         "h": null,
         "step": 32,
         "material": "card",
-        "note": "Fold down the middle: two 15 mm flaps. Match length to solid wall ends.",
-        "optional": false
+        "note": "Fold down the middle: two 15 mm flaps. Match length to solid wall ends. Historical: replaced with full wall/floor cardstock liners. Do not cut for current plan.",
+        "optional": false,
+        "retired": true
       },
       {
         "id": "CARD-FOOT2",
@@ -18497,8 +18578,9 @@
         "h": null,
         "step": 32,
         "material": "card",
-        "note": "Fold down the middle: two 15 mm flaps. Match length to solid wall ends.",
-        "optional": false
+        "note": "Fold down the middle: two 15 mm flaps. Match length to solid wall ends. Historical: replaced with full wall/floor cardstock liners. Do not cut for current plan.",
+        "optional": false,
+        "retired": true
       },
       {
         "id": "CARD-FOOT3",
@@ -18507,8 +18589,9 @@
         "h": null,
         "step": 32,
         "material": "card",
-        "note": "Fold down the middle: two 15 mm flaps. Match length to solid wall ends.",
-        "optional": false
+        "note": "Fold down the middle: two 15 mm flaps. Match length to solid wall ends. Historical: replaced with full wall/floor cardstock liners. Do not cut for current plan.",
+        "optional": false,
+        "retired": true
       },
       {
         "id": "CARD-FOOT4",
@@ -18517,8 +18600,9 @@
         "h": null,
         "step": 32,
         "material": "card",
-        "note": "Fold down the middle: two 15 mm flaps. Match length to solid wall ends.",
-        "optional": false
+        "note": "Fold down the middle: two 15 mm flaps. Match length to solid wall ends. Historical: replaced with full wall/floor cardstock liners. Do not cut for current plan.",
+        "optional": false,
+        "retired": true
       },
       {
         "id": "CARD-CORNER1",
@@ -18527,8 +18611,9 @@
         "h": null,
         "step": 34,
         "material": "card",
-        "note": "Fold down the middle: two 10 mm flaps. Measure solid corner height; do not cover the artwork.",
-        "optional": false
+        "note": "Fold down the middle: two 10 mm flaps. Measure solid corner height; do not cover the artwork. Historical: replaced with full wall/floor cardstock liners. Do not cut for current plan.",
+        "optional": false,
+        "retired": true
       },
       {
         "id": "CARD-CORNER2",
@@ -18537,8 +18622,9 @@
         "h": null,
         "step": 35,
         "material": "card",
-        "note": "Fold down the middle: two 10 mm flaps. Measure solid corner height; do not cover the artwork.",
-        "optional": false
+        "note": "Fold down the middle: two 10 mm flaps. Measure solid corner height; do not cover the artwork. Historical: replaced with full wall/floor cardstock liners. Do not cut for current plan.",
+        "optional": false,
+        "retired": true
       },
       {
         "id": "BIRD-FRAME1",
@@ -18574,7 +18660,7 @@
       },
       {
         "id": "WIN-KITCHEN-LEFT",
-        "name": "Kitchen window trim \u00b7 left",
+        "name": "Kitchen window trim · left",
         "w": 6,
         "h": null,
         "step": 52,
@@ -18585,7 +18671,7 @@
       },
       {
         "id": "WIN-KITCHEN-RIGHT",
-        "name": "Kitchen window trim \u00b7 right",
+        "name": "Kitchen window trim · right",
         "w": 6,
         "h": null,
         "step": 52,
@@ -18596,7 +18682,7 @@
       },
       {
         "id": "WIN-KITCHEN-TOP",
-        "name": "Kitchen window trim \u00b7 top",
+        "name": "Kitchen window trim · top",
         "w": 6,
         "h": null,
         "step": 52,
@@ -18607,7 +18693,7 @@
       },
       {
         "id": "WIN-KITCHEN-BOTTOM",
-        "name": "Kitchen window trim \u00b7 bottom",
+        "name": "Kitchen window trim · bottom",
         "w": 6,
         "h": null,
         "step": 52,
@@ -18618,7 +18704,7 @@
       },
       {
         "id": "WIN-OUTSIDE-LEFT",
-        "name": "Outside window trim \u00b7 left",
+        "name": "Outside window trim · left",
         "w": 6,
         "h": null,
         "step": 52,
@@ -18629,7 +18715,7 @@
       },
       {
         "id": "WIN-OUTSIDE-RIGHT",
-        "name": "Outside window trim \u00b7 right",
+        "name": "Outside window trim · right",
         "w": 6,
         "h": null,
         "step": 52,
@@ -18640,7 +18726,7 @@
       },
       {
         "id": "WIN-OUTSIDE-TOP",
-        "name": "Outside window trim \u00b7 top",
+        "name": "Outside window trim · top",
         "w": 6,
         "h": null,
         "step": 52,
@@ -18651,7 +18737,7 @@
       },
       {
         "id": "WIN-OUTSIDE-BOTTOM",
-        "name": "Outside window trim \u00b7 bottom",
+        "name": "Outside window trim · bottom",
         "w": 6,
         "h": null,
         "step": 52,
@@ -18743,11 +18829,63 @@
         "material": "card",
         "note": "Trace the actual wall/frame tops. Include only if you choose card for the removable top.",
         "optional": true
+      },
+      {
+        "id": "C1",
+        "name": "M1 kitchen wall liner + floor flap",
+        "w": null,
+        "h": null,
+        "step": 55,
+        "material": "card",
+        "note": "Trace the actual wall and floor. Leave rear excess; cut the doorway only down to the fold. Enter measured net blank dimensions after fitting, not nominal dimensions.",
+        "optional": false
+      },
+      {
+        "id": "C2",
+        "name": "M3 kitchen wall liner + floor flap",
+        "w": null,
+        "h": null,
+        "step": 56,
+        "material": "card",
+        "note": "Trace actual wall and remaining floor section. Match C1 edge-to-edge. Enter measured net blank dimensions after fitting.",
+        "optional": false
+      },
+      {
+        "id": "C3",
+        "name": "M1 garden wall liner + floor flap",
+        "w": null,
+        "h": null,
+        "step": 57,
+        "material": "card",
+        "note": "Trace opposite wall face and actual garden floor; mirror doorway. Measure real net after fitting.",
+        "optional": false
+      },
+      {
+        "id": "C4",
+        "name": "Separate rear cardstock tie if needed",
+        "w": null,
+        "h": null,
+        "step": 58,
+        "material": "card",
+        "note": "Retain rear excess on C1/C2 before measuring. Only cut a separate tie if integrated tabs cannot reach solid M2. Test folds; measure actual need.",
+        "optional": true
+      },
+      {
+        "id": "C-INFILL",
+        "name": "Same-thickness floor backing infill if needed",
+        "w": null,
+        "h": null,
+        "step": 56,
+        "material": "card",
+        "note": "Measure actual gap after placing liner flaps. Butt edges, never overlap. Add a second extra piece if needed.",
+        "optional": true
       }
     ],
-    "reportedCutKeys": ["C:CARD-BASE"],
+    "reportedCutKeys": [
+      "C:CARD-BASE"
+    ],
     "finishToday": {
-      "revision": 2,
+      "revision": 3,
       "first": 22,
       "nominal": {
         "H": 140,
@@ -18774,7 +18912,7 @@
         }
       },
       "source": "https://www.nmra.org/beginners-guide-part-7-structures",
-      "note": "Illustration only: 18 mm floor extension, 226 mm back width, window size/location and doorway position are estimates. The physical M2 opening already fits; do not recut it."
+      "note": "Model illustrates actual cut openings and proposed cardstock lining. Actual wall width, door gaps, floor thickness, flap lengths and kitchen extension are estimates or require checking. Do not recut the already fitted parts."
     },
     "buildSnapshot": {
       "date": "2026-12-21",
@@ -18783,7 +18921,11 @@
         23,
         24,
         28,
-        29
+        29,
+        46,
+        47,
+        50,
+        51
       ],
       "confirmedCutKeys": [
         "M:BASE1",
@@ -18792,15 +18934,18 @@
         "M:M2",
         "M:M3",
         "W:W1",
-        "W:W2"
+        "W:W2",
+        "M:BD1"
       ],
       "summary": [
         "Main base: finished and sturdy.",
         "Kitchen and garden floors: made and loose. Right-side kitchen extension made from two glued craft sticks; level enough.",
         "Three 3 mm wood walls: blanks cut; 140 mm common height from base; M1 and M3 ~151 mm. M2 width not measured.",
         "Kitchen artwork: trimmed and fitted inside the cut hole in M2. No glue or trim confirmed. Floral backsplash tested below it.",
-        "Bird artwork: trimmed, 48 mm wide × 81 mm highest; arched top. Door blank not yet confirmed cut.",
-        "Kitchen furniture mostly assembled; sink partly assembled; wall shelf boards cut but shelves unassembled. Individual remaining furniture steps must be checked."
+        "Bird artwork trimmed, 48 × 81 mm (1 7/8 × 3 3/16 in); BD1 cut, arched opening cut and artwork fits. M1 doorway cut to base; door fits when laid flat. No hinge, permanent artwork attachment or decorative trim confirmed.",
+        "Kitchen furniture mostly assembled; sink partly assembled; wall shelf boards cut but shelves unassembled. Individual remaining furniture steps must be checked.",
+        "Current work: off-white cardstock as structural wallpaper and continuous even underfloor backing. Photo shows M1 and kitchen floor laid on a sheet; card does not reach entire floor. Use M1 and M3 floor sections butt joined with same-thickness infill if needed. Discussed using excess at back to tie M2; actual sheet sizes, folds and cuts are NOT confirmed. No glue yet.",
+        "Builder prefers function before decoration. Skip decorative trim until the structure is stable. Give BOTH mm and inches in every new build measurement."
       ],
       "door": {
         "blank": [
@@ -18817,7 +18962,10 @@
         "side": 5,
         "frameOverlap": 3,
         "swing": "garden",
-        "location": "Front half of divider, provisional. Confirm actual orientation, both floor heights, and garden furniture swing before cutting."
+        "location": "Near open front; first doorway cut 12 mm (approx 1/2 in) from front edge. Width based on actual BD1 + about 2 mm total, top clearance about 1 mm. Three cuts down to base, no threshold. Actual fitted dimensions not remeasured; flat fit confirmed. Test swing after walls and floors stand.",
+        "blankStatus": "cut; arch cut and artwork fits",
+        "openingStatus": "cut; flat fit confirmed; swing not tested",
+        "decorativeTrim": "deferred until functional; artwork may be removed or held temporarily during door handling."
       },
       "window": {
         "fit": "actual cut opening; fits plastic",
@@ -18836,6 +18984,154 @@
         "location": "Above back counter, right of range; shelves to left. No new cutting dimensions approved.",
         "backsplashNote": "5–6 mm visible before trim in dry placement. Bottom trim may cover part of that row; fit the paper to actual gap."
       }
+    },
+    "cardstockPlan": {
+      "status": "planned; cardstock acquired and placed, not cut",
+      "color": "off-white",
+      "floorThickness": "actual card thickness unknown; same thickness everywhere under each floor; no overlapping seams",
+      "parts": [
+        {
+          "id": "C1",
+          "name": "M1 kitchen liner + floor flap",
+          "status": "trace next",
+          "estimate": "151 × 360 mm (5 15/16 × 14 3/16 in) only if sheet spans the entire floor; current sheet is short. Trace real M1 and as much floor as available, retain rear excess."
+        },
+        {
+          "id": "C2",
+          "name": "M3 kitchen liner + remaining floor flap",
+          "status": "not cut",
+          "estimate": "Trace real 151 × 140 mm (5 15/16 × 5 1/2 in) wall; its underfloor flap meets C1 without overlap. Same-thickness infill if gap remains."
+        },
+        {
+          "id": "C3",
+          "name": "M1 garden liner + garden floor flap",
+          "status": "not cut",
+          "estimate": "151 × 343 mm (5 15/16 × 13 1/2 in) if full sheet; otherwise use matching infill. Flip M1 for opposite face."
+        },
+        {
+          "id": "C4",
+          "name": "Rear tabs / M2 ties",
+          "status": "proposal; actual fit unconfirmed",
+          "estimate": "Keep about 20 mm (13/16 in) excess if it clears actual window/trim; cut relief slits at intersecting folds. Fold onto solid interior M2 wood; wrapping around exterior is not yet confirmed."
+        }
+      ],
+      "note": "Physical templates win. For M1 cut card doorway only down to fold; keep floor section intact and below floor. Do not place a vertical flap across doorway. Check floor height and direction before glue."
     }
-  }
+  },
+  "referencePhotos": [
+    {
+      "id": "backsplash",
+      "src": "photos/backsplash.jpg",
+      "caption": "Floral backsplash held under the kitchen window",
+      "group": "kitchenWindow"
+    },
+    {
+      "id": "window-trimmed",
+      "src": "photos/window-trimmed.jpg",
+      "caption": "Trimmed kitchen artwork on back wall",
+      "group": "kitchenWindow"
+    },
+    {
+      "id": "window-backsplash-test",
+      "src": "photos/window-backsplash-test.jpg",
+      "caption": "Kitchen artwork and backsplash dry placement",
+      "group": "kitchenWindow"
+    },
+    {
+      "id": "window-height-test",
+      "src": "photos/window-height-test.jpg",
+      "caption": "Window height and top strip",
+      "group": "kitchenWindow"
+    },
+    {
+      "id": "window-final-placement",
+      "src": "photos/window-final-placement.jpg",
+      "caption": "Window final placement with ruler",
+      "group": "kitchenWindow"
+    },
+    {
+      "id": "window-outline",
+      "src": "photos/window-outline.jpg",
+      "caption": "Window traced on M2",
+      "group": "kitchenWindow"
+    },
+    {
+      "id": "window-cut-mark",
+      "src": "photos/window-cut-mark.jpg",
+      "caption": "M2 window rectangle marked for cutting",
+      "group": "kitchenWindow"
+    },
+    {
+      "id": "bird-art",
+      "src": "photos/bird-art.jpg",
+      "caption": "Trimmed bird artwork, 48 × 81 mm",
+      "group": "gardenDoor"
+    },
+    {
+      "id": "bird-door-blank",
+      "src": "photos/bird-door-blank.jpg",
+      "caption": "Bird artwork on cut BD1 blank",
+      "group": "gardenDoor"
+    },
+    {
+      "id": "bird-door-position",
+      "src": "photos/bird-door-position.jpg",
+      "caption": "BD1 positioned on M1 before doorway cut",
+      "group": "gardenDoor"
+    },
+    {
+      "id": "bird-door-fit",
+      "src": "photos/bird-door-fit.jpg",
+      "caption": "M1 doorway cut; bird door fits",
+      "group": "gardenDoor"
+    },
+    {
+      "id": "cardstock-layout",
+      "src": "photos/cardstock-layout.jpg",
+      "caption": "Current off-white card, M1 and kitchen floor",
+      "group": "cardstock"
+    },
+    {
+      "id": "earlier-layout",
+      "src": "photos/earlier-layout.jpg",
+      "caption": "Earlier kitchen furniture layout",
+      "group": "layout"
+    },
+    {
+      "id": "fridge-overhang",
+      "src": "photos/fridge-overhang.jpg",
+      "caption": "Fridge overhang before floor extension",
+      "group": "layout"
+    },
+    {
+      "id": "drawer-overhang",
+      "src": "photos/drawer-overhang.jpg",
+      "caption": "Drawer counter overhang",
+      "group": "layout"
+    },
+    {
+      "id": "opposite-layout",
+      "src": "photos/opposite-layout.jpg",
+      "caption": "Earlier opposite-side layout",
+      "group": "layout"
+    },
+    {
+      "id": "fridge-closed",
+      "src": "photos/fridge-closed.jpg",
+      "caption": "Revised fridge with doors closed",
+      "group": "layout"
+    },
+    {
+      "id": "fridge-open",
+      "src": "photos/fridge-open.jpg",
+      "caption": "Revised fridge with doors open",
+      "group": "layout"
+    },
+    {
+      "id": "floor-footprint",
+      "src": "photos/floor-footprint.jpg",
+      "caption": "Earlier floor footprint measurement",
+      "group": "layout"
+    }
+  ]
 }

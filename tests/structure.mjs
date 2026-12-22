@@ -35,12 +35,12 @@ const lifted=structureShapes(), fitted=structureShapes('fitted'), hidden=structu
 assert.equal(lifted.filter(q=>q.kind==='floor').length,3);
 assert.ok(lifted.some(q=>q.key==='Craft-stick floor extension'&&q.size[0]===bg.extensionW));
 assert.equal(hidden.filter(q=>q.kind==='floor').length,0);
-assert.equal(fitted.filter(q=>q.kind==='foot').length,8);
-assert.equal(fitted.filter(q=>q.kind==='corner').length,8);
+assert.equal(fitted.filter(q=>q.kind==='card').length,12);
+assert.equal(fitted.filter(q=>q.kind==='corner').length,4);
 assert.equal(fitted.filter(q=>q.kind==='base').length,2);
 assert.equal(fitted.filter(q=>q.kind==='backing').length,1);
 assert.equal(fitted.find(q=>q.kind==='backing').z+1.5,fitted.find(q=>q.kind==='base').z);
-assert.equal(fitted.find(q=>q.kind==='foot').z+.5,fitted.find(q=>q.kind==='floor').z);
+assert.equal(fitted.find(q=>q.key.startsWith('C1')).z+.5,fitted.find(q=>q.kind==='floor').z);
 assert.ok(lifted.find(q=>q.kind==='floor').z>fitted.find(q=>q.kind==='floor').z);
 assert.ok(lifted.find(q=>q.kind==='backing').z<fitted.find(q=>q.kind==='backing').z);
 assert.ok(lifted.every(q=>q.size.every(n=>n>0)));
@@ -51,7 +51,7 @@ for(const position of ['lifted','hidden','fitted']){
  for(const m of ['full','open']){
   structureWalls=m;
   const s=scene();
-  assert.ok(s.includes('data-structure-layer="foot"'));
+  assert.ok(s.includes('data-structure-layer="card"'));
   assert.ok(s.includes('data-structure-layer="corner"'));
   assert.ok(s.includes('data-structure-layer="backing"'));
   assert.equal(s.includes('data-structure-layer="floor"'),position!=='hidden');
@@ -66,5 +66,5 @@ assert.ok(!scene('F').includes('data-structure-layer='));
 click('structureView','furnished');assert.equal(structureView,false);
 assert.ok(scene().includes('data-scene-object="F"'));assert.ok(!scene().includes('data-structure-layer='));
 assert.equal(JSON.stringify(saved),originalProgress);
-console.log('Passed structure view: all six floor/wall states, backing/feet/brace geometry, furniture return, installation and saved progress');
+console.log('Passed structure view: all six floor/wall states, backing/liner/brace geometry, furniture return, installation and saved progress');
 })()`)(assert,fs);
