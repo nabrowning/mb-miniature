@@ -1,0 +1,55 @@
+// Test the shared app rendering/state contract without a browser runtime.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import '../print-batch.js';
+const records=new Map(),nodes=new Map(),noop=()=>{};
+globalThis.localStorage={getItem:k=>records.get(k),setItem:(k,v)=>records.set(k,v)};
+globalThis.document={getElementById(id){
+ if(!nodes.has(id))nodes.set(id,{dataset:{},style:{},value:'',attributes:{},setAttribute(k,v){this.attributes[k]=v},addEventListener:noop,querySelector:noop,querySelectorAll:()=>[],scrollIntoView:noop,scrollTo:noop});
+ return nodes.get(id);
+},addEventListener:noop,querySelectorAll:()=>[],querySelector:noop};
+Object.assign(globalThis,{window:globalThis,addEventListener:noop,scrollX:0,scrollY:0,scrollTo:noop,
+ fetch:async()=>({ok:true,json:()=>JSON.parse(fs.readFileSync('project.json'))})});
+const source=fs.readFileSync('app.js','utf8');
+await Function('assert','return (async()=>{'+source+`
+const old=JSON.stringify(saved);
+assert.equal(printSelectionCount(),0);
+assert.ok(printAdd('S:SN1'));
+assert.ok(printAdd('S:SN1'));
+assert.equal(printSelectionCount(),1,'single unique ID, no duplicate copies');
+assert.equal(printState().selection['S:SN1'],1);
+assert.ok(printAdd('T:TL1'));
+assert.equal(printSelectionCount(),2);
+assert.match($('printPlannerOpen').attributes['aria-label'],/2 selected parts/);
+assert.equal(page,'full','adding does not navigate');
+assert.match(printBatchButton('S:SN1'),/In print planner/);
+page='print';render();
+assert.match($('panel').innerHTML,/Print planner/);
+assert.equal(($('panel').innerHTML.match(/class="print-queued-group"/g)||[]).length,2);
+assert.ok(!$('panel').innerHTML.includes('data-print-count='));
+assert.ok($('panel').innerHTML.includes('data-print-download disabled'));
+const st=printState(),selected=selectedPrintItems();
+st.layout=PrintBatch.pack(selected,st.settings,PrintBatch.planStock(selected,scrapInventory(),scrapUsed(),currentStockGap(st)));
+assert.equal(st.layout.pieces.length,2);
+assert.ok(!printLayoutStale(st,selected));
+render();
+assert.ok($('panel').innerHTML.includes('class="print-assignment"'));
+assert.ok(!$('panel').innerHTML.includes('data-print-download disabled'));
+const fixed=JSON.stringify(st.layout);
+assert.ok(printAdd('S:SN2'));
+assert.equal(JSON.stringify(st.layout),fixed,'selection never repacks');
+assert.ok(printLayoutStale(st,selectedPrintItems()));
+persistPrint();printBatchData=undefined;
+assert.equal(JSON.stringify(printState().layout),fixed);
+assert.equal(printSelectionCount(),3);
+assert.equal(JSON.stringify(saved),old,'print queue and layout preserve cut, physical progress and stock plans');
+delete printState().selection['S:SN2'];
+persistPrint();assert.ok(!printLayoutStale(printState(),selectedPrintItems()));
+assert.equal(JSON.stringify(printState().layout),fixed);
+printState().selection['T:TL1']=2;render();
+assert.match($('panel').innerHTML,/data-print-count="T:TL1"/);
+assert.ok(!$('panel').innerHTML.includes('data-print-count="S:SN1"'));
+assert.ok(printLayoutStale(printState(),selectedPrintItems()));
+assert.equal(JSON.stringify(saved),old);
+console.log('Passed print planner: global count, no duplicate, furniture groups, optional counts, assignments, stale guard, reload, independent progress.');
+})()`)(assert);
