@@ -73,8 +73,7 @@ assert.ok(!woodTrim.sheets.flatMap(s=>s.pieces).some(a=>p.architecture.buildSnap
 const tooSmall=packRemainingGroup(remainingItems().filter(a=>a.key==='M:M1'),'thick',[50,50,'x']);
 assert.equal(tooSmall.unfit.length,1);
 assert.equal(tooSmall.sheets.length,0);
-let task=suggestedTask();assert.equal(task.key,'60');assert.ok(nextTask().includes('Mark completed'));
-assert.ok(actOnSuggestion('arch',task.key,'done'));assert.equal(suggestedTask().key,'56');
+let task=suggestedTask();assert.equal(task.key,'56');assert.ok(nextTask().includes('Mark completed'));
 assert.ok(actOnSuggestion('arch','56','skip'));assert.equal(saved.architectureSkip[56],true);assert.ok(!saved.architectureDone[56]);
 assert.notEqual(suggestedTask().key,'58');assert.ok(skippedTasks().includes('Trace M3 kitchen liner'));
 assert.equal(actOnSuggestion('arch','58','done'),false);

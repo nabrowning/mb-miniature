@@ -21,6 +21,8 @@ if(saved.architectureSnapshot!=='2026-12-21-liner-2'){
 }
 // The new confirmation is for the C1 trace/fold only; preserve every other record.
 if(saved.cardstockFoldSnapshot!=='2026-12-21-c1-fold-1'){(saved.architectureDone??={})[55]=true;(saved.architectureSkip??={})[55]=false;saved.cardstockFoldSnapshot='2026-12-21-c1-fold-1';save();}
+// Record confirmed rear flap trim only, preserving every other device record.
+if(saved.cardstockRearFlapSnapshot!=='2026-12-21-c1-rear-1'){(saved.architectureDone??={})[60]=true;(saved.architectureSkip??={})[60]=false;saved.cardstockRearFlapSnapshot='2026-12-21-c1-rear-1';save();}
 const units=()=>p.units.map(u=>({...u,...saved.edits[u.id]})),by=id=>units().find(u=>u.id===id);
 let page='full',wall='back',board='structure',sheet=0,row='all',unit='all',angle=-25,tilt=32,zoom=1,mode='cutaway',labels=true,doors=false,finish='#a8bfaa';
 let sceneSelection='',guideMode='';
@@ -2369,7 +2371,7 @@ function finishArchitectureDrawing(id,stage){
    objects.push(...linerShapes('full',0,1).filter(q=>q.key.startsWith('C1')||q.owner==='M:M1'&&q.x>=bg.kitchenX));
    select(add('Loose kitchen floor',bg.kitchenX,0,.5,[bg.kitchenW,d,bg.floorThickness],'#bf976c'));
    add('Dry support block',bg.dividerX-20,10,0,[20,20,20],'#78bad5');
-   footer='Stand M2 behind M1 · check rear surplus · no cuts or glue';selected.push('C1 · kitchen backing');
+   footer='C1 rear floor flap folded inside M2 and trimmed clear of window · no glue';selected.push('C1 · kitchen backing');
   }
   else {
    const shell=finishShell(stage===58?13:11,false).filter(q=>q.kind==='wall'&&(stage===58||q.owner==='M:M1'));
