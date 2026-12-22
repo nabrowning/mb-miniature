@@ -303,21 +303,44 @@ function setPreferredGap(gap){saved.cutGapPreference=normalizeGap(gap);save()}
 function gapSelector(){return '<label class="cut-gap-option">Gap for next repack <select data-cut-gap aria-label="Gap for next repack">'+cutGaps.map(g=>'<option value="'+g+'" '+(preferredGap()===g?'selected':'')+'>'+g+' mm</option>').join('')+'</select></label>'}
 
 const layoutSignature=items=>items.map(a=>[a.key,a.w,a.h,a.grainRotated?1:0].join('/')).sort().join('|');
+// Dedicated offcut plans specify a required working rectangle, not an assumed physical scrap.
+const scrapBoard=()=>['spacers','rework','joinery','sinkUpgrade','chairThick','chairThin','wallTrim'].includes(board);
+const sheetSize=sh=>sh?.size||stock();
+const footprint=items=>[Math.max(2,...items.map(a=>a.x+a.w)),Math.max(2,...items.map(a=>a.y+a.h))];
+const rowKeys=items=>[...new Set(items.map(a=>a.r))].sort((a,b)=>a-b).map(r=>items.filter(a=>a.r===r).sort((a,b)=>a.x-b.x).map(a=>a.key));
+function planScrap(items,gap,size,rows){
+ // Keep a compact layout if it fits the former rectangle. Otherwise retain the
+ // row arrangement and expand only as far as the selected spacing requires.
+ const clean=items.map(a=>({...a,rotated:false,dy:0}));
+ let result=packCutRows(clean,...size,gap);
+ if(!result)result=packCutRows(clean,Infinity,Infinity,gap,rows||rowKeys(items));
+ if(!result)return null;
+ return {...result,size:footprint(result.out)};
+}
+function inchAtLeast(mm){
+ const n=Math.ceil(mm*16/25.4-1e-9),whole=Math.floor(n/16);let numerator=n%16,denominator=16;
+ while(numerator&&numerator%2===0){numerator/=2;denominator/=2}
+ return (whole?String(whole)+(numerator?' ':''):'')+(numerator?numerator+'/'+denominator:whole?'':'0');
+}
+function scrapSizeText(size){return size.join(' × ')+' mm (at least '+size.map(inchAtLeast).join(' × ')+' in)'}
+
 function parts(){
  const original=rawParts();if(!layoutEligible()&&!(layoutPreview&&page==='cut'))return original;
- const [bw,bh]=stock();let out=[];
+ const baseSize=stock();let out=[];
  if(board==='thinSmall')for(const a of original.out){const to=saved.cutSheetMoves?.[a.key];if(Number.isInteger(to)&&original.sheets[to]?.grain===original.sheets[a.sheet]?.grain)a.sheet=to;}
  for(let k=0;k<original.sheets.length;k++){
   const items=original.out.filter(a=>a.sheet===k),sh=original.sheets[k],record=saved.cutLayouts?.[layoutKey(board,k)];
-  const preview=layoutPreview&&page==='cut',gap=preview?layoutPreviewGap:normalizeGap(record?.gap);
-  if(!items.length){original.sheets[k]={...sh,y:0,gap,optimized:true,layoutRows:[],layoutSig:''};continue}
+  const preview=layoutPreview&&page==='cut',gap=preview?layoutPreviewGap:normalizeGap(record?.gap),sig=layoutSignature(items);
+  const custom=scrapBoard()&&record?.sig===sig&&Array.isArray(record.size)&&record.size.length===2&&validSize(...record.size)?record.size:null;
+  const size=custom||baseSize;
+  if(!items.length){original.sheets[k]={...sh,y:0,gap,optimized:true,layoutRows:[],layoutSig:'',...(custom?{size:custom}:{})};continue}
   let result=null;
-  const sig=layoutSignature(items);
-  if(preview){const clean=items.map(a=>({...a,rotated:false,dy:0}));result=packCutRows(clean,bw,bh,gap);}
-  else if(record?.sig===sig&&!record.original)result=packCutRows(items,bw,bh,gap,record.rows);
-  else if(!record&&!layoutFrozen(items,k)&&!items.some(a=>a.rotated))result=packCutRows(items,bw,bh,gap,board==='sinkUpgrade'?p.sink.upgradeBoard.rows:undefined);
+  if(preview){const clean=items.map(a=>({...a,rotated:false,dy:0}));result=scrapBoard()?planScrap(clean,gap,size,record?.sig===sig?record.rows:undefined):packCutRows(clean,...size,gap);}
+  else if(record?.sig===sig&&!record.original)result=packCutRows(items,...size,gap,record.rows);
+  else if(!record&&!layoutFrozen(items,k)&&!items.some(a=>a.rotated))result=packCutRows(items,...size,gap,board==='sinkUpgrade'?p.sink.upgradeBoard.rows:undefined);
   if(result){
-   original.sheets[k]={...sh,y:result.y,gap,optimized:true,layoutRows:result.rows.map(rr=>[...rr]),layoutSig:sig};
+   const actualSize=result.size||custom;
+   original.sheets[k]={...sh,y:result.y,gap,optimized:true,layoutRows:result.rows.map(rr=>[...rr]),layoutSig:sig,...(actualSize?{size:actualSize}:{})};
    out.push(...result.out.map(a=>({...a,sheet:k})));
   }else out.push(...items);
  }
@@ -326,7 +349,7 @@ function parts(){
 function rememberCutLayout(){
  const {sheets}=parts(),sh=sheets[sheet];if(layoutPreview||!sh?.optimized)return;
  saved.cutLayouts??={};const key=layoutKey();
- if(!saved.cutLayouts[key]||saved.cutLayouts[key].gap!==sh.gap){saved.cutLayouts[key]={sig:sh.layoutSig,gap:sh.gap,rows:sh.layoutRows};save()}
+ if(!saved.cutLayouts[key]||saved.cutLayouts[key].gap!==sh.gap){saved.cutLayouts[key]={sig:sh.layoutSig,gap:sh.gap,rows:sh.layoutRows,...(sh.size?{size:sh.size}:{})};save()}
 }
 function layoutState(){
  const g=parts(),items=g.out.filter(a=>a.sheet===sheet),sh=g.sheets[sheet];
@@ -335,7 +358,7 @@ function layoutState(){
 
 const cloneLayout=v=>JSON.parse(JSON.stringify(v));
 function layoutSnapshot(){
- const g=parts(),records={};for(let i=0;i<g.sheets.length;i++){const sh=g.sheets[i],k=layoutKey(board,i);if(sh.optimized)records[k]={sig:sh.layoutSig,gap:sh.gap,rows:sh.layoutRows};else if(saved.cutLayouts?.[k])records[k]=saved.cutLayouts[k];}
+ const g=parts(),records={};for(let i=0;i<g.sheets.length;i++){const sh=g.sheets[i],k=layoutKey(board,i);if(sh.optimized)records[k]={sig:sh.layoutSig,gap:sh.gap,rows:sh.layoutRows,...(sh.size?{size:sh.size}:{})};else if(saved.cutLayouts?.[k])records[k]=saved.cutLayouts[k];}
  return cloneLayout({records,moves:board==='thinSmall'?saved.cutSheetMoves||{}:{}});
 }
 function layoutHistory(){
@@ -401,7 +424,7 @@ function layoutToolbar(){
  if(!layoutEligible()||board==='sinkFrame')return controls+'<p class="cut-hint">Original marks retained. Preview only.</p>';
  const {items,sh,editable}=layoutState(),key=layoutKey(),locked=!!saved.cutLayoutLocks?.[key];
  const summary='<p class="cut-hint">'+(sh?.optimized?'Current sheet: '+normalizeGap(sh.gap)+' mm gaps.':'Original marks retained.')+' Changing the gap does not move pieces.</p>';
- const repack='<button data-layout-action="auto">Repack this sheet at '+gap+' mm</button>';
+ const repack='<button data-layout-action="auto">'+(scrapBoard()?'Repack scrap':'Repack this sheet')+' at '+gap+' mm</button>';
  const h=saved.cutLayoutHistory?.[board],historyButtons='<button data-layout-action="undo" '+(!h?.undo.length?'disabled':'')+'>Undo</button><button data-layout-action="redo" '+(!h?.redo.length?'disabled':'')+'>Redo</button>';
  if(locked)return controls+summary+'<p class="cut-hint">Layout locked.</p><button data-layout-action="unlock">Unlock layout</button>';
  if(!editable)return controls+summary+(layoutFrozen(items,sheet)?'<p class="cut-hint">Layout protected: cut or marked pieces. Use preview only.</p>':items.length?repack+historyButtons:'');
@@ -409,21 +432,21 @@ function layoutToolbar(){
  return controls+summary+'<div class="cut-toolbar"><button data-layout-action="edit" class="'+(layoutEditing?'active':'')+'">'+(layoutEditing?'Done editing':'Edit layout')+'</button>'+repack+(board==='thinSmall'?'<button data-layout-action="consolidate">Combine unmarked sheets</button>':'') +historyButtons+'<button data-layout-action="lock">Lock layout</button></div><p class="cut-hint">'+(layoutEditing?'Drag a row label to reorder. Drag a piece onto a row or empty space; pieces snap and wrap automatically.':'Optimized for verified board edges and shared measurements. '+sh.gap+' mm waste gaps. Review before marking.')+'</p>'+(layoutEditing?'<div class="cut-toolbar">'+(picked&&targets.length?'<label>Move '+esc(picked.id)+' to <select id="layoutDestination">'+targets.map(({sh,i})=>'<option value="'+i+'">Sheet '+(i+1)+' · '+esc(sh.name)+'</option>').join('')+'</select></label><button data-layout-action="transfer">Move piece</button>':'<small>Tap a piece to select it for transfer to a compatible unmarked sheet.</small>')+(!Object.keys(saved.cutSheetMoves||{}).length?'<button data-layout-action="original">Keep original marks</button>':'')+'</div>':'');
 }
 function repackOriginalSheet(gap=preferredGap()){
- const {items}=layoutState();
+ const {items,sh}=layoutState();
  if(layoutPreview||!layoutEligible()||board==='sinkFrame'||!items.length||layoutFrozen(items,sheet))return false;
  gap=normalizeGap(gap);
- const [bw,bh]=stock(),result=packCutRows(items.map(a=>({...a,rotated:false,dy:0})),bw,bh,gap);
+ const size=sheetSize(sh),result=scrapBoard()?planScrap(items,gap,size,sh.layoutRows):packCutRows(items.map(a=>({...a,rotated:false,dy:0})),...size,gap);
  if(!result){alert('This sheet does not fit with '+gap+' mm gaps. Nothing moved. Use Pieces to cut to repack on fresh stock.');return false}
  layoutCheckpoint();saved.cutLayouts??={};
- saved.cutLayouts[layoutKey()]={sig:layoutSignature(items),gap,rows:result.rows};
+ saved.cutLayouts[layoutKey()]={sig:layoutSignature(items),gap,rows:result.rows,...(result.size?{size:result.size}:{})};
  layoutEditing=false;row='all';save();render();return true;
 }
 function commitCutRows(rows){
  const {items,sh,editable}=layoutState();if(!editable)return false;
- const [bw,bh]=stock(),result=packCutRows(items,bw,bh,sh.gap,wrapCutRows(rows,items,bw,sh.gap));
+ const [bw,bh]=sheetSize(sh),result=packCutRows(items,bw,bh,sh.gap,wrapCutRows(rows,items,bw,sh.gap));
  if(!result){alert('That arrangement does not fit on this board. No pieces were moved.');return false}
  layoutCheckpoint();saved.cutLayouts??={};const key=layoutKey();
- saved.cutLayouts[key]={sig:sh.layoutSig,gap:sh.gap,rows:result.rows};
+ saved.cutLayouts[key]={sig:sh.layoutSig,gap:sh.gap,rows:result.rows,...(sh.size?{size:sh.size}:{})};
  save();row='all';render();return true;
 }
 function editCutDrop(d,x,y){
@@ -512,9 +535,9 @@ function unitMatches(a,id){return id==='all'||a.u.id===id||a.key===id||(a.u.id==
 function objectBoards(id){
  const obj=sceneObject(id),original=board,groups=[];
  if(!obj.filter)return groups;
- try{for(const [b,label] of boardTypes){board=b;const {out,sheets}=parts(),size=stock();for(const [n,sh] of sheets.entries()){const all=out.filter(a=>a.sheet===n),hit=all.filter(a=>unitMatches(a,obj.filter)&&!(a.u.id==='S'&&/superseded/i.test(a.name)));if(!hit.length)continue;
+ try{for(const [b,label] of boardTypes){board=b;const {out,sheets}=parts();for(const [n,sh] of sheets.entries()){const all=out.filter(a=>a.sheet===n),hit=all.filter(a=>unitMatches(a,obj.filter)&&!(a.u.id==='S'&&/superseded/i.test(a.name)));if(!hit.length)continue;
  const title=b==='thinSmall'?'Small thin sheet '+(n+1)+' · '+sh.name+' '+(sh.grain==='x'?'↔':'↕'):b==='structure'?'Thick furniture · original cut':b==='rework'?'Remake scrap · 3 mm':b==='walls'?'Thick wall sheet':label;
- groups.push({board:b,sheet:n,filter:obj.filter,title:title+(b!=='thinSmall'&&sheets.length>1?' · sheet '+(n+1):''),all,hit,size});
+ groups.push({board:b,sheet:n,filter:obj.filter,title:title+(b!=='thinSmall'&&sheets.length>1?' · sheet '+(n+1):''),all,hit,size:sheetSize(sh)});
  }}}finally{board=original}
  return groups;
 }
@@ -1239,9 +1262,9 @@ function catalogContext(a){
 }
 function catalogBoards(a){
  const result=[],original=board;
- try{for(const [b,label] of boardTypes){board=b;const {out,sheets}=parts(),size=stock();for(const hit of out.filter(v=>v.key===a.key)){
+ try{for(const [b,label] of boardTypes){board=b;const {out,sheets}=parts();for(const hit of out.filter(v=>v.key===a.key)){
  const sh=sheets[hit.sheet],name=b==='thinSmall'?'Small thin sheet '+(hit.sheet+1)+' · '+sh.name:b==='rework'?'Replacement scrap':b==='structure'?'Thick furniture · original cut':b==='walls'?'Thick wall sheet':label;
- result.push({b,name,hit,size,all:out.filter(v=>v.sheet===hit.sheet)});
+ result.push({b,name,hit,size:sheetSize(sh),all:out.filter(v=>v.sheet===hit.sheet)});
  }}}finally{board=original}
  return result;
 }
@@ -1471,9 +1494,10 @@ function planChooser(){
 }
 function stockSummary(){return '<div class="cut-detail"><strong>Stock inventory</strong><br>6 large sheets · ~3 mm planning thickness (assumed 12 × 12 in; verify size)<br>'+esc(p.material.thinBalsa.smallAvailability)+' (148 × 98 mm conservative working area)<br>Separate 12 × 8 in thin sheet · reserved for future projects.<br>Furniture and wall boards share the same six large sheets. Historical appliance cuts and the already-built garden bed are excluded from new stock requirements; check remaining uncut stock and offcuts.</div>'}
 function cutting(){
- const {out,sheets,unfit}=parts(),[bw,bh]=stock();
+ const {out,sheets,unfit}=parts();
  if(board==='wallTrim'&&!out.length)return '<h2>Old door and window parts</h2><p>These cuts are retired. Do not cut them. Use the real bird and kitchen artwork to make the new trim.</p><button data-architecture-open="facade">Open Finish today →</button>'+planChooser();
  sheet=Math.min(sheet,Math.max(0,sheets.length-1));
+ const [bw,bh]=sheetSize(sheets[sheet]);
  const ps=out.filter(a=>a.sheet===sheet).sort((a,b)=>a.r-b.r||a.y-b.y||a.x-b.x),rs=[...new Set(ps.map(a=>a.r))];
  if(row!=='all'&&!rs.includes(Number(row)))row='all';
  const visible=ps.filter(a=>row==='all'||a.r===Number(row)),sel=visible.filter(a=>unitMatches(a,unit));
@@ -1571,7 +1595,7 @@ function cutting(){
  const materialText=board==='sinkUpgrade'?'3 mm · new big sink scrap; check actual cabinet first':board==='sinkFrame'?'RETIRED · old countertop, do not cut':board==='chairThin'?'~1.5 mm · chair only':board==='chairThick'?'3 mm · chair offcut only':board==='spacers'?'Scrap wood or stiff card · no new furniture sheet':board==='joinery'?'3 mm scrap · example layout; fit to real stock':board==='rework'?'3 mm · grain vertical':board==='thinSmall'||board==='thinLarge'?'~1.5 mm':'~3 mm';
  const warning=board==='sinkFrame'?'Old sink plan only — do not cut or install.':board==='sinkUpgrade'?'Nominal sizes only. Trace the actual cabinet before cutting; if sizes differ, enter them in Pieces and repack only on fresh stock.':board==='spacers'?'J01: existing paper/card shims; J20: existing 20 mm blocks. Neither requires a wood cut. Check scrap size and fit before cutting.':unfit.length?'Does not fit: '+unfit.map(a=>a.id).join(', '):board==='rework'?'Grain must run along the legs. Cut the short ends first.':board==='structure'?'Original sheet cut. Use the scrap plan for replacements.':board==='joinery'?'Use sound 3 mm offcuts; measure actual shelf gaps and magnets before cutting.':historical?'':fixedThin?'':sheetAxis==='unknown'?'Check your sheet grain before cutting.':critical?critical+' critical grain mismatches — resolve before cutting.':board==='thinLarge'&&sheets.length>p.material.thinBalsa.largeCount?'Not enough recorded large thin stock.':board==='thinSmall'&&sheets.length>p.material.thinBalsa.smallCount?'Not enough recorded small thin stock.':'';
  const settings='<details class="cut-fold" data-fold="settings"><summary>View & layout settings</summary>'+buttons([['names','Names + sizes'],['sizes','IDs + sizes'],['ids','IDs only'],['none','No labels']],'cutLabel',cutLabel)+'<label><input id="showGrain" type="checkbox" '+(showGrain?'checked':'')+'> Grain arrows</label><label><input id="cutGuides" type="checkbox" '+(cutGuides?'checked':'')+'> Guide lines</label>'+(!fixedThin&&!historical&&!['structure','rework'].includes(board)?buttons([['straight','Straight cuts'],['aligned','Grain-aligned']],'grainLayout',aligned?'aligned':'straight')+'<small>Switching layout changes ruler marks. Choose before marking.</small>':'')+'<p class="muted">Brown = preferred grain mismatch. Red = critical mismatch. Screen zoom is not a physical ruler.</p>'+buttons([['all','All furniture'],...relevant],'unit',unit)+'</details>';
- return '<h2>Original cutting boards</h2><div class="links"><button data-key="page" data-value="remaining">Pieces left to cut / repack →</button></div>'+pieceButton(findItem(selectedPart))+(sceneSelection?'<button data-object-back>← Back to miniature</button>':'')+planChooser()+(board==='spacers'?'<p>Use the board below to mark and cut the reusable guides.</p>':jigKit())+'<button data-key="page" data-value="distress">Distress & sort visible pieces →</button><h3 class="selected-plan-heading">'+esc(boardTypes.find(([id])=>id===board)[1])+'</h3>'+(unit!=='all'?'<div class="object-filter"><strong>'+esc(findItem(unit)?.id||sceneObject(unit).name)+'</strong> · '+sel.filter(a=>!isCut(a)).length+' left <label><input id="remaining" type="checkbox" '+(!saved.showFinishedCuts?'checked':'')+'> Dim completed cuts</label> <button data-key="unit" data-value="all">Show all pieces</button></div>':'')+'<p class="sheet-meta">'+materialText+' · '+bw+' × '+bh+' mm · '+ps.filter(isCut).length+'/'+ps.length+' cut</p>'+(warning?'<p class="notice compact-notice">'+esc(warning)+'</p>':'')+(fixedThin?'<p class="sheet-meta"><strong>Use '+(sheetAxis==='x'?'horizontal ↔':'vertical ↕')+' grain stock.</strong> '+esc(sheets[sheet].name)+' · dry-fit before cutting.</p>'+(sheet===1&&!sheets[sheet].optimized?'<p class="cut-hint"><strong>Rows 3–5:</strong> repeat X marks 0 · 28 · 29 · 57 · 58 · 84 · 85 · 111 mm.</p>':'')+'':!historical&&!['structure','rework'].includes(board)?'<div class="grain-quick"><strong>Sheet grain</strong>'+buttons([['unknown','Not checked'],['x','↔ Horizontal'],['y','↕ Vertical']],'grainAxis',sheetAxis)+'</div>':'')+(sheets.length>1?buttons(sheets.map((sh,i)=>[i,fixedThin?(i+1)+' · '+(out.some(a=>a.sheet===i)?sh.name:'Unused sheet')+' '+(sh.grain==='x'?'↔':'↕'):'Sheet '+(i+1)+' of '+sheets.length]),'sheet',sheet):'')+buttons([['all','Whole sheet'],...rs.map(r=>[r,'Row '+(r+1)])],'row',row)+
+ return '<h2>Original cutting boards</h2><div class="links"><button data-key="page" data-value="remaining">Pieces left to cut / repack →</button></div>'+pieceButton(findItem(selectedPart))+(sceneSelection?'<button data-object-back>← Back to miniature</button>':'')+planChooser()+(board==='spacers'?'<p>Use the board below to mark and cut the reusable guides.</p>':jigKit())+'<button data-key="page" data-value="distress">Distress & sort visible pieces →</button><h3 class="selected-plan-heading">'+esc(boardTypes.find(([id])=>id===board)[1])+'</h3>'+(unit!=='all'?'<div class="object-filter"><strong>'+esc(findItem(unit)?.id||sceneObject(unit).name)+'</strong> · '+sel.filter(a=>!isCut(a)).length+' left <label><input id="remaining" type="checkbox" '+(!saved.showFinishedCuts?'checked':'')+'> Dim completed cuts</label> <button data-key="unit" data-value="all">Show all pieces</button></div>':'')+'<p class="sheet-meta">'+materialText+' · '+(scrapBoard()?'Layout area: ':'')+bw+' × '+bh+' mm · '+ps.filter(isCut).length+'/'+ps.length+' cut</p>'+(scrapBoard()&&ps.length?'<div class="cut-detail"><strong>Find a scrap at least '+scrapSizeText(footprint(ps))+'</strong><br>Use a larger piece if needed. Keep the same top-left corner, grain direction and cutting marks. Repack to change spacing.</div>':'')+(warning?'<p class="notice compact-notice">'+esc(warning)+'</p>':'')+(fixedThin?'<p class="sheet-meta"><strong>Use '+(sheetAxis==='x'?'horizontal ↔':'vertical ↕')+' grain stock.</strong> '+esc(sheets[sheet].name)+' · dry-fit before cutting.</p>'+(sheet===1&&!sheets[sheet].optimized?'<p class="cut-hint"><strong>Rows 3–5:</strong> repeat X marks 0 · 28 · 29 · 57 · 58 · 84 · 85 · 111 mm.</p>':'')+'':!historical&&!['structure','rework'].includes(board)?'<div class="grain-quick"><strong>Sheet grain</strong>'+buttons([['unknown','Not checked'],['x','↔ Horizontal'],['y','↕ Vertical']],'grainAxis',sheetAxis)+'</div>':'')+(sheets.length>1?buttons(sheets.map((sh,i)=>[i,fixedThin?(i+1)+' · '+(out.some(a=>a.sheet===i)?sh.name:'Unused sheet')+' '+(sh.grain==='x'?'↔':'↕'):'Sheet '+(i+1)+' of '+sheets.length]),'sheet',sheet):'')+buttons([['all','Whole sheet'],...rs.map(r=>[r,'Row '+(r+1)])],'row',row)+
  layoutToolbar()+'<div class="cut-toolbar"><button data-key="cutFit" data-value="fit" class="'+(cutFit?'active':'')+'">Fit</button><button data-key="cutStep" data-value="-1" aria-label="Zoom out">−</button><label>Zoom <input id="cutZoom" type="range" min=".5" max="14" step=".1" value="'+cutZoom+'"></label><button data-key="cutStep" data-value="1" aria-label="Zoom in">+</button><strong id="cutZoomRead">'+(cutFit?'Fit':Math.round(cutZoom/5*100)+'%')+'</strong></div>'+detail+
 
  '<div class="cut-viewport" id="cutViewport" tabindex="0" aria-label="Scrollable cutting board"><svg id="cutBoard" '+(layoutEditing?'class="layout-editing"':'')+' role="img" aria-label="Cutting board to scale" viewBox="'+[-leftPad,start-topPad,vw,vh].join(' ')+'" data-vwidth="'+vw+'" data-vheight="'+vh+'" width="'+(vw*cutZoom)+'" height="'+(vh*cutZoom)+'" style="width:'+(vw*cutZoom)+'px;height:'+(vh*cutZoom)+'px;min-width:'+(vw*cutZoom)+'px;max-height:none;max-width:none">'+art+'</svg></div>'+
