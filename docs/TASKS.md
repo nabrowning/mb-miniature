@@ -46,6 +46,8 @@ Each session edits only its own section. Log bugs found in another area under th
 - [x] Sink door hinges: the upper fabric tab landed on S2/S3's inside front corner exactly where SN2 is glued. Both tabs now sit below SN1 (`tabAt` in `p.hinges.doors.S`), drawn with SN1/SN2 ghosted; no piece sizes changed. Test checks every side-hinge landing is bare wood.
 - [x] Staples as magnet contact (Natalie): magnet note, sink catch steps and gather lists say magnet + staple.
 - [x] Sink divider step: cabinet ghosted in the upside-down drawing so SN1 and both supports show.
+- [x] Wall shelves: installation text said "right of the kitchen window"; ARCH-08, step 44 and the model all say left. Text fixed; test guards it.
+- Open, not code: the patio table's planned spot (x 111–154, y 109–143) is about 6 mm inside the bird door's 58 mm swing, whichever edge gets the hinge. Both are loose; step 54 already says to check for furniture collision. Not moved, since the hinge edge is chosen at the bench.
 
 ## Nav/search
 - (owned by nav session)

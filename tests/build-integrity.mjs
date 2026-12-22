@@ -77,6 +77,11 @@ for(const [id,doors] of Object.entries(p.hinges.doors)){
 }
 assert.ok(landings>=20);
 
+// Wall shelves go LEFT of the kitchen window (ARCH-08); model and text must agree.
+const shelves=by('W'),kitchenWin=p.architecture.finishToday.preview.window;
+assert.ok(shelves.x+shelves.w<=bg.backWallX+kitchenWin.start,'wall shelves sit left of the window');
+assert.match(p.buildGuide.installation.W.location,/left of the kitchen window/);
+
 assert.equal(JSON.stringify(saved),originalProgress,'rendering never changes saved progress');
 console.log('Passed build integrity: all '+order.length+' build numbers labelled in cutaway and full views, guide pieces resolve and are all installed, architecture prerequisites ordered, '+landings+' hinge landings on bare wood');
 })()`)(assert,fs);
