@@ -59,6 +59,7 @@ let structureView=false, structureFloors='lifted', structureWalls='full';
 const buildNumber=id=>(p.buildGuide?.projectOrder||p.buildGuide.order.map(id=>({id}))).findIndex(v=>v.id===id)+1;
 const nextBuild=()=> (p.buildGuide?.order||[]).find(id=>!unitBuilt(id));
 const tabs=[['full','Full miniature'],['remaining','Pieces to cut'],['print','Print batch'],['work','What can I do now?'],['floor','Floor plan'],['elev','Front views'],['cut','Cutting plans'],['pieces','All pieces'],['distress','Distress & sort'],['edit','Design & fit'],['progress','Progress'],['notes','Design notes'],['drawers','Drawer build']];
+const toolTabs=tabs.filter(([k])=>!['build','full','remaining','pieces','cut','print'].includes(k));
 const buttons=(a,key,v)=>'<div class="controls">'+a.map(([k,t])=>'<button data-key="'+key+'" data-value="'+esc(k)+'" class="'+(String(v)===String(k)?'active':'')+'">'+esc(t)+'</button>').join('')+'</div>';
 const rect=(x,y,w,h,c,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" fill="'+c+'" stroke="#817b6d" stroke-width=".55" '+extra+'/>';
 const line=(x,y,X,Y,c='#596e60',w=1)=>'<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';
@@ -1393,7 +1394,7 @@ function refreshCatalogResults(){
  // the current history entry and breadcrumb consistent with the visible list.
  if(page==='pieces'&&globalThis.history?.state?.mb){
   const next=routeSnapshot();history.replaceState({...history.state,mb:next},'',routeHash(next.route));
-  const crumb=document.querySelector('.breadcrumb-bar');if(crumb)crumb.outerHTML=breadcrumbs();
+  refreshBreadcrumbs();
  }
 }
 function selectCatalogPiece(key){
@@ -1822,7 +1823,19 @@ function listMatches(scope=''){
  if(matches([by(uid).name,s.title,...s.parts,...hw.map(h=>h.name),s.doorPart,s.magnets?'magnets':'',s.doorPart&&!s.magnets?'hinges':''].join(' ')))steps.push(stepHit(uid,i));
  });
  const views=scope?[]:tabs.filter(([,name])=>matches(name)).map(([k,name])=>hit('data-view="'+k+'"',name));
- results.innerHTML=[exact>=0?rows.splice(exact,1)[0]:'',...furniture,...architectureHits,...views,...steps,...rows].join('')||'<p>No match. Try a piece ID or furniture name.</p>';
+ const tools=scope||!q?[]:toolList().filter(t=>matches([t.key,t.name,t.jig?.[1]||''].join(' '))).map(t=>hit('data-tool="'+esc(t.key)+'"',t.name+(t.jig?' · '+t.key:''),'Tool · used in '+t.steps.length+(t.steps.length===1?' step':' steps')));
+ results.innerHTML=[exact>=0?rows.splice(exact,1)[0]:'',...furniture,...architectureHits,...tools,...views,...steps,...rows].join('')||'<p>No match. Try a piece ID, furniture, step or tool.</p>';
+ finder.scrollTop=0;
+}
+// Tools and guides live in project.json adaptiveBuild.aids; each is used by the steps whose rule lists it.
+function toolList(){
+ const rules=Object.keys(p.adaptiveBuild.rules);
+ return Object.entries(p.adaptiveBuild.aids).map(([key,a])=>({key,name:a.name,why:a.why||'',instead:a.instead||'',jig:p.buildGuide.jigs.parts.find(v=>v[0]===key),steps:rules.filter(k=>workRule(k).aids?.includes(key)).map(k=>k.split(':')).filter(([uid,i])=>p.buildGuide.guides[uid]?.[Number(i)])}));
+}
+function showTool(key){
+ const t=toolList().find(v=>v.key===key);if(!t)return;
+ const size=t.jig&&!['J01','J20'].includes(t.key)?t.jig[2]+' × '+t.jig[3]+' mm · '+t.jig[4]+' needed':'';
+ results.innerHTML='<button data-find-back>← Search</button><h3>'+esc(t.name+(t.jig?' · '+t.key:''))+'</h3>'+(size?'<p><small>'+esc(size)+'</small></p>':'')+'<p><b>Why:</b> '+esc(t.why)+'</p><p><b>Instead:</b> '+esc(t.instead)+'</p>'+(t.steps.length?'<h4>Used in</h4>'+t.steps.map(([uid,i])=>stepHit(uid,Number(i))).join(''):'');
  finder.scrollTop=0;
 }
 function inspect(a){
@@ -1877,21 +1890,23 @@ function returnView(){
 }
 $('returnView').onclick=returnView;
 function openFind(key,scope){
- input.value='';
+ // A bare open (button, Cmd+K) resumes the last query; opening for a piece or scope starts clean.
+ if(key||scope)input.value='';
  if(!finder.open)finder.showModal();
  const a=findItem(key);
  if(a)inspect(a);
- else {listMatches(scope);if(!scope)input.focus()}
+ else {listMatches(scope);if(!scope){input.focus();input.select()}}
 }
 $('findOpen').onclick=()=>openFind();
 $('dismiss').onclick=()=>finder.close();
 input.oninput=()=>listMatches();
-input.onkeydown=e=>{if(e.key==='Enter')results.querySelector('.hit')?.click()};
+input.onkeydown=e=>{if(e.key==='Enter')results.querySelector('.hit')?.click();if(e.key==='Escape'){e.preventDefault();finder.close()}};
 document.addEventListener('keydown',e=>{
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openFind()}
 });
 results.onclick=e=>{
  const d=e.target.closest('button')?.dataset;if(!d)return;
+ if('findBack' in d){listMatches();return}
  if(d.found){
  const k=d.found;
  saved.work.availability[k]=workAvailability(k)==='present'?'missing':'present';
@@ -1899,6 +1914,7 @@ results.onclick=e=>{
  }
  if(d.printAdd){if(printState().selection[d.printAdd]){finder.close();goPrimary('print')}else{printError='';if(!printAdd(d.printAdd))alert(printError||'This part needs a measured size or is not printable.');updatePrintAddButtons()}return}
  if(d.inspect){inspect(findItem(d.inspect));return}
+ if(d.tool){showTool(d.tool);return}
  if(d.browse){input.value='';listMatches(d.browse);return}
  finder.close();rememberView();animationFocus=false;
  if(d.jump){workOpen(d.jump);document.querySelector('.animation-stage')?.scrollIntoView();return}
@@ -1984,8 +2000,8 @@ function resume(autostart=false){
  }
 }
 function primaryNav(){
- const section=page==='full'?'full':['remaining','cut','pieces','distress','print'].includes(page)?'remaining':'build';
- return '<div class="main-tabs">'+[['build','Build'],['full','Explore'],['remaining','Pieces']].map(([k,label])=>'<button data-primary-nav="'+k+'" aria-pressed="'+(section===k)+'" class="'+(section===k?'active':'')+'">'+label+'</button>').join('')+'</div>'+(section==='remaining'?'<div class="piece-tabs">'+[['remaining','To cut'],['pieces','All pieces'],['cut','Original boards']].map(([k,t])=>'<button data-primary-nav="'+k+'" aria-current="'+(k===page?'page':'false')+'" class="'+(k===page?'active':'')+'">'+t+'</button>').join('')+'</div>':'')+'<details class="nav-tools"><summary>More tools</summary>'+buttons(tabs.filter(([k])=>!['build','full','remaining','pieces','cut','print'].includes(k)),'page',page)+'</details>';
+ const section=page==='full'?'full':['remaining','cut','pieces','distress','print'].includes(page)?'remaining':'build',tool=toolTabs.find(([k])=>k===page);
+ return '<div class="main-tabs">'+[['build','Build'],['full','Explore'],['remaining','Pieces']].map(([k,label])=>'<button data-primary-nav="'+k+'" aria-pressed="'+(section===k)+'" class="'+(section===k?'active':'')+'">'+label+'</button>').join('')+'</div>'+(section==='remaining'?'<div class="piece-tabs">'+[['remaining','To cut'],['pieces','All pieces'],['cut','Original boards']].map(([k,t])=>'<button data-primary-nav="'+k+'" aria-current="'+(k===page?'page':'false')+'" class="'+(k===page?'active':'')+'">'+t+'</button>').join('')+'</div>':'')+'<details class="nav-tools'+(tool?' active':'')+'"><summary><span class="nav-tool-name">'+esc(tool?tool[1]:'More')+'</span></summary>'+buttons(toolTabs,'page',page)+'</details>';
 }
 function nextTask(key=''){
  const task=suggestedTask(key);
@@ -2674,17 +2690,26 @@ function applyRoute(state){
  return true;
  }finally{routeApplying=false}
 }
+// Only the part of the path below the nav tabs is shown; the tabs already name the section and page.
+function breadcrumbTrail(){
+ const bits=[];
+ if(page==='full'&&sceneSelection){
+  const name=esc(sceneObject(sceneSelection).name),step=currentRoute().step;
+  bits.push(guideMode?'<button data-crumb="object">'+name+'</button>':name);
+  if(guideMode)bits.push('Walkthrough'+(step!==undefined?' · step '+(guideMode==='architecture'?architectureOrderNumber(step):step+1):''));
+ }else if(page==='cut')bits.push(esc(boardTypes.find(v=>v[0]===board)?.[1]||board),'Sheet '+(sheet+1));
+ else if(page==='pieces'&&catalogKey)bits.push('<button data-crumb="pieces-root">All pieces</button>',esc(findItem(catalogKey)?.id||catalogKey));
+ return bits;
+}
 function breadcrumbs(){
- const nav=(page,label)=>'<button data-crumb="'+page+'">'+esc(label)+'</button>';
- let bits=[];
- if(page==='build')bits=['Build'];
- else if(page==='full'){bits=[nav('full','Explore')];if(sceneSelection){bits.push(guideMode?'<button data-crumb="object">'+esc(sceneObject(sceneSelection).name)+'</button>':esc(sceneObject(sceneSelection).name));if(guideMode)bits.push('Walkthrough'+(currentRoute().step!==undefined?' · step '+((guideMode==='architecture'?architectureOrderNumber(currentRoute().step):currentRoute().step+1)):''));}}
- else if(['cut','remaining','pieces','distress','print'].includes(page)){
-  bits=[nav('remaining','Pieces')];if(page==='remaining')bits.push(remainingMaterial==='card'?'Cardstock':'Wood');if(page==='cut')bits.push(nav('cut','Original cutting boards'),esc(boardTypes.find(v=>v[0]===board)?.[1]||board),'Sheet '+(sheet+1));if(page==='pieces')bits.push(nav('pieces','All pieces'),...(catalogKey?[esc(catalogKey)]:[]));if(page==='distress')bits.push('Distress & sort');if(page==='print')bits.push('Print batch');
- }else bits=[nav('build','Build'),esc(tabs.find(v=>v[0]===page)?.[1]||page)];
+ const bits=breadcrumbTrail();if(!bits.length)return '';
  const back=globalThis.history?.state?.mbIndex>0?'<button data-browser-back aria-label="Go back">← Back</button>':'';
  const forward=globalThis.history?.state?.mbIndex<maxRouteIndex?'<button data-browser-forward aria-label="Go forward">Forward →</button>':'';
  return '<div class="breadcrumb-bar"><div class="breadcrumb-controls">'+back+forward+'</div><div aria-label="Current location" class="breadcrumbs">'+bits.join('<span aria-hidden="true"> / </span>')+'</div></div>';
+}
+function refreshBreadcrumbs(){
+ const html=breadcrumbs(),el=document.querySelector('.breadcrumb-bar');
+ if(el)el.outerHTML=html;else if(html)$('panel').insertAdjacentHTML('afterbegin',html);
 }
 let maxRouteIndex=globalThis.history?.state?.mbIndex||0;
 function goPrimary(target){
@@ -2693,10 +2718,13 @@ function goPrimary(target){
  render();window.scrollTo(0,0);
 }
 window.addEventListener('popstate',e=>{if(applyRoute(e.state)){$('returnView').hidden=true;}});
+// The More menu is an overlay: close it on any outside click or Escape.
+document.addEventListener('click',e=>{const m=$('nav').querySelector?.('details.nav-tools[open]');if(m&&!m.contains(e.target))m.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('nav').querySelector?.('details.nav-tools[open]');if(m)m.open=false}});
 $('panel').addEventListener('click',e=>{
  const d=e.target.closest('button')?.dataset;if(!d)return;
  if('browserBack'in d){history.back();return}if('browserForward'in d){history.forward();return}
- if(d.crumb){if(d.crumb==='object'){guideMode='';render()}else goPrimary(d.crumb);return}
+ if(d.crumb){if(d.crumb==='object'){guideMode='';render()}else if(d.crumb==='pieces-root'){catalogKey='';goPrimary('pieces')}else goPrimary(d.crumb);return}
  if(d.suggestionResume){if(d.suggestionResume==='arch')delete saved.architectureSkip?.[d.suggestionKey];else delete workRecordEdit(d.suggestionKey).deferred;save();render();return}
  if(d.suggestionAction){if(d.suggestionAction==='done'&&!confirm('Have you actually finished this step, including letting any glue set?'))return;if(actOnSuggestion(d.suggestionKind,d.suggestionKey,d.suggestionAction)){render();window.scrollTo(0,0)}return}
  if('orderBox'in d){page='full';selectScene('facade');return}
@@ -2780,7 +2808,7 @@ const printSelectionCount=()=>Object.keys(printState().selection).filter(k=>Numb
 function updatePrintEntry(){
  const btn=$('printPlannerOpen');if(!btn||!globalThis.PrintBatch)return;
  const count=printSelectionCount();
- btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM18 12h1"/></svg><span>Print batch</span><span class="print-count">'+count+'</span>';
+ btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM18 12h1"/></svg><span class="nav-label">Print batch</span><span class="print-count">'+count+'</span>';
  btn.setAttribute('aria-label','Print batch · '+count+' pieces');
  btn.setAttribute('aria-current',page==='print'?'page':'false');
 }

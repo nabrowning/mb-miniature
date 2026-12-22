@@ -34,7 +34,7 @@ const assert=require('node:assert/strict');
  await page.locator('[data-primary-nav="full"]').click();await page.locator('#scene').waitFor();
  await page.locator('#scenePicker').selectOption('B');
  await page.locator('[data-board-fold]').evaluateAll(els=>els.forEach(e=>e.open=true));await page.locator('[data-object-board]').first().click();await page.locator('#cutBoard').waitFor();
- assert.ok((await page.locator('.breadcrumbs').innerText()).includes('Original cutting boards'));
+ assert.ok((await page.locator('.breadcrumbs').innerText()).includes('Sheet'));
  await page.goBack();await page.locator('.desk').waitFor();
  assert.ok((await page.locator('.breadcrumbs').innerText()).includes('Back counter'));
  await page.goForward();await page.locator('#cutBoard').waitFor();

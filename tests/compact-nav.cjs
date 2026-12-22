@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
   });
   try {
     const url = process.env.TEST_URL || 'http://127.0.0.1:8775/';
-    for (const [width, height, maxBar] of [[1440,900,48],[1024,768,90],[820,820,125],[390,844,125],[320,640,165]]) {
+    for (const [width, height, maxBar] of [[1440,900,48],[1024,768,90],[820,820,90],[390,844,90],[320,640,165]]) {
       const page = await browser.newPage({ viewport: {width, height} });
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
@@ -37,7 +37,8 @@ const assert = require('node:assert/strict');
       assert.deepEqual(expanded.outside,[]);
       await page.locator('#nav [data-value="progress"]').click();
       await page.getByRole('heading',{name:'Furniture & architecture progress'}).waitFor();
-      await page.getByRole('button',{name:'Find a piece, furniture or step'}).click();
+      assert.match(await page.locator('#nav .nav-tools.active summary').innerText(), /Progress/, 'the open tool page is named in the bar');
+      await page.getByRole('button',{name:'Search pieces, furniture, steps and tools'}).click();
       await page.locator('#findInput').fill('GL3');
       assert.ok(await page.locator('#finder').isVisible());
       await page.locator('#dismiss').click();
