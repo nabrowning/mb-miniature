@@ -914,7 +914,7 @@ function doorLocator(id,door,kind){
  let a='<rect x="'+X(0)+'" y="20" width="'+W*s+'" height="'+H*s+'" fill="#d6e1d2" stroke="#738d78"/>';
  const ids=id==='F'?['D','E']:id==='O'?['G1','G2','G3','G4','H','I']:id==='L'?['L6','L7']:id==='S'?['S6','S7']:['B6','B7','B8','B9'];let b;
  for(const k of ids){const q=sh.find(v=>v.key===k);if(!q)continue;const [w,dd,h]=q.size,active=k===door.part||(id==='O'&&/^G[1-4]$/.test(k));a+='<rect x="'+X(q.x)+'" y="'+Y(q.z+h)+'" width="'+w*s+'" height="'+h*s+'" fill="'+(active?'#f1cd95':'#bccdbb')+'" stroke="#879786"/>';if(id!=='O'||k==='H'||k==='I')a+=text(X(q.x+w/2),Y(q.z+h/2)+3,k,9);if(active)b=b?[Math.min(b[0],q.x),Math.min(b[1],q.z),Math.max(b[2],q.x+w),Math.max(b[3],q.z+h)]:[q.x,q.z,q.x+w,q.z+h];}
- if(!b)return '';const [l,low,r,t]=b,left=door.side==='left',bottom=door.side==='bottom',coords=kind==='hinge'?(bottom?[[l+(r-l)*.16,low],[r-(r-l)*.16,low]]:[[left?l:r,low+(t-low)*.18],[left?l:r,t-(t-low)*.18]]):bottom?[[(l+r)/2,t-2]]:[[left?r-2:l+2,id==='S'?25:id==='F'&&door.part==='E'?low+3:t-4]];
+ if(!b)return '';const [l,low,r,t]=b,left=door.side==='left',bottom=door.side==='bottom',coords=kind==='hinge'?(bottom?[[l+(r-l)*.16,low],[r-(r-l)*.16,low]]:[[left?l:r,low+(t-low)*(door.tabAt?.[0]??.18)],[left?l:r,low+(t-low)*(door.tabAt?.[1]??.82)]]):bottom?[[(l+r)/2,t-2]]:[[left?r-2:l+2,id==='S'?25:id==='F'&&door.part==='E'?low+3:t-4]];
  if(bottom)a+=text(X((l+r)/2),Y((low+t)/2),'G5 window')+text(X((l+r)/2),Y(low+2),'G4',8);
  for(const [x,z] of coords)a+='<circle cx="'+X(x)+'" cy="'+Y(z)+'" r="5" fill="'+(kind==='hinge'?'#477fa5':'#756e98')+'" stroke="white" stroke-width="1.3"/>';
  return '<svg viewBox="0 0 300 '+(H*s+54)+'" role="img" aria-label="'+esc(u.name+' '+door.part+' '+kind+' position')+'">'+text(150,11,u.name+' · FRONT VIEW')+a+text(150,H*s+35,kind==='hinge'?'Blue = tape tabs on inside':'Purple = magnet pair behind door')+text(150,H*s+48,'Amber = selected door',9)+'</svg>';
@@ -1103,7 +1103,7 @@ function visualGlue(id,step,frame){return glueContextView(id,step,frame)}
 function doorModel(id,door,kind){
  const sh=assemblyShapes(id),keys=id==='O'?['G1','G2','G3','G4','G5']:[door.part],leaf=sh.filter(q=>keys.includes(q.key)),x=Math.min(...leaf.map(q=>q.x)),z=Math.min(...leaf.map(q=>q.z)),r=Math.max(...leaf.map(q=>q.x+q.size[0])),t=Math.max(...leaf.map(q=>q.z+q.size[2])),y=Math.min(...leaf.map(q=>q.y));
  const fixed=door.fixedParts?.join(' / ')||({'F:D':'B','F:E':'B','O:G4':'F','L:L7':'L3','S:S6':'S2','S:S7':'S3','B:B6':'B2'})[id+':'+door.part],bottom=door.side==='bottom',left=door.side==='left';
- const at=kind==='hinge'?(bottom?[[x+(r-x)*.16,y,z],[r-(r-x)*.16,y,z]]:[[left?x:r,y,z+(t-z)*.18],[left?x:r,y,t-(t-z)*.18]]):bottom?[[(x+r)/2,y,t-2]]:[[left?r-2:x+2,y,id==='F'&&door.part==='E'?z+3:t-4]];
+ const at=kind==='hinge'?(bottom?[[x+(r-x)*.16,y,z],[r-(r-x)*.16,y,z]]:[[left?x:r,y,z+(t-z)*(door.tabAt?.[0]??.18)],[left?x:r,y,z+(t-z)*(door.tabAt?.[1]??.82)]]):bottom?[[(x+r)/2,y,t-2]]:[[left?r-2:x+2,y,id==='S'?25:id==='F'&&door.part==='E'?z+3:t-4]];
  return {sh,leaf,keys,x,z,r,t,y,fixed,bottom,left,at};
 }
 function visualDoorLocator(id,door,kind){const m=doorModel(id,door,kind);return isoView(m.sh,{selected:m.keys.filter(k=>k!=='G5'),marks:m.at.map(([x,y,z])=>({p:[x,y+3,z],color:kind==='hinge'?'#477fa5':'#756e98'})),title:by(id).name+' · '+door.part,footer:kind==='hinge'?'Blue = tape positions on inside':'Purple = catch on inside'});}
@@ -1198,14 +1198,15 @@ function hingeRibbon(key,path,z0,along,bottom=false){
 function contextualHinge(id,door,n,still=false){
  const sh=assemblyShapes(id),leaf=sh.find(q=>q.key===door.part),fixed=door.fixedParts.map(k=>({...sh.find(q=>q.key===k),...(id==='B'?{paintUnit:null}:{}),showLabel:true})),bottom=door.side==='bottom',left=door.side==='left',front=leaf.y+leaf.size[1],t=leaf.size[1],patches=[],marks=[],tabs=[];
  const open=bottom?{...leaf,y:front,z:leaf.z,size:[leaf.size[0],leaf.size[2],t],paintUnit:null,showLabel:true,palette:['#c9a979','#448c83','#65aaa0']}:{...leaf,x:left?leaf.x:leaf.x+leaf.size[0]-t,y:front,size:[t,leaf.size[0],leaf.size[2]],paintUnit:null,showLabel:true,palette:['#c9a979','#448c83','#65aaa0']};
- const context=id==='B'?[]:bottom?sh.filter(q=>['A','B','C','H','D'].includes(q.key)).map(q=>({...q,ghost:true})):sh.filter(q=>q.key===(id==='F'?'A':id+'5')).map(q=>({...q,ghost:true}));
+ // Sink: ghost SN1/SN2 so it is clear why both tabs sit in the lower cupboard.
+ const context=id==='B'?[]:bottom?sh.filter(q=>['A','B','C','H','D'].includes(q.key)).map(q=>({...q,ghost:true})):sh.filter(q=>q.key===(id==='F'?'A':id+'5')||id==='S'&&(q.key==='SN1'||q.key==='SN2')).map(q=>({...q,ghost:true}));
  const parts=bottom?sh.filter(q=>/^G[1-5]$/.test(q.key)&&q.key!==leaf.key).map(q=>({...q,y:front+(q.z-leaf.z),z:leaf.z+(q.y-leaf.y),size:[q.size[0],q.size[2],q.size[1]],paintUnit:null,ghost:true})):[];
  for(let i=0;i<2;i++){
  const f=fixed[Math.min(i,fixed.length-1)],along=Math.min(door.tab[1],bottom?leaf.size[0]/5:leaf.size[2]/8),land=bottom?2.5:id==='B'?3:Math.min(3.5,door.tab[0]/3),free=n===1||n===2&&!still;
  if(bottom){const x=leaf.x+leaf.size[0]*(i?.78:.22)-along/2,fy=f.y+f.size[1],fz=f.z+f.size[2],oy=open.y,oz=open.z+open.size[2];
  if(n===1&&!still)patches.push({key:f.key+' fixed end '+(i+1),v:facePatch(f,'z+',[x-f.x,fy-f.y-land,along,land])});if(n===2&&!still)patches.push({key:leaf.key+' rear end '+(i+1),v:facePatch(open,'z+',[x-open.x,.2,along,land])});
  if(n===0){marks.push({p:[x+along/2,fy-land/2,fz+.1]},{p:[x+along/2,oy+land/2,oz+.1]});}else tabs.push(hingeRibbon('Fabric tab '+(i+1),[[fy-land,fz+.06],[fy,fz+.06],[oy+.2,oz+.06+(free?2:0)],[oy+.2+land,oz+.06+(free?2:0)]],x,along,true));
- }else{const z0=leaf.z+leaf.size[2]*(i?.8:.2)-along/2,face=left?'x+':'x-',fx=f.x+(left?f.size[0]:0),ox=open.x+(left?open.size[0]:0),fy=f.y+f.size[1],oy=open.y,sign=left?1:-1,offset=id==='B'?backHingeOffset(leaf,f,left):.4;
+ }else{const z0=leaf.z+leaf.size[2]*(door.tabAt?.[i]??(i?.8:.2))-along/2,face=left?'x+':'x-',fx=f.x+(left?f.size[0]:0),ox=open.x+(left?open.size[0]:0),fy=f.y+f.size[1],oy=open.y,sign=left?1:-1,offset=id==='B'?backHingeOffset(leaf,f,left):.4;
  if(n===1&&!still)patches.push({key:f.key+' fixed end '+(i+1),v:facePatch(f,face,[fy-f.y-land,z0-f.z,land,along])});if(n===2&&!still)patches.push({key:leaf.key+' rear end '+(i+1),v:facePatch(open,face,[offset,z0-open.z,land,along])});
  if(n===0){marks.push({p:[fx+sign*.1,fy-land/2,z0+along/2]},{p:[ox+sign*.1,oy+offset+land/2,z0+along/2]});}else{const off=free?2:0;tabs.push(hingeRibbon('Fabric tab '+(i+1),[[fx+sign*.06,fy-land],[fx+sign*.06,fy],...(id==='B'?[[ox+sign*.06,oy]]:[]),[ox+sign*(.06+off),oy+offset],[ox+sign*(.06+off),oy+offset+land]],z0,along));}
  }}
@@ -1242,7 +1243,7 @@ function visualBodyGeometry(id,steps,i,frame){
  if(id==='S'&&['sinkFit','sinkDivider','sinkClay','sinkPipe'].includes(frame.kind)){
   const sh=assemblyShapes('S'),base=sh.filter(q=>['S1','S2','S3','S5'].includes(q.key)),floor=sh.find(q=>q.key==='SN1'),front=sh.find(q=>q.key==='SN2'),bowl=sh.filter(q=>base.includes(q)||/^SN/.test(q.key)),clay=sh.find(q=>q.key==='SC1'),pipe=sh.find(q=>q.key==='SP1'),drain=[22.5,15,32.3];
   if(frame.kind==='sinkFit')return isoView([...base,{...floor,ghost:true},{...front,ghost:true}],{tilt:50,selected:['SN1','SN2'],title:'Fit SN1 and SN2',footer:'39 × 27 mm divider · no glue',dimensioned:true});
-  if(frame.kind==='sinkDivider'){const flip=q=>({...q,x:q.x,y:32-q.y-q.size[1],z:45-q.z-q.size[2]});const supports=[{key:'Gauge A',x:6,y:8,z:0,size:[5,12,14],temporary:true,shape:'box'},{key:'Gauge B',x:34,y:8,z:0,size:[5,12,14],temporary:true,shape:'box'}];if(frame.n===2)return isoView([...base,floor],{tilt:48,selected:['SN1'],title:'Turn upright after glue sets',footer:'Remove both temporary supports',dimensioned:true});return isoView([...base.map(flip),...supports,...(frame.n===1?[flip(floor)]:[{...flip(floor),ghost:true,z:30}])],{tilt:35,selected:['SN1','Gauge A','Gauge B'],title:'Upside-down cabinet',footer:'Blue support tops locate SN1 · no glue',moves:frame.n===1?{SN1:[0,0,16]}:{},dimensioned:true});}
+  if(frame.kind==='sinkDivider'){const flip=q=>({...q,x:q.x,y:32-q.y-q.size[1],z:45-q.z-q.size[2]});const supports=[{key:'Gauge A',x:6,y:8,z:0,size:[5,12,14],temporary:true,shape:'box'},{key:'Gauge B',x:34,y:8,z:0,size:[5,12,14],temporary:true,shape:'box'}];if(frame.n===2)return isoView([...base,floor],{tilt:48,selected:['SN1'],title:'Turn upright after glue sets',footer:'Remove both temporary supports',dimensioned:true});return isoView([...base.map(q=>({...flip(q),ghost:true})),...supports,...(frame.n===1?[flip(floor)]:[{...flip(floor),ghost:true,z:30}])],{tilt:35,selected:['SN1','Gauge A','Gauge B'],title:'Upside-down cabinet',footer:'Blue support tops locate SN1 · no glue',moves:frame.n===1?{SN1:[0,0,16]}:{},dimensioned:true});}
   if(frame.kind==='sinkClay')return isoView([...bowl.map(q=>frame.n===3&&/^SN[3-6]$/.test(q.key)?{...q,paintUnit:null,palette:['#dedbd1','#ebe7dd','#faf8f0']}:q),...(frame.n?[clay]:[])],{tilt:60,selected:frame.n?['SC1']:['SN1','SN2'],title:frame.n===0?'Seal all inner bowl faces':frame.n===1?'Smooth clay into rounded corners':frame.n===2?'Let the clay dry fully':'Glossy white ceramic finish',footer:frame.n===0?'Test on scrap · leave glue joints alone':'Keep clay and paint out of lower cupboard',moves:frame.n===1?{SC1:[0,0,12]}:{}});
   if(frame.kind==='sinkPipe'&&frame.n===0)return isoView([...bowl,clay],{tilt:55,marks:[{p:drain,color:'#59666c'}],title:'Paint a small center drain dot',footer:'No real hole or water'});
   if(frame.kind==='sinkPipe'&&frame.n===1)return isoView([{...floor,ghost:true},pipe],{tilt:-45,selected:['SP1','SN1'],patches:[{key:'pipe top meets SN1',v:facePatch(floor,'z-',[18,10.5,3,3])}],title:'Glue pipe to divider underside',footer:'Only red contact · center below drain dot',animateTool:true,moves:{SP1:[0,0,-12]}});
@@ -1440,7 +1441,7 @@ function prepItems(id){
  for(const h of p.hardware?.[id]||[])out.push({key:h.id,name:h.name,w:h.w,h:h.h,group:'Hardware · proposed sizes',shape:h.kind,note:'Fits '+h.target});
  for(const door of p.hinges.doors[id]||[]){
  out.push({key:'Tape-'+door.part,name:'2 fabric tape tabs · '+door.part,w:door.tab[0],h:door.tab[1],group:'Hinges & magnetic catches',shape:'tape',note:'Fixed: '+door.fixedParts.join(' / ')+' · test actual tape'});
- out.push({key:'Magnets-'+door.part,name:'2 matching magnets · '+door.part,group:'Hinges & magnetic catches',shape:'magnets',note:'Fixed: '+(p.magnets.doors[id]||[]).find(v=>v.part===door.part)?.fixedPart+' · test thickness and pull'});
+ out.push({key:'Magnets-'+door.part,name:'Magnet + staple contact · '+door.part,group:'Hinges & magnetic catches',shape:'magnets',note:'Fixed: '+(p.magnets.doors[id]||[]).find(v=>v.part===door.part)?.fixedPart+' · test thickness and pull'});
  }
  for(const [uid,key] of meta.borrow||[]){const v=by(uid).parts.find(v=>v[0]===key);if(v)out.push({key:uid+':'+key,name:'Borrow from '+by(uid).name,w:v[2],h:v[3],t:v[4]??3,group:'Temporary guides · never glue',shape:'rect',note:'Return after use'});}
  const aids=new Set(guides.flatMap(s=>s.aids?.ids||[]));if((p.hinges.doors[id]||[]).length)aids.add('J01');if(id==='W')aids.add('J27');
@@ -1476,7 +1477,7 @@ function workRecordEdit(key){return saved.work.steps[key]??={}}
 function workDone(key){const r=workRecord(key),rule=workRule(key);if(rule.hardBlock)return false;if(r.done!==undefined)return r.done===true;return !rule.partial&&!!saved.done[key.split(':')[0]]}
 function workPiece(key){
  const [uid,id]=key.split(':'),u=by(uid),v=u?.parts.find(v=>v[0]===id),hardware=(p.hardware?.[uid]||[]).find(v=>v.id===id);
- return {key,uid,id,name:v?.[1]||hardware?.name||(id==='SC1'?'Air-dry clay, compatible sealer and white paint':id==='Basin'?'Actual sink basin':id.startsWith('Tape-')?'Fabric hinge tabs · '+id.slice(5):id.startsWith('Magnets-')?'Magnet pair · '+id.slice(8):id),v,u};
+ return {key,uid,id,name:v?.[1]||hardware?.name||(id==='SC1'?'Air-dry clay, compatible sealer and white paint':id==='Basin'?'Actual sink basin':id.startsWith('Tape-')?'Fabric hinge tabs · '+id.slice(5):id.startsWith('Magnets-')?'Magnet + staple · '+id.slice(8):id),v,u};
 }
 function workAvailability(key){
  const value=saved.work.availability[key];if(value==='present'||value==='missing'||value==='unknown')return value;

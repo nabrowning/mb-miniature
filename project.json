@@ -10787,7 +10787,7 @@
           "parts": [
             "S6"
           ],
-          "text": "Test the fit without glue both doors closed. Glue two fabric fixed ends to S2 inside front corner, cure; glue free ends to bare rear of S6. Keep bridge dry; test swing.",
+          "text": "Test the fit without glue, both doors closed. Glue both fabric fixed ends to S2's inside front corner below SN1 (SN2 fills the corner above), let set; then glue the free ends to the bare rear of S6. Keep bridge dry; test swing.",
           "scene": "main",
           "setup": {
             "tool": "Flat board + removable gap spacers + fabric-tape tabs",
@@ -10809,7 +10809,7 @@
           "parts": [
             "S7"
           ],
-          "text": "Use fitted S6 and thin card seam. Glue two fixed ends to S3 inside front corner, cure; glue free ends to rear of S7. Keep bridge dry; test swing.",
+          "text": "Use fitted S6 and thin card seam. Glue both fixed ends to S3's inside front corner below SN1, let set; glue free ends to rear of S7. Keep bridge dry; test swing.",
           "scene": "main",
           "setup": {
             "tool": "Flat board + removable gap spacers + fabric-tape tabs",
@@ -10854,7 +10854,7 @@
             "S9"
           ],
           "scene": "main",
-          "text": "With both doors hinged and closed, hold the attracted magnet pair behind each door free edge. Fit S8/S9 under SN1 near the front. Adjust the block setback to the real pair, then glue block TOP faces to SN1 underside only. Keep the pipe and doors clear. If there is no room, defer or omit the magnets.",
+          "text": "With both doors hinged and closed, hold the magnet and staple behind each door free edge. Fit S8/S9 under SN1 near the front. Adjust the block setback to the real magnet and staple, then glue block TOP faces to SN1 underside only. Keep the pipe and doors clear. If there is no room, defer or omit the catches.",
           "glue": [
             {
               "piece": "S8",
@@ -10874,11 +10874,11 @@
         {
           "title": "Install magnetic door catches",
           "parts": [],
-          "text": "S6: glue fixed magnet to S8 bare front face, cure, then glue matching magnet to bare rear of S6. Check attracting polarity and flush closure; keep magnets separate until the glue sets. S7: glue fixed magnet to S9 bare front face, cure, then glue matching magnet to bare rear of S7. Check attracting polarity and flush closure; keep magnets separate until the glue sets.",
+          "text": "Use the magnet-and-staple contact that works on your other cabinets. S6: glue the magnet to S8's bare front face and let it set, then fix the staple to the bare rear of S6 where it meets the magnet (or swap them). S7: same with S9. Check flush closing; nothing glued between the two contacts.",
           "scene": "main",
           "magnets": true,
           "glue": [],
-          "glueInstruction": "Use the magnet close-up: glue the fixed magnet to its catch first; after the glue sets, glue the back of the matching magnet to the door. No glue between magnets."
+          "glueInstruction": "Use the magnet close-up: glue the magnet to its catch first; after the glue sets, fix the staple (or matching magnet) to the door. No glue between the two contacts."
         },
         {
           "title": "Make and attach optional faucet",
@@ -13212,10 +13212,14 @@
         {
           "part": "S6",
           "side": "left",
-          "mount": "Inside front corner of S2; fixed ends first, then rear of S6. Test the fit without glue actual overlay.",
+          "mount": "Inside front corner of S2, both tabs below SN1: SN2 fills the corner above it. Fixed ends first, then rear of S6. Test the fit without glue actual overlay.",
           "tab": [
             9,
             4
+          ],
+          "tabAt": [
+            0.18,
+            0.5
           ],
           "material": "glued fabric bonding tape",
           "fixedParts": [
@@ -13225,10 +13229,14 @@
         {
           "part": "S7",
           "side": "right",
-          "mount": "Inside front corner of S3; fixed ends first, then rear of S7. Test the fit without glue actual overlay.",
+          "mount": "Inside front corner of S3, both tabs below SN1: SN2 fills the corner above it. Fixed ends first, then rear of S7. Test the fit without glue actual overlay.",
           "tab": [
             9,
             4
+          ],
+          "tabAt": [
+            0.18,
+            0.5
           ],
           "material": "glued fabric bonding tape",
           "fixedParts": [
@@ -13556,7 +13564,7 @@
   },
   "hardwareNote": "Non-wood hardware: beads for knobs, bent wire for pulls, thin discs/paint for burners. Starting sizes; test on scrap. Fixed panels L6 and B9 and open furniture have no knobs. H is fixed decorative lower oven front. Hardware dimensions are illustrative finished sizes; use beads, clay, wire or existing hardware, not fractional or sub-2 mm wood cuts.",
   "magnets": {
-    "note": "One small, weak-enough magnet pair per hinged door (18 magnets total). Actual magnet size unknown: start with a pair from your stock, preferably thin enough to surface-mount without changing the door gap. Do not cut recesses in thin balsa. Use a tiny scrap-wood catch if there is no fixed landing; measure after test the fit without glue, not from an assumed dimension. Keep magnets away from children and pets.",
+    "note": "One small, weak-enough magnet per hinged door. Your finished cabinets use a magnet on one side and a staple as the contact on the other, and that works: use the same on new doors (a matching magnet pair also works). Actual magnet size unknown: preferably thin enough to surface-mount without changing the door gap. Do not cut recesses in thin balsa. Use a tiny scrap-wood catch if there is no fixed landing; measure after test the fit without glue, not from an assumed dimension. Keep magnets away from children and pets.",
     "steps": [
       "Use the purple dot on the actual door locator. Close the door with J01 shims and find a fixed landing directly behind the dot. Temporarily hold the real magnets with removable tape; the door must still close flush.",
       "Mark the two attracting faces before separating the pair. Glue the fixed-side magnet first using a tiny amount of glue rated for metal and wood; keep the contact face clean. Let cure fully.",

@@ -57,6 +57,26 @@ for(const [i,pre] of Object.entries(p.architecture.prerequisites))for(const j of
  assert.ok(arch.indexOf(j)<arch.indexOf(Number(i)),'architecture step '+i+' comes after its prerequisite '+j);
 }
 
+// Regression: the sink's upper fabric hinge tabs landed on S2/S3 exactly where
+// SN2 is glued. Every side hinge's fixed landing (front strip of the fixed
+// part's inner face, at the drawn tab height) must be bare wood.
+const overlap=(a0,a1,b0,b1)=>Math.min(a1,b1)-Math.max(a0,b0)>.05;
+let landings=0;
+for(const [id,doors] of Object.entries(p.hinges.doors)){
+ const sh=assemblyShapes(id);
+ for(const door of doors.filter(d=>d.side!=='bottom')){
+  const leaf=sh.find(q=>q.key===door.part),left=door.side==='left',along=Math.min(door.tab[1],leaf.size[2]/8),land=id==='B'?3:Math.min(3.5,door.tab[0]/3);
+  for(const f of door.fixedParts.map(k=>sh.find(q=>q.key===k)))for(let i=0;i<2;i++){
+   const fx=f.x+(left?f.size[0]:0),fy=f.y+f.size[1],z0=leaf.z+leaf.size[2]*(door.tabAt?.[i]??(i?.8:.2))-along/2;
+   const box=[[left?fx:fx-.5,left?fx+.5:fx],[fy-land,fy],[z0,z0+along]];
+   const hits=sh.filter(q=>q!==f&&q!==leaf&&!q.hardware&&box.every(([a,b],k)=>overlap(a,b,[q.x,q.y,q.z][k],[q.x,q.y,q.z][k]+q.size[k]))).map(q=>q.key);
+   assert.deepEqual(hits,[],id+' '+door.part+' hinge tab '+(i+1)+' lands on '+f.key+' under '+hits.join(','));
+   landings++;
+  }
+ }
+}
+assert.ok(landings>=20);
+
 assert.equal(JSON.stringify(saved),originalProgress,'rendering never changes saved progress');
-console.log('Passed build integrity: all '+order.length+' build numbers labelled in cutaway and full views, guide pieces resolve and are all installed, architecture prerequisites ordered');
+console.log('Passed build integrity: all '+order.length+' build numbers labelled in cutaway and full views, guide pieces resolve and are all installed, architecture prerequisites ordered, '+landings+' hinge landings on bare wood');
 })()`)(assert,fs);
