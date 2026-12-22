@@ -13,6 +13,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
  const prior=await page.evaluate(()=>JSON.parse(localStorage.getItem('mb-miniature-v1')));
  await page.locator('#printPlannerOpen').click();
  await page.locator('h2').filter({hasText:'Print batch'}).waitFor();
+ // The Furniture and Find labels never break mid-word ("Furnitu/re") at desktop or phone widths.
+ const labelLines=()=>page.locator('.print-picker-filters label').evaluateAll(ls=>ls.map(l=>{const r=document.createRange();r.selectNodeContents([...l.childNodes].find(n=>n.nodeType===3));return r.getClientRects().length}));
+ for(const width of [1100,820,390]){await page.setViewportSize({width,height:850});assert.deepEqual(await labelLines(),[1,1],'filter labels on one line at '+width)}
+ await page.setViewportSize({width:1100,height:850});
  await page.locator('#printGroup').selectOption('E');
  await page.locator('.print-picker [data-print-group="E"]').last().click();
  let st=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mb-miniature-print-batch-v1')));
