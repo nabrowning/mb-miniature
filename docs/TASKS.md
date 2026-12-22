@@ -14,6 +14,7 @@ Each session edits only its own section. Log bugs found in another area under th
 - [x] Verified in browser (local server): GL2 selection keeps list scroll (catalog-results scrollTop unchanged) and shows an amber-labeled GL2 in the 3D render with tooltip; wood list 128 equals per-furniture sum.
 - [x] Per Natalie (2026-12-22): Wood and Cardstock tab totals and the Build home "Pieces to cut" count now include only pieces that need cutting in the selected furniture (`remainingScopedNeedsCut`); each tab's furniture list already lists only furniture with pieces left in that material.
 - [x] Tooltip audit (tooltip code only): hover/click verified on print planner queue and picker, search results, All pieces, cut layouts, cut-list cards. Fixed plain-text piece IDs in cut-list notes, search-result notes and build-order notes (`remainingNoteText`, `pieceText`). Known gaps: ranges like "C1–C3" in the cardstock sheet-size prompt are not linked; a piece's own ID in its own note links to itself.
+- [x] Unavailable controls (2026-12-22): shared `whyOff`/`whyIf` helper in app.js (aria-disabled, title, aria-describedby, hover/focus/touch tooltip). All 23 `disabled` sites converted (print planner, sheet PDF buttons, Undo/Redo, Back/Next, Not-using and held-step checkboxes, locked design sizes). `tests/unavailable-reasons.mjs` fails on any bare `disabled` or a control without a reason (181 controls, 15 kinds). Locked-size wording ("fixed to match the pieces already cut") is inferred; fix if wrong.
 - [ ] Regression tests for counts vs filters.
 
 ## Print

@@ -39,6 +39,14 @@ for(const name of ['build','full','remaining','print','cut','edit','progress','w
 remainingMaterial='card';showPage('remaining');remainingMaterial='wood';
 const woodKey=remainingItems().find(a=>a.material!=='card'&&!a.cut&&!a.notUsing).key;
 assert.ok(setRemainingNotUsing(woodKey,'test reason'));showPage('remaining');restoreRemainingUse(woodKey);
+// A saved wood layout: its sheet buttons are unavailable once every piece on the sheet is cut.
+repackRemaining('wood');remainingMaterial='wood';showPage('remaining');
+assert.ok(pages.at(-1).includes('Print sheet PDF (JADENS)'),'saved layout shows its sheet buttons');
+for(const q of saved.remainingPlans.wood.sheets[0].pieces)setRemainingCut(q.key,true);
+showPage('remaining');
+assert.match(pages.at(-1),/data-print-sheet="0"[^>]*data-why="Nothing is left to cut on this sheet, so there is nothing to print\\.[^>]*>Print sheet PDF \\(JADENS\\)/);
+assert.match(pages.at(-1),/data-batch-sheet="0"[^>]*data-why="Nothing is left to cut on this sheet/);
+assert.match(pages.at(-1),/data-nominal-sheet="0"[^>]*data-why="Nothing is left to cut on this sheet/);
 assert.ok(printAdd('T:TL1'));showPage('print');
 printState().selection={};persistPrint();
 for(const id of Object.keys(p.buildGuide.guides)){workOpen(id+':0');grab();pages.push(hingeGuide(id,true));pages.push(magnetGuide(id,true))}
