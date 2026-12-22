@@ -1,24 +1,23 @@
 # MB Miniature — resume here
 
-**Checkpoint: December 22, 2026.** This is a dated record of the real build, not a substitute for the app's live checkboxes. Read `AGENTS.md`, `project.json` (especially `architecture.buildSnapshot`, `cardstockPlan`, `base` and `stepOrder`) and `README.md`. Start on **Build → Dry-fit walls and mark the main base** (architecture step ID 58) unless the builder reports newer work or has already checked it off.
+**Checkpoint: December 22, 2026 — kitchen shell glued.** This is a dated record of the real build, not a substitute for the app's live checkboxes. Read `AGENTS.md`, `project.json` (especially `architecture.buildSnapshot`, `cardstockPlan`, `base` and `stepOrder`) and `README.md`. Start on **Build → Check the rear corner tie** (step ID 62), unless the builder reports newer work or has already checked it off.
 
 ## What is physically confirmed
 
-- Main balsa base is made and sturdy; both existing finished floors are made but loose. Kitchen right-edge extension is two glued craft sticks and was checked level enough.
+- Main balsa base is made and sturdy; both finished floors are made; kitchen floor glued over the cardstock flaps; garden floor attachment not reported. Kitchen right-edge extension is two glued craft sticks and was checked level enough.
 - M1 (divider), M2 (kitchen back) and M3 (kitchen right) are cut from nominal 3 mm (1/8 in) stock; height 140 mm (5 1/2 in) from base. M1/M3 are about 151 mm (5 15/16 in) long; actual M2 width remains unmeasured. The common base plan is 17 × 6 1/2 in (about 432 × 165 mm); use the physical base, not the backing.
 - M2 kitchen window hole is cut; the trimmed artwork fits **inside** it. Trim and permanent installation are not confirmed. Existing floral backsplash tested below; shelves go left of window.
 - Bird artwork is trimmed to 48 × 81 mm (1 7/8 × 3 3/16 in). BD1 was cut from a planned 58 × 108 × 3 mm (2 5/16 × 4 1/4 × 1/8 in) blank; arch cut and artwork fits. M1 doorway is cut, no threshold; flat door fit verified. No confirmed hinge, swing, face trim or final artwork attachment.
-- All three wooden walls have wallpaper glued. C1/C2/C3 are cut and their vertical faces glued. C1 rear vertical flap was removed; retain its wide underfloor flap and the rear floor excess folded up inside M2 and trimmed clear of the window. C4 rear corner tie, horizontal floor flaps, wall joints and floor attachment are not confirmed.
+- All three wooden walls have wallpaper glued. C1/C2/C3 are cut and their vertical faces glued. C1 rear vertical flap was removed; retain its wide underfloor flap and the rear floor excess folded up inside M2 and trimmed clear of the window. All three walls are glued to the base and to each other. Wood kitchen floor is glued over the cardstock flaps. Separate C4 rear corner tie, garden-side flap and garden floor attachment are not confirmed.
 - Kitchen furniture mostly assembled; sink basically not assembled (builder clarified on Dec 22); revised cabinet-wide clay basin in app, with divider, pipe and rounded clay lining; check actual cabinet dimensions before cutting SN1–SN6; two wall shelf boards cut but shelves unassembled. Check actual furniture steps in app/with builder rather than assuming completions. Garden bed already made; preserve original furniture cuts.
 - Relevant build references are already in the project photo gallery. Measurements from photos are estimates unless explicitly confirmed.
 
-## Next physical action — no glue yet
+## Next physical action — leave kitchen fixed
 
-1. Place all three wallpapered walls and both loose floors on the actual balsa baseboard, not the white backing. Align the floor fronts. Include the future left/back garden frame footprint using actual 3 mm (1/8 in) rails or matching scraps as placeholders and allow for any projecting plastic.
-2. Center the **entire** footprint, not each room. Aim for roughly equal opposite margins; 3–5 mm (1/8–3/16 in) is a suggested border only if the actual footprint permits. Every future frame rail must be supported. Check wall bottoms touch bare balsa, walls square, door/window clear, and floors level without forcing.
-3. Mark the wall positions. Lift the finished floors out.
-4. Once fit confirmed, stand and glue M1 first, let set, then M2 with C1 rear flap and fitted C4 reinforcement, then M3. Glue horizontal cardstock flaps to base as each wall stands, keeping floors out. Fit and glue the finished floors only after walls have set and door clearance has been checked.
-5. Later: test the bird door into the garden with a temporary hinge on the real floor; only expose the actual hinge contact footprint in wallpaper if needed. Fit garden frames and plastic, window/door trim and other finishing work using real measurements.
+1. Let the kitchen glue set. Check whether C4 is already in the M1/M2 corner. If missing, fit and attach the separate folded tie from above; do not lift the floor or pry walls apart.
+2. Put the garden floor in place without glue, checking C3 lies flat and the future left/back frame rails have full support on the remaining balsa ledge. Glue garden flap and floor if not already attached.
+3. Test the bird door against both actual floor heights with a temporary hinge; expose only the actual hinge landing if necessary.
+4. Measure garden frame spans from the fixed shell and actual base. Fit the wood frames and plastic, window/door trim, and other finishing work using real measurements. Do not detach the kitchen.
 
 ## Constraints to carry forward
 

@@ -2,7 +2,7 @@
 
 A browser-based 1:19 kitchen and garden miniature planner. Open the GitHub Pages site, or serve this directory locally (e.g. `python3 -m http.server 8000`). The JSON is loaded over HTTP, not file://.
 
-**Resuming in a new session?** Read [HANDOFF.md](HANDOFF.md) for the latest confirmed physical state, the next no-glue step, pending work and preserved constraints.
+**Resuming in a new session?** Read [HANDOFF.md](HANDOFF.md) for the latest confirmed physical state, the next build step, pending work and preserved constraints.
 
 ## Where everything belongs
 
@@ -310,3 +310,7 @@ Meredith wants a cabinet-wide sink; builder confirmed the existing sink is basic
 
 ### Cutting-board gap options (2026-12-22)
 Choose **Gap for next repack** (1, 2 or 3 mm) in Pieces to cut → Wood/Cardstock or Original cutting boards. The preference is saved locally, but existing plans keep their original marks. Click **Repack remaining pieces** on fresh stock, or **Repack this sheet at … mm** on an eligible unmarked original sheet. Protected sheets offer reference-only previews. If a larger gap does not fit a **full-size stock sheet**, nothing changes; repack remaining pieces to use more stock. Dedicated scrap boards calculate a new required footprint when explicitly repacked, and show the minimum dimensions (mm and rounded-up inches) so the builder can find any suitable scrap. Saved plans and previous layouts show their actual gaps.
+
+
+### Kitchen shell and floor attached (2026-12-22)
+Builder reports M1/M2/M3 and their structural joints are glued to the main base; kitchen wood floor is glued over the cardstock flaps. The app seeds this confirmation once, marks the placement step superseded and keeps garden-floor attachment separate (step 36). Kitchen floor has its own completed step (61). Next: let glue set, check the C4 rear tie (62) and add only if missing, then fit the garden floor on the remaining base. Garden-side flap, door swing, artwork/trim and exact margins remain unconfirmed. Do not lift the kitchen floor or shift the shell. Fit window trim upright. No cut sizes, saved layouts or unrelated progress changed.

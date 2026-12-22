@@ -12729,27 +12729,27 @@
     "projectOrder": [
       {
         "id": "mainBase",
-        "note": "Base already made; confirm it is flat. Keep floors loose until divider feet are glued."
+        "note": "Base made; kitchen shell and floor attached."
       },
       {
         "id": "kitchenFloor",
-        "note": "Right extension made. Full even cardstock layer underneath; both floors still loose."
+        "note": "Wood floor glued over the cardstock flaps."
       },
       {
         "id": "gardenFloor",
-        "note": "Existing equal-size insert; path can wait."
+        "note": "Existing garden floor made; attachment not confirmed."
       },
       {
         "id": "M:M3",
-        "note": "Blank cut; fit matching kitchen liner and floor flap before standing."
+        "note": "Right wall glued with kitchen floor in place."
       },
       {
         "id": "M:M1",
-        "note": "Doorway cut. Trace off-white cardstock wall liner with folded floor backing."
+        "note": "Divider glued; garden door swing not tested."
       },
       {
         "id": "M:M2",
-        "note": "Window opening cut and fits; tie rear cardstock tabs to solid wood. Artwork and trim later."
+        "note": "Back wall glued; check rear tie. Window art and trim later."
       },
       {
         "id": "facade",
@@ -18360,7 +18360,7 @@
     "verification": "All 29 rectangular pieces, no volume overlaps, connected explicit glue graph. Stock thickness and actual floor fit remain provisional. Side template has 7:24 slope; calibrate printing before use."
   },
   "architecture": {
-    "status": "December 22 checkpoint: all wall wallpaper is glued. Both floors remain loose. Center the complete kitchen and garden on the main balsa base before marking wall positions. Do not glue until the fit check passes.",
+    "status": "December 22 checkpoint: the kitchen walls are glued to the main base and to each other. Kitchen floor glued over cardstock. Let the glue set. Garden floor, rear corner tie and door swing still need checking.",
     "stock": [
       98,
       148
@@ -18658,8 +18658,8 @@
           "BASE1",
           "BASE2"
         ],
-        "action": "Base is finished and sturdy. Both floor inserts are loose; kitchen right edge extended with two glued craft sticks. Keep the floors loose until card feet are installed.",
-        "check": "Extension sits level enough; check furniture and real walls before glue.",
+        "action": "Main base finished and sturdy. Kitchen floor and shell now glued; garden floor attachment not confirmed. Right edge extended with two glued craft sticks.",
+        "check": "Do not lift the kitchen floor. Use the real remaining base for garden measurements.",
         "visual": "layout",
         "optional": false
       },
@@ -18776,46 +18776,46 @@
         "optional": false
       },
       {
-        "title": "Stand M1 with lined floor backing",
+        "title": "M1 divider — glued",
         "object": "M:M1",
         "parts": [
           "M1"
         ],
-        "action": "With loose floors removed, apply a thin line of wood glue to the two exposed bottom edges of M1, stand it on the marked bare base and brace at 90 degrees with square/blocks. Glue its horizontal card floor flaps flat to base on both sides; leave the rear M2 flap loose. Let glue set before M2.",
-        "check": "M1 stands upright from both directions, doorway clear, floor flaps flat, loose finished floors out.",
+        "action": "Confirmed: M1 is attached to the base as part of the kitchen shell. Kitchen floor is glued over the card flaps.",
+        "check": "Let glue set. Garden-side floor flap attachment is not confirmed; check when fitting garden floor.",
         "visual": "standM1",
         "optional": false
       },
       {
-        "title": "Stand M2 and tie rear corners",
+        "title": "M2 back wall — glued",
         "object": "M:M2",
         "parts": [
           "M1",
           "M2"
         ],
-        "action": "M2 sits behind M1 with bottom on the marked base. Glue M2 bottom to bare base and M1 rear edge to M2 at the marked contact. Prefer wood-to-wood contact; if wallpaper covers the mating strip, expose only the actual contact strip where needed without cutting wood. Check square and brace. Glue existing upward C1 flap to inside M2, clear of window. Fit separate C4 as reinforcement after seating: start with 20 mm (13/16 in) wide, fold into two 10 mm (3/8 in) legs if actual corner permits; measure real height. Glue to firmly bonded liner or bare solid faces, clear of window and floor. Allow glue to set.",
-        "check": "Square, aligned tops, bare wall bottoms seat on base, no window obstruction. Keep artwork loose.",
+        "action": "Confirmed: M2 is glued to the main base and joined to M1 and M3. Check separate C4 rear tie in the later corner step.",
+        "check": "Let glue set; window attachment and C4 not confirmed.",
         "visual": "standM2",
         "optional": false
       },
       {
-        "title": "Stand M3 with the matching liner",
+        "title": "M3 right wall — glued",
         "object": "M:M3",
         "parts": [
           "M2",
           "M3"
         ],
-        "action": "Dry-fit M3 to pencil marks and extended floor, then lift floor out. Glue wood bottom edge to bare base and rear mating edge to M2; use bare wood mating strip where possible. Brace square. Glue C2 floor flap flat to base, fit rear tie if needed; keep card backing flat. Let set.",
-        "check": "Floor and furniture fit, wall tops even, all walls stable. Floors remain loose until glue sets.",
+        "action": "Confirmed: M3 is glued to base and M2. Kitchen floor attached over cardstock.",
+        "check": "Let glue set. Test the furniture clearance before fixing furniture.",
         "visual": "standM3",
         "optional": false
       },
       {
-        "title": "Glue both loose finished floors",
-        "object": "mainBase",
+        "title": "Fit and glue the garden floor",
+        "object": "gardenFloor",
         "parts": [],
-        "action": "Once walls have set, fit both floors on the flat cardstock base. Add matching card infill only if needed. Check door clearance before gluing. Glue underneath each floor to card and press gently flat; do not force against walls.",
-        "check": "Both floors secure, not pushing walls apart. Keep door loose and clear.",
+        "action": "Leave the kitchen untouched. Put the garden floor on C3 without glue. Check it sits flat and the future left and back frame rails fit on the exposed base. Glue C3 flat to the base if still loose, then glue the underside of the garden floor to the card and press gently flat. If already glued, only check its fit.",
+        "check": "Garden floor sits flat and leaves room for garden frame rails. Check the bird door against the higher floor; do not force or lift the kitchen floor.",
         "visual": "floors",
         "optional": false
       },
@@ -19003,8 +19003,8 @@
         "parts": [
           "M2"
         ],
-        "action": "Paint both wood faces and opening edges if desired, leaving trim glue areas bare. Cut 6 mm-wide thin wood trim to fit the actual hole, with about 3 mm over wood and 3 mm over plastic. Glue first face trim to bare M2 wood only, let it set, turn over, and slot in the artwork. Use hidden paper shims if needed. Glue the opposite face trim to M2 wood only.",
-        "check": "The window is inside M2, not stuck behind it. Both faces look neat; clear area stays clean. Keep the narrow top strip intact. Let glue set flat.",
+        "action": "With M2 fixed upright, fit 6 mm-wide thin wood trim (about 1/4 in) to the actual hole, with about 3 mm (1/8 in) over wood and 3 mm over plastic. Glue first face trim to bare M2 wood only; support it and let it set. From the opposite side, insert the art with hidden paper shims if needed. Glue opposite face trim to M2 wood only. Do not remove the wall.",
+        "check": "Window sits inside M2. Keep clear area free of glue and support trim until set.",
         "visual": "windowInset",
         "optional": true
       },
@@ -19014,8 +19014,8 @@
         "parts": [
           "M2"
         ],
-        "action": "Put M2 and the finished back counters in place without glue. Hold yellow floral paper directly above the actual counter and under the bottom window trim. Trim to fit the real gap (5–6 mm was visible before trim; some may be hidden). Glue paper to bare or painted wall only; keep countertop, window and hinge areas free of glue.",
-        "check": "Backsplash stops at the window trim, sits level with the counters and does not cover the artwork. Let dry flat.",
+        "action": "Place back counters in the fixed kitchen without glue. Hold yellow floral paper directly above the actual counter and under bottom window trim. Fit paper to real gap. Glue paper only to the wall.",
+        "check": "Backsplash stops at window trim and sits level with counters. Let glue set in place.",
         "visual": "backsplash",
         "optional": true
       },
@@ -19048,8 +19048,8 @@
         "parts": [
           "M3"
         ],
-        "action": "Confirmed: C1 on M1 and C2 on M3 are cut, folded, and glued on their vertical kitchen faces only. Leave floor flaps, C1 inside-M2 rear flap, wall bottoms and joints unglued.",
-        "check": "Actual C2 net not measured. Recheck actual base fit, wall square, clearance and floor level before structural gluing in step 58.",
+        "action": "Confirmed: C1 and C2 kitchen faces are attached and kitchen floor glued over their flaps.",
+        "check": "Actual C2 net unmeasured. No recut.",
         "visual": "linerRight",
         "optional": false
       },
@@ -19060,20 +19060,20 @@
           "M1"
         ],
         "action": "Builder reports all wall wallpaper attached, including C3. Do not recut. Actual net not measured.",
-        "check": "Final base fit and floor clearance still unconfirmed; test later. Hinge side and bare wood landing are not yet confirmed.",
+        "check": "Garden floor flap and door swing still need checking.",
         "visual": "linerGarden",
         "optional": false
       },
       {
-        "title": "Dry-fit walls and mark the main base",
+        "title": "Kitchen wall placement — now fixed",
         "object": "M:M2",
         "parts": [
           "M1",
           "M2",
           "M3"
         ],
-        "action": "On the actual MAIN BALSA BASE (not the white backing), dry-fit M1, M2, M3, both loose floors and the kitchen extension. Align both floor fronts. Reserve the actual 3 mm (1/8 in) thickness of the future garden left/back frame rails, using scrap balsa as temporary placeholders, plus room for the outside plastic if it projects. Center the entire outer footprint side-to-side and front-to-back; measure the exposed margins from the outer walls/placeholder edges to the balsa base. Shift the whole assembly until opposite margins are roughly equal, without changing internal fit. Aim for about 3–5 mm (1/8–3/16 in) of exposed base if the real footprint allows; full support for the garden frame is more important than that target. Keep walls square and all wood bottoms directly on base. Mark wall positions, then lift floors out. No glue yet.",
-        "check": "Future garden frame bottom rails fully supported by balsa. Both floors fit without forcing walls; fronts aligned; margins visually even; doorway and window clear. The border target is only a guide, not a cutting dimension. Actual margin sizes and final position are unconfirmed. Keep hinge and artwork loose.",
+        "action": "Kitchen walls have been positioned and glued. The former no-glue placement step is superseded by the confirmed assembly. Do not move them or lift the kitchen floor.",
+        "check": "Exact base margins and squareness were not reported. Before cutting garden rails, measure the space left on the actual balsa base.",
         "visual": "linerRear",
         "optional": false
       },
@@ -19084,8 +19084,8 @@
           "M1",
           "M3"
         ],
-        "action": "Builder reports all wooden walls wallpapered. C1/C2/C3 face lining is complete. Leave floor flaps and rear flap loose until each wall is standing.",
-        "check": "Do not assume door swing, hinge clearance, C4 or structural glue is complete.",
+        "action": "Confirmed all wood walls are wallpapered; kitchen shell and floor are now glued.",
+        "check": "Garden floor flap and C4 tie still need checking; do not assume door swing.",
         "visual": "linerFold",
         "optional": false
       },
@@ -19097,8 +19097,29 @@
           "M2"
         ],
         "action": "Completed: folded existing C1 rear underfloor excess up against inside face of M2 and shortened the top clear of window. Target was 5 mm (0.20 in) below window opening; actual clear space not measured. Preserve this flap. No glue.",
-        "check": "Photo shows window clear and M1/M2 with loose floor. Check M2 bottom sits on bare base, all walls square and full floor flat on actual base in step 58 before structural glue.",
+        "check": "Rear folded flap was confirmed clear of window before assembly. Its separate glue joint was not reported; do not lift the kitchen floor to check.",
         "visual": "linerFit",
+        "optional": false
+      },
+      {
+        "title": "Kitchen wood floor — glued",
+        "object": "kitchenFloor",
+        "parts": [],
+        "action": "Confirmed: the wood kitchen floor is glued onto the cardstock flaps on the main base. All three walls are glued together and to the base.",
+        "check": "Let the glue set. Do not lift the kitchen floor or pull the walls apart.",
+        "visual": "kitchenFloorGlued",
+        "optional": false
+      },
+      {
+        "title": "Check the rear corner tie",
+        "object": "M:M2",
+        "parts": [
+          "M1",
+          "M2"
+        ],
+        "action": "Once the glue has set, check if C4 already joins the solid rear faces of M1 and M2. If missing, fit a separate folded cardstock strip to the actual corner. Glue only its two contact faces to firmly attached wallpaper or bare wood. Keep it above the fixed floor and clear of the window. Do not pull the walls or floor up.",
+        "check": "Corner is reinforced and steady. If C4 is already fitted, check it off; do not add another strip.",
+        "visual": "rearTie",
         "optional": false
       }
     ],
@@ -19112,8 +19133,8 @@
         150
       ],
       "extensionApprox": 18,
-      "status": "Both floors loose; two craft sticks glued for right-side kitchen floor extension. Level enough, confirmed; exact width not measured.",
-      "note": "Both floors loose. Off-white card should form one same-thickness layer under each floor (split and butt joint if needed). Verify floor level and actual door clearance after lining."
+      "status": "Kitchen wood floor glued over the cardstock flaps; garden floor made, attachment not reported. Two craft sticks form the existing right extension.",
+      "note": "Do not lift the glued kitchen floor. Check the garden liner and fit the loose garden floor against the fixed kitchen wall. Check door clearance against both floor heights."
     },
     "stepOrder": [
       22,
@@ -19134,6 +19155,8 @@
       33,
       34,
       35,
+      61,
+      62,
       36,
       54,
       37,
@@ -19174,7 +19197,8 @@
         34
       ],
       "36": [
-        35
+        61,
+        62
       ],
       "37": [
         35
@@ -19254,6 +19278,12 @@
       ],
       "60": [
         55
+      ],
+      "61": [
+        35
+      ],
+      "62": [
+        61
       ]
     },
     "base": {
@@ -19267,7 +19297,7 @@
         304.8,
         304.8
       ],
-      "status": "Main laminated base finished and sturdy; cardboard backing below balsa. Both floor inserts remain loose.",
+      "status": "Main laminated base finished and sturdy; kitchen shell and wood floor attached. Garden floor attachment not confirmed.",
       "geometry": {
         "x": -9,
         "y": -7,
@@ -19285,7 +19315,7 @@
         "originalKitchenW": 202,
         "extensionW": 18
       },
-      "centeringNote": "Center the whole kitchen and garden footprint including the future left and rear garden frames (use actual 3 mm / 1/8 in rail thickness as spacer), not the kitchen alone or white backing. Aim for about 3–5 mm (1/8–3/16 in) of exposed base if the real footprint allows; prioritize full frame support. Measure physical base gaps; actual margins not reported. Do not alter existing floor dimensions or cut layouts."
+      "centeringNote": "Center the whole kitchen and garden footprint including the future left and rear garden frames (use actual 3 mm / 1/8 in rail thickness as spacer), not the kitchen alone or white backing. Aim for about 3–5 mm (1/8–3/16 in) of exposed base if the real footprint allows; prioritize full frame support. Measure physical base gaps; actual margins not reported. Do not alter existing floor dimensions or cut layouts. Kitchen shell now fixed; do not shift it. Measure remaining ledges before fitting garden rails."
     },
     "reinforcement": {
       "material": "Existing thick cardstock; exact thickness and stiffness unknown",
@@ -19795,7 +19825,7 @@
         "h": null,
         "step": 55,
         "material": "card",
-        "note": "Already cut, folded and glued on M1 kitchen face. Rear and floor flaps loose; final fit pending. Do not recut or repack.",
+        "note": "Cut, kitchen wall face glued and kitchen floor glued over flap. Do not recut or lift floor.",
         "optional": false,
         "existingBlank": true
       },
@@ -19806,7 +19836,7 @@
         "h": null,
         "step": 56,
         "material": "card",
-        "note": "Already cut, folded and glued on M3 kitchen face. Actual net unmeasured; floor flap loose. Do not recut or repack.",
+        "note": "Cut, kitchen wall face glued and kitchen floor glued over flap. Net unmeasured; do not recut.",
         "optional": false
       },
       {
@@ -19816,7 +19846,7 @@
         "h": null,
         "step": 57,
         "material": "card",
-        "note": "Reported cut and glued to M1 garden face; actual dimensions unknown. Do not recut or repack.",
+        "note": "Cut and garden face glued; check floor flap when fitting garden floor. Do not recut.",
         "optional": false
       },
       {
@@ -19824,9 +19854,9 @@
         "name": "Separate M1–M2 rear cardstock tie",
         "w": null,
         "h": null,
-        "step": 34,
+        "step": 62,
         "material": "card",
-        "note": "Required reinforcement to replace trimmed rear wrap. Fit and measure actual solid M1/M2 corner after seating M2; starting width 20 mm (13/16 in), two 10 mm (3/8 in) legs if fit allows. Keep window/floor clear.",
+        "note": "Check existing rear tie first. If missing, fit to solid M1/M2 corner above the fixed kitchen floor; 20 mm (13/16 in) wide with two 10 mm (3/8 in) legs is an example only. Keep window clear.",
         "optional": false
       },
       {
@@ -19892,7 +19922,12 @@
         60,
         56,
         57,
-        59
+        59,
+        58,
+        33,
+        34,
+        35,
+        61
       ],
       "confirmedCutKeys": [
         "M:BASE1",
@@ -19909,12 +19944,12 @@
       ],
       "summary": [
         "Main base: finished and sturdy.",
-        "Kitchen and garden floors: made and loose. Right-side kitchen extension made from two glued craft sticks; level enough.",
-        "Three 3 mm wood walls: blanks cut; 140 mm common height from base; M1 and M3 ~151 mm. M2 width not measured.",
+        "Kitchen wood floor glued on top of cardstock flaps; garden floor made, attachment not confirmed. Right-side kitchen extension made from two glued craft sticks.",
+        "M1/M2/M3 walls glued to the main base and each other; 140 mm common height from base; M1 and M3 ~151 mm. Actual M2 width and base margins unmeasured.",
         "Kitchen artwork: trimmed and fitted inside the cut hole in M2. No glue or trim confirmed. Floral backsplash tested below it.",
         "Bird artwork trimmed, 48 × 81 mm (1 7/8 × 3 3/16 in); BD1 cut, arched opening cut and artwork fits. M1 doorway cut to base; door fits when laid flat. No hinge, permanent artwork attachment or decorative trim confirmed.",
         "Kitchen furniture mostly assembled; sink is basically not assembled (builder clarified Dec 22); new cabinet-wide clay-lined basin planned; wall shelf boards cut but shelves unassembled. Individual remaining furniture steps must be checked.",
-        "Builder reports all wood walls now wallpapered. Treat C1, C2 and C3 face liners as cut and glued; C1 rear excess remains folded up inside M2 and trimmed clear of window. C2/C3 actual net measurements unknown. M2 wallpaper now reported too; exact coverage and rear joint contact still need checking. All structural glue and floor flaps unconfirmed; C4 not confirmed. Next dry-fit all walls and both floors on the main base, including the future garden left and back frames; aim for equal margins of about 3–5 mm (1/8–3/16 in) only if the real footprint allows. Mark the wall positions, then lift floors out. Exact margins, hinge side/landing and swing not yet confirmed.",
+        "All wallpaper attached, kitchen shell glued to the base and kitchen wood floor glued over the cardstock flaps. C1/C2/C3 cuts confirmed. Separate C4 rear corner tie, garden floor flap and garden floor attachment, permanent window/door artwork and hinge swing not confirmed. Do not lift or reposition the fixed kitchen. Let glue set; check the rear corner, then fit the garden floor and frame rails to the actual remaining base.",
         "Builder prefers function before decoration, quick manageable steps, whole mm and inches rounded to nearest 1/16. Minor cardstock overlap is acceptable only if the floor remains flat and stable; aim for edge-to-edge. Skip trim until structure stable."
       ],
       "door": {
@@ -19956,26 +19991,26 @@
       }
     },
     "cardstockPlan": {
-      "status": "All wall wallpaper attached per builder; C1/C2/C3 face liners complete. Floor flaps, wall assembly and C4 still pending.",
+      "status": "Kitchen shell and floor attached; all wall wallpaper attached. Garden floor flap and separate C4 tie not confirmed.",
       "color": "off-white",
       "floorThickness": "Use same thickness; aim for edge-to-edge, minor overlap acceptable only if it creates no rocking or raised floor.",
       "parts": [
         {
           "id": "C1",
           "name": "M1 kitchen liner + floor flap",
-          "status": "cut, folded, vertical face glued; final base fit pending",
+          "status": "cut, folded, kitchen wall face glued; kitchen floor glued over flap",
           "estimate": "Existing C1 blank only; M1 face approximately 151 × 140 mm (5.94 × 5.51 in), not a new cut. Preserve broad floor flap and newly folded inside-M2 bottom flap, clear of window. Actual C1 free floor edge determines C2."
         },
         {
           "id": "C2",
           "name": "M3 kitchen liner + remaining floor flap",
-          "status": "cut, folded, vertical face glued; actual net not measured",
+          "status": "cut and kitchen wall face glued; kitchen floor glued over flap; net unmeasured",
           "estimate": "Trace real 151 × 140 mm (5 15/16 × 5 1/2 in) wall; its underfloor flap meets C1 without overlap. Same-thickness infill if gap remains."
         },
         {
           "id": "C3",
           "name": "M1 garden liner + garden floor flap",
-          "status": "cut and vertical face glued, per all-wall wallpaper report",
+          "status": "cut and vertical face glued; garden floor flap attachment unknown",
           "estimate": "Actual net not measured. If wallpaper covers the selected hinge landing, carefully remove only the small hinge footprint after the temporary swing test."
         },
         {
@@ -19985,7 +20020,7 @@
           "estimate": "Use a separate off-white cardstock strip to connect solid M1 and M2 faces. A 20 mm (0.79 in) wide strip folded into 10 mm (0.39 in) legs is a starting option, only if actual corner permits. Keep it above floor; avoid window and hinge. Retain other tabs only where fit allows."
         }
       ],
-      "note": "All wall face wallpaper reported glued; do not recut. Keep floor and rear flaps loose until walls stand. Dry-fit on actual main base and mark wall positions. Check window/door clearance and even floor support. Test individual hinges later; expose small bare-wood landings if needed."
+      "note": "Kitchen floor and wall shell are fixed. Do not lift the floor or cut new liners. Check that the separate C4 corner tie is in place; add it if still missing. Put the garden floor in place without glue and check C3 lies flat, clear of door and frame rails."
     }
   },
   "referencePhotos": [

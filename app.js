@@ -28,6 +28,12 @@ if(saved.cardstockRearFlapSnapshot!=='2026-12-21-c1-rear-1'){(saved.architecture
 if(saved.cardstockKitchenFaceSnapshot!=='2026-12-21-c1-c2-glue-1'){(saved.architectureDone??={})[56]=true;(saved.architectureSkip??={})[56]=false;saved.cut['C:C1']=true;saved.cut['C:C2']=true;saved.cardstockKitchenFaceSnapshot='2026-12-21-c1-c2-glue-1';save();}
 // All wall wallpaper reported glued; dry fit and structural joints remain unconfirmed.
 if(saved.wallpaperSnapshot!=='2026-12-22-wallpaper-1'){for(const i of [57,59]){(saved.architectureDone??={})[i]=true;(saved.architectureSkip??={})[i]=false;}saved.cut['C:C3']=true;saved.wallpaperSnapshot='2026-12-22-wallpaper-1';save();}
+// Kitchen shell and kitchen floor confirmed attached. Apply once, without touching garden, door, cut or layout records.
+if(saved.kitchenShellSnapshot!=='2026-12-22-shell-1'){
+ const done=saved.architectureDone??={}, skip=saved.architectureSkip??={};
+ for(const i of [58,33,34,35,61]){done[i]=true;skip[i]=false;}
+ saved.kitchenShellSnapshot='2026-12-22-shell-1';save();
+}
 const units=()=>p.units.map(u=>({...u,...saved.edits[u.id]})),by=id=>units().find(u=>u.id===id);
 let page='full',wall='back',board='structure',sheet=0,row='all',unit='all',angle=-25,tilt=32,zoom=1,mode='cutaway',labels=true,doors=false,finish='#a8bfaa';
 let sceneSelection='',guideMode='';
@@ -2320,7 +2326,7 @@ function architectureDrawing(id,highlight='',cut=false,stage=-1){
 function architectureIndices(id){
  const steps=p.architecture.steps,order=p.architecture.stepOrder||steps.map((_,i)=>i);
  if(id==='facade')return order.slice();
- if(['mainBase','kitchenFloor','gardenFloor'].includes(id))return order.filter(i=>steps[i].object==='mainBase'||(id==='kitchenFloor'?[55,56,58,59]:id==='gardenFloor'?[57,59]:[]).includes(i));
+ if(['mainBase','kitchenFloor','gardenFloor'].includes(id))return order.filter(i=>steps[i].object===id||(id==='kitchenFloor'?[22,55,56,58,59]:id==='gardenFloor'?[22,57,59]:[]).includes(i));
  const related={'M:M1':['M:M1','gardenDoor'],'M:M2':['M:M2','kitchenWindow'],'birdWindow':['gardenDoor'],'gardenDoor':['gardenDoor'],'kitchenWindow':['kitchenWindow'],'gardenFrame':['gardenFrame','gardenLeft','gardenBack'],'gardenLeft':['gardenFrame','gardenLeft'],'gardenBack':['gardenFrame','gardenBack']}[id]||[id];
  return order.filter(i=>related.includes(steps[i].object));
 }
@@ -2418,7 +2424,20 @@ function finishArchitectureDrawing(id,stage){
   if(trim){for(const y of [-.8,3]){for(const u of [w.start-3,w.start+w.width-3]){const q=select(add('6 mm trim',u,y,z-3,[6,.8,w.height+6],'#8ca591'));}for(const zz of [z-3,z+w.height-3])select(add('6 mm trim',w.start+3,y,zz,[w.width-6,.8,6],'#8ca591'));}footer='Trim touches solid wood only · artwork inside wall';}
   if(bks){select(add('Floral paper',3,3.1,51,[bg.originalKitchenW,.4,Math.max(1,z-3-51)],'#e9b951'));add('Countertops / height guide',3,4,48,[bg.originalKitchenW,32,3],'#e8e6de');footer='Fit paper to real gap below trim';}
  };
- if(stage>=55){
+ if(stage===61||stage===36){
+  const garden=stage===36;
+  const t=.5;
+  objects.push(...finishShell(14,false).filter(q=>['base','wall','card','floor'].includes(q.kind)&&!q.key.startsWith('C4')&&(garden||q.owner!=='gardenFloor')).map(q=>q.kind==='floor'?{...q,z:q.z+t}:q));
+  for(const q of objects.filter(q=>q.kind==='floor'&&q.owner===(garden?'gardenFloor':'kitchenFloor'))){selected.push(q.key);if(garden)contact(q,'z-');}
+  footer=garden?'Red: glue under garden floor only · kitchen stays fixed':'Kitchen floor glued over kitchen card flaps · do not lift';
+ }else if(stage===62){
+  objects.push(...finishShell(14,false).filter(q=>['base','wall','card','floor'].includes(q.kind)&&q.owner!=='gardenFloor'&&!q.key.startsWith('C4')).map(q=>q.kind==='floor'?{...q,z:q.z+.5}:q));
+  const h=45,t=.5;
+  const q1=select(add('C4 on M2',bg.kitchenX,.5,3.5,[10,t,h],'#78bad5'));
+  const q2=select(add('C4 on M1',bg.kitchenX,.5+t,3.5,[t,10-t,h],'#78bad5'));
+  contact(q1,'y-');contact(q2,'x-');
+  footer='C4 example: check existing tie first · red faces touch the fixed walls';
+ }else if(stage>=55){
   const c='#78bad5',t=.5,cut=d-b.start-b.width,net=(garden=false)=>{
    const left=garden?b.start:cut,W=garden?bg.gardenW:bg.kitchenW;
    select(add('Floor backing — actual span',0,0,0,[d,Math.min(W,110),t],c));
@@ -2440,7 +2459,7 @@ function finishArchitectureDrawing(id,stage){
    const shell=finishShell(stage===58?14:11,false).filter(q=>stage===58?['base','wall','floor','card'].includes(q.kind)&&!q.key.startsWith('C4'):q.kind==='wall'&&q.owner==='M:M1');
    if(stage===58)objects.push(...shell.map(q=>q.kind==='floor'?{...q,z:q.z+.5}:q));else objects.push(...shell,...linerShapes('full',0,3));
    if(stage===56){footer='C1 + C2 meet edge-to-edge · add matching infill if needed';selected.push('C1 · kitchen backing','C2 · even kitchen backing');}
-   if(stage===58){footer='Dry-fit all walls and loose floors on base · mark wall positions · no glue';selected.push('M1','M2','M3');}
+   if(stage===58){footer='Former placement check · walls and kitchen floor now fixed';selected.push('M1','M2','M3');}
    if(stage===59){footer='Glue to flat wall faces first · leave floor flaps and rear tabs loose';selected.push('M1 liner rear','M1 liner front','M1 liner header','M3 kitchen liner');}
   }
  }else if(stage>=46){
