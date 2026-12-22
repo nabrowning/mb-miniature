@@ -2689,7 +2689,8 @@ function fieldKey(el){
 }
 function refreshRemaining({keepEdits=false}={}){
  const foldEntries=()=>{const counts=new Map(),keys=new Map();return [...$('panel').querySelectorAll('details')].map(d=>{
-  const label=(d.querySelector(':scope > summary')?.textContent||'').replace(/ · \d+ of \d+ selected$/,'').replace(/\(\d+\)/g,'()').replace(/ · \d+ left$/,'');
+  // A sheet's "Cutting started"/"Printed" tag can appear on this very check, so it is not part of the fold's identity.
+  const summary=d.querySelector(':scope > summary'),label=(summary?[...summary.childNodes].filter(n=>!n.classList?.contains('sheet-tag')).map(n=>n.textContent).join(''):'').replace(/\s+/g,' ').replace(/ · \d+ of \d+ selected$/,'').replace(/\(\d+\)/g,'()').replace(/ · \d+ left$/,'');
   const base=(keys.get(d.parentElement?.closest('details'))||'')+'/'+label,n=counts.get(base)||0,key=base+'#'+n;counts.set(base,n+1);keys.set(d,key);return [key,d];
  })};
  const folds=new Map(foldEntries().map(([key,d])=>[key,d.open])),y=scrollY;

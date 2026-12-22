@@ -11,16 +11,21 @@ const assert=require('node:assert/strict');
  await page.locator('[data-repack="wood"]').waitFor();await settle();
  const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mb-miniature-v1')));
  // Where every piece sits on which stock; a sheet-table check adds only its cut record (CUT-20).
- const geometry=plan=>plan.sheets.map(s=>({stock:s.stock?.id||null,size:s.size,pieces:s.pieces.map(({key,x,y,w,h})=>({key,x,y,w,h}))}));
+ const geometry=plan=>plan.sheets.map(s=>JSON.stringify({stock:s.stock?.id||null,size:s.size,pieces:s.pieces.map(({key,x,y,w,h})=>({key,x,y,w,h}))})).sort();
  const original=(await saved()).remainingPlans.wood;
- const sheet=page.locator('.remaining-sheet').first();
- const [cut,unused]=original.sheets[0].pieces.slice(0,2).map(a=>a.key);
+ // A scrap sheet with at least three pieces, so it is still drawn after one is cut and one is Not using.
+ const si=original.sheets.findIndex(s=>s.stock&&s.pieces.length>=3),stockId=original.sheets[si].stock.id;
+ const sheet=page.locator('.remaining-sheet').filter({has:page.locator('summary',{hasText:new RegExp('· Scrap '+stockId+'\\b')})});
+ const sheetPlan=async()=>(await saved()).remainingPlans.wood.sheets.find(s=>s.stock?.id===stockId);
+ const [cut,unused]=original.sheets[si].pieces.slice(0,2).map(a=>a.key);
+ await sheet.evaluate(d=>d.open=true);
  // The checked row leaves the to-cut list at once, so click rather than check() (which waits for it to stay checked).
  await sheet.locator('[data-remaining-cut="'+cut+'"]').click();
  assert.equal(await sheet.locator('[data-remaining-cut="'+cut+'"]').count(),0);
  assert.equal(await page.locator('#remainingList [data-remaining-id="'+cut+'"]').count(),0);
  assert.match(await page.locator('.remaining-save-status').innerText(),/Saved automatically/);
- assert.deepEqual((await saved()).remainingPlans.wood.sheets[0].cutFrom.keys,[cut],'a check in the sheet table records that it was cut from this sheet');
+ assert.deepEqual((await sheetPlan()).cutFrom.keys,[cut],'a check in the sheet table records that it was cut from this sheet');
+ assert.ok(await sheet.evaluate(d=>d.open),'the sheet stays open when its new "Cutting started" tag appears');
  await sheet.locator('[data-remaining-not-using="'+unused+'"]').click();
  await page.locator('#remainingDecision').waitFor({state:'visible'});
  await page.locator('#remainingDecisionReason').fill('Using scrap instead');
@@ -30,7 +35,7 @@ const assert=require('node:assert/strict');
  assert.equal(await page.locator('#remainingList [data-remaining-id="'+unused+'"]').count(),0);
  // Cut and not-using pieces stay on the drawing as faint outlines at the same spot (CUT-17).
  assert.equal(await sheet.locator('svg .remaining-piece-faint').count(),2);
- assert.equal(await sheet.locator('svg .remaining-piece, svg .remaining-piece-faint').count(),original.sheets[0].pieces.length);
+ assert.equal(await sheet.locator('svg .remaining-piece, svg .remaining-piece-faint').count(),original.sheets[si].pieces.length);
  assert.equal((await saved()).remainingNotUsing[unused].reason,'Using scrap instead');
  assert.deepEqual(geometry((await saved()).remainingPlans.wood),geometry(original));
  await page.reload();await page.locator('[data-repack="wood"]').waitFor();
@@ -53,7 +58,7 @@ const assert=require('node:assert/strict');
  await page.locator('.remaining-row[data-remaining-id="'+cut+'"] [data-remaining-cut="'+cut+'"]').click();
  assert.equal(await sheet.locator('[data-remaining-cut="'+cut+'"]').count(),1);
  await settle();assert.deepEqual(geometry((await saved()).remainingPlans.wood),geometry(original));
- assert.equal((await saved()).remainingPlans.wood.sheets[0].cutFrom,undefined,'unchecking the only piece cut from the sheet unfreezes it');
+ assert.equal((await sheetPlan()).cutFrom,undefined,'unchecking the only piece cut from the sheet unfreezes it');
  await page.setViewportSize({width:390,height:844});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  assert.deepEqual(errors,[]);
