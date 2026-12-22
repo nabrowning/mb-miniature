@@ -47,10 +47,32 @@ function validate(batch,all,used,gap,settings){
    assert.equal(paper.length,g.pieces.length);
    const first=paper[0],q0=g.pieces.find(v=>v.token===first.token);
    for(const a of paper){const q=g.pieces.find(v=>v.token===a.token);
-    if(first.rotated===q0.rotated){assert.deepEqual([a.x-first.x,a.y-first.y].map(v=>Math.round(v)),[q.x-q0.x,q.y-q0.y])}
-    else {assert.deepEqual([a.x-first.x,a.y-first.y].map(v=>Math.round(v)),[q0.y+q0.h-q.y-q.h,q.x-q0.x])}
+    const [dx,dy]=first.rotated===q0.rotated?[q.x-q0.x,q.y-q0.y]:[q0.y+q0.h-q.y-q.h,q.x-q0.x];
+    assert.deepEqual([a.x-first.x,a.y-first.y].map(v=>Math.round(v)),[face==='B'?-dx+first.w-a.w:dx,dy]);
+    if(face==='B')assert.equal(a.mirrorInPaper,true);
+
    }
   }
+ }
+ if(settings.both){
+  assert.equal(sheet.mirrorVersion,1);
+  // Each whole board (including new-stock paper groups) is a reflection about its own centre.
+  for(const front of sheet.headers.filter(h=>h.face==='F')){
+   const back=sheet.headers.find(h=>h.label===front.label.replace('FRONT','BACK'));
+   assert.ok(back);assert.equal(front.datum[2],back.datum[2]);
+   const [fx,fy,w]=front.datum,[bx,by]=back.datum;
+   const frontParts=sheet.pieces.filter(a=>a.face==='F'&&(front.label.startsWith('Scrap '+a.stockLabel+' |')||front.label.startsWith('New / unlisted '+a.material+' stock')));
+   assert.ok(frontParts.length);
+   for(const a of frontParts){
+    const b=sheet.pieces.find(q=>q.pair===a.pair&&q.face==='B');
+    assert.deepEqual([b.w,b.h,b.rotated],[a.w,a.h,a.rotated]);
+    assert.ok(Math.abs((a.x-fx)+(b.x-bx)+a.w-w)<1e-5,'whole-board mirror x');
+    assert.ok(Math.abs((a.y-fy)-(b.y-by))<1e-5,'whole-board mirror y');
+    assert.ok(art.paths.some(p=>p.points[0][0]===fx&&p.points[1][1]===fy),'front datum');
+    assert.ok(art.paths.some(p=>p.points[0][0]===bx&&p.points[1][1]===by),'back datum');
+   }
+  }
+  assert.ok(sheet.pieces.filter(a=>a.material==='card').every(a=>!a.face));
  }
  return plan;
 }
@@ -76,3 +98,23 @@ validate(fitting,stock,allRetired,1,{gap:1,margin:5,both:true});
 const real=p.units.filter(u=>['E','T','W','S'].includes(u.id)).flatMap(u=>u.parts.filter(v=>!v[1].includes('superseded')&&!['W1','W2','S4'].includes(v[0])&&!/^SB[1-5]$/.test(v[0])).filter(v=>Number.isInteger(v[2])&&Number.isInteger(v[3])&&Math.min(v[2],v[3])>=2).map(v=>({...mk(u.id+':'+v[0],v[2],v[3],v[4]===3?'thick':'thin',p.grain[u.id+':'+v[0]]?.axis||'x'),name:v[1]})));
 validate(real,stock,{},2,{gap:2,margin:5,both:false});
 console.log('Passed 24 mixed-thickness/wood-gap/paper-gap/front-back scenarios, real cabinet/table/shelf batches, exact copy counts, missing-corner rejection, physical & paper non-overlap, stock group placement, grain, retirement, re-catalog activation and calibration.');
+
+// A long scrap rotated as an entire block to fit the roll. The diagonal
+// and asymmetric placement must mirror in printed coordinates, not local part axes.
+{
+ const batch=[{...mk('BRACKET',20,12),shape:'diagonal'},{...mk('RAIL',12,3),shape:'rect'}];
+ const stock={id:'ROT',material:'thick',grain:'x',size:[245,20],revision:1,zones:[[0,0,245,20]]};
+ const parts=batch.map((a,i)=>({...a,x:i?225:0,y:i?5:0,rotated:false,originalW:a.w,originalH:a.h,token:a.key+'#1'}));
+ const plan={groups:[{stock,pieces:parts}],unassigned:[],cards:[],gap:1,signature:'test'};
+ const sheet=B.pack(batch,{gap:1,both:true},plan);
+ const f=sheet.pieces.find(a=>a.key==='BRACKET'&&a.face==='F'),b=sheet.pieces.find(a=>a.key==='BRACKET'&&a.face==='B');
+ assert.ok(f.rotated&&b.rotated,'whole group must turn to fit');
+ const [fx,fy,W]=sheet.headers.find(h=>h.face==='F').datum,[bx,by]=sheet.headers.find(h=>h.face==='B').datum;
+ const art=B.art(sheet);
+ const toBack=([x,y])=>[Math.round((bx+W-(x-fx))*10000)/10000,Math.round((by+y-fy)*10000)/10000];
+ const diagonal=art.paths.find(p=>p.weight===.18&&p.points[0][0]===f.x+f.w&&p.points[0][1]===f.y);
+ assert.ok(diagonal);
+ const reflected=diagonal.points.map(toBack);
+ assert.ok(art.paths.some(p=>p.weight===.18&&p.points.every((v,i)=>Math.abs(v[0]-reflected[i][0])<1e-5&&Math.abs(v[1]-reflected[i][1])<1e-5)),'rotated trim line mirrors with whole board');
+ assert.ok(art.texts.some(t=>t.s.includes('FRONT'))&&art.texts.some(t=>t.s.includes('BACK')));
+}

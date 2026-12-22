@@ -2571,7 +2571,7 @@ function scrapUsed(){
 }
 function currentStockGap(st=printState()){return Math.max(st.woodGap,st.settings.gap,1)}
 function printLayoutStale(st,items){
- return !st.layout||st.layout.signature!==PrintBatch.pieceSignature(items,st.settings)||
+ return !st.layout||(st.settings.both&&st.layout.mirrorVersion!==1)||st.layout.signature!==PrintBatch.pieceSignature(items,st.settings)||
   st.layout.stockPlan?.signature!==PrintBatch.stockSignature(scrapInventory(),scrapUsed(),currentStockGap(st));
 }
 function retireScrap(key){
@@ -2685,11 +2685,11 @@ function printQueuedGroups(selected,layout){
 function printBatchPage(){
  const st=printState(),all=printableItems(),selected=selectedPrintItems(all),invalid=Object.keys(st.selection).filter(k=>!selected.some(a=>a.key===k));
  const groups=[...new Map(all.map(a=>[a.uid,a.unit]))],layout=st.layout,stale=layout&&printLayoutStale(st,selected);
- const count=selected.reduce((n,a)=>n+a.count,0),copies=selected.reduce((n,a)=>n+a.count*(st.settings.both&&a.material!=='card'?2:1),0);
+ const count=selected.reduce((n,a)=>n+a.count,0);
  const ready=!!layout&&!stale&&!invalid.length&&!!selected.length;
  const settings='<details class="cut-fold print-settings" data-print-fold="settings"><summary>Layout &amp; printer settings</summary><div class="print-settings-fields">'+
  '<label>Wood gap <select id="printWoodGap">'+[1,2,3].map(n=>'<option value="'+n+'" '+(st.woodGap===n?'selected':'')+'>'+n+' mm</option>').join('')+'</select></label> <label>Paper gap <select id="printGap">'+[0,1,2,3].map(n=>'<option value="'+n+'" '+(st.settings.gap===n?'selected':'')+'>'+n+' mm</option>').join('')+'</select></label> <label>Edge margin (mm) <input id="printMargin" type="number" min="5" max="12" step=".5" value="'+st.settings.margin+'"></label></div>'+
- '<label><input id="printBoth" type="checkbox" '+(st.settings.both?'checked':'')+'> Front + back templates for each wood piece</label><p class="muted">0 mm shares paper cut lines only. Scrap groups keep at least the larger wood/paper gap. Front/back: flip wood left to right and align the top tick. Cardstock prints once.</p>'+
+ '<p class="muted">0 mm shares paper cut lines only. Scrap groups keep at least the larger wood/paper gap.</p>'+
  '<button data-print-nominal '+(!ready?'disabled':'')+' title="Actual size, without your JADENS horizontal offset">PDF without JADENS offset</button><p class="muted">JADENS PDF: actual size, −4.5 mm horizontal offset (8½ in roll). Do not apply the offset twice. Print at 100% and check the 100 mm line before cutting.</p></details>';
  const picker='<details class="print-picker" data-print-fold="picker" '+(!selected.length?'open':'')+'><summary>Add more parts</summary><div class="print-picker-filters"><label>Furniture <select id="printGroup"><option value="all">All furniture &amp; pieces</option>'+groups.map(([id,n])=>'<option value="'+esc(id)+'" '+(printGroup===id?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label> <label>Find a piece <input id="printSearch" type="search" value="'+esc(printFilter)+'" placeholder="Shelf, B7, sink…"></label></div><label><input id="printShowCut" type="checkbox" '+(printShowCut?'checked':'')+'> Include already-cut parts</label><div id="printRows">'+printRows(all)+'</div></details>';
  return '<div class="page-title print-title"><h2>Print planner</h2><span>'+selected.length+' selected '+(selected.length===1?'part':'parts')+(count!==selected.length?' · '+count+' copies':'')+'</span></div>'+
@@ -2698,6 +2698,7 @@ function printBatchPage(){
  (invalid.length?'<div class="notice">Unavailable selections: '+invalid.map(k=>'<button data-print-remove="'+esc(k)+'">Remove '+esc(k)+'</button>').join(' ')+'</div>':'')+
  '<details class="print-extra" data-print-fold="copies"><summary>Extra copies</summary><label><input id="printShowCounts" type="checkbox" '+(printShowCounts?'checked':'')+'> Edit number of copies per part</label></details></section>'+picker+'</div>'+
  '<section class="print-output"><div class="print-section-head"><h3>Cutting &amp; print layout</h3></div><div class="print-actions"><button class="'+(ready?'quiet':'primary')+'" data-print-optimize '+(!selected.length||invalid.length?'disabled':'')+'>'+(layout?'Optimize again':'Optimize layout')+'</button><button class="'+(ready?'primary':'')+'" data-print-download '+(!ready?'disabled':'')+'>Download JADENS PDF</button></div>'+
+ '<label class="print-side-option"><input id="printBoth" type="checkbox" '+(st.settings.both?'checked':'')+'> <b>Front + mirrored back</b></label>'+(st.settings.both?'<small class="muted">Flip each wood board left to right, keeping the matching top ticks up. Cardstock prints once.</small>':'')+
  (printError?'<p role="alert" class="notice">'+esc(printError)+'</p>':'')+
  (stale?'<p class="notice">Selection, settings or scrap availability changed. Optimize again to print the current parts.</p>':!layout?'<p class="muted">Optimize to choose your available scraps and arrange the paper templates.</p>':'')+
  (layout?'<div class="print-layout-meta"><b>'+layout.pieces.length+' templates</b><span>'+layout.length.toFixed(1)+' mm ('+(layout.length/25.4).toFixed(2)+' in) of roll</span><span>'+layout.options.gap+' mm paper gap</span></div>'+scrapPlanPanel(layout.stockPlan,stale)+'<details class="print-paper-preview" data-print-fold="paper" open><summary>Paper preview'+(stale?' · previous layout':'')+'</summary><div class="print-paper">'+PrintBatch.svg(layout)+'</div><p class="muted">Rectangular blanks may need actual curves or holes traced. Check the 100 mm reference line after printing.</p></details>':'')+
@@ -2747,7 +2748,7 @@ $('panel').addEventListener('click',e=>{
  else if('printOptimize'in d){try{const all=selectedPrintItems();if(all.length!==Object.keys(st.selection).length)throw Error('Remove or measure unavailable pieces first.');const plan=PrintBatch.planStock(all,scrapInventory(),scrapUsed(),currentStockGap(st));st.layout=PrintBatch.pack(all,st.settings,plan);printError=''}catch(err){printError=err.message}}
  else if('printDownload'in d||'printNominal'in d){
   if(printLayoutStale(st,selectedPrintItems()))return;
-  downloadPrintPdf(st.layout,'jadens-pda4-miniature-'+('printNominal'in d?'nominal':'printer-ready'),'printNominal'in d?0:-4.5);return;
+  downloadPrintPdf(st.layout,'jadens-pda4-miniature-'+(st.settings.both?'front-back-':'')+('printNominal'in d?'nominal':'printer-ready'),'printNominal'in d?0:-4.5);return;
  }else return;
  persistPrint();refreshPrintBatch();
 });

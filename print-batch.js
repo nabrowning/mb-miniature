@@ -279,38 +279,50 @@ globalThis.PrintBatch=(()=>{
   if(stockPlan){
    const assigned=new Map(stockPlan.groups.flatMap(g=>g.pieces.map(a=>[a.token,{stock:g.stock,a}])));
    const blocks=[];
+   // Pack each front once, then reflect the whole occupied rectangle left/right.
+   // Both sides have the same dimensions, rotations, grain axes and top-edge datum.
+   const addBlock=(label,front,paired)=>{
+    const W=Math.max(...front.map(a=>a.x+a.w)),H=Math.max(...front.map(a=>a.y+a.h));
+    const blockW=Math.max(paired?54:36,W);
+    const add=(face,parts)=>blocks.push({label:label+(face==='F'?' | FRONT':face==='B'?' | BACK':''),w:blockW,h:H+5,parts,fixedOrientation:true,...(paired?{datumWidth:W,face}:{})});
+    add(paired?'F':'',front);
+    if(paired){
+     const back=front.map(a=>{
+      const b=templates.find(t=>t.token===a.token&&t.face==='B');
+      return {...a,face:'B',serial:b.serial,x:num(W-a.x-a.w),mirrorInPaper:true};
+     });
+     add('B',back);
+    }
+   };
    for(const g of stockPlan.groups){
     const minX=Math.min(...g.pieces.map(a=>a.x)),minY=Math.min(...g.pieces.map(a=>a.y));
     const W=Math.max(...g.pieces.map(a=>a.x+a.w))-minX,H=Math.max(...g.pieces.map(a=>a.y+a.h))-minY;
-    for(const face of both?['F','B']:['']){
-     const members=templates.filter(a=>a.face===face&&assigned.get(a.token)?.stock.id===g.stock.id);
-     if(!members.length)continue;
-     const rotate=W>avail&&H<=avail;
-     if(Math.min(W,H)>avail)throw Error('Scrap '+g.stock.id+' group exceeds roll width; split the batch.');
-     const label='Scrap '+g.stock.id+' | '+g.stock.material+(face?' | '+face:'');
-     const parts=members.map(a=>{
-      const q=assigned.get(a.token).a, x=q.x-minX,y=q.y-minY;
-      return {...a,stockLabel:g.stock.id,tag:a.tag+' ['+g.stock.id+']',
-       x:rotate?H-y-q.h:x,y:rotate?x:y,w:rotate?q.h:q.w,h:rotate?q.w:q.h,
-       originalW:a.w,originalH:a.h,rotated:rotate?!q.rotated:q.rotated};
-     });
-     blocks.push({label,w:Math.max(36,rotate?H:W),h:(rotate?W:H)+5,parts,fixedOrientation:true});
-    }
+    const rotate=W>avail&&H<=avail;
+    if(Math.min(W,H)>avail)throw Error('Scrap '+g.stock.id+' group exceeds roll width; split the batch.');
+    const members=templates.filter(a=>a.face===(both?'F':'')&&assigned.get(a.token)?.stock.id===g.stock.id);
+    if(!members.length)continue;
+    const parts=members.map(a=>{
+     const q=assigned.get(a.token).a, x=q.x-minX,y=q.y-minY;
+     return {...a,stockLabel:g.stock.id,tag:a.tag+' ['+g.stock.id+']',
+      x:rotate?H-y-q.h:x,y:rotate?x:y,w:rotate?q.h:q.w,h:rotate?q.w:q.h,
+      originalW:a.w,originalH:a.h,rotated:rotate?!q.rotated:q.rotated};
+    });
+    addBlock('Scrap '+g.stock.id+' | '+g.stock.material,parts,both);
    }
    // Unmatched stock is clearly labelled. Cards are never put on balsa.
    for(const m of ['thick','thin','card']){
-    const members=templates.filter(a=>a.material===m&&!assigned.has(a.token));
+    const members=templates.filter(a=>a.material===m&&a.face!=='B'&&!assigned.has(a.token));
     if(!members.length)continue;
     const label=m==='card'?'Cardstock':'New / unlisted '+m+' stock';
     const packed=placePaper(members,avail,gap).map(a=>({...a,stockLabel:m==='card'?'CARD':'NEW '+m.toUpperCase(),tag:a.tag+(m==='card'?' [CARD]':' [NEW]')}));
-    blocks.push({label,w:Math.max(36,...packed.map(a=>a.x+a.w)),h:5+Math.max(...packed.map(a=>a.y+a.h)),parts:packed,fixedOrientation:true});
+    addBlock(label,packed,both&&m!=='card');
    }
    // A whole scrap's template block keeps its relative wood positions; blocks nest independently on the roll.
    const arranged=placePaper(blocks,avail,Math.max(2,gap));
    pieces=arranged.flatMap(b=>b.parts.map(a=>({...a,x:num(a.x+b.x+margin),y:num(a.y+b.y+7)})));
-   headers=arranged.map(b=>({x:b.x+margin+b.w/2,y:b.y+4,w:b.w,label:b.label}));
+   headers=arranged.map(b=>({x:b.x+margin+b.w/2,y:b.y+4,w:b.w,label:b.label,...(b.datumWidth?{datum:[b.x+margin,b.y+7,b.datumWidth],face:b.face}:{})}));
   }else pieces=placePaper(templates,avail,gap).map(a=>({...a,x:num(a.x+margin),y:num(a.y+2)}));
-  const sheet={width,options,pieces,signature:pieceSignature(items,settings),...(stockPlan?{stockPlan,headers}:{})};
+  const sheet={width,options,pieces,signature:pieceSignature(items,settings),...(stockPlan?{stockPlan,headers}:{}),...(both&&stockPlan?{mirrorVersion:1}:{})};
   const drawing=art(sheet);
   sheet.length=Math.max(minLength,num(drawing.end+2));
   if(sheet.length>maxLength)throw Error('This batch needs '+Math.ceil(sheet.length)+' mm. Split it into smaller batches (limit '+maxLength+' mm).');
@@ -376,11 +388,18 @@ globalThis.PrintBatch=(()=>{
   const line=(x,y,X,Y,weight=.2)=>paths.push({points:[[x,y],[X,Y]],weight});
   const text=(x,y,s,size,vertical=false)=>texts.push({x,y,s:ascii(s),size,vertical});
   const fits=(s,len,size)=>ascii(s).length*size*.64<=len;
-  for(const h of sheet.headers||[])text(h.x,h.y,h.label,2.1);
+  for(const h of sheet.headers||[]){
+   text(h.x,h.y,h.label,2.1);
+   if(h.datum){const [x,y,W]=h.datum;for(const u of [0,W/2,W])line(x+u,y-1.3,x+u,y,.25);}
+  }
   if(sheet.fixed){const f=sheet.fixed,[x,y]=f.origin;const g=f.axis==='none'?'cardstock':'grain '+((f.axis==='x')!==f.turn?'horizontal':'vertical');text(width/2,3.6,f.label+' | '+g+(f.turn?' | rotated 90 deg':''),2.25);line(x,y-3,x,y,.25);line(x,y-3,x+(f.turn?-3:3),y-3,.25);text(Math.max(17,Math.min(width-17,x+(f.turn?-10:10))),y-1.5,'0 / datum',1.8);}
   for(const a of sheet.pieces){
    const {x,y,w,h,rotated,originalW:W,originalH:H}=a;
-   const map=([u,v])=>{if(a.face==='B')u=W-u;return rotated?[x+H-v,y+u]:[x+u,y+v]};
+   const map=([u,v])=>{
+    if(a.face==='B'&&!a.mirrorInPaper)u=W-u;
+    const [dx,dy]=rotated?[H-v,u]:[u,v];
+    return [x+(a.mirrorInPaper?w-dx:dx),y+dy];
+   };
    const outline=[[0,0],[W,0],[W,H],[0,H],[0,0]];
    const edges=outline.map(map);
    for(let i=1;i<edges.length;i++)outer.push([edges[i-1],edges[i]]);
@@ -418,7 +437,7 @@ globalThis.PrintBatch=(()=>{
    if(grain==='x'||grain==='y'){
     const horizontal=axis==='x';
     if(a.shape!=='diagonal'&&(horizontal?h:w)>=7 && (horizontal?w:h)>=7){
-     const cx=horizontal?x+w/2:x+1.25,cy=horizontal?y+1.25:y+h/2,d=Math.min(4,(horizontal?w:h)/3);
+     const cx=horizontal?x+w/2:a.mirrorInPaper?x+w-1.25:x+1.25,cy=horizontal?y+1.25:y+h/2,d=Math.min(4,(horizontal?w:h)/3);
      if(horizontal){line(cx-d,cy,cx+d,cy,.15);line(cx+d,cy,cx+d-.8,cy-.55,.15);line(cx+d,cy,cx+d-.8,cy+.55,.15)}
      else{line(cx,cy-d,cx,cy+d,.15);line(cx,cy+d,cx-.55,cy+d-.8,.15);line(cx,cy+d,cx+.55,cy+d-.8,.15)}
     }else{
@@ -460,7 +479,7 @@ globalThis.PrintBatch=(()=>{
   }
   // Compact, conditional key for narrow pieces. Never print an extra full-size page.
   end+=3;
-  if(both){text(width/2,end+1.3,'F = FRONT / B = BACK. Flip wood left-right; align top ticks and edges.',2.2);end+=4;}
+  if(both){text(width/2,end+1.3,'F = FRONT / B = BACK. Keep the top ticks up; flip wood left-right.',2.2);end+=4;}
   const blanks=sheet.pieces.some(a=>['blank','notch','diagonal'].includes(a.shape));
   if(blanks){text(width/2,end+1.1,'BLANKS: check final trim in build guide. Cut WB diagonals before freeing blanks.',2);end+=3.5;}
   if(both){
