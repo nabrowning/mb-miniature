@@ -11,14 +11,15 @@ await Function('assert','fs','return (async()=>{'+source+`
 
 const before=JSON.stringify(saved);
 const checks=[
- ['M:GL1','Left garden frame bottom rail','measure'],
- ['M:GL2','Left garden frame top rail','measure'],
+ ['M:GL1','Left garden frame bottom rail','155 × 10 mm'],
+ ['M:GL2','Left garden frame top rail','155 × 10 mm'],
  ['E:E3','Upright','mm'],
  ['C:GARDEN-LEFT-TRI1','corner triangles','Cardstock'],
 ];
 for(const [key,name,extra] of checks){
  const info=canonicalPieceInfo(key);assert.ok(info,key);assert.ok(info.name.includes(name),info.name);
  const markup=remainingInfoMarkup(info);assert.ok(markup.includes(extra),markup);
+ if(key.startsWith('M:G'))assert.ok(!/measure/i.test(markup),'final garden strip never asks to measure: '+markup);
  assert.ok(remainingLocation(info).svg.includes('data-catalog-highlight="'+key+'"'),key);
  showRemainingHover({dataset:{pieceRef:key}},100,100);
  assert.ok(remainingHover.innerHTML.includes('data-hover-location="'+key+'"'),key);

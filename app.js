@@ -105,11 +105,11 @@ const fw=u=>u.face==='front'?u.w:u.d,fd=u=>u.face==='front'?u.d:u.w;
 const locked=u=>['F','O','P','AC'].includes(u.id);
 const o=p.openings.shared,win=p.architecture.finishToday.preview.window; // nominal preview only
 const bg=p.architecture.base.geometry,baseW=p.architecture.base.example[0],baseD=p.architecture.base.example[1];
-function floor(){let s=marblePattern('marble-plan')+rect(bg.x,bg.y,baseW,baseD,'#d9c1a0')+rect(bg.gardenX,0,bg.gardenW,bg.depth,'#c4d4aa')+rect(bg.kitchenX,0,bg.originalKitchenW,bg.depth,'#c49164')+rect(bg.kitchenX+bg.originalKitchenW,0,bg.extensionW,bg.depth,'#c49164')+rect(bg.dividerX,0,3,bg.depth,'#eee8d9');
+function floor(){let s=marblePattern('marble-plan')+rect(bg.x,bg.y,baseW,baseD,'#d9c1a0')+rect(bg.gardenX,0,bg.gardenW,bg.gardenDepth,'#c4d4aa')+rect(bg.kitchenX,0,bg.originalKitchenW,bg.depth,'#c49164')+rect(bg.kitchenX+bg.originalKitchenW,0,bg.extensionW,bg.depth,'#c49164')+rect(bg.dividerX,0,3,bg.depth,'#eee8d9');
 s+='<defs><pattern id="stone" width="14" height="12" patternUnits="userSpaceOnUse"><rect width="14" height="12" fill="#c4c3b8"/><path d="M0 1 L8 0 L14 6 L8 11 L0 7Z M0 8 L8 12 H0" fill="#a5a69e" stroke="#e2e0d8" stroke-width=".8"/></pattern></defs><path d="M197 5 Q156 25 132 60 Q104 110 112 150 H197Z" fill="url(#stone)"/>';
 for(let x=bg.kitchenX;x<bg.rightWallX;x+=7)s+=line(x,0,x,bg.depth,'#9f7048',.35);
 for(const u of units()){if(u.id==='P')s+=circ(u.x+u.w/2,u.y+u.d/2,u.w/2,'#86a86b');else{s+=rect(u.x,u.y,u.w,u.d,u.id==='S'?'#f4f2eb':hasMarble(u)?'url(#marble-plan)':color(u),u.id==='W'?'stroke-dasharray="2 2"':'');if(u.id==='S'){const o=p.sink.opening;s+=rect(u.x+o.y,u.y+u.d-o.x-o.w,o.d,o.w,'#f0f0eb')+circ(u.x+15,u.y+u.d-22.5,1.5,'#92999d')+circ(u.x+p.sink.faucet.y,u.y+u.d-p.sink.faucet.x,1.5,'#71868e');}if(u.id==='O')for(const a of [.25,.75])for(const b of [.28,.72])s+=circ(u.x+a*u.w,u.y+b*u.d,5,'#56636a');if(u.id==='G')for(let a=7;a<u.w-3;a+=14)for(let b=7;b<u.d-3;b+=15)s+=circ(u.x+a,u.y+b,4,'#86a46a')}if(labels)s+=txt(u.x+u.w/2,u.y+u.d/2+2,u.name,6)}
-const f=by('F'),b=p.architecture.finishToday.preview.bird;s+=rect(bg.backWallX,-3,bg.backWallW,3,'#eee8d9')+rect(bg.rightWallX,0,3,bg.depth,'#eee8d9')+rect(bg.dividerX,0,3,b.start,'#eee8d9')+rect(bg.dividerX,b.start+b.width,3,bg.depth-b.start-b.width,'#eee8d9')+(doors?line(bg.dividerX,b.start,bg.dividerX-58,b.start,'#799582',4):line(bg.dividerX+1.5,b.start,bg.dividerX+1.5,b.start+b.width,'#5ab0c8',4))+line(bg.backWallX+win.start,0,bg.backWallX+win.start+win.width,0,'#5ab0c8',4)+rect(bg.gardenX-3,-3,3,bg.depth+3,'#a8d2df')+rect(bg.gardenX,-3,bg.gardenW,3,'#a8d2df')+circ(f.x,f.y,2,'#41664f');if(doors)s+=line(f.x,f.y,f.x-f.d,f.y,'#41664f',2);else s+=line(f.x,f.y,f.x,f.y+f.d,'#41664f',2);
+const f=by('F'),b=p.architecture.finishToday.preview.bird;s+=rect(bg.backWallX,-3,bg.backWallW,3,'#eee8d9')+rect(bg.rightWallX,0,3,bg.depth,'#eee8d9')+rect(bg.dividerX,0,3,b.start,'#eee8d9')+rect(bg.dividerX,b.start+b.width,3,bg.depth-b.start-b.width,'#eee8d9')+(doors?line(bg.dividerX,b.start,bg.dividerX-58,b.start,'#799582',4):line(bg.dividerX+1.5,b.start,bg.dividerX+1.5,b.start+b.width,'#5ab0c8',4))+line(bg.backWallX+win.start,0,bg.backWallX+win.start+win.width,0,'#5ab0c8',4)+rect(bg.gardenX-3,-3,3,bg.gardenDepth+3,'#a8d2df')+rect(bg.gardenX,-3,bg.gardenW,3,'#a8d2df')+circ(f.x,f.y,2,'#41664f');if(doors)s+=line(f.x,f.y,f.x-f.d,f.y,'#41664f',2);else s+=line(f.x,f.y,f.x,f.y+f.d,'#41664f',2);
 return svg('-24 -23 456 205',s+txt(95,-12,'Garden · ~'+bg.gardenW+' mm',9)+txt(310,-12,'Kitchen · ~220 mm extended',9)+txt(200,169,'17 × 6½ in BASE · OPEN FRONT',8)+txt(431,75,'~'+bg.depth+' mm',7))}
 // Split overlapping polygons by their actual planes instead of sorting whole
 // faces by average depth. Large walls/floors no longer cover nearer furniture.
@@ -150,9 +150,9 @@ if(structural){
   tag('M:M2','Corner card',202,3,70);
  }
 }else{
-owner='mainBase';box(bg.x,bg.y,-7.5,baseW,baseD,1.5,'#aa947c');box(bg.x,bg.y,-6,304,baseD,3,'#c7a57c');box(bg.x+304,bg.y,-6,128,baseD,3,'#d4b48a');owner='gardenFloor';box(bg.gardenX,0,-3,bg.gardenW,bg.depth,3,'#b3c594');owner='kitchenFloor';box(bg.kitchenX,0,-3,bg.originalKitchenW,bg.depth,3,'#bd9166');box(bg.kitchenX+bg.originalKitchenW,0,-3,bg.extensionW,bg.depth,3,'#be946b');
+owner='mainBase';box(bg.x,bg.y,-7.5,baseW,baseD,1.5,'#aa947c');box(bg.x,bg.y,-6,304,baseD,3,'#c7a57c');box(bg.x+304,bg.y,-6,128,baseD,3,'#d4b48a');owner='gardenFloor';box(bg.gardenX,0,-3,bg.gardenW,bg.gardenDepth,3,'#b3c594');owner='kitchenFloor';box(bg.kitchenX,0,-3,bg.originalKitchenW,bg.depth,3,'#bd9166');box(bg.kitchenX+bg.originalKitchenW,0,-3,bg.extensionW,bg.depth,3,'#be946b');
 for(let x=bg.kitchenX;x<bg.rightWallX;x+=7)for(let y=0;y<bg.depth;y+=30)box(x,y,0,Math.min(6.8,bg.rightWallX-x),Math.min(29.8,bg.depth-y),.2,['#bc885b','#cd9a6c','#b58153'][Math.floor((x+y)%3)]);
-owner='gardenFloor';for(let y=3;y<bg.depth;y+=9)for(let x=115;x<bg.dividerX;x+=9)if(x>112+80*Math.pow(1-y/bg.depth,2.4))box(x,y,.1,8,8,.3,'#b2b3a9');
+owner='gardenFloor';for(let y=3;y<bg.gardenDepth;y+=9)for(let x=115;x<bg.dividerX;x+=9)if(x>112+80*Math.pow(1-y/bg.gardenDepth,2.4))box(x,y,.1,8,8,.3,'#b2b3a9');
 if(mode!=='none'&&p.architecture.finishToday){for(const q of finishShell(22)){if(mode==='cutaway'&&(q.owner==='M:M3'||q.owner==='gardenLeft'))continue;if(q.kind==='base'||q.kind==='floor'||q.kind==='card')continue;owner=q.owner;if(q.profile){shapeGeometry(q,(v,i)=>poly(v.map(([x,y,z])=>[x,y,z-3]),shade(q.palette[0],[.88,.95,1][i])));}else box(q.x,q.y,q.z-3,...q.size,q.palette[0]);}}else if(mode!=='none'){owner='M:M2';box(197,-3,-3,win.start+3,3,138,p.architecture.palette.wall);box(200+win.start+win.width,-3,-3,205-win.start-win.width,3,138,p.architecture.palette.wall);box(200+win.start,-3,-3,win.width,3,win.sill+3,p.architecture.palette.wall);box(200+win.start,-3,win.sill+win.height,win.width,3,135-win.sill-win.height,p.architecture.palette.wall);owner='kitchenWindow';for(const x of [200+win.start,200+win.start+win.width-2])box(x,-3,win.sill,2,3,win.height,p.architecture.palette.trim);for(const z of [win.sill,win.sill+win.height-2])box(202+win.start,-3,z,win.width-4,3,2,p.architecture.palette.trim);box(198+win.start,-3.3,win.sill-2,win.width+4,.3,win.height+4,p.architecture.palette.glass);owner='M:M1';const shared=(y,z,d,h,c)=>box(197,y,z,3,d,h,c);shared(0,-3,o.bird.start,138,p.architecture.palette.wall);if(mode==='full'){shared(o.bird.start,-3,o.bird.width,o.bird.sill+3,p.architecture.palette.wall);shared(o.bird.start,o.bird.sill+o.bird.height,o.bird.width,135-o.bird.sill-o.bird.height,p.architecture.palette.wall);shared(o.bird.start+o.bird.width,-3,o.door.start-o.bird.start-o.bird.width,138,p.architecture.palette.wall);shared(o.door.start,o.door.height,o.door.width,135-o.door.height,p.architecture.palette.wall);shared(o.door.start+o.door.width,-3,150-o.door.start-o.door.width,138,p.architecture.palette.wall);owner='M:M3';box(402,0,-3,3,150,138,p.architecture.palette.wall)}
 owner='birdWindow';for(const y of [o.bird.start,o.bird.start+o.bird.width-2])shared(y,o.bird.sill,2,o.bird.height,p.architecture.palette.trim);for(const z of [o.bird.sill,o.bird.sill+o.bird.height-2])shared(o.bird.start+2,z,o.bird.width-4,2,p.architecture.palette.trim);shared(o.bird.start+24,o.bird.sill+6,12,o.bird.height-12,'#54b4ce');
 owner='gardenDoor';for(const y of [o.door.start,o.door.start+o.door.width-2])shared(y,0,2,o.door.height,p.architecture.palette.trim);shared(o.door.start+2,o.door.height-2,o.door.width-4,2,p.architecture.palette.trim);if(doors)box(197-39,o.door.start+3,1,39,3,111,p.architecture.palette.door);else if(mode==='full')shared(o.door.start+3,1,39,111,p.architecture.palette.door);}
@@ -198,7 +198,7 @@ function linerShapes(walls='full',baseZ=0,phase=3){
  const add=(key,owner,x,y,z,size)=>{if(size.every(v=>v>0))out.push({key,owner,x,y,z,size,kind:'card',palette:[c,c,c]});};
  const face=(x,owner)=>{add('M1 liner rear',owner,x,0,baseZ+t,[t,b.start,H-t]);add('M1 liner front',owner,x,b.start+b.width,baseZ+t,[t,d-b.start-b.width,H-t]);add('M1 liner header',owner,x,b.start,baseZ+b.height,[t,b.width,H-b.height]);};
  face(bg.dividerX-t,'M:M1');face(bg.kitchenX,'M:M1');
- add('Garden floor backing','gardenFloor',bg.gardenX,0,baseZ,[bg.gardenW,d,t]);
+ add('Garden floor backing','gardenFloor',bg.gardenX,0,baseZ,[bg.gardenW,bg.gardenDepth,t]);
  const width=bg.rightWallX-bg.kitchenX,split=Math.floor(width/2);
  add('C1 · kitchen backing','M:M1',bg.kitchenX,0,baseZ,[split,d,t]);
  if(phase>=3){
@@ -225,7 +225,7 @@ function structureShapes(floors=structureFloors,walls=structureWalls){
  // A single flat layer beneath each floor, folded up the side walls. 
  out.push(...linerShapes(walls,baseZ,3));
  if(floors!=='hidden'){
-  add('Garden floor','gardenFloor',bg.gardenX,0,baseZ+th+lift,[bg.gardenW,bg.depth,bg.floorThickness],'floor','#a6bc8c');
+  add('Garden floor','gardenFloor',bg.gardenX,0,baseZ+th+lift,[bg.gardenW,bg.gardenDepth,bg.floorThickness],'floor','#a6bc8c');
   add('Kitchen floor','kitchenFloor',bg.kitchenX,0,baseZ+th+lift,[bg.originalKitchenW,bg.depth,bg.floorThickness],'floor','#bf976c');add('Craft-stick floor extension','kitchenFloor',bg.kitchenX+bg.originalKitchenW,0,baseZ+th+lift,[bg.extensionW,bg.depth,bg.floorThickness],'floor','#c9a175');
  }
  return out;
@@ -1380,7 +1380,7 @@ function catalogBoards(a){
 }
 function catalogBoardCards(a){
  const matches=catalogBoards(a);
- if(!matches.length)return '<p>'+esc(a.stock==='fitOnSite'?'Cut to the real box. Use the garden frame guide to mark a matching pair; the listed length is only a starting size.':a.stock==='plastic'?'Cut separately from clear PET/acetate; no wood sheet.':a.status==='existing'?'Already built; no active cutting board.':a.retired?'Superseded — no active cutting board.':'No board assignment available.')+'</p>';
+ if(!matches.length)return '<p>'+esc(a.stock==='fitOnSite'?'Final size from the garden floor. Cut it from the To cut layout; cut each matching pair together.':a.stock==='plastic'?'Cut separately from clear PET/acetate; no wood sheet.':a.status==='existing'?'Already built; no active cutting board.':a.retired?'Superseded — no active cutting board.':'No board assignment available.')+'</p>';
  return '<div class="catalog-boards">'+matches.map(g=>{const [w,h]=g.size,q=g.hit,art='<rect width="'+w+'" height="'+h+'" fill="#f3e6ce" stroke="#94836b"/>'+g.all.map(v=>'<rect x="'+v.x+'" y="'+v.y+'" width="'+v.w+'" height="'+v.h+'" fill="'+(v.key===a.key?'#dbab61':'#dedad2')+'" stroke="'+(v.key===a.key?'#985c25':'#b9b4a8')+'" stroke-width="'+(v.key===a.key?1.4:.3)+'"/>').join('');
  return '<button class="object-board" data-catalog-board="'+esc(g.b)+'" data-catalog-sheet="'+q.sheet+'" data-catalog-target="'+esc(a.key)+'"><svg viewBox="-3 -3 '+(w+6)+' '+(h+6)+'" aria-label="Highlighted cutting-board location">'+art+'</svg><span><strong>'+esc(g.name)+'</strong><small>Row '+(q.r+1)+' · X '+q.x+'–'+rnd(q.x+q.w)+' · Y '+q.y+'–'+rnd(q.y+q.h)+' mm</small><small>'+esc(g.b==='structure'&&reworkKeys.has(a.key)?'Original damaged cut; use remake':isCut(q)?'Cut':'Not marked cut')+'</small><span class="object-open">Open exact cutting plan →</span></span></button>';
  }).join('')+'</div>';
@@ -2188,7 +2188,7 @@ function remainingItems(){
  const archReports=new Set([...(p.architecture.reportedCutKeys||[]),...(p.architecture.buildSnapshot?.confirmedCutKeys||[])]);
  const base=catalogItems().filter(a=>!a.retired&&a.status!=='existing'&&a.stock!=='plastic'&&a.stock!=='existing'&&!(a.uid==='S'&&a.id==='S4'))
  .map(a=>({...a,u:by(a.uid)||{id:a.uid,name:a.unit,parts:[]},material:a.t===3?'thick':'thin',grain:p.grain[a.key]?.axis||'x',
- measure:a.uid==='M'&&(/^(M[123]|GL[1-4]|GB[1-4])$/.test(a.id)),optional:false,reported:archReports.has(a.key)}));
+ measure:a.uid==='M'&&/^M[123]$/.test(a.id),optional:false,reported:archReports.has(a.key)}));
  const extra=(p.architecture.remainingCuts||[]).filter(v=>!v.retired).map(v=>({...v,key:'C:'+v.id,uid:'C',unit:'Walls & openings',material:v.allowedMaterials?.includes(saved.remainingMaterialChoice?.['C:'+v.id])?saved.remainingMaterialChoice['C:'+v.id]:v.material,grain:v.grain||'x',measure:v.measure!==false,reported:archReports.has('C:'+v.id),u:{id:'C',parts:[]},choice:!!v.allowedMaterials}));
  const prev=board;let jigs=[];try{board='spacers';jigs=rawParts().out.map(a=>({...a,uid:'J',unit:'Reusable spacers',material:'thick',grain:a.grain.axis,measure:false,optional:true,w:a.originalW,h:a.originalH}))}finally{board=prev}
  const custom=(saved.remainingExtras||[]).map(v=>({...v,grain:v.grain||'x',unit:'Extra pieces',uid:'C',u:{id:'C',parts:[]},measure:true,custom:true}));
@@ -3203,8 +3203,8 @@ function architectureDrawing(id,highlight='',cut=false,stage=-1){
  if(door)box('MD1',q.x+3,z+1,q.w-6,qh-4,'door');else box(prefix+'5',q.x-2,z-2,q.w+4,q.h+4,'glass',.3,q.id==='birdWindow'?3:-.3);
  }};
  const drawBase=()=>{add('Cardstock backing',bg.x,bg.y,-4.5,baseW,baseD,1.5,'trim');add('BASE1',bg.x,bg.y,-3,304,baseD,3,'base');add('BASE2',bg.x+304,bg.y,-3,128,baseD,3,'base')};
- if(id==='mainBase'){drawBase();if(stage!==19){add('Garden insert',bg.gardenX,0,0,bg.gardenW,bg.depth,3,'trim');add('Kitchen insert',200,0,0,bg.kitchenW,150,3,'door');if(stage===13||stage===18||stage===20)add('Dry divider gauge',197,0,0,3,150,10,'glass')}}else if(id==='kitchenFloor'||id==='gardenFloor'){const kitchen=id==='kitchenFloor',W=kitchen?bg.kitchenW:bg.gardenW,D=kitchen?150:bg.depth;add(kitchen?'Existing floor':'GF1',0,0,-3,W,D,3,'wall');if(kitchen){for(let x=0;x<W;x+=7)for(let y=0;y<D;y+=30)add('Planks',x,y,0,Math.min(6.8,W-x),Math.min(29.8,D-y),.2,'door');if(stage===14)add('Extension (measure)',W,0,-3,20,D,3,'trim')}else if(stage<0||A.steps[stage].title==='Lay garden path'){for(let x=120;x<W;x+=9)for(let y=3;y<D;y+=9)if(x>112+80*Math.pow(1-y/D,2.4))add('Path',x,y,0,8,8,.5,'trim')}}
- else if(id==='facade'){drawBase();add('Garden insert',bg.gardenX,0,0,bg.gardenW,bg.depth,3,'trim');add('Kitchen insert',200,0,0,bg.kitchenW,150,3,'door');wall('M1',197,0,false);wall('M2',197,-3,true);wall('M3',402,0,false)}else if(id==='M:M2'||id==='kitchenWindow')wall('M2',0,0,true);else if(id==='M:M3')wall('M3',0,0,true);else wall('M1',0,0,true);
+ if(id==='mainBase'){drawBase();if(stage!==19){add('Garden insert',bg.gardenX,0,0,bg.gardenW,bg.gardenDepth,3,'trim');add('Kitchen insert',200,0,0,bg.kitchenW,150,3,'door');if(stage===13||stage===18||stage===20)add('Dry divider gauge',197,0,0,3,150,10,'glass')}}else if(id==='kitchenFloor'||id==='gardenFloor'){const kitchen=id==='kitchenFloor',W=kitchen?bg.kitchenW:bg.gardenW,D=kitchen?150:bg.gardenDepth;add(kitchen?'Existing floor':'GF1',0,0,-3,W,D,3,'wall');if(kitchen){for(let x=0;x<W;x+=7)for(let y=0;y<D;y+=30)add('Planks',x,y,0,Math.min(6.8,W-x),Math.min(29.8,D-y),.2,'door');if(stage===14)add('Extension (measure)',W,0,-3,20,D,3,'trim')}else if(stage<0||A.steps[stage].title==='Lay garden path'){for(let x=120;x<W;x+=9)for(let y=3;y<D;y+=9)if(x>112+80*Math.pow(1-y/D,2.4))add('Path',x,y,0,8,8,.5,'trim')}}
+ else if(id==='facade'){drawBase();add('Garden insert',bg.gardenX,0,0,bg.gardenW,bg.gardenDepth,3,'trim');add('Kitchen insert',200,0,0,bg.kitchenW,150,3,'door');wall('M1',197,0,false);wall('M2',197,-3,true);wall('M3',402,0,false)}else if(id==='M:M2'||id==='kitchenWindow')wall('M2',0,0,true);else if(id==='M:M3')wall('M3',0,0,true);else wall('M1',0,0,true);
  // Cardstock is schematic, not a new wood part. Show only the confirmed rear corner; M3 may stay loose.
  if(id==='facade'&&stage===11){const w=A.reinforcement.walls.foldAtMm,h=100,t=.6;add('Card onto M1',200,0,3,t,w,h,'glass');add('Card onto M2',200,0,3,w,t,h,'glass')}
  const stageParts=stage>=0?A.steps[stage].parts:[],selected=highlight?[highlight]:stageParts.filter(k=>!/^M[123]$/.test(k));
@@ -3311,7 +3311,7 @@ function finishShell(n=22,openDoor=doors){
  const C=p.architecture.palette,out=[],H=p.architecture.finishToday.nominal.H,d=bg.depth,ap=p.architecture.finishToday.preview,b=ap.bird,w=ap.window;
  const add=(key,owner,x,y,z,size,kind='wall',color=C.wall)=>{if(size.every(v=>v>0))out.push({key,owner,x,y,z,size,shape:'box',kind,palette:[color,color,color]})};
  add('Base','mainBase',bg.x,bg.y,-3,[baseW,baseD,3],'base','#c5a27b');
- if(n<=2||n>=14){add('Garden floor','gardenFloor',bg.gardenX,0,0,[bg.gardenW,d,3],'floor','#a6bc8c');add('Kitchen floor','kitchenFloor',bg.kitchenX,0,0,[bg.originalKitchenW,d,3],'floor','#bf976c');add('Craft-stick extension','kitchenFloor',bg.kitchenX+bg.originalKitchenW,0,0,[bg.extensionW,d,3],'floor','#c99e72')}
+ if(n<=2||n>=14){add('Garden floor','gardenFloor',bg.gardenX,0,0,[bg.gardenW,bg.gardenDepth,3],'floor','#a6bc8c');add('Kitchen floor','kitchenFloor',bg.kitchenX,0,0,[bg.originalKitchenW,d,3],'floor','#bf976c');add('Craft-stick extension','kitchenFloor',bg.kitchenX+bg.originalKitchenW,0,0,[bg.extensionW,d,3],'floor','#c99e72')}
  if(n>=11){
   add('M1','M:M1',bg.dividerX,0,0,[3,b.start,H]);
   add('M1','M:M1',bg.dividerX,b.start+b.width,0,[3,d-b.start-b.width,H]);
@@ -3331,7 +3331,7 @@ function finishShell(n=22,openDoor=doors){
  if(n>=18){
   out.push(...gardenInstalledFrames(true));
   if(n>=20)out.push(...gardenInstalledBraces());
-  if(n>=20)add('Left plastic','gardenLeft',bg.gardenX-3.4,-3+p.architecture.gardenFramePlan.panelInsetExample,p.architecture.gardenFramePlan.panelInsetExample,[.4,d+3-2*p.architecture.gardenFramePlan.panelInsetExample,H-2*p.architecture.gardenFramePlan.panelInsetExample],'glass','#b5d9de');
+  if(n>=20)add('Left plastic','gardenLeft',bg.gardenX-3.4,-3+p.architecture.gardenFramePlan.panelInsetExample,p.architecture.gardenFramePlan.panelInsetExample,[.4,bg.gardenDepth+3-2*p.architecture.gardenFramePlan.panelInsetExample,H-2*p.architecture.gardenFramePlan.panelInsetExample],'glass','#b5d9de');
   if(n>=21)add('Back plastic','gardenBack',bg.gardenX+p.architecture.gardenFramePlan.panelInsetExample,-3.4,p.architecture.gardenFramePlan.panelInsetExample,[bg.gardenW-2*p.architecture.gardenFramePlan.panelInsetExample,.4,H-2*p.architecture.gardenFramePlan.panelInsetExample],'glass','#b5d9de');
  }
  if(n>=23)add('Removable top','roof',bg.x,-3,H,[baseW,d+3,.6],'roof','#c7dce0');
@@ -3342,7 +3342,7 @@ function finishShell(n=22,openDoor=doors){
 function isGardenFrameStep(i){return [37,38,39,63,41,40,64,42,43].includes(i);}
 function gardenDimensions(left){
  const n=p.architecture.finishToday.nominal;
- return {L:left?bg.depth+3:bg.gardenW,H:n.H,R:n.stripWidth,T:3,owner:left?'gardenLeft':'gardenBack',prefix:left?'GL':'GB'};
+ return {L:left?bg.gardenDepth+3:bg.gardenW,H:n.H,R:n.stripWidth,T:3,owner:left?'gardenLeft':'gardenBack',prefix:left?'GL':'GB'};
 }
 function gardenBox(key,owner,x,y,z,size,kind='frame',color='#b58e60'){
  return {key,owner,x,y,z,size,shape:'box',kind,palette:[color,color,color]};
@@ -3380,8 +3380,8 @@ function gardenInstalledBraces(){
   gardenBox('Fold · GB3','gardenLeft',bg.gardenX+t,0,z,[leg-t,t,h],'corner',card),
   gardenBox('Flat GB4–M2','gardenBack',bg.dividerX-flat/2,-3-t,z,[flat,t,h],'corner',card)
  ];
- const ledge=bg.y+baseD-bg.depth,foot=Math.min(6,ledge);
- if(foot>=3)out.push(gardenBox('Foot block (fit)','gardenLeft',bg.gardenX-3,bg.depth,0,[6,foot,6],'corner','#a4774f'));
+ const ledge=bg.y+baseD-bg.gardenDepth,foot=Math.min(6,ledge);
+ if(foot>=3)out.push(gardenBox('Foot block (fit)','gardenLeft',bg.gardenX-3,bg.gardenDepth,0,[6,foot,6],'corner','#a4774f'));
  return out;
 }
 function gardenBenchFrame(left,x=0,cards=false){
@@ -3453,7 +3453,7 @@ function gardenFrameScene(stage){
    for(const k of ['GL1','GB1']){const q=nominate(find(k));contact(q,'z-')}
    for(const k of ['GB1','GB2','GB3'])contact(find(k),'x-');
    for(const k of ['GB1','GB2','GB4'])contact(find(k),'x+');
-   objects.push(gardenBox('Dry square block','gardenLeft',bg.gardenX+.5,bg.depth-24,3.5,[12,12,12],'guide','#6997b2'));
+   objects.push(gardenBox('Dry square block','gardenLeft',bg.gardenX+.5,bg.gardenDepth-24,3.5,[12,12,12],'guide','#6997b2'));
    footer='Red: bottom rails + real meeting edges only';
   }else{
    const braces=gardenInstalledBraces();objects.push(...braces);
@@ -3463,8 +3463,8 @@ function gardenFrameScene(stage){
     const block=braces[3];if(block){contact(block,'z-');contact(block,'y-',[0,0,3,6])}
     footer='Fold left corner · flat rear join · foot (example only)';
    }else{
-    const inset=p.architecture.gardenFramePlan.panelInsetExample,d=bg.depth;
-    objects.push(nominate(gardenBox('Left plastic','gardenLeft',bg.gardenX-3.4,-3+inset,inset,[.4,d+3-2*inset,H-2*inset],'glass','#b5d9de')));
+    const inset=p.architecture.gardenFramePlan.panelInsetExample;
+    objects.push(nominate(gardenBox('Left plastic','gardenLeft',bg.gardenX-3.4,-3+inset,inset,[.4,bg.gardenDepth+3-2*inset,H-2*inset],'glass','#b5d9de')));
     objects.push(...gardenPanelTape(true));
     if(stage===43){objects.push(nominate(gardenBox('Back plastic','gardenBack',bg.gardenX+inset,-3.4,inset,[bg.gardenW-2*inset,.4,H-2*inset],'glass','#b5d9de')));objects.push(...gardenPanelTape(false));}
     footer='Tape hidden borders only · no glue on plastic';
@@ -3495,8 +3495,8 @@ function gardenBraceDetails(){
  const left=isoView([get('GL3'),get('GB3'),a,b],{angle:-24,tilt:30,selected:[a.key,b.key],footer:'Fold over the right-angle inside faces',allLabels:false});
  const wall=gardenBox('M2', 'M:M2',bg.dividerX,-3,0,[25,3,H],'wall','#e6dbca');
  const rear=isoView([get('GB4'),wall,flat],{angle:145,tilt:28,selected:['GB4','M2',flat.key],footer:'Flat card across the straight rear join',allLabels:false});
- const base=gardenBox('Base (example top)', 'mainBase',bg.gardenX-3,bg.depth-25,-3,[22,25+Math.max(0,Math.min(6,bg.y+baseD-bg.depth)),3],'base','#c5a27b');
- const rail={...get('GL1'),y:bg.depth-25,size:[3,25,10]},upright={...get('GL4'),size:[3,10,24]};
+ const base=gardenBox('Base (example top)', 'mainBase',bg.gardenX-3,bg.gardenDepth-25,-3,[22,25+Math.max(0,Math.min(6,bg.y+baseD-bg.gardenDepth)),3],'base','#c5a27b');
+ const rail={...get('GL1'),y:bg.gardenDepth-25,size:[3,25,10]},upright={...get('GL4'),size:[3,10,24]};
  const front=isoView([base,rail,upright,...(foot?[foot]:[])],{angle:-30,tilt:35,selected:foot?[foot.key]:['GL1'],footer:'Fit existing block to real support · no cut size',allLabels:false});
  return left+rear+front;
 }
@@ -3564,7 +3564,7 @@ function finishArchitectureDrawing(id,stage){
  else if([6,7,9].includes(n))windowDemo(n===9);
  else if([3,4,5,8].includes(n)){objects.push(...makeBirdDoor(0,0,0));footer='Old fixed-panel plan retired · see working bird door';}
  else if(n===10){add('M1 solid end',0,0,0,[3,50,60]);for(const x of [-15,3]){const q=select(add('Card base flap',x,0,0,[15,40,.5],'#c6a46e'));const v=select(add('Card upright',x<0?-.5:3,0,.5,[.5,40,15],'#c6a46e'));contact(q,'z-');contact(v,x<0?'x+':'x-');}add('Base',-25,-5,-3,[53,60,3]);footer='Red: both outer card faces; keep clear of door';}
- else if([15,16,17].includes(n)){const left=n!==17,L=left?d+3:bg.gardenW,ids=left?['GL1','GL2','GL3','GL4']:['GB1','GB2','GB3','GB4'];select(add(ids[0],0,0,0,[L,10,3]));select(add(ids[1],0,H-10,0,[L,10,3]));for(const [i,x] of [[2,0],[3,L-10]]){const t=select(add(ids[i],x,10,0,[10,H-20,3]));if(n!==15){contact(t,'y-');contact(t,'y+');}}footer=n===15?'Nominal rails · match real spans':'Red: four upright ends touch rails';}
+ else if([15,16,17].includes(n)){const left=n!==17,L=gardenDimensions(left).L,ids=left?['GL1','GL2','GL3','GL4']:['GB1','GB2','GB3','GB4'];select(add(ids[0],0,0,0,[L,10,3]));select(add(ids[1],0,H-10,0,[L,10,3]));for(const [i,x] of [[2,0],[3,L-10]]){const t=select(add(ids[i],x,10,0,[10,H-20,3]));if(n!==15){contact(t,'y-');contact(t,'y+');}}footer=n===15?'Final rails · cut matching pairs':'Red: four upright ends touch rails';}
  else{const visualStage=n===19?18:n;objects.push(...finishShell(visualStage,false).filter(q=>![11,12,13,14].includes(n)||['base','wall','card','floor'].includes(q.kind)).map(q=>n===14&&q.kind==='floor'?{...q,z:q.z+.5}:q));if(n===19){select(add('Left raw sheet',-16,-2,2,[.4,d,H-4],'#b5d9de'));select(add('Back raw sheet',-4,-10,2,[bg.gardenW-4,.4,H-4],'#b5d9de'));}if([11,12,13,14,18].includes(n)){const keys=n===11?['M1','Garden floor backing','C1 · kitchen backing']:n===12?['M2','C4 · rear tie (example)']:n===13?['M3','C2 · even kitchen backing']:n===14?['Garden floor','Kitchen floor','Craft-stick extension']:['GL1','GB1','GB3','GB4'];for(const q of objects.filter(q=>keys.includes(q.key))){selected.push(q.key);if(q.z===0&&q.kind!=='card'||q.kind==='card'&&(q.key.includes('backing')||q.key.includes('C4')&&q.z===0)||q.kind==='floor'&&n===14)contact(q,'z-');if(q.key==='Card foot')contact(q,'z-');if(q.key==='Card upright')contact(q,q.x<bg.dividerX?'x+':'x-');}footer='Red: bottom contacts · see exact glue directions';}if(n===19)footer='Hold raw plastic against outside faces';if(n===20||n===21)footer='Tape hidden plastic edges to wood';}
  if(!objects.length)add('Base',0,0,0,[baseW,baseD,3]);return isoView(objects,{angle:-28,tilt:34,title:stage<0?'Open-front box':s.title.length>42?'Step '+architectureOrderNumber(stage)+' · expected result':s.title,footer,selected:[...new Set(selected)].slice(0,6),patches,allLabels:false});
 }

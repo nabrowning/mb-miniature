@@ -359,8 +359,8 @@
       151
     ],
     "garden": [
-      203,
-      151
+      202,
+      152
     ],
     "wallHeight": 137
   },
@@ -2420,74 +2420,74 @@
     ],
     [
       "GL1",
-      "Left garden frame bottom rail — fit to actual box",
-      154,
+      "Left garden frame bottom rail",
+      155,
       10,
       3,
-      "Nominal only; transfer actual span from base. Grain along length. Cut matching pair.",
+      "Final from the garden floor: 152 mm deep + 3 mm back frame = 155 mm (about 6 1/8 in). Grain along length. Cut as a matching pair with GL2.",
       "fitOnSite"
     ],
     [
       "GL2",
-      "Left garden frame top rail — fit to actual box",
-      154,
+      "Left garden frame top rail",
+      155,
       10,
       3,
-      "Nominal only; transfer actual span from base. Grain along length. Cut matching pair.",
+      "Final from the garden floor: 152 mm deep + 3 mm back frame = 155 mm (about 6 1/8 in). Grain along length. Cut as a matching pair with GL1.",
       "fitOnSite"
     ],
     [
       "GL3",
-      "Left garden frame first upright — fit to actual box",
+      "Left garden frame first upright",
       120,
       10,
       3,
-      "Fit actual wall height 140 mm minus two 10 mm rails = 120 mm; grain along length. Confirm real height before cutting.",
+      "Final: 140 mm wall height minus two 10 mm rails = 120 mm (about 4 3/4 in). Grain along length. Cut four matching uprights.",
       "fitOnSite"
     ],
     [
       "GL4",
-      "Left garden frame second upright — fit to actual box",
+      "Left garden frame second upright",
       120,
       10,
       3,
-      "Fit actual wall height 140 mm minus two 10 mm rails = 120 mm; grain along length. Confirm real height before cutting.",
+      "Final: 140 mm wall height minus two 10 mm rails = 120 mm (about 4 3/4 in). Grain along length. Cut four matching uprights.",
       "fitOnSite"
     ],
     [
       "GB1",
-      "Rear garden frame bottom rail — fit to actual box",
-      203,
+      "Rear garden frame bottom rail",
+      202,
       10,
       3,
-      "Nominal only; transfer actual span from base. Grain along length. Cut matching pair.",
+      "Final from the garden floor: 202 mm (about 7 15/16 in), between the left frame and M2. Grain along length. Cut as a matching pair with GB2.",
       "fitOnSite"
     ],
     [
       "GB2",
-      "Rear garden frame top rail — fit to actual box",
-      203,
+      "Rear garden frame top rail",
+      202,
       10,
       3,
-      "Nominal only; transfer actual span from base. Grain along length. Cut matching pair.",
+      "Final from the garden floor: 202 mm (about 7 15/16 in), between the left frame and M2. Grain along length. Cut as a matching pair with GB1.",
       "fitOnSite"
     ],
     [
       "GB3",
-      "Rear garden frame first upright — fit to actual box",
+      "Rear garden frame first upright",
       120,
       10,
       3,
-      "Fit actual wall height 140 mm minus two 10 mm rails = 120 mm; grain along length. Confirm real height before cutting.",
+      "Final: 140 mm wall height minus two 10 mm rails = 120 mm (about 4 3/4 in). Grain along length. Cut four matching uprights.",
       "fitOnSite"
     ],
     [
       "GB4",
-      "Rear garden frame second upright — fit to actual box",
+      "Rear garden frame second upright",
       120,
       10,
       3,
-      "Fit actual wall height 140 mm minus two 10 mm rails = 120 mm; grain along length. Confirm real height before cutting.",
+      "Final: 140 mm wall height minus two 10 mm rails = 120 mm (about 4 3/4 in). Grain along length. Cut four matching uprights.",
       "fitOnSite"
     ],
     [
@@ -19156,12 +19156,12 @@
           "GB3",
           "GB4"
         ],
-        "action": "Fit the two bottom strips on the real base. Copy each to make its matching top strip. Cut four matching upright strips.",
+        "action": "Cut the eight strips at the listed sizes, grain along each length. Dry-fit the two bottom strips on the base.",
         "check": "Both bottom strips are fully supported; the back strip fits between the inside face of the left frame and the left edge of M2. All eight strips have grain along their length.",
         "visual": "frameParts",
         "optional": false,
         "why": "Matching pairs make square frames without measuring every strip.",
-        "detail": "Use 3 mm (1/8 in) balsa; strips are 10 mm (about 3/8 in) wide. GL1/GL2 run from the rear face of M2 to the front garden edge; GB1/GB2 fit between the inside face of GL and the left edge of M2. Lay a scrap of real frame thickness at the left edge as a stop for GB1. Nominal lengths only: GL 154 mm (6 1/16 in), GB 203 mm (8 in). Transfer the real spans to the wood, cut whole-mm blanks and sand to fit. Use GL1 and GB1 as patterns for GL2 and GB2. Stand two rails flat on a paper strip traced to the actual wall height from the base; mark the space between them for all four uprights. At H=140 mm (5 1/2 in), two 10 mm (3/8 in) rails give 120 mm (4 3/4 in) uprights. Check the real height; cut grain along every length. No glue yet. If already cut, fit the existing strips instead of recutting."
+        "detail": "Use 3 mm (1/8 in) balsa; strips are 10 mm (about 3/8 in) wide. GL1/GL2 run from the rear face of M2 to the front garden edge; GB1/GB2 fit between the inside face of GL and the left edge of M2. Lay a scrap of real frame thickness at the left edge as a stop for GB1. Final lengths from your 202 × 152 mm garden floor: GL 155 mm (about 6 1/8 in), GB 202 mm (about 7 15/16 in). Cut each pair together so they match. At H=140 mm (5 1/2 in), two 10 mm (3/8 in) rails give 120 mm (4 3/4 in) uprights. Cut grain along every length. No glue yet. If already cut, fit the existing strips instead of recutting."
       },
       {
         "title": "Glue the left frame flat",
@@ -19501,7 +19501,7 @@
         "action": "Add a folded card strip at the left/back corner, a flat strip across GB4–M2, and a fitted wooden block at the front-left foot.",
         "check": "Once glue sets, gently push the front-left top in both directions. Nothing lifts, twists, separates or leans. Stop and reinforce any weak spot before adding plastic.",
         "why": "The front-left foot is exposed, and the rear connections stop the frames moving sideways.",
-        "detail": "At GL3–GB3, fold a card strip (start 16 mm / 5/8 in wide, two 8 mm / 5/16 in legs) and glue one leg on each inside wood face. Trace the actual solid height between the corner cards. At GB4–M2, use a FLAT card strip across the straight outer seam (start 8 mm / 5/16 in wide, about 4 mm / 3/16 in on each side); keep clear of the rear panel. If a real perpendicular M1 wood landing is accessible, an inside folded strip can bridge GB4 and M1 instead. Reuse an existing cube or solid scrap as the front-left foot—no new cut dimension. Fit it where both the fixed base and exposed frame touch; if the base ledge is too small, use a solid attached garden-floor landing with real wood contact or stop and fit a supported extension. Do not glue to an overhang or loose card. Do not lift the box by the frames. Check the actual door swings freely.",
+        "detail": "At GL3–GB3, fold a 16 × 100 mm (5/8 × 3 15/16 in) card strip into two 8 mm / 5/16 in legs and glue one leg on each inside wood face, between the corner cards. At GB4–M2, use a FLAT 8 × 100 mm (5/16 × 3 15/16 in) card strip across the straight outer seam, about 4 mm / 3/16 in on each side; keep clear of the rear panel. If a real perpendicular M1 wood landing is accessible, an inside folded strip can bridge GB4 and M1 instead. Reuse an existing cube or solid scrap as the front-left foot—no new cut dimension. Fit it where both the fixed base and exposed frame touch; if the base ledge is too small, use a solid attached garden-floor landing with real wood contact or stop and fit a supported extension. Do not glue to an overhang or loose card. Do not lift the box by the frames. Check the actual door swings freely.",
         "visual": "frameStrength",
         "optional": false,
         "cardParts": [
@@ -19531,7 +19531,7 @@
         "inches": "7 15/16 × 6",
         "date": "2026-12-22",
         "source": "Photo of the cardboard garden floor pushed into a steel L-square's inner corner; read at the board's free edges: 7.96 in on the tongue, 5.98 in on the body.",
-        "result": "Within 1 mm of floor.garden 203 × 151; model unchanged."
+        "result": "The garden floor, frame strips and plastic panels use this size (Natalie, 2026-12-22). The kitchen depth stays 151."
       },
       "status": "Kitchen wood floor glued over the cardstock flaps; garden floor made, attachment not reported. Two craft sticks form the existing right extension.",
       "note": "Do not lift the glued kitchen floor. Check the garden liner and fit the loose garden floor against the fixed kitchen wall. Check door clearance against both floor heights."
@@ -19709,8 +19709,8 @@
       "geometry": {
         "x": -9,
         "y": -7,
-        "gardenX": -6,
-        "gardenW": 203,
+        "gardenX": -5,
+        "gardenW": 202,
         "kitchenX": 200,
         "kitchenW": 220,
         "dividerX": 197,
@@ -19719,6 +19719,7 @@
         "backWallX": 197,
         "backWallW": 226,
         "depth": 151,
+        "gardenDepth": 152,
         "floorThickness": 3,
         "originalKitchenW": 202,
         "extensionW": 18
@@ -20194,21 +20195,23 @@
         "id": "GARDEN-BRACE1",
         "name": "Folded card strip · left/back frame corner",
         "w": 16,
-        "h": null,
+        "h": 100,
         "step": 64,
         "material": "card",
-        "note": "Starting width 16 mm (5/8 in); fold into two 8 mm (5/16 in) legs. Trace height between the actual corner triangles. Glue to solid inside wood faces only.",
-        "optional": false
+        "note": "16 × 100 mm (5/8 × 3 15/16 in); fold into two 8 mm (5/16 in) legs. Fits between the corner triangles: 140 mm frame minus 20 mm at each end. Glue to solid inside wood faces only.",
+        "optional": false,
+        "measure": false
       },
       {
         "id": "GARDEN-BRACE2",
         "name": "Flat card strip · rear frame to kitchen wall",
         "w": 8,
-        "h": null,
+        "h": 100,
         "step": 64,
         "material": "card",
-        "note": "Starting width 8 mm (5/16 in), about 4 mm (3/16 in) on each side of the straight GB4–M2 seam. Trace height and leave room for the plastic. A real perpendicular M1 landing may use a folded strip instead; reuse or trim existing card.",
-        "optional": false
+        "note": "8 × 100 mm (5/16 × 3 15/16 in), about 4 mm (3/16 in) on each side of the straight GB4–M2 seam, clear of the back plastic. A real perpendicular M1 landing may use a folded strip instead; reuse or trim existing card.",
+        "optional": false,
+        "measure": false
       },
       {
         "id": "GARDEN-RETAINER",
@@ -20295,8 +20298,8 @@
         "H": 140,
         "aboveFloor": 137,
         "stripWidth": 10,
-        "leftSpan": 154,
-        "backSpan": 203,
+        "leftSpan": 155,
+        "backSpan": 202,
         "stile": 120,
         "birdTrim": 5,
         "windowTrim": 6
@@ -20439,7 +20442,7 @@
       "foldedStripWidth": 16,
       "flatStripWidth": 8,
       "panelInsetExample": 5,
-      "note": "All sizes are nominal or fit-dependent; verify the fixed shell and actual stock. Use card triangles on the garden-facing side, clear the GL3 rear contact before attaching. Trace actual panels before mounting, attach only after strength check. No new wood cuts or repack."
+      "note": "Strip sizes are final, from the recorded garden floor. Use card triangles on the garden-facing side, clear the GL3 rear contact before attaching. Trace actual panels before mounting, attach only after strength check. No repack of printed or cut sheets."
     }
   },
   "referencePhotos": [
@@ -21562,7 +21565,7 @@
         "why": "Rear reinforcements and a front foot stop the frames rocking sideways.",
         "doNow": "Fold card at the left/back corner; use a flat strip at GB4–M2. Fit an existing wood block at the front-left foot.",
         "align": "Glue only where card meets real wood, and the block meets supported base and frame. Check the door swing after glue sets.",
-        "precision": "Folded strip starts 16 mm (5/8 in) wide; flat strip 8 mm (5/16 in) wide. Trace heights; block is fit-only.",
+        "precision": "Folded strip 16 × 100 mm (5/8 × 3 15/16 in); flat strip 8 × 100 mm (5/16 × 3 15/16 in). Block is fit-only.",
         "done": "Once glue sets, gently push the front-left top in both directions. Nothing lifts, twists, separates or leans. Stop and reinforce any weak spot before adding plastic."
       }
     }

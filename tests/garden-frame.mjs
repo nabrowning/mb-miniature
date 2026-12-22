@@ -21,9 +21,10 @@ assert.equal(p.architecture.buildSnapshot.completedSteps.includes(64),false);
 const wood=gardenInstalledFrames(false),installed=gardenInstalledFrames(true),cards=installed.filter(q=>q.kind==='frameReinforcement');
 assert.equal(wood.length,8);assert.equal(cards.length,8);
 const part=k=>wood.find(q=>q.key===k);
-for(const [prefix,L] of [['GL',154],['GB',203]]){
+const nom=p.architecture.finishToday.nominal;
+for(const [prefix,L] of [['GL',nom.leftSpan],['GB',nom.backSpan]]){
  for(const k of [1,2]){const q=part(prefix+k);assert.ok(q.size.includes(L));}
- for(const k of [3,4])assert.equal(part(prefix+k).size[2],120);
+ for(const k of [3,4])assert.equal(part(prefix+k).size[2],nom.stile);
 }
 assert.equal(part('GL1').x+3,part('GB1').x);
 assert.equal(part('GB1').x+part('GB1').size[0],bg.backWallX);
@@ -65,7 +66,7 @@ for(const stage of stages){
 assert.equal(JSON.stringify([saved.architectureDone,saved.cut,saved.remainingPlans,saved.cutLayouts]),prior);
 const remaining=remainingItems(),squares=remaining.filter(a=>/^C:GARDEN-.*-TRI/.test(a.key));
 assert.equal(squares.length,4);assert.ok(squares.every(a=>a.w===18&&a.h===18&&a.shape==='diagonal'&&remainingReady(a)));
-for(const id of ['GARDEN-BRACE1','GARDEN-BRACE2'])assert.ok(!remainingReady(remaining.find(a=>a.key==='C:'+id)));
+for(const id of ['GARDEN-BRACE1','GARDEN-BRACE2'])assert.ok(remainingReady(remaining.find(a=>a.key==='C:'+id)),id+' is a final size, ready to cut');
 assert.ok(gardenGather('gardenFrame').includes('HARDWARE:garden-foot'));
 assert.ok(architecturePartList(63,p.architecture.steps[63]).includes('C:GARDEN-LEFT-TRI1'));
 assert.ok(architecturePartList(64,p.architecture.steps[64]).includes('Existing wooden cube'));

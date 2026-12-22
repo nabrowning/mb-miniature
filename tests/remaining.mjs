@@ -16,7 +16,7 @@ assert.ok(all.some(a=>a.key==='M:BD1'&&a.cut&&!remainingReady(a)&&a.w===58&&a.h=
 assert.ok(!all.some(a=>/^C:(TRIM|KEEP)-/.test(a.key)));
 assert.equal(all.filter(a=>a.key.startsWith('C:BIRD-FRAME')).length,2);
 assert.equal(all.filter(a=>a.key.startsWith('C:WIN-')&&a.material==='thin').length,8);
-assert.ok(all.some(a=>a.key==='M:GL1'&&!a.cut&&!remainingReady(a)));
+assert.ok(all.some(a=>a.key==='M:GL1'&&!a.cut&&!a.measure&&remainingReady(a)),'GL1 is a final size, ready to cut');
 assert.ok(!all.some(a=>a.key==='S:S4'||a.key.startsWith('G:')||a.key==='M:MD1'));
 assert.equal(all.filter(a=>a.key.startsWith('C:CARD-FOOT')).length,0);
 assert.equal(all.filter(a=>a.key.startsWith('C:CARD-CORNER')).length,0);
@@ -128,7 +128,7 @@ setRemainingCut(key,false);assert.ok(remainingItems().find(a=>a.key===key&&!a.cu
 saved.remainingStock={...saved.remainingStock,card:[200,280,'none'],thick:[304,304,'y']};
 saved.remainingSizes={...saved.remainingSizes,'C:C1':[151,260],'C:C2':[151,260],'C:C3':[151,260],'C:C4':[20,130],'M:M1':[151,140],'M:GL1':[153,10]};
 plan=repackRemaining('card');checkPlan(plan,'card');
-assert.equal(plan.sheets.flatMap(s=>s.pieces).length,5);assert.equal(plan.sheets.flatMap(s=>s.pieces).filter(a=>a.key.startsWith('C:GARDEN-')&&a.shape==='diagonal'&&a.w===18&&a.h===18).length,4);assert.ok(!plan.sheets.flatMap(s=>s.pieces).some(a=>['C:C1','C:C2','C:C3'].includes(a.key)));
+assert.equal(plan.sheets.flatMap(s=>s.pieces).length,7);assert.equal(plan.sheets.flatMap(s=>s.pieces).filter(a=>a.key.startsWith('C:GARDEN-')&&a.shape==='diagonal'&&a.w===18&&a.h===18).length,4);assert.equal(plan.sheets.flatMap(s=>s.pieces).filter(a=>/^C:GARDEN-BRACE[12]$/.test(a.key)&&Math.max(a.w,a.h)===100).length,2,JSON.stringify(plan.sheets.flatMap(s=>s.pieces).map(a=>[a.key,a.w,a.h])));assert.ok(!plan.sheets.flatMap(s=>s.pieces).some(a=>['C:C1','C:C2','C:C3'].includes(a.key)));
 next=repackRemaining('wood');checkPlan(next,'wood');
 assert.ok(!next.sheets.flatMap(s=>s.pieces).some(a=>a.key==='M:M1'));
 assert.ok(!next.sheets.flatMap(s=>s.pieces).some(a=>a.key==='M:BD1'));
