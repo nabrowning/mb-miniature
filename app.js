@@ -33,13 +33,26 @@ const save=()=>{try{const used=JSON.parse(localStorage.getItem('mb-miniature-v1'
 // cut long ago from other wood. Natalie has printed nothing and cut from no scrap, so every
 // sheet starts unfrozen and every scrap available; the saved layouts stay under Previous
 // layouts. Piece cut marks and all other progress are untouched.
-if(saved.remainingFreezeRevision!==2){
+if(!(saved.remainingFreezeRevision>=2)){
  for(const [kind,plan] of Object.entries(saved.remainingPlans||{})){
   if(!plan?.sheets?.length)continue;
   saved.remainingHistory??={};(saved.remainingHistory[kind]??=[]).unshift(JSON.parse(JSON.stringify(plan)));
   for(const s of plan.sheets){delete s.printedAt;delete s.cutFrom}delete plan.retiredStock;
  }
  delete saved.scrapUsage;saved.remainingFreezeRevision=2;
+ try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}
+}
+// CUT-21 (2026-12-22): under CUT-20 a list check counted as cut-from for a sheet that one
+// table check had already started, so Scrap H read "all cut" though nothing was cut from it.
+// Natalie cut from no sheet, so every check-derived cut-from record (no "I cut from") goes;
+// the layout as it was stays under Previous layouts. Cut marks and PDF records are untouched.
+if(saved.remainingFreezeRevision<3){
+ for(const [kind,plan] of Object.entries(saved.remainingPlans||{})){
+  if(!plan?.sheets?.some(s=>s.cutFrom&&!s.cutFrom.scrap))continue;
+  saved.remainingHistory??={};(saved.remainingHistory[kind]??=[]).unshift(JSON.parse(JSON.stringify(plan)));
+  for(const s of plan.sheets)if(s.cutFrom&&!s.cutFrom.scrap)delete s.cutFrom;
+ }
+ saved.remainingFreezeRevision=3;
  try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}
 }
 // Import the confirmed physical build once. Preserve all other device records and later edits.
@@ -2196,12 +2209,12 @@ function setRemainingCut(key,on,fromSheet=null){
  remainingSaveResult=save();return remainingSaveResult;
 }
 // A check in a sheet's own table means the piece was cut from that sheet, so the sheet
-// freezes. A check anywhere else counts only for a sheet already being cut from; on any
-// other sheet the piece came from other wood and freezes nothing.
+// freezes. A check anywhere else means it was already cut from other wood: it never
+// freezes, tags or uses up a sheet, even one that is already being cut from (CUT-21).
 function noteRemainingSheetCut(key,on,from){
  for(const kind of ['wood','card'])(saved.remainingPlans?.[kind]?.sheets||[]).forEach((sh,i)=>{
   if(!sh.pieces.some(q=>q.key===key))return;
-  if(on&&(sh.cutFrom||from?.kind===kind&&from.index===i)){sh.cutFrom??={at:new Date().toISOString(),keys:[]};if(!sh.cutFrom.keys.includes(key))sh.cutFrom.keys.push(key)}
+  if(on&&from?.kind===kind&&from.index===i){sh.cutFrom??={at:new Date().toISOString(),keys:[]};if(!sh.cutFrom.keys.includes(key))sh.cutFrom.keys.push(key)}
   if(!on&&sh.cutFrom){sh.cutFrom.keys=sh.cutFrom.keys.filter(k=>k!==key);if(!sh.cutFrom.keys.length&&!sh.cutFrom.scrap)delete sh.cutFrom}
  });
 }
@@ -2604,9 +2617,9 @@ function remainingSheet(sh,i,index,all,archived=false){
  const shown=sh.pieces.filter(a=>active.has(a.key)),marks=[...new Set(shown.flatMap(a=>[a.y,a.y+a.h]))].sort((a,b)=>a-b);
  return '<details class="remaining-sheet" '+(index===0&&!archived?'open':'')+'><summary>'+esc(remainingMaterials[sh.material])+' · '+esc(remainingSheetName(sh,i))+(archived?'':remainingSheetTag(sh,all))+' · '+w+' × '+h+' mm'+(archived?'':' · '+shown.length+' left')+'</summary>'+
  remainingSheetTools(sh,i,all,archived)+
- '<div class="remaining-svg"><svg viewBox="-3 -9 '+(w+6)+' '+(h+12)+'" style="max-width:'+Math.ceil(600*(w+6)/(h+12))+'px" role="group" aria-label="Saved cutting layout · select any piece for details">'+art+'</svg></div><p><b>Marks down from top (mm):</b> '+marks.join(' · ')+'</p><div class="scroller"><table><tr><th>Cut</th><th>Piece</th><th>Size (mm)</th><th>From left</th><th>From top</th><th>Skip</th></tr>'+shown.map(a=>{
+ '<div class="remaining-svg"><svg viewBox="-3 -9 '+(w+6)+' '+(h+12)+'" style="max-width:'+Math.ceil(600*(w+6)/(h+12))+'px" role="group" aria-label="Saved cutting layout · select any piece for details">'+art+'</svg></div><p><b>Marks down from top (mm):</b> '+marks.join(' · ')+'</p><div class="scroller"><table><tr><th title="Tick only for a piece you cut from this sheet. It keeps the sheet as drawn. Already cut from other wood? Tick it in Still to cut.">Cut here</th><th>Piece</th><th>Size (mm)</th><th>From left</th><th>From top</th><th>Skip</th></tr>'+shown.map(a=>{
   const now=all.find(v=>v.key===a.key),done=!!now?.cut,bracket=/^WB[5-8]$/.test(a.id)||a.shape==='diagonal';
-  return '<tr><td>'+(archived||!now?(done?'✓':'—'):'<input type="checkbox" aria-label="Mark '+esc(a.id)+' cut" data-remaining-cut="'+esc(a.key)+'" data-cut-sheet="'+i+'" '+(done?'checked':'')+'>')+'</td><td><button class="remaining-piece-link" data-remaining-detail="'+esc(JSON.stringify(remainingLayoutInfo(a,now,sh,i,archived)))+'"><b>'+esc(a.id)+'</b> '+esc(a.name)+' ↗</button>'+(!now&&!archived?' · retired / no longer needed':'')+(bracket?' · cut square then diagonal':a.shape==='arched-frame'?' · rectangular blank, trace actual arch':'')+(a.fitNote?'<br><small>'+esc(a.fitNote)+'</small>':'')+'</td><td>'+a.w+' × '+a.h+'</td><td>'+a.x+'–'+(a.x+a.w)+'</td><td>'+a.y+'–'+(a.y+a.h)+'</td><td>'+(!archived&&now?remainingDecisionControl(now):'')+'</td></tr>';
+  return '<tr><td>'+(archived||!now?(done?'✓':'—'):'<input type="checkbox" aria-label="Mark '+esc(a.id)+' cut from '+esc(remainingSheetName(sh,i))+'" data-remaining-cut="'+esc(a.key)+'" data-cut-sheet="'+i+'" '+(done?'checked':'')+'>')+'</td><td><button class="remaining-piece-link" data-remaining-detail="'+esc(JSON.stringify(remainingLayoutInfo(a,now,sh,i,archived)))+'"><b>'+esc(a.id)+'</b> '+esc(a.name)+' ↗</button>'+(!now&&!archived?' · retired / no longer needed':'')+(bracket?' · cut square then diagonal':a.shape==='arched-frame'?' · rectangular blank, trace actual arch':'')+(a.fitNote?'<br><small>'+esc(a.fitNote)+'</small>':'')+'</td><td>'+a.w+' × '+a.h+'</td><td>'+a.x+'–'+(a.x+a.w)+'</td><td>'+a.y+'–'+(a.y+a.h)+'</td><td>'+(!archived&&now?remainingDecisionControl(now):'')+'</td></tr>';
  }).join('')+'</table></div></details>';
 }
 // What is true about the saved layout, limited to pieces that still need cutting in the
