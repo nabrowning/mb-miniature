@@ -41,13 +41,13 @@ const woodKey=remainingItems().find(a=>a.material!=='card'&&!a.cut&&!a.notUsing)
 assert.ok(setRemainingNotUsing(woodKey,'test reason'));showPage('remaining');restoreRemainingUse(woodKey);
 // A saved wood layout whose scrap has since been marked used: its sheet buttons say so.
 repackRemaining('wood');remainingMaterial='wood';showPage('remaining');
-assert.ok(pages.at(-1).includes('Print sheet PDF (JADENS)'),'saved layout shows its sheet buttons');
+assert.ok(pages.at(-1).includes('>JADENS PDF<'),'saved layout shows its sheet buttons');
 const scrapSheet=saved.remainingPlans.wood.sheets.findIndex(s=>s.stock&&remainingSheetActive(s).length);
 assert.ok(scrapSheet>=0,'the layout uses a labeled scrap');
 const priorUsage=saved.scrapUsage;
 saved.scrapUsage={...(priorUsage||{}),[PrintBatch.stockKey(saved.remainingPlans.wood.sheets[scrapSheet].stock)]:{used:true}};
 showPage('remaining');
-for(const attr of ['data-print-sheet','data-nominal-sheet']){
+for(const attr of ['data-print-sheet','data-plain-sheet']){
  const at=pages.at(-1).indexOf(attr+'="'+scrapSheet+'"');
  assert.ok(at>=0&&pages.at(-1).slice(at,at+400).includes('data-why="This scrap is used or re-cataloged. Repack on available stock to print it."'),attr+' explains the used scrap');
 }
