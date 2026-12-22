@@ -132,6 +132,37 @@ for(const a of catalogItems()){
  }
 }
 for(const [key] of tabs){page=key;render()}
+// The instruction sequence is independent of physical status across every furniture guide.
+for(const [uid,steps] of Object.entries(p.buildGuide.guides)){
+ for(const i of steps.keys()){
+  assert.equal(adjacentGuideStep(uid,i,-1),i>0?i-1:undefined,uid+':'+i);
+  assert.equal(adjacentGuideStep(uid,i,1),i+1<steps.length?i+1:undefined,uid+':'+i);
+  assert.ok(guideStepSelect(uid,i).includes('<option value="'+i+'" selected>'));
+ }
+}
+workOpen('E:0');
+const guideNode=$('assemblyGuide');guideNode.contains=()=>false;
+const physicalSnapshot=()=>JSON.stringify([saved.work,saved.cut,saved.remainingPlans]);
+let physical=physicalSnapshot();
+advanceVisual('E',1);
+assert.equal(guideIndex('E'),1);
+assert.equal(workStatus('E:1').base,'blocked');
+assert.equal(physicalSnapshot(),physical);
+advanceVisual('E',-1);assert.equal(guideIndex('E'),0);
+assert.ok(recordChecklistStep('E:0','done'));
+workOpen('E:1');
+physical=physicalSnapshot();
+advanceVisual('E',-1);
+assert.equal(guideIndex('E'),0);
+assert.equal(guideMode,'reference');
+assert.ok(!assemblyGuide('E').includes('data-visual-step="1" disabled'));
+advanceVisual('E',1);assert.equal(guideIndex('E'),1);assert.equal(guideMode,'active');
+assert.equal(physicalSnapshot(),physical);
+workDefer('E:3','later');physical=physicalSnapshot();
+goGuideStep('E',3,0);assert.equal(guideIndex('E'),3);assert.equal(workStatus('E:3').status,'deferred');
+goGuideStep('E',5,visualFrames('E',5).length-1);
+assert.ok(assemblyGuide('E').includes('Checklist →'));
+advanceVisual('E',1);assert.equal(guideMode,'');assert.equal(physicalSnapshot(),physical);
 console.log(frames,'frames and',locations,'board links');
 console.log('Passed workspace checks for',catalogItems().length,'pieces');
 })()`)(assert);
