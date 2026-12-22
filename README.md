@@ -349,3 +349,7 @@ In **Pieces → To cut**, choose the furniture for this cutting session (uncheck
 ### All pieces: selection and placement (UI-28)
 
 Select a part without losing the list's scroll position or keyboard focus. Back/Forward restores the catalog list and search; a direct piece link reveals its row. The location drawing highlights the exact selected part with its ID, including the garden's left and rear frame strips. Surrounding geometry stays faint; for frame parts an optional full-box view highlights the same part. No generic illustration caption; fit requirements remain in the piece details and build steps. Viewing parts does not modify physical progress or move saved cuts.
+
+### Compact navigation (UI-30)
+
+A single compact project bar contains the title, main sections, contextual Pieces tabs, global search and an overlay for More tools. Navigation wraps on smaller screens, with breadcrumbs directly above the current content. All routes and existing browser Back/Forward behavior remain unchanged. This is a shell-only change; no part dimensions, physical progress, stock or saved layouts are changed.
