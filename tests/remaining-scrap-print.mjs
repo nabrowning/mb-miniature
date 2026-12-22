@@ -41,7 +41,7 @@ assert.equal(JSON.stringify([saved.cut,saved.rework,saved.work,saved.remainingNo
 assert.equal(JSON.parse(localStorage.getItem('mb-miniature-v1')).remainingFurnitureExcluded.AC,true);
 assert.ok(remainingPage().includes('Choose furniture'));
 assert.ok(remainingPage().includes('New wood sizes (optional)'));
-assert.ok(remainingPage().includes('Deferred furniture pieces'));
+assert.ok(remainingPage().includes('Not selected ('));
 const sh=plan.sheets.find(s=>s.stock&&remainingSheetActive(s).length>2);
 assert.ok(sh);
 const q=remainingSheetActive(sh)[0],other=remainingSheetActive(sh)[1];
