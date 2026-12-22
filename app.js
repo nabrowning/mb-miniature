@@ -1813,7 +1813,7 @@ function inspect(a){
  const steps=installed(a);
  results.innerHTML='<button data-browse="'+uid+'">← '+esc(a.unit)+'</button><h3>'+esc(id+' · '+a.name)+'</h3>'+
  esc(a.w+' × '+a.h+' × '+a.t+' mm · '+(a.retired?'Superseded — do not use':a.stock==='plastic'?'Clear plastic':a.uid==='M'?'Walls · test without glue first':'Balsa'))+
- (a.note?'<p>'+esc(a.note)+'</p>':'')+
+ (a.note?'<p>'+remainingNoteText(a)+'</p>':'')+
  (!a.retired&&a.stock!=='plastic'&&a.status!=='existing'?printBatchButton(key):'')+
  (a.retired?'':'<div class="links" data-record="'+esc(key)+'">'+quickChecks(a,boards.length)+
  (face?check('sorted','Sorted',saved.distressSorted[key]):'')+
