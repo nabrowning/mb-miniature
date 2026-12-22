@@ -25,7 +25,9 @@ Each session edits only its own section. Log bugs found in another area under th
 - [x] Paper: back templates print ID only; no notes on paper; 100 mm ref in free space, else 50 mm, else 100 mm strip.
 - [x] Front / Front + mirrored back as a visible radio pair.
 - [x] Tests: `tests/print-output.mjs` (mirror geometry, unmirrored text, single correction, profile snapshot, PDF size), `tests/print-batch-state.mjs` (dedupe, set remove, defer, printed, undo, migration).
-- [ ] Browser check of the batch page on the live app.
+- [x] Browser check: live app (add set, arrange, Mark printed, Undo, Remove set, no console errors) and local (defer chair kept in batch, skipped in layout; front/back preview; mobile 390 px no overflow). App's JADENS PDF passes `jadens-print` dry run: 215.9 × 94 mm, rows match, driver offset 0.
+- [ ] `tests/print-browser.cjs` updated but not run (playwright not installed here).
+- Open, not code: real X/Y scale and shift are still provisional (photo estimates, ±1 mm). Re-measure after the next real print; when the profile changes, update `PrintBatch.printer` (tests/print-output.mjs fails until they match).
 - For others: `printAddGroup(scopeId)` now skips printed pieces; `data-print-furniture` button text is "Add remaining to print batch".
 
 ## Packing
