@@ -8,6 +8,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
  await page.goto(process.env.TEST_URL||'http://127.0.0.1:8765/');
  await page.locator('h2').filter({hasText:'Build your miniature'}).waitFor();
  await page.locator('[data-primary-nav="remaining"]').click();
+ // Pieces to cut packs its sheets automatically (CUT-18); let that finish so "prior" is the settled state.
+ await page.waitForTimeout(250);await page.waitForFunction(()=>!document.querySelector('.pack-spinner,[data-repack][aria-busy="true"]'));
  const prior=await page.evaluate(()=>JSON.parse(localStorage.getItem('mb-miniature-v1')));
  await page.locator('#printPlannerOpen').click();
  await page.locator('h2').filter({hasText:'Print batch'}).waitFor();
@@ -38,7 +40,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
  await page.locator('[data-print-remove="T:TL1"]').click();
  assert.ok(await page.locator('[data-print-download]').isDisabled());assert.equal((await st()).layout.pieces.length,22);
  await page.locator('[data-print-clear]').click();
- if(!await page.locator('#printGroup').isVisible())await page.locator('.print-picker summary').click();
+ if(!await page.locator('#printGroup').isVisible())await page.locator('.print-picker summary').filter({hasText:/^Add pieces$/}).click();
  await page.locator('#printGroup').selectOption('S');
  for(const id of ['SN1','SN2','SN3','SN4','SN5','SN6']){const input=page.locator('[data-print-select="S:'+id+'"]');assert.ok(await input.isEnabled());await input.check()}
  await page.locator('[data-print-sides][value="front"]').check();

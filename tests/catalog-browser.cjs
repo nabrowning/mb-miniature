@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
  try{
   const page=await browser.newPage({viewport:{width:1200,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  const url=process.env.TEST_URL||'http://127.0.0.1:8775/';
+  const url=process.env.TEST_URL||'http://127.0.0.1:8765/';
   await page.goto(url+'#/pieces');
   const list=page.locator('.catalog-results');
   const getTop=()=>list.evaluate(el=>el.scrollTop);
@@ -23,7 +23,7 @@ const assert = require('node:assert/strict');
   assert.equal(await page.evaluate(()=>document.activeElement.dataset.catalogPiece),'M:GL2');
   assert.ok(await highlight('M:GL2').count());
   assert.ok((await highlight('M:GL2').evaluateAll(els=>els.map(el=>el.dataset.locationPart))).every(k=>k==='GL2'));
-  assert.equal(await page.locator('#catalogContext svg:visible text').first().innerText(),'GL2');
+  assert.equal(await page.locator('#catalogContext svg:visible text').first().textContent(),'GL2');
   assert.equal(await page.locator('#catalogContext').getByText('Illustration only',{exact:false}).count(),0);
   await page.locator('#catalogContext').screenshot({path:'/tmp/catalog-gl2.png'});
   const first=await highlight('M:GL2').first().getAttribute('points');
@@ -42,7 +42,7 @@ const assert = require('node:assert/strict');
   await page.locator('#catalogUnit').selectOption('M');
   for(const k of ['GL1','GL2','GL3','GL4','GB1','GB2','GB3','GB4','M1','M2','M3','BASE1','BASE2','BD1']){
    await hit('M:'+k).click();assert.ok(await highlight('M:'+k).count(),k);
-   assert.equal(await page.locator('#catalogContext svg:visible text').first().innerText(),k);
+   assert.equal(await page.locator('#catalogContext svg:visible text').first().textContent(),k);
    assert.equal(await page.locator('#catalogContext [data-catalog-highlight]:not([data-catalog-highlight="M:'+k+'"])').count(),0);
   }
   await hit('M:MD1').click();assert.equal(await page.locator('#catalogContext [data-catalog-highlight]').count(),0);

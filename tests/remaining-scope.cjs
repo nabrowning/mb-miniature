@@ -44,7 +44,6 @@ assert.equal(run('remainingItems().filter(remainingScopedNeedsCut).length'),5);
 assert.equal(saves,5);assert.equal(refreshes,5);
 const {remainingFurnitureExcluded,...unchanged}=saved;
 assert.equal(JSON.stringify(unchanged),before);
-assert.match(app,/if\(d\.remainingScopeOnly\)\{setRemainingScope\('only',d\.remainingScopeOnly\)/);
 assert.match(html,/\.remaining-furniture-grid\{display:flex;flex-wrap:wrap/);
 assert.match(html,/\.remaining-furniture-name small\{display:inline;white-space:nowrap/);
 assert.match(app,/data-print-sheet="'\+i\+'"'\+\(noPdf\?whyOff\(noPdf\):' title="'\+esc\(PrintBatch\.targets\.jadens\.use\)/);

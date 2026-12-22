@@ -14,7 +14,11 @@ const assert = require('node:assert/strict');
   const initialWood=await tabCount('wood'),initialCard=await tabCount('card');
   assert.ok(initialWood>0&&initialCard>0);
   assert.equal(await groupTotal(),initialWood);
+  // Sheets pack automatically (CUT-18); wait for the worker before reading saved plans.
+  const settle=async()=>{await page.waitForTimeout(250);await page.waitForFunction(()=>!document.querySelector('.pack-spinner,[data-repack][aria-busy="true"]'))};
+  await settle();
   const before=await state();
+  assert.ok(before.remainingPlans?.wood?.sheets.length,'wood packs itself on first visit');
   await page.getByRole('button',{name:'Show only Sink',exact:true}).click();
   assert.equal(await page.locator('.remaining-furniture input:checked').count(),1);
   await page.locator('[data-remaining-material="card"]').click();
@@ -25,17 +29,23 @@ const assert = require('node:assert/strict');
   assert.equal(await page.locator('[data-repack="card"]').count(),0);
   assert.equal(await page.locator('[data-remaining-stock="card"]').isVisible(),false);
   assert.equal(await page.locator('#remainingList').isVisible(),false);
-  assert.equal(await tabCount('card'),initialCard);
+  // Tab totals count only the selected furniture (Natalie, 2026-12-22; replaces UI-32's unscoped tab count).
+  assert.equal(await tabCount('card'),0);
+  await page.locator('[data-remaining-material="wood"]').click();
+  assert.equal(await tabCount('wood'),Number((await groups.filter({hasText:/^Sink/}).locator('small').innerText()).match(/\d+/)[0]));
+  await page.locator('[data-remaining-material="card"]').click();
   await page.locator('[data-remaining-scope-all="yes"]').click();
   assert.match(await page.locator('.cut-summary strong').innerText(),new RegExp('^'+initialCard+' still to cut$'));
   assert.equal(await page.locator('#remainingList').isVisible(),true);
   assert.equal(await page.locator('[data-repack="card"]').isVisible(),true);
+  await settle();
+  // Toggling back to the same selection reuses the cached layout exactly.
   const restored=await state();
   for(const k of ['cut','rework','remainingPlans','remainingHistory','cutLayouts','work','printBatch'])assert.deepEqual(restored[k],before[k],k);
   // Checking the last piece removes its group and does not create a plan.
   let count=0;
   while(await page.locator('#remainingList [data-remaining-cut]').count()){
-   await page.locator('#remainingList [data-remaining-cut]').first().check();
+   await page.locator('#remainingList [data-remaining-cut]').first().click();
    assert.ok(++count<=initialCard);
   }
   assert.equal(count,initialCard);
@@ -45,7 +55,8 @@ const assert = require('node:assert/strict');
   assert.equal(await page.locator('.remaining-furniture').isVisible(),false);
   assert.equal(await page.locator('[data-repack="card"]').count(),0);
   assert.equal(await page.locator('[data-remaining-stock="card"]').isVisible(),false);
-  assert.deepEqual((await state()).remainingPlans,before.remainingPlans);
+  await settle();
+  assert.deepEqual((await state()).remainingPlans,restored.remainingPlans,'checking pieces off never moves a saved sheet');
   // Other material still works.
   await page.locator('[data-remaining-material="wood"]').click();
   assert.equal(await groupTotal(),initialWood);

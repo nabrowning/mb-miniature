@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
     headless: true, args: ['--no-sandbox']
   });
   try {
-    const url = process.env.TEST_URL || 'http://127.0.0.1:8775/';
+    const url = process.env.TEST_URL || 'http://127.0.0.1:8765/';
     for (const [width, height, maxBar] of [[1440,900,48],[1024,768,90],[820,820,90],[390,844,90],[320,640,165]]) {
       const page = await browser.newPage({ viewport: {width, height} });
       const errors = [];
