@@ -22,8 +22,10 @@ const assert=require('node:assert/strict');
   assert.ok(await tip.locator('[data-catalog-highlight="E:E3"][data-location-part="E3"]').count()>0);
   assert.equal(await tip.locator('[data-catalog-highlight]:not([data-location-part="E3"])').count(),0);
   assert.ok((await tip.innerText()).includes('Outdoor standing shelves'));
-  // Placed size (UI-25): E3 is 58 × 3 mm, shown turned when its sheet's grain runs the other way.
-  assert.match(await tip.innerText(),/\b(58 × 3|3 × 58) mm\b/);
+  // Placed size (UI-25): the tooltip shows E3 exactly as the saved sheet places it (58 × 3, or turned 3 × 58 to follow that sheet's grain).
+  const e3=baseline.remainingPlans.wood.sheets.flatMap(s=>s.pieces).find(p=>p.key==='E:E3');
+  assert.ok(e3&&[e3.w,e3.h].sort((a,b)=>a-b).join()==='3,58','E3 is placed as a 58 × 3 mm piece');
+  assert.ok((await tip.innerText()).includes(e3.w+' × '+e3.h+' mm'),'tooltip shows the saved placed size '+e3.w+' × '+e3.h);
   const desktopBounds=await tip.boundingBox();
   assert.ok(desktopBounds.x>=0&&desktopBounds.y>=0&&desktopBounds.x+desktopBounds.width<=1100&&desktopBounds.y+desktopBounds.height<=850);
   if(process.env.TIP_SCREENSHOT)await tip.screenshot({path:process.env.TIP_SCREENSHOT});
