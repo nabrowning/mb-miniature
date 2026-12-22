@@ -14,6 +14,10 @@ const find=q=>{input.value=q;listMatches();return results.innerHTML};
 assert.ok(find('B7').includes('data-inspect="B:B7"'),'piece');
 assert.ok(find('sink').includes('data-furniture="S"'),'furniture');
 assert.ok(find('hinge').includes('data-jump="'),'build step');
+// Walls & floors steps are build steps too (QA 2026-12-22: "corner tie", the next step, found nothing).
+assert.ok(find('corner tie').includes('data-arch-open-step="62" data-arch-owner="facade"'),'walls & floors step');
+assert.ok(find('garden floor').includes('data-arch-open-step="'),'walls & floors step by title words');
+assert.ok(!find('B7').includes('data-arch-open-step='),'no walls & floors rows for a furniture piece');
 for(const [q,key] of [['J12','J12'],['spacer','J27'],['clamp','clamp'],['square','square'],['shim','J01']])assert.ok(find(q).includes('data-tool="'+key+'"'),'tool '+q);
 assert.ok(!find('').includes('data-tool='),'no tool rows before typing');
 assert.ok(find('zzzz').includes('No match'));
