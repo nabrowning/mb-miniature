@@ -50,7 +50,14 @@ Each session edits only its own section. Log bugs found in another area under th
 - Open, not code: the patio table's planned spot (x 111–154, y 109–143) is about 6 mm inside the bird door's 58 mm swing, whichever edge gets the hinge. Both are loose; step 54 already says to check for furniture collision. Not moved, since the hinge edge is chosen at the bench.
 
 ## Nav/search
-- (owned by nav session)
+- [x] Audit (15 routes x 390/820/1440 px): hash routing, Back/Forward, scroll/filter restore and breadcrumbs already existed and work; no horizontal overflow anywhere.
+- [x] Top bar is one row below 1150 px (brand hidden, Search and Print batch collapse to icons under 560 px): Build/tool pages 84 → 44 px, Pieces pages 123 → 83 px at 390 px. Desktop unchanged (45 px).
+- [x] More menu names the open tool page (Floor plan, Progress, ...), closes on Escape or outside click, is a full-width sheet on phones (at 320 px it used to open 192 px off-screen).
+- [x] Breadcrumb row only appears below the tabs (guide step, cutting sheet, selected piece), with in-app Back/Forward there; top-level pages have none (the tabs name them). Saves 32 px and a repeated "All pieces / All pieces / All pieces".
+- [x] Search now finds tools (`adaptiveBuild.aids`: J-guides, clamp, square fence, ...), shows where each is used, keeps the last query when reopened (Ctrl/⌘ K), and Escape closes it. Piece results already use the shared tooltip (`[data-inspect]` in `pieceHoverSelector`).
+- [x] Tests: `tests/nav-search.mjs` (search piece/furniture/step/tool, crumbs, 12 route round-trips, Back/Forward restore, no change to cutting data), `tests/nav-browser.cjs` (tool search to step URL, query kept, More menu close, filters and scroll restored, saved data unchanged). `tests/compact-nav.cjs` limits tightened.
+- [ ] Not done: 320 px phones still wrap the bar to 2 to 3 rows (83/161 px); spacing and repeated-heading pass on page contents (needs coordination with the other sessions).
+- Browser tests that already failed on main before the nav work (same errors on untouched 7ae00fc), left for their owners: `catalog-browser.cjs` (`#catalogContext` text), `not-using-browser.cjs` (`[data-repack="wood"]`), `print-browser.cjs` (ambiguous `.print-picker summary`), `remaining-material-browser.cjs`, `remaining-tooltip.cjs`, `ux-browser.cjs` (stops at line 9, "Dry-fit walls" next card).
 
 ## QA
 - (owned by QA session)
