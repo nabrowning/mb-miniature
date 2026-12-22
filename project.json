@@ -19523,6 +19523,16 @@
         150
       ],
       "extensionApprox": 18,
+      "gardenMeasured": {
+        "mm": [
+          202,
+          152
+        ],
+        "inches": "7 15/16 × 6",
+        "date": "2026-12-22",
+        "source": "Photo of the cardboard garden floor pushed into a steel L-square's inner corner; read at the board's free edges: 7.96 in on the tongue, 5.98 in on the body.",
+        "result": "Within 1 mm of floor.garden 203 × 151; model unchanged."
+      },
       "status": "Kitchen wood floor glued over the cardstock flaps; garden floor made, attachment not reported. Two craft sticks form the existing right extension.",
       "note": "Do not lift the glued kitchen floor. Check the garden liner and fit the loose garden floor against the fixed kitchen wall. Check door clearance against both floor heights."
     },
