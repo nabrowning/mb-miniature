@@ -18,6 +18,7 @@ Each session edits only its own section. Log bugs found in another area under th
 - [ ] Regression tests for counts vs filters.
 
 ## Print
+- [ ] (from nav, 820 px) In "Add pieces" the Furniture/Find row wraps its labels mid-word ("Furni/ture", "Fin/d"); stack the labels above their fields at narrow widths.
 - [x] Print batch page (`#/print`, topbar "Print batch"): grouped by furniture; per-set checkbox = Foundation's deferred scope (`setRemainingInScope`, no parallel state); Remove set; +N remaining; Empty batch; chips for Printed / Cut / Deferred; Layout ↓ jump.
 - [x] Printed record: `printState().printed[key]={at,sides}` in `mb-miniature-print-batch-v1` (old saves load with `{}`). "Mark N printed" empties those pieces from the batch, Undo restores. Never touches cut/Not using.
 - [x] "Remaining" = needs cutting and no printed template (`printRemaining`). Add all = every printable piece.
@@ -31,6 +32,7 @@ Each session edits only its own section. Log bugs found in another area under th
 - For others: `printAddGroup(scopeId)` now skips printed pieces; `data-print-furniture` button text is "Add remaining to print batch".
 
 ## Packing
+- [ ] (from nav, Pieces → To cut) The page heading "Pieces to cut" repeats the active "To cut" tab right above it, and the intro sentence restates what the buttons do; consider dropping both. Nav left them alone.
 - [x] Part 1 (Natalie, CUT-17): saved sheets draw only selected, still-to-cut pieces; others stay as faint outlines in place; empty sheets collapse to one line; header/table/"on sheets · not on a sheet" agree with "still to cut"; banner only for real problems, plain words. Test: `tests/remaining-selection.mjs`.
 - [x] Repack diagnosis (live app, copy of Natalie's state): no feedback, 80–635 ms main-thread freeze, no console errors; a repeat click returns the identical cached layout, so it looks frozen.
 - [ ] Part 2 (approved): sheets freeze when their PDF is downloaded or a piece on them is cut; unfrozen sheets regenerate automatically on furniture/material/gap change, in a Web Worker with busy state; "Unlock and repack" per frozen sheet.
@@ -53,6 +55,7 @@ Each session edits only its own section. Log bugs found in another area under th
 - [x] Audit (15 routes x 390/820/1440 px): hash routing, Back/Forward, scroll/filter restore and breadcrumbs already existed and work; no horizontal overflow anywhere.
 - [x] Top bar is one row below 1150 px (brand hidden, Search and Print batch collapse to icons under 560 px): Build/tool pages 84 → 44 px, Pieces pages 123 → 83 px at 390 px. Desktop unchanged (45 px).
 - [x] More menu names the open tool page (Floor plan, Progress, ...), closes on Escape or outside click, is a full-width sheet on phones (at 320 px it used to open 192 px off-screen).
+- [x] Jump targets (`scroll-margin-top`) clear the taller phone/tablet bar (92 px) so cutting boards, guides and object details no longer land under it.
 - [x] Breadcrumb row only appears below the tabs (guide step, cutting sheet, selected piece), with in-app Back/Forward there; top-level pages have none (the tabs name them). Saves 32 px and a repeated "All pieces / All pieces / All pieces".
 - [x] Search now finds tools (`adaptiveBuild.aids`: J-guides, clamp, square fence, ...), shows where each is used, keeps the last query when reopened (Ctrl/⌘ K), and Escape closes it. Piece results already use the shared tooltip (`[data-inspect]` in `pieceHoverSelector`).
 - [x] Tests: `tests/nav-search.mjs` (search piece/furniture/step/tool, crumbs, 12 route round-trips, Back/Forward restore, no change to cutting data), `tests/nav-browser.cjs` (tool search to step URL, query kept, More menu close, filters and scroll restored, saved data unchanged). `tests/compact-nav.cjs` limits tightened.
