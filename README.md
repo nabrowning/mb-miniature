@@ -353,3 +353,5 @@ Select a part without losing the list's scroll position or keyboard focus. Back/
 ### Compact navigation (UI-30)
 
 A single compact project bar contains the title, main sections, contextual Pieces tabs, global search and an overlay for More tools. Navigation wraps on smaller screens, with breadcrumbs directly above the current content. All routes and existing browser Back/Forward behavior remain unchanged. This is a shell-only change; no part dimensions, physical progress, stock or saved layouts are changed.
+
+Use **Show only** next to a furniture group to temporarily filter all other furniture out of both Wood and Cardstock; **Select all** restores the full list. The saved cutting layout is unchanged. **Print sheet PDF (JADENS)** / **Download JADENS PDF** applies the existing horizontal offset for the JADENS printer; **PDF without JADENS offset** is actual size with no horizontal offset (for another printer or recalibration).
