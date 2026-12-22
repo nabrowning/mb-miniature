@@ -50,7 +50,7 @@ const active=remainingSheetActive(sh);
 assert.ok(active.length);
 assert.ok(active.every(a=>!a.key.startsWith('AC:')&&a.key!==q.key&&a.key!==other.key));
 const info=remainingSheet(sh,0,0,remainingItems());
-assert.ok(info.includes('Print sheet PDF'));assert.ok(info.includes('grain left to right')||info.includes('grain top to bottom'));
+assert.ok(info.includes('JADENS PDF'));assert.ok(info.includes('grain left to right')||info.includes('grain top to bottom'));
 assert.ok(!info.includes('Grain must run'));
 assert.ok(!info.includes('data-remaining-cut="'+q.key+'"'));
 assert.ok(!info.includes('data-remaining-cut="'+other.key+'"'));
@@ -62,9 +62,9 @@ for(const a of pdf.pieces){
  const v=active.find(q=>q.key===a.key),f=pdf.fixed;
  assert.deepEqual([a.x,a.y,a.w,a.h],f.turn?[pdf.options.margin+f.footprint[1]-v.y-v.h,10+v.x,v.h,v.w]:[pdf.options.margin+v.x,10+v.y,v.w,v.h]);
 }
-const art=PrintBatch.art(pdf);assert.ok(art.paths.some(p=>p.points[1][0]-p.points[0][0]===100));
-assert.ok(PrintBatch.pdf(pdf,{shift:-4.5}).length>100);
-if(process.env.FIXED_PDF)fs.writeFileSync(process.env.FIXED_PDF,PrintBatch.pdf(pdf,{shift:-4.5}));
+const art=PrintBatch.art(pdf);assert.ok(art.paths.some(p=>p.points[1][0]-p.points[0][0]===art.refLength));
+assert.ok(PrintBatch.pdf(pdf).length>100);
+if(process.env.FIXED_PDF)fs.writeFileSync(process.env.FIXED_PDF,PrintBatch.pdf(pdf));
 printState().selection={};addRemainingSheetToBatch(sh);
 assert.deepEqual(Object.keys(printState().selection).sort(),active.map(a=>a.key).sort());
 assert.equal(JSON.stringify(saved.remainingPlans.wood),old);
