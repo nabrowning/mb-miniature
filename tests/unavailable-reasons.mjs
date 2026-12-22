@@ -39,14 +39,19 @@ for(const name of ['build','full','remaining','print','cut','edit','progress','w
 remainingMaterial='card';showPage('remaining');remainingMaterial='wood';
 const woodKey=remainingItems().find(a=>a.material!=='card'&&!a.cut&&!a.notUsing).key;
 assert.ok(setRemainingNotUsing(woodKey,'test reason'));showPage('remaining');restoreRemainingUse(woodKey);
-// A saved wood layout: its sheet buttons are unavailable once every piece on the sheet is cut.
+// A saved wood layout whose scrap has since been marked used: its sheet buttons say so.
 repackRemaining('wood');remainingMaterial='wood';showPage('remaining');
 assert.ok(pages.at(-1).includes('Print sheet PDF (JADENS)'),'saved layout shows its sheet buttons');
-for(const q of saved.remainingPlans.wood.sheets[0].pieces)setRemainingCut(q.key,true);
+const scrapSheet=saved.remainingPlans.wood.sheets.findIndex(s=>s.stock&&remainingSheetActive(s).length);
+assert.ok(scrapSheet>=0,'the layout uses a labeled scrap');
+const priorUsage=saved.scrapUsage;
+saved.scrapUsage={...(priorUsage||{}),[PrintBatch.stockKey(saved.remainingPlans.wood.sheets[scrapSheet].stock)]:{used:true}};
 showPage('remaining');
-assert.match(pages.at(-1),/data-print-sheet="0"[^>]*data-why="Nothing is left to cut on this sheet, so there is nothing to print\\.[^>]*>Print sheet PDF \\(JADENS\\)/);
-assert.match(pages.at(-1),/data-batch-sheet="0"[^>]*data-why="Nothing is left to cut on this sheet/);
-assert.match(pages.at(-1),/data-nominal-sheet="0"[^>]*data-why="Nothing is left to cut on this sheet/);
+for(const attr of ['data-print-sheet','data-nominal-sheet']){
+ const at=pages.at(-1).indexOf(attr+'="'+scrapSheet+'"');
+ assert.ok(at>=0&&pages.at(-1).slice(at,at+400).includes('data-why="This scrap is used or re-cataloged. Repack on available stock to print it."'),attr+' explains the used scrap');
+}
+saved.scrapUsage=priorUsage;
 assert.ok(printAdd('T:TL1'));showPage('print');
 printState().selection={};persistPrint();
 for(const id of Object.keys(p.buildGuide.guides)){workOpen(id+':0');grab();pages.push(hingeGuide(id,true));pages.push(magnetGuide(id,true))}
