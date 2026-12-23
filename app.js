@@ -18,6 +18,19 @@ document.addEventListener('click',e=>{
  const r=el.getBoundingClientRect();showRemainingHover(el,r.left+r.width/2,r.bottom);
  clearTimeout(whyTimer);whyTimer=setTimeout(()=>{if(hoverSource===el)hideRemainingHover()},4000);
 },true);
+// One live message for the whole app: what just happened, in plain words, with an optional Undo.
+// It replaces popups (confirm/alert), which a browser can block without showing anything.
+let toastAction=null,toastTimer=0;
+function hideToast(){const el=$('appToast');if(el)el.hidden=true;toastAction=null;clearTimeout(toastTimer)}
+function showToast(text,action=null){
+ const el=$('appToast');if(!el)return;
+ el.innerHTML='<span class="app-toast-text">'+esc(text)+'</span>'+(action?'<button type="button" class="primary" data-toast-action>'+esc(action.label)+'</button>':'')+'<button type="button" class="quiet" data-toast-close aria-label="Dismiss this message">Close</button>';
+ el.hidden=false;toastAction=action;clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,30000);toastTimer.unref?.();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest?.('#appToast button');if(!b)return;
+ const run=b.hasAttribute('data-toast-action')?toastAction?.run:null;hideToast();run?.();
+});
 let p;try{const r=await fetch('./project.json',{cache:'no-cache'});if(!r.ok)throw Error(r.status);p=await r.json()}catch(e){$('panel').textContent='Could not load project: '+e.message;throw e}
 let saved={};try{saved=JSON.parse(localStorage.getItem('mb-miniature-v1')||'{}')}catch{}
 saved.edits??={};saved.cut??={};saved.done??={};saved.assemblySteps??={};saved.hingeSteps??={};saved.hingeDoor??={};saved.visualPhase??={};saved.collected??={};saved.distressSorted??={};saved.work??={};saved.work.steps??={};saved.work.availability??={};if(saved.glueContextRevision!==2){saved.visualPhase={};saved.glueContextRevision=2;}
@@ -28,7 +41,12 @@ if(saved.backCounterDoorRevision!==p.buildGuide.backCounterDoorRevision){const o
 if(saved.joineryRevision!==p.joinery.revision){const prior={...saved.work.steps};for(const [id,map] of Object.entries(p.joinery.legacyIndex)){for(const k of Object.keys(saved.work.steps))if(k.startsWith(id+':'))delete saved.work.steps[k];for(const [from,to] of Object.entries(map)){const v=prior[id+':'+from];if(v)saved.work.steps[id+':'+to]=v;}for(const [i,s] of p.buildGuide.guides[id].entries())if(s.catchLanding||s.parts.includes('B12'))saved.work.steps[id+':'+i]??={done:false};const cur=saved.assemblySteps[id];if(cur!==undefined&&map[cur]!==undefined){saved.assemblySteps[id]=map[cur];saved.visualPhase[id]={step:map[cur],phase:0};}}if(saved.done.B){for(const [i,s] of p.buildGuide.guides.B.entries())if(['B7','B8'].includes(s.doorPart)&&(/Hang/.test(s.title)||s.magnets))saved.work.steps['B:'+i]??={done:false};}saved.joineryRevision=p.joinery.revision;try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}}
 if((saved.sinkRevision??0)<2){const prior={...saved.work.steps},map={0:0,1:1,2:2,5:10,6:12,7:13,8:14,9:16};for(const k of Object.keys(saved.work.steps))if(k.startsWith('S:'))delete saved.work.steps[k];for(const [from,to] of Object.entries(map)){const v=prior['S:'+from];if(v)saved.work.steps['S:'+to]=v;}if(prior['S:5']?.done)saved.work.steps['S:11']={done:true};if(saved.done.S){for(const n of [0,1,2,10,11,12,13,14,16])saved.work.steps['S:'+n]??={done:true};delete saved.done.S;}const cur=saved.assemblySteps.S;if(cur!==undefined){saved.assemblySteps.S=map[cur]??3;saved.visualPhase.S={step:saved.assemblySteps.S,phase:0};}saved.sinkRevision=2;try{localStorage.setItem('mb-miniature-v1',JSON.stringify(saved))}catch{}}
 if(saved.sinkRevision!==p.sink.revision){const history=Object.fromEntries(Object.entries(saved.work.steps).filter(([k])=>k.startsWith("S:")));saved.historicalSinkProgress??={steps:history,done:saved.done.S,assemblyStep:saved.assemblySteps.S,revision:saved.sinkRevision};for(const k of Object.keys(history))if(![0,1,2,10,11,12].includes(Number(k.split(":")[1])))delete saved.work.steps[k];delete saved.done.S;saved.assemblySteps.S=0;saved.visualPhase.S={step:0,phase:0};saved.sinkRevision=p.sink.revision;}
-const save=()=>{try{const used=JSON.parse(localStorage.getItem('mb-miniature-v1')||'{}').scrapUsage;if(used)saved.scrapUsage={...used,...(saved.scrapUsage||{})};localStorage.setItem('mb-miniature-v1',JSON.stringify(saved));return true}catch{return false}};
+// Stamps for "this scrap was marked used" (confirmedAt) and "this scrap was freed again" (scrapFreed).
+// The later one wins, so a scrap freed by an Undo stays free when another tab's older copy is merged in.
+function latestStamps(a,b){const o={...(a||{})};for(const [k,v] of Object.entries(b||{}))if(!(o[k]>v))o[k]=v;return o}
+function latestUsage(a,b){const o={...(a||{})};for(const [k,v] of Object.entries(b||{}))if(!((o[k]?.confirmedAt||'')>(v?.confirmedAt||'')))o[k]=v;return o}
+function stampAfter(prev=''){const t=Date.now(),p=prev?Date.parse(prev):NaN;return new Date(Number.isFinite(p)?Math.max(t,p+1):t).toISOString()}
+const save=()=>{try{const stored=JSON.parse(localStorage.getItem('mb-miniature-v1')||'{}');if(stored.scrapUsage)saved.scrapUsage=latestUsage(stored.scrapUsage,saved.scrapUsage);if(stored.scrapFreed)saved.scrapFreed=latestStamps(stored.scrapFreed,saved.scrapFreed);localStorage.setItem('mb-miniature-v1',JSON.stringify(saved));return true}catch{return false}};
 // CUT-20 (2026-12-22): the CUT-18 rule froze any sheet holding a checked-off piece, even one
 // cut long ago from other wood. Natalie has printed nothing and cut from no scrap, so every
 // sheet starts unfrozen and every scrap available; the saved layouts stay under Previous
@@ -2258,7 +2276,8 @@ function orientRemaining(a,m,axis){
 // the sheet, or a check in its own table). Frozen sheets move only through Unlock and
 // repack. Every other sheet is regenerated from the current selection, off the main thread.
 function packRemainingGroup(items,m,stockSize,gap=preferredGap()){return Packing.packGroup(items,m,stockSize,normalizeGap(gap))}
-function remainingSheetFrozen(sh){return sh.cutFrom?'cutting':sh.printedAt?'printed':''}
+// `reprint` keeps a sheet frozen after "Undo: I need to reprint this sheet", so its layout never moves until PDF or cutting freezes it again.
+function remainingSheetFrozen(sh){return sh.cutFrom?'cutting':sh.printedAt?'printed':sh.reprint?'reprint':''}
 // Pieces on the sheet that were cut from it and are still checked off.
 const remainingSheetCutHere=(sh,all)=>(sh.cutFrom?.keys||[]).filter(k=>all.find(a=>a.key===k)?.cut);
 const remainingSheetAllCut=(sh,all)=>!!sh.cutFrom&&remainingSheetCutHere(sh,all).length===sh.pieces.length;
@@ -2278,7 +2297,7 @@ function remainingPlanFrom(job,fresh){
  // A layout served from the plan cache keeps the time it was first packed, so toggling back to an earlier selection restores it exactly.
  return {gap:job.input.gap,sheets:[...job.keep,...fresh.sheets],unfit:fresh.unfit,created:fresh.created||new Date().toISOString(),...(fresh.scrapSignature?{scrapSignature:fresh.scrapSignature}:{}),...(job.retired.length?{retiredStock:job.retired}:{})};
 }
-const remainingGeometry=plan=>JSON.stringify(plan?[plan.sheets.map(s=>[s.stock?remainingStockKey(s.stock):s.size,s.axis,s.material,s.gap,s.printedAt||'',s.cutFrom||'',s.pieces.map(q=>[q.key,q.x,q.y,q.w,q.h,!!q.rotated])]),plan.unfit]:null);
+const remainingGeometry=plan=>JSON.stringify(plan?[plan.sheets.map(s=>[s.stock?remainingStockKey(s.stock):s.size,s.axis,s.material,s.gap,s.printedAt||'',s.cutFrom||'',s.reprint?.at||'',s.pieces.map(q=>[q.key,q.x,q.y,q.w,q.h,!!q.rotated])]),plan.unfit]:null);
 // Returns 'same' when nothing would move, so a repeat Repack says so instead of looking frozen.
 function applyRemainingPlan(kind,plan,keepHistory){
  const old=saved.remainingPlans?.[kind];
@@ -2347,7 +2366,67 @@ function markRemainingSheetPrinted(kind,index){
 // "I cut from <scrap>" pressed on a saved sheet: that sheet is being cut from.
 function markRemainingSheetCutFrom(kind,index){
  const sh=saved.remainingPlans?.[kind]?.sheets[index];if(!sh)return false;
- sh.cutFrom={at:sh.cutFrom?.at||new Date().toISOString(),keys:sh.cutFrom?.keys||[],scrap:true};save();return true;
+ sh.cutFrom={at:sh.cutFrom?.at||new Date().toISOString(),keys:sh.cutFrom?.keys||[],scrap:true};return save();
+}
+const scrapName=key=>'Scrap '+String(key).split('@')[0];
+// The whole "I cut from <scrap>" click: one step, no popup a browser can swallow. Always returns the
+// plain-words result to show; `undo` puts back exactly what was there before the click.
+function cutFromScrap(key,at=null){
+ const s=scrapInventory().find(v=>PrintBatch.stockKey(v)===key);
+ if(!s)return {ok:false,text:'Nothing was marked: '+scrapName(key)+' is not in My scraps any more.'};
+ if(scrapUsed()[key])return {ok:false,text:'Nothing changed: '+scrapName(key)+' is already marked as cut from.'};
+ const plan=at&&saved.remainingPlans?.[at.kind],sheets=plan?.sheets||[],isScrap=sh=>!!sh?.stock&&remainingStockKey(sh.stock)===key;
+ let index=at&&isScrap(sheets[at.index])?at.index:-1;if(index<0&&plan)index=sheets.findIndex(isScrap);
+ const undo={key,kind:index>=0?at.kind:null,before:index>=0?JSON.parse(JSON.stringify(sheets[index].cutFrom??null)):null};
+ if(!retireScrap(key)||index>=0&&!markRemainingSheetCutFrom(at.kind,index)){undoCutFromScrap(undo);return {ok:false,text:'Nothing was marked: this browser could not save. Try again before you close the page.'}}
+ return {ok:true,text:'Marked: you cut from '+scrapName(key)+'.',undo};
+}
+// The "I cut from <scrap>" button (on a sheet, in My scraps, or in Print batch). Marks at once, says so in plain
+// words and offers Undo. A button on a sheet carries data-retire-sheet, so it marks that sheet too.
+function onScrapCutFromClick(d){
+ const at=d.retireSheet!==undefined?{kind:remainingMaterial,index:Number(d.retireSheet)}:null,r=cutFromScrap(d.printRetire,at);
+ printError='';
+ const redraw=()=>{if(page==='remaining')refreshRemaining();else if(page==='print')refreshPrintBatch()};
+ showToast(r.text,r.undo?{label:'Undo',run:()=>{const u=undoCutFromScrap(r.undo);showToast(u.text);if(page==='remaining')scheduleRemainingRepack();redraw()}}:null);
+ if(r.ok&&(page==='remaining'||at))scheduleRemainingRepack();
+ redraw();return r;
+}
+function undoCutFromScrap(u){
+ const sh=u.kind&&saved.remainingPlans?.[u.kind]?.sheets.find(x=>x.stock&&remainingStockKey(x.stock)===u.key);
+ let changed=false;
+ if(sh?.cutFrom?.scrap){if(u.before)sh.cutFrom=u.before;else delete sh.cutFrom;changed=true}
+ if(freeScrap(u.key))changed=true;
+ if(!changed)return {ok:false,text:'Nothing to undo: '+scrapName(u.key)+' was already changed.'};
+ return save()?{ok:true,text:'Undone: '+scrapName(u.key)+' is available again.'}:{ok:false,text:'The undo could not be saved in this browser. Try again.'};
+}
+// "Undo: I need to reprint this sheet" (More menu). Puts ONE sheet back to not printed, not cut from: clears its
+// printedAt and cutFrom and its scrap's used mark, and puts the pieces ticked in its own table (cutFrom.keys)
+// back to "needs cutting". Every other piece keeps its cut mark, Not using and measured size; no other sheet changes.
+// The layout stays exactly where it is: `reprint` freezes the sheet, so no repack moves it and the new template
+// matches the old one. The record lives in the saved state (`sheet.reprint`, `scrapFreed`), so a repack or reload keeps it.
+let remainingReprintAsk=null;
+const remainingSheetId=(sh)=>(sh.stock?remainingStockKey(sh.stock):(sh.size||[]).join('x'))+'|'+(sh.pieces[0]?.key||'');
+const reprintJoin=bits=>bits.length>2?bits.slice(0,-1).join(', ')+', and '+bits.at(-1):bits.join(' and ');
+function reprintSentence(sh,i){
+ const n=(sh.cutFrom?.keys||[]).length,bits=['clears its printed and cut-from marks'];
+ if(n)bits.push('puts the '+(n===1?'piece':n+' pieces')+' you ticked in its table back on Still to cut');
+ if(sh.stock)bits.push('makes Scrap '+sh.stock.id+' available again');
+ bits.push('keeps the layout exactly where it is');
+ return 'This '+reprintJoin(bits)+'.';
+}
+function remainingReprintPrompt(sh,i,kind){
+ if(remainingReprintAsk?.kind!==kind||remainingReprintAsk.index!==i||remainingReprintAsk.id!==remainingSheetId(sh))return '';
+ return '<div class="reprint-ask" role="group" aria-label="Confirm reprint of '+esc(remainingSheetName(sh,i))+'"><p>'+esc(reprintSentence(sh,i))+'</p><button class="primary" data-reprint-yes="'+kind+':'+i+'">Yes, unlock it for reprint</button><button data-reprint-no="1">No, leave it as it is</button></div>';
+}
+function reprintRemainingSheet(kind,index){
+ const plan=saved.remainingPlans?.[kind],sh=plan?.sheets[index];
+ if(!sh||!(sh.printedAt||sh.cutFrom))return {ok:false,text:'Nothing to undo: this sheet is not printed or cut from.'};
+ const name=remainingSheetName(sh,index),keys=[...(sh.cutFrom?.keys||[])];
+ for(const k of keys)(reworkKeys.has(k)?saved.rework:saved.cut)[k]=false;
+ delete sh.printedAt;delete sh.cutFrom;sh.reprint={at:new Date().toISOString(),keys};
+ if(sh.stock){const k=remainingStockKey(sh.stock);freeScrap(k);if(plan.retiredStock){plan.retiredStock=plan.retiredStock.filter(v=>v!==k);if(!plan.retiredStock.length)delete plan.retiredStock}}
+ if(!save())return {ok:false,text:'This browser could not save the change. Try again before you close the page.'};
+ return {ok:true,text:'Unlocked: '+name+' can be printed again with the same layout.'+(keys.length?' '+keys.length+(keys.length===1?' piece is':' pieces are')+' back on Still to cut.':'')};
 }
 // Piece IDs inside a cut-list note use the shared piece tooltip; card notes mostly name wall (M) parts.
 function remainingNoteText(a){return pieceText(a.note,a.uid==='C'?'M':a.uid)}
@@ -2542,10 +2621,11 @@ function remainingSheetTools(sh,i,all,archived){
  const frozen=!archived&&remainingSheetFrozen(sh),kind=sh.material==='card'?'card':'wood';
  const unlock=frozen?'<button data-remaining-unlock="'+kind+':'+i+'"'+whyIf(remainingJobs[kind].busy,'Packing… one moment.')+'>Unlock and repack</button>':'';
  const noPdf=!active.length?'Nothing is left to cut on this sheet, so there is nothing to print.':unavailable?'This scrap is used or re-cataloged. Repack on available stock to print it.':'';
+ const canReprint=!archived&&!!(sh.printedAt||sh.cutFrom),reprintNote=!archived&&sh.reprint&&!sh.printedAt&&!sh.cutFrom?'<small class="sheet-reprint">Unlocked for reprint · the layout is unchanged, so the new template matches the old one.</small>':'',reprintAsk=canReprint?remainingReprintPrompt(sh,i,kind):'';
  return '<div class="sheet-tools"><span class="sheet-gap" title="Spacing between cutouts">'+normalizeGap(sh.gap)+' mm gap</span>'+
- (archived?'<small>Previous layout · reference only</small>':(!globalThis.PrintBatch?'':'<button class="primary" data-print-sheet="'+i+'"'+(noPdf?whyOff(noPdf):' title="'+esc(PrintBatch.targets.jadens.use)+'"')+'>'+PrintBatch.targets.jadens.label+'</button><button data-batch-sheet="'+i+'"'+whyIf(!active.length,'Nothing is left to cut on this sheet, so there is nothing to add.')+'>'+(active.every(a=>printState().selection[a.key])&&active.length?'View print batch':'Add '+active.filter(a=>!printState().selection[a.key]).length+' to print batch')+'</button><details class="sheet-more"><summary>More</summary><button data-plain-sheet="'+i+'"'+(noPdf?whyOff(noPdf):' title="'+esc(PrintBatch.targets.plain.use)+'"')+'>'+PrintBatch.targets.plain.label+'</button><small>Exact saved positions; cut and deferred pieces left out. Print at 100% and measure the mm line; the screen is not a ruler.</small></details>')+
+ (archived?'<small>Previous layout · reference only</small>':(!globalThis.PrintBatch?'':'<button class="primary" data-print-sheet="'+i+'"'+(noPdf?whyOff(noPdf):' title="'+esc(PrintBatch.targets.jadens.use)+'"')+'>'+PrintBatch.targets.jadens.label+'</button><button data-batch-sheet="'+i+'"'+whyIf(!active.length,'Nothing is left to cut on this sheet, so there is nothing to add.')+'>'+(active.every(a=>printState().selection[a.key])&&active.length?'View print batch':'Add '+active.filter(a=>!printState().selection[a.key]).length+' to print batch')+'</button><details class="sheet-more"><summary>More</summary><button data-plain-sheet="'+i+'"'+(noPdf?whyOff(noPdf):' title="'+esc(PrintBatch.targets.plain.use)+'"')+'>'+PrintBatch.targets.plain.label+'</button><small>Exact saved positions; cut and deferred pieces left out. Print at 100% and measure the mm line; the screen is not a ruler.</small>'+(canReprint?'<button data-reprint-sheet="'+kind+':'+i+'">Undo: I need to reprint this sheet</button>':'')+'</details>')+
  (sh.stock?(sh.cutFrom?.scrap?'<small class="scrap-status">Cut from '+esc(sh.stock.id)+'</small>':unavailable?'<small class="scrap-status">Scrap unavailable · saved reference only</small>':'<button data-print-retire="'+esc(sh.stock.id+'@'+sh.stock.revision)+'" data-retire-sheet="'+i+'">I cut from '+esc(sh.stock.id)+'</button>'):'')+
- (sh.unlisted?'<small>Minimum rectangular footprint · find suitable scrap with matching grain.</small>':'')+unlock)+'</div>';
+ (sh.unlisted?'<small>Minimum rectangular footprint · find suitable scrap with matching grain.</small>':'')+reprintNote+unlock+reprintAsk)+'</div>';
 }
 function remainingSheetPdf(sh,i){
  if(stockUnavailable(sh))throw Error('This scrap is used or re-cataloged. Repack using available stock.');
@@ -2578,7 +2658,7 @@ const remainingSheetName=(sh,i)=>sh.stock?'Scrap '+sh.stock.id:sh.unlisted?'New 
 // "Cutting started": some, not all, of this sheet's pieces were ticked in its own table.
 // "Printed": PDF downloaded and nothing ticked here yet. "I cut from" alone records the
 // scrap ("Cut from X" in the sheet tools) and freezes the sheet, but cuts no piece, so it adds no tag.
-const remainingSheetTag=(sh,all)=>{const here=remainingSheetCutHere(sh,all).length,t=remainingSheetAllCut(sh,all)?'':here?'Cutting started':sh.printedAt?'Printed':'';return t?' <span class="sheet-tag">'+t+'</span>':''};
+const remainingSheetTag=(sh,all)=>{const here=remainingSheetCutHere(sh,all).length,t=remainingSheetAllCut(sh,all)?'':here?'Cutting started':sh.printedAt?'Printed':!sh.cutFrom&&sh.reprint?'Unlocked for reprint':'';return t?' <span class="sheet-tag">'+t+'</span>':''};
 // Shared drawing of one layout piece and the grain marker, for saved sheets and the fit finder.
 function remainingPieceArt(a,now,info){
  const fontsize=Math.min(6,Math.max(2.3,Math.min(a.w,a.h)*.68),a.w/(a.id.length*.58));
@@ -2719,7 +2799,20 @@ $('panel').addEventListener('click',e=>{
  if(d.repack){if(!remainingJobs[d.repack].busy)runRemainingRepack(d.repack,{manual:true});return}
  if(d.remainingUnlock){
   const [kind,i]=d.remainingUnlock.split(':'),sh=saved.remainingPlans?.[kind]?.sheets[Number(i)];if(!sh||remainingJobs[kind].busy)return;
-  if(confirm(remainingSheetFrozen(sh)==='printed'?'Unlock '+remainingSheetName(sh,Number(i))+'? Its printed template will no longer match.':'Unlock '+remainingSheetName(sh,Number(i))+'? Its uncut pieces move; cut pieces stay checked off.'))runRemainingRepack(kind,{unlock:Number(i)});
+  if(confirm(['printed','reprint'].includes(remainingSheetFrozen(sh))?'Unlock '+remainingSheetName(sh,Number(i))+'? Its printed template will no longer match.':'Unlock '+remainingSheetName(sh,Number(i))+'? Its uncut pieces move; cut pieces stay checked off.'))runRemainingRepack(kind,{unlock:Number(i)});
+  return;
+ }
+ if(d.reprintSheet){
+  const [kind,i]=d.reprintSheet.split(':'),sh=saved.remainingPlans?.[kind]?.sheets[Number(i)];
+  if(sh&&(sh.printedAt||sh.cutFrom)){remainingReprintAsk={kind,index:Number(i),id:remainingSheetId(sh)};refreshRemaining();$('panel').querySelector('.reprint-ask button')?.focus()}
+  return;
+ }
+ if(d.reprintNo){remainingReprintAsk=null;refreshRemaining();return}
+ if(d.reprintYes){
+  const [kind,i]=d.reprintYes.split(':'),sh=saved.remainingPlans?.[kind]?.sheets[Number(i)],ask=remainingReprintAsk;remainingReprintAsk=null;
+  const r=sh&&ask?.kind===kind&&ask.index===Number(i)&&ask.id===remainingSheetId(sh)?reprintRemainingSheet(kind,Number(i)):{ok:false,text:'Nothing was changed: the sheet is not the one you were asked about. Press Undo again.'};
+  showToast(r.text);refreshRemaining();
+  if(r.ok)$('panel').querySelector('[data-print-sheet="'+Number(i)+'"]')?.focus({preventScroll:true});
   return;
  }
  if(d.remainingNotUsing){openRemainingDecision(d.remainingNotUsing);return}
@@ -2922,8 +3015,11 @@ function addCustomScrap(id,w,h,material,grain){
 }
 const nextScrapLabel=()=>{const ids=new Set(scrapInventory().map(s=>s.id));for(let c=76;c<91;c++)if(!ids.has(String.fromCharCode(c)))return String.fromCharCode(c);return 'S'+(ids.size+1)};
 function scrapUsed(){
- let other={};try{other=JSON.parse(localStorage.getItem('mb-miniature-v1')||'{}').scrapUsage||{}}catch{}
- return {...(saved.scrapUsage||{}),...other};
+ let other={},freedElsewhere={};try{const s=JSON.parse(localStorage.getItem('mb-miniature-v1')||'{}');other=s.scrapUsage||{};freedElsewhere=s.scrapFreed||{}}catch{}
+ const used=latestUsage(saved.scrapUsage,other),freed=latestStamps(freedElsewhere,saved.scrapFreed);
+ // A scrap counts as used only if it was marked after it was last freed (Undo frees it).
+ for(const k of Object.keys(used))if(freed[k]&&!((used[k]?.confirmedAt||'')>freed[k]))delete used[k];
+ return used;
 }
 function currentStockGap(st=printState()){return Math.max(st.woodGap,st.settings.gap,1)}
 function printLayoutStale(st,items){
@@ -2933,8 +3029,13 @@ function printLayoutStale(st,items){
 function retireScrap(key){
  const s=scrapInventory().find(v=>PrintBatch.stockKey(v)===key),used=scrapUsed();
  if(!s||used[key])return false;
- saved.scrapUsage={...used,[key]:{used:true,confirmedAt:new Date().toISOString()}};
- if(!save()){saved.scrapUsage=used;alert('Could not save scrap usage. Please try again before closing.');return false}return true;
+ saved.scrapUsage={...used,[key]:{used:true,confirmedAt:stampAfter(saved.scrapFreed?.[key])}};
+ if(!save()){saved.scrapUsage=used;return false}return true;
+}
+// The scrap is available again. The time it was freed is saved, so another tab's older copy cannot mark it used again.
+function freeScrap(key){
+ const used=scrapUsed()[key];if(!used)return false;
+ saved.scrapFreed={...(saved.scrapFreed||{}),[key]:stampAfter(used.confirmedAt)};return true;
 }
 function scrapDiagram(s,pieces=[]){
  const [w,h]=s.size;
@@ -3150,7 +3251,7 @@ $('panel').addEventListener('click',e=>{
   if(!added&&!blocked&&!printError){goPrimary('print');return}
   updatePrintAddButtons();reportPrintAddition(added+' parts added',button);return
  }
- if(d.printRetire){const s=scrapInventory().find(v=>PrintBatch.stockKey(v)===d.printRetire);if(s&&confirm('Confirm you physically cut from scrap '+s.id+'. It will not be suggested again until you send a new ruler photo. This does not mark any furniture pieces complete.')&&retireScrap(d.printRetire)&&page==='remaining'){if(d.retireSheet!==undefined)markRemainingSheetCutFrom(remainingMaterial,Number(d.retireSheet));scheduleRemainingRepack()}printError='';if(page==='remaining')refreshRemaining();else if(page==='print')refreshPrintBatch();return}
+ if(d.printRetire){onScrapCutFromClick(d);return}
  if(d.printSheet!==undefined||d.batchSheet!==undefined||d.plainSheet!==undefined){
   const index=Number(d.printSheet??d.batchSheet??d.plainSheet),sh=saved.remainingPlans?.[remainingMaterial]?.sheets[index];if(page!=='remaining'||!sh)return;
   if(d.batchSheet!==undefined){
