@@ -15,10 +15,10 @@ Each session edits only its own section. Log bugs found in another area under th
 - [x] Per Natalie (2026-12-22): Wood and Cardstock tab totals and the Build home "Pieces to cut" count now include only pieces that need cutting in the selected furniture (`remainingScopedNeedsCut`); each tab's furniture list already lists only furniture with pieces left in that material.
 - [x] Tooltip audit (tooltip code only): hover/click verified on print planner queue and picker, search results, All pieces, cut layouts, cut-list cards. Fixed plain-text piece IDs in cut-list notes, search-result notes and build-order notes (`remainingNoteText`, `pieceText`). Known gaps: ranges like "C1–C3" in the cardstock sheet-size prompt are not linked; a piece's own ID in its own note links to itself.
 - [x] Unavailable controls (2026-12-22): shared `whyOff`/`whyIf` helper in app.js (aria-disabled, title, aria-describedby, hover/focus/touch tooltip). All 23 `disabled` sites converted (print planner, sheet PDF buttons, Undo/Redo, Back/Next, Not-using and held-step checkboxes, locked design sizes). `tests/unavailable-reasons.mjs` fails on any bare `disabled` or a control without a reason (181 controls, 15 kinds). Locked-size wording ("fixed to match the pieces already cut") is inferred; fix if wrong.
-- [ ] Regression tests for counts vs filters.
+- [x] Regression tests for counts vs filters (QA, e79fb67: `tests/remaining-counts.mjs`, 14 furniture filters x 2 materials).
 
 ## Print
-- [ ] (from nav, 820 px) In "Add pieces" the Furniture/Find row wraps its labels mid-word ("Furni/ture", "Fin/d"); stack the labels above their fields at narrow widths.
+- [x] (from nav, 820 px) In "Add pieces" the Furniture/Find row wraps its labels mid-word ("Furni/ture", "Fin/d"). Fixed by QA (06e54d4), checked at 1100/820/390 in `tests/print-browser.cjs`.
 - [x] Print batch page (`#/print`, topbar "Print batch"): grouped by furniture; per-set checkbox = Foundation's deferred scope (`setRemainingInScope`, no parallel state); Remove set; +N remaining; Empty batch; chips for Printed / Cut / Deferred; Layout ↓ jump.
 - [x] Printed record: `printState().printed[key]={at,sides}` in `mb-miniature-print-batch-v1` (old saves load with `{}`). "Mark N printed" empties those pieces from the batch, Undo restores. Never touches cut/Not using.
 - [x] "Remaining" = needs cutting and no printed template (`printRemaining`). Add all = every printable piece.
@@ -32,7 +32,7 @@ Each session edits only its own section. Log bugs found in another area under th
 - For others: `printAddGroup(scopeId)` now skips printed pieces; `data-print-furniture` button text is "Add remaining to print batch".
 
 ## Packing
-- [ ] (from nav, Pieces → To cut) The page heading "Pieces to cut" repeats the active "To cut" tab right above it, and the intro sentence restates what the buttons do; consider dropping both. Nav left them alone.
+- [ ] (from nav, Pieces → To cut) The page heading "Pieces to cut" repeats the active "To cut" tab right above it. QA dropped the intro sentence (2363fc7); the heading stays because several browser tests and the search route find the page by it.
 - [x] Part 1 (Natalie, CUT-17): saved sheets draw only selected, still-to-cut pieces; others stay as faint outlines in place; empty sheets collapse to one line; header/table/"on sheets · not on a sheet · need measuring" agree with "still to cut"; banner only for real problems, plain words. Test: `tests/remaining-selection.mjs`.
 - [x] Repack diagnosis (live app, copy of Natalie's state): no feedback, 80–635 ms main-thread freeze, no console errors; a repeat click returned the identical cached layout, so it looked frozen. Fixed: busy state, status line, "Same layout" message, Web Worker.
 - [x] Part 2 (CUT-18): sheets freeze on PDF download or first cut; unfrozen sheets regenerate automatically (selection, material, gap, stock, scrap use) in `packing-worker.js`; unplaced pieces place themselves on free scraps; "Unlock and repack" per frozen sheet. Tests: `tests/remaining-autopack.mjs`.
@@ -69,5 +69,5 @@ Each session edits only its own section. Log bugs found in another area under th
 - Browser tests that already failed on main before the nav work (same errors on untouched 7ae00fc), left for their owners: `catalog-browser.cjs` (`#catalogContext` text), `not-using-browser.cjs` (`[data-repack="wood"]`), `print-browser.cjs` (ambiguous `.print-picker summary`), `remaining-material-browser.cjs`, `remaining-tooltip.cjs`, `ux-browser.cjs` (stops at line 9, "Dry-fit walls" next card).
 
 ## QA
-- From print (b948f1e, all `tests/*.cjs` run): 8 pass; 5 fail outside print. nav-browser:72 (saved progress changed by navigation), not-using-browser:32 (0 vs 2), old-state-browser:44 (3 vs 2), remaining-material-browser (remainingPlans `created` timestamp differs, likely re-pack on load), remaining-tooltip:25.
-- (owned by QA session)
+- [x] Took over the first QA session's qa worktree (its rebase was half done) and finished it; all 47 tests in `tests/` pass (34 node, 13 browser), deployed. Details, bugs and open questions: docs/HANDOFF.md, "Final QA".
+- [x] The six browser tests that failed before the nav work all pass. Which side was wrong is in HANDOFF.
