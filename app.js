@@ -2562,9 +2562,9 @@ function addRemainingSheetToBatch(sh){
  for(const q of active){if(current.get(q.key)?.ready){if(!st.selection[q.key]){st.selection[q.key]=1;added++}}else blocked++}
  persistPrint();return {added,blocked};
 }
-function downloadPrintPdf(sheet,name,target){
- const blob=new Blob([PrintBatch.pdf(sheet,{target})],{type:'application/pdf'}),url=URL.createObjectURL(blob),link=document.createElement('a');
- link.href=url;link.download=name+'-'+(target==='jadens'?'jadens':'other-printer')+'-'+Math.ceil(PrintBatch.printLength(sheet))+'mm.pdf';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+function downloadPrintPdf(sheet,name,target,view={}){
+ const drawing=PrintBatch.art(sheet,view),blob=new Blob([PrintBatch.pdf(sheet,{target,dots:view.dots})],{type:'application/pdf'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download=name+'-'+(target==='jadens'?'jadens':'other-printer')+'-'+Math.ceil(PrintBatch.printLength(sheet,drawing))+'mm.pdf';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function remainingPackStatus(kind){
  const job=remainingJobs[kind];
@@ -2967,7 +2967,8 @@ function printState(){
  if(!printBatchData){
   let data={};try{data=JSON.parse(localStorage.getItem('mb-miniature-print-batch-v1')||'{}')||{}}catch{}
   const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
-  printBatchData={selection:obj(data.selection),printed:obj(data.printed),settings:PrintBatch.config(data.settings||{}),woodGap:[1,2,3].includes(data.woodGap)?data.woodGap:preferredGap(),layout:data.layout||null};
+  // `dots` is a drawing choice, not a layout setting: toggling it never re-arranges or changes a saved layout.
+  printBatchData={selection:obj(data.selection),printed:obj(data.printed),settings:PrintBatch.config(data.settings||{}),woodGap:[1,2,3].includes(data.woodGap)?data.woodGap:preferredGap(),dots:data.dots!==false,layout:data.layout||null};
  }
  return printBatchData;
 }
@@ -3096,15 +3097,19 @@ function printBatchPage(){
  const st=printState(),all=printableItems(),selected=selectedPrintItems(all),deferred=deferredPrintItems(all),invalid=unavailablePrintKeys(all);
  const groups=[...new Map(all.map(a=>[a.scope,a.unit]))],layout=st.layout,stale=layout&&printLayoutStale(st,selected);
  const count=selected.reduce((n,a)=>n+a.count,0),sets=new Set(selected.map(a=>a.scope)).size;
- const ready=!!layout&&!stale&&!invalid.length&&!!selected.length,rollLength=layout?PrintBatch.printLength(layout):0;
+ const view={dots:st.dots},drawing=layout?PrintBatch.art(layout,view):null;
+ const ready=!!layout&&!stale&&!invalid.length&&!!selected.length,rollLength=layout?PrintBatch.printLength(layout,drawing):0;
  const noPrint=!selected.length?'Add some pieces first.':invalid.length?'Remove or measure the unavailable pieces first.':!layout?'Arrange the layout first.':stale?'The batch changed. Re-arrange the layout first.':'';
  const noArrange=!selected.length?'Add some pieces first.':invalid.length?'Remove or measure the unavailable pieces first.':'';
- const T=PrintBatch.targets,drawing=layout?PrintBatch.art(layout):null;
+ const T=PrintBatch.targets;
  const settings='<details class="cut-fold print-settings" data-print-fold="settings"><summary>Gaps, margins &amp; other printers</summary><div class="print-settings-fields">'+
  '<label>Wood gap <select id="printWoodGap">'+[1,2,3].map(n=>'<option value="'+n+'" '+(st.woodGap===n?'selected':'')+'>'+n+' mm</option>').join('')+'</select></label> <label title="0 mm shares paper cut lines; scrap groups keep the larger of the wood and paper gaps">Paper gap <select id="printGap">'+[0,1,2,3].map(n=>'<option value="'+n+'" '+(st.settings.gap===n?'selected':'')+'>'+n+' mm</option>').join('')+'</select></label> <label>Edge margin (mm) <input id="printMargin" type="number" min="5" max="12" step=".5" value="'+st.settings.margin+'"></label></div>'+
  '<div class="print-actions"><button data-print-plain'+(ready?' title="'+esc(T.plain.use)+'"':whyOff(noPrint))+'>'+T.plain.label+'</button></div><p class="muted"><b>'+T.jadens.label+'</b>: '+esc(T.jadens.use)+' <b>'+T.plain.label+'</b>: '+esc(T.plain.use)+'</p></details>';
  const picker='<details class="print-picker" data-print-fold="picker" '+(!selected.length&&!deferred.length?'open':'')+'><summary>Add pieces</summary><div class="print-picker-filters"><label>Furniture <select id="printGroup"><option value="all">All furniture</option>'+groups.map(([id,n])=>'<option value="'+esc(id)+'" '+(printGroup===id?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label> <label>Find <input id="printSearch" type="search" value="'+esc(printFilter)+'" placeholder="Shelf, B7, sink…"></label></div><label><input id="printShowCut" type="checkbox" '+(printShowCut?'checked':'')+'> Show cut pieces</label><div id="printRows">'+printRows(all)+'</div></details>';
- const sides='<div class="print-sides" role="radiogroup" aria-label="Sides"><label title="One template per piece"><input type="radio" name="printSides" value="front" data-print-sides '+(st.settings.both?'':'checked')+'> Front</label><label title="Adds a mirrored back template for each wood piece so you can mark both faces"><input type="radio" name="printSides" value="both" data-print-sides '+(st.settings.both?'checked':'')+'> Front + mirrored back</label></div>'+(st.settings.both?'<small class="muted">Flip each board left↔right; line up the top ticks. Cardstock prints once.</small>':'');
+ const sides='<div class="print-sides" role="radiogroup" aria-label="Sides"><label title="One template per piece"><input type="radio" name="printSides" value="front" data-print-sides '+(st.settings.both?'':'checked')+'> Front</label><label title="Adds a mirrored back template for each wood piece so you can mark both faces"><input type="radio" name="printSides" value="both" data-print-sides '+(st.settings.both?'checked':'')+'> Front + mirrored back</label></div>'+
+  '<label class="print-dots"><input id="printDots" type="checkbox" '+(st.settings.both&&st.dots?'checked':'')+(st.settings.both?' title="Drill through the front dots, flip the wood, line the back dots up with the holes"':whyOff('Front only has no back template to line up, so there are no dots.'))+'> Alignment dots (front + back)</label>'+
+  (st.settings.both?'<small class="muted">Flip each board left↔right; line up the top ticks. Cardstock prints once.</small>':'');
+ const misses=drawing?.dotMisses||[];
  const shapes=layout&&layout.pieces.some(a=>['blank','notch','diagonal'].includes(a.shape))?'<small class="muted">Blanks: trace the real shape. WB: cut the diagonal before freeing the piece.</small>':'';
  return '<div class="page-title print-title"><h2>Print batch</h2><span>'+(selected.length?selected.length+' pieces · '+sets+(sets===1?' set':' sets')+(count!==selected.length?' · '+count+' copies':''):'Empty')+(deferred.length?' · '+deferred.length+' deferred':'')+'</span>'+(layout?'<button class="quiet" data-print-jump title="Scroll to the print layout">Layout ↓</button>':'')+'</div>'+
  '<div class="print-columns"><div class="print-selection"><section class="print-basket"><div class="print-section-head"><h3>In this batch</h3><button class="quiet" data-print-clear'+(Object.keys(st.selection).length?' title="Removes every piece from the batch. Cutting progress is unchanged."':whyOff('The batch is already empty.'))+'>Empty batch</button></div>'+
@@ -3117,7 +3122,8 @@ function printBatchPage(){
  (ready?'<button data-print-mark-printed title="Records these '+selected.length+' pieces as printed and empties them from the batch. Cutting progress is unchanged.">Mark '+selected.length+' printed</button>':'')+'</div>'+
  (printError?'<p role="alert" class="notice">'+esc(printError)+'</p>':'')+
  (stale?'<p class="notice">Batch or settings changed. Re-arrange to print the current pieces.</p>':'')+
- (layout?'<div class="print-layout-meta"><b>'+layout.pieces.length+' templates</b><span>'+rollLength.toFixed(1)+' mm ('+(rollLength/25.4).toFixed(2)+' in) of roll</span><span>'+layout.options.gap+' mm paper gap</span></div>'+shapes+scrapPlanPanel(layout.stockPlan,stale)+'<details class="print-paper-preview" data-print-fold="paper" open><summary>Paper preview'+(stale?' · previous layout':'')+'</summary><div class="print-paper">'+PrintBatch.svg(layout)+'</div><small class="muted">Measure the '+drawing.refLength+' mm line before cutting.</small></details>':'')+
+ (misses.length?'<p class="notice">No safe spot for alignment dots on '+esc(misses.join(', '))+'. '+(misses.length>1?'They need':'It needs')+' a bigger scrap.</p>':'')+
+ (layout?'<div class="print-layout-meta"><b>'+layout.pieces.length+' templates</b><span>'+rollLength.toFixed(1)+' mm ('+(rollLength/25.4).toFixed(2)+' in) of roll</span><span>'+layout.options.gap+' mm paper gap</span></div>'+shapes+scrapPlanPanel(layout.stockPlan,stale)+'<details class="print-paper-preview" data-print-fold="paper" open><summary>Paper preview'+(stale?' · previous layout':'')+'</summary><div class="print-paper">'+PrintBatch.svg(layout,view)+'</div><small class="muted">Measure the '+drawing.refLength+' mm line before cutting.</small></details>':'')+
  settings+scrapInventoryPanel()+'</section></div>';
 }
 function refreshPrintBatch(){
@@ -3168,7 +3174,7 @@ $('panel').addEventListener('click',e=>{
  else if('printOptimize'in d){try{if(unavailablePrintKeys().length)throw Error('Remove or measure unavailable pieces first.');const all=selectedPrintItems(),plan=PrintBatch.planStock(all,scrapInventory(),scrapUsed(),currentStockGap(st));st.layout=PrintBatch.pack(all,st.settings,plan);printError=''}catch(err){printError=err.message}}
  else if('printDownload'in d||'printPlain'in d){
   if(printLayoutStale(st,selectedPrintItems()))return;
-  downloadPrintPdf(st.layout,'mb-batch'+(st.settings.both?'-front-back':''),'printPlain'in d?'plain':'jadens');return;
+  downloadPrintPdf(st.layout,'mb-batch'+(st.settings.both?'-front-back':''),'printPlain'in d?'plain':'jadens',{dots:st.dots});return;
  }else return;
  printUndo=null;persistPrint();refreshPrintBatch();
 });
@@ -3186,6 +3192,7 @@ $('panel').addEventListener('change',e=>{
  else if(t.id==='printGap')st.settings.gap=+t.value;
  else if(t.id==='printMargin'){if(!t.checkValidity())return;st.settings.margin=+t.value}
  else if('printSides'in d)st.settings.both=t.value==='both';
+ else if(t.id==='printDots')st.dots=t.checked;
  else return;
  persistPrint();refreshPrintBatch();
 });

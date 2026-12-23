@@ -273,6 +273,91 @@ globalThis.PrintBatch=(()=>{
   cacheStock(key,best);
   return {...best,cards,gap,signature,cacheHit:false};
  }
+ // The one reflection for paired templates: a front x is W-x-w on the back.
+ // Pieces and alignment dots (w=0) both go through it, so they cannot disagree.
+ const mirrorX=(W,x,w=0)=>num(W-x-w);
+ // Where a stock group sits on its wood, and whether its template turns 90 deg to fit the roll.
+ function groupFrame(g,avail){
+  const minX=Math.min(...g.pieces.map(a=>a.x)),minY=Math.min(...g.pieces.map(a=>a.y));
+  const W=Math.max(...g.pieces.map(a=>a.x+a.w))-minX,H=Math.max(...g.pieces.map(a=>a.y+a.h))-minY;
+  return {minX,minY,W,H,rotate:W>avail&&H<=avail};
+ }
+ // Alignment dots for Front + mirrored back: drill through the front template's
+ // dots, flip the wood, line the back template's dots up with the holes.
+ // Worked out from the sheet at draw time, so saved layouts are never changed.
+ const dotR=1,dotClear=4,dotEdge=4,dotCache=new WeakMap();
+ function spreadDots(pts){
+  if(pts.length<2)return [];
+  // Opposite corners: the farthest pair among the extremes in 16 directions.
+  const ext=[...new Set(Array.from({length:16},(_,i)=>{
+   const c=Math.cos(i*Math.PI/8),s=Math.sin(i*Math.PI/8);
+   return pts.reduce((b,p)=>p[0]*c+p[1]*s>b[0]*c+b[1]*s+1e-9?p:b,pts[0]);
+  }))];
+  let a,b,d=-1;
+  for(const p of ext)for(const q of ext){const k=Math.hypot(p[0]-q[0],p[1]-q[1]);if(k>d){d=k;a=p;b=q}}
+  if(d<10)return [];
+  // A third dot well off the line between them, so the pattern only matches one way round.
+  let c=null,best=6;
+  for(const p of pts){const h=Math.abs((b[0]-a[0])*(a[1]-p[1])-(a[0]-p[0])*(b[1]-a[1]))/d;if(h>=best){best=h;c=p}}
+  return c?[a,b,c]:[a,b];
+ }
+ function alignmentDots(sheet){
+  if(dotCache.has(sheet))return dotCache.get(sheet);
+  const out={dots:[],misses:[]};
+  dotCache.set(sheet,out);
+  if(!sheet.options?.both||!sheet.headers)return out;
+  const {margin}=sheet.options,avail=width-2*margin,woodGap=sheet.stockPlan?.gap??sheet.options.gap,r=dotR+.5;
+  // Each piece belongs to the nearest template block header above it.
+  const members=new Map(sheet.headers.map(h=>[h,[]]));
+  for(const a of sheet.pieces){
+   let owner=null;
+   for(const h of sheet.headers)if(a.x>=h.x-h.w/2-1e-6&&a.x+a.w<=h.x+h.w/2+1e-6&&a.y>=h.y&&(!owner||h.y>owner.y))owner=h;
+   if(owner)members.get(owner).push(a);
+  }
+  // Paper a dot may use: the roll's printable width, no extra length, no header,
+  // and reachable from its own template without the trimmed paper (own block
+  // plus dot) covering any other block.
+  const contentEnd=Math.max(...sheet.pieces.map(a=>a.y+a.h));
+  const area=h=>({x:h.x-h.w/2,y:h.y-1.8,X:h.x+h.w/2,Y:Math.max(h.y+(h.datum?3.4:1.8),...members.get(h).map(a=>a.y+a.h))});
+  const overlap=(a,b)=>a.x<b.X&&b.x<a.X&&a.y<b.Y&&b.y<a.Y;
+  const onPaper=(own,x,y)=>{
+   if(x<margin+r||x>width-margin-r||y<2+r||y>contentEnd-r)return false;
+   const o=area(own),dot={x:x-r,y:y-r,X:x+r,Y:y+r},trim={x:Math.min(o.x,dot.x),y:Math.min(o.y,dot.y),X:Math.max(o.X,dot.X),Y:Math.max(o.Y,dot.Y)};
+   return !overlap(dot,{...o,Y:own.y+(own.datum?3.4:1.8)})&&sheet.headers.every(h=>h===own||!overlap(trim,area(h)));
+  };
+  // Distance from a dot centre to the nearest piece edge, over every piece on the paper.
+  const clear=(x,y,min)=>sheet.pieces.every(a=>Math.hypot(Math.max(a.x-x,0,x-a.x-a.w),Math.max(a.y-y,0,y-a.y-a.h))>=min-1e-9);
+  const paired=sheet.headers.filter(h=>h.datum&&members.get(h).length);
+  for(const h of paired.filter(h=>h.face==='F')){
+   const parts=members.get(h),label=parts[0].stockLabel,name=h.label.split(' | ')[0];
+   const back=paired.find(b=>b.face==='B'&&members.get(b)[0].stockLabel===label);
+   if(!back)continue;
+   const [x0,y0,W]=h.datum,[bx,by]=back.datum,H=Math.max(...parts.map(a=>a.y+a.h))-y0,e=dotR+dotEdge;
+   const g=sheet.stockPlan?.groups.find(g=>g.stock.id===label);
+   let onWood,box;
+   if(g){
+    // Scrap: inside a catalogued safe zone, back from its edge. u/v map to the scrap exactly as pack() placed the pieces.
+    const f=groupFrame(g,avail),[bw,bh]=g.stock.size,zones=g.stock.zones?.length?g.stock.zones:[[0,0,bw,bh]];
+    const toStock=(u,v)=>f.rotate?[v+f.minX,f.H-u+f.minY]:[u+f.minX,v+f.minY];
+    onWood=(u,v)=>{const [sx,sy]=toStock(u,v);return zones.some(([zx,zy,zw,zh])=>sx-zx>=e&&zx+zw-sx>=e&&sy-zy>=e&&zy+zh-sy>=e)};
+    box=f.rotate?[f.H+f.minY-bh,f.H+f.minY,-f.minX,bw-f.minX]:[-f.minX,bw-f.minX,-f.minY,bh-f.minY];
+   }else{onWood=(u,v)=>u>=e&&W-u>=e&&v>=e&&H-v>=e;box=[0,W,0,H]} // New stock: only the template's own area is known wood.
+   let picked=[];
+   // First choice keeps 4 mm of wood around the dot; otherwise a gap clear of every piece and its cut gap.
+   for(const min of [dotR+dotClear,dotR+Math.max(1,woodGap)+.5]){
+    const pts=[];
+    for(let u=Math.ceil(box[0]);u<=box[1];u++)for(let v=Math.ceil(box[2]);v<=box[3];v++){
+     const fx=x0+u,fy=y0+v,bxx=bx+mirrorX(W,u),byy=by+v;
+     if(onWood(u,v)&&onPaper(h,fx,fy)&&onPaper(back,bxx,byy)&&clear(fx,fy,min)&&clear(bxx,byy,min))pts.push([u,v]);
+    }
+    picked=spreadDots(pts);
+    if(picked.length)break;
+   }
+   if(!picked.length){out.misses.push(name);continue}
+   for(const [u,v] of picked)out.dots.push({x:num(x0+u),y:num(y0+v),face:'F',block:name},{x:num(bx+mirrorX(W,u)),y:num(by+v),face:'B',block:name});
+  }
+  return out;
+ }
  function pack(items,settings,stockPlan=null){
   const options=config(settings),{gap,margin,both}=options,avail=width-2*margin;
   if(!items.length)throw Error('Choose at least one piece.');
@@ -301,15 +386,13 @@ globalThis.PrintBatch=(()=>{
     if(paired){
      const back=front.map(a=>{
       const b=templates.find(t=>t.token===a.token&&t.face==='B');
-      return {...a,face:'B',serial:b.serial,x:num(W-a.x-a.w),mirrorInPaper:true};
+      return {...a,face:'B',serial:b.serial,x:mirrorX(W,a.x,a.w),mirrorInPaper:true};
      });
      add('B',back);
     }
    };
    for(const g of stockPlan.groups){
-    const minX=Math.min(...g.pieces.map(a=>a.x)),minY=Math.min(...g.pieces.map(a=>a.y));
-    const W=Math.max(...g.pieces.map(a=>a.x+a.w))-minX,H=Math.max(...g.pieces.map(a=>a.y+a.h))-minY;
-    const rotate=W>avail&&H<=avail;
+    const {minX,minY,W,H,rotate}=groupFrame(g,avail);
     if(Math.min(W,H)>avail)throw Error('Scrap '+g.stock.id+' group exceeds roll width; split the batch.');
     const members=templates.filter(a=>a.face===(both?'F':'')&&assigned.get(a.token)?.stock.id===g.stock.id);
     if(!members.length)continue;
@@ -438,7 +521,7 @@ globalThis.PrintBatch=(()=>{
   }
   return out;
  }
- function art(sheet){
+ function art(sheet,view={}){
   const paths=[],texts=[],outer=[],extras=[];
   let end=2, {margin}=sheet.options;
   const line=(x,y,X,Y,weight=.2)=>paths.push({points:[[x,y],[X,Y]],weight});
@@ -559,6 +642,13 @@ globalThis.PrintBatch=(()=>{
   for(const a of sheet.pieces)free=subtractSpace(free,{x:a.x-.65,y:a.y-.65,w:a.w+1.3,h:a.h+1.3});
   for(const h of sheet.headers||[])free=subtractSpace(free,{x:h.x-h.w/2,y:h.y-1.8,w:h.w,h:h.datum?5.2:3.6});
   if(sheet.fixed)free=subtractSpace(free,{x:margin,y:0,w:width-2*margin,h:10});
+  // Alignment dots: 2 mm circle with a centre cross. Nothing else may be placed on them.
+  const marks=view.dots===false?{dots:[],misses:[]}:alignmentDots(sheet);
+  for(const d of marks.dots){
+   paths.push({points:Array.from({length:25},(_,i)=>[num(d.x+dotR*Math.cos(i*Math.PI/12)),num(d.y+dotR*Math.sin(i*Math.PI/12))]),weight:.15,role:'dot'});
+   paths.push({points:[[d.x-.6,d.y],[d.x+.6,d.y]],weight:.1,role:'dot'},{points:[[d.x,d.y-.6],[d.x,d.y+.6]],weight:.1,role:'dot'});
+   free=subtractSpace(free,{x:d.x-dotR-.6,y:d.y-dotR-.6,w:2*dotR+1.2,h:2*dotR+1.2});
+  }
   function claim(w,h,near=null){
    const candidates=free.filter(r=>r.w+1e-6>=w&&r.h+1e-6>=h).map(r=>{
     const x=near?Math.max(r.x,Math.min(r.x+r.w-w,near.x-w/2)):r.x;
@@ -576,6 +666,13 @@ globalThis.PrintBatch=(()=>{
   const rx=Math.ceil(reference.x+.5),ry=reference.y+1.2;
   line(rx,ry,rx+refLength,ry,.17);line(rx,ry-1,rx,ry+1);line(rx+refLength,ry-1,rx+refLength,ry+1);
   text(rx+refLength/2,reference.y+3.9,refLength+' mm',1.9,false,{role:'calibration'});
+  // A wood group with no safe spot for dots says so in blank paper, else in a short strip.
+  for(const m of marks.misses){
+   const s='No alignment dots: '+m+' needs a bigger scrap',w=textWidth(s,1.6)+1.5;
+   const r=claim(w,3)||{x:margin,y:end+1,w,h:3};
+   if(r.y>=end)end=r.y+r.h;
+   text(r.x+r.w/2,r.y+r.h/2,s,1.6,false,{role:'dots-missing'});
+  }
   // No explanatory notes on paper; guidance lives in the app.
   // Optional 20 mm feed reference never increases length.
   const v=claim(9,23);let verticalRef=false;
@@ -594,11 +691,11 @@ globalThis.PrintBatch=(()=>{
     text(r.x+r.w/2,r.y+r.h/2,label,size,false,{role:'supplement',piece:a.piece});break;
    }
   }
-  return {paths,texts,end,verticalRef,contentEnd,refLength};
+  return {paths,texts,end,verticalRef,contentEnd,refLength,dots:marks.dots,dotMisses:marks.misses};
  }
  const printLength=(sheet,drawing=art(sheet))=>Math.max(minLength,num(drawing.end+2));
- function svg(sheet){
-  const drawing=art(sheet),{paths,texts}=drawing,H=printLength(sheet,drawing);
+ function svg(sheet,view={}){
+  const drawing=art(sheet,view),{paths,texts}=drawing,H=printLength(sheet,drawing);
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+H+'" role="img" aria-label="Optimized print roll preview" style="background:white;width:100%;height:auto;display:block"><g fill="none" stroke="black">'+paths.map(p=>'<polyline points="'+p.points.map(x=>x.join(',')).join(' ')+'" stroke-width="'+p.weight+'"/>').join('')+'</g>'+texts.map(t=>'<text x="'+t.x+'" y="'+t.y+'" dominant-baseline="central" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="'+t.size+'" fill="black"'+(t.vertical?' transform="rotate(90 '+t.x+' '+t.y+')"':'')+'>'+escape(t.s)+'</text>').join('')+'</svg>';
  }
  function pdf(sheet,options={}){
@@ -607,7 +704,7 @@ globalThis.PrintBatch=(()=>{
   if(!t)throw Error('Unknown PDF target '+target);
   // Inputs are always physical mm; a sheet never carries a correction, so the
   // transform below cannot stack with an earlier one.
-  const drawing=art(sheet),{paths,texts}=drawing, L=printLength(sheet,drawing), H=L/t.yScale;
+  const drawing=art(sheet,{dots:options.dots}),{paths,texts}=drawing, L=printLength(sheet,drawing), H=L/t.yScale;
   const f=v=>num(v*pt), X=x=>(x+t.xShift)/t.xScale, Y=y=>H-y/t.yScale, p=([x,y])=>f(X(x))+' '+f(Y(y));
   const quote=s=>ascii(s).replace(/[\\()]/g,'\\$&');
   let stream='0 G 0 g\n'+paths.map(a=>f(a.weight)+' w '+a.points.map((v,i)=>p(v)+(i?' l':' m')).join(' ')+' S').join('\n')+'\n';
@@ -626,5 +723,5 @@ globalThis.PrintBatch=(()=>{
   result+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R /Info 6 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
   return new TextEncoder().encode(result);
  }
- return {width,printer,targets,valid,material,config,pieceSignature,stockSignature,stockKey,planStock,pack,fixedSheet,art,svg,pdf,printLength,textWidth};
+ return {width,printer,targets,valid,material,config,pieceSignature,stockSignature,stockKey,planStock,pack,fixedSheet,art,svg,pdf,printLength,textWidth,mirrorX,alignmentDots};
 })();
