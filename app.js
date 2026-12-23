@@ -2817,12 +2817,14 @@ function routeFromHash(){
  const hash=globalThis.location?.hash;if(!hash?.startsWith('#/'))return null;
  try{
  const [path,...args]=hash.slice(2).split('/').map(decodeURIComponent),page=path==='explore'?'full':path==='pieces-to-cut'?'remaining':path,r={page};
- if(!['build','full','remaining',...tabs.map(v=>v[0])].includes(page))return null;
- if(page==='full'&&args[0]){
-  const id=args[0];if(!p.buildGuide.guides[id]&&!p.architecture.groups[id]&&!by(id))return null;r.id=id;
+ // A mistyped or outdated link lands on the nearest real page (an unknown page opens Build, an unknown
+ // object opens Explore, an unknown board keeps the current one) instead of leaving the old page under a wrong URL.
+ if(!['build','full','remaining',...tabs.map(v=>v[0])].includes(page))return {mb:{route:{page:'build'}}};
+ if(page==='full'&&args[0]&&(p.buildGuide.guides[args[0]]||p.architecture.groups[args[0]]||by(args[0]))){
+  const id=args[0];r.id=id;
   if(args[1]==='guide'){const i=Number(args[2]);if(p.architecture.groups[id]&&architectureIndices(id).includes(i)){r.guide='architecture';r.step=i}else if(p.buildGuide.guides[id]?.[i]){r.guide=workDone(id+':'+i)?'reference':'active';r.step=i}}
  }
- if(page==='cut'){if(!boardTypes.some(v=>v[0]===args[0]))return null;r.board=args[0];r.sheet=Math.max(0,Math.floor(Number(args[1]?.replace('sheet-',''))||1)-1);r.unit=args[2]||'all';r.selectedPart=args[2]?.includes(':')?args[2]:'';}
+ if(page==='cut'&&boardTypes.some(v=>v[0]===args[0])){r.board=args[0];r.sheet=Math.max(0,Math.floor(Number(args[1]?.replace('sheet-',''))||1)-1);r.unit=args[2]||'all';r.selectedPart=args[2]?.includes(':')?args[2]:'';}
  if(page==='remaining')r.material=args[0]==='card'?'card':'wood';
  if(page==='pieces'&&args[0]&&findItem(args[0]))r.piece=args[0];
  return {mb:{route:r}};
@@ -2874,7 +2876,7 @@ function goPrimary(target){
 function routePopState(state){
  if(state?.mb){if(!applyRoute(state))return false;routeIndex=state.mbIndex||0;return true}
  const r=routeFromHash();if(!r||!applyRoute(r))return false;
- routeIndex=maxRouteIndex=routeIndex+1;history.replaceState({mb:routeSnapshot(),mbIndex:routeIndex},'',location.href);refreshBreadcrumbs();return true;
+ routeIndex=maxRouteIndex=routeIndex+1;history.replaceState({mb:routeSnapshot(),mbIndex:routeIndex},'',routeHash(currentRoute()));refreshBreadcrumbs();return true;
 }
 window.addEventListener('popstate',e=>{if(routePopState(e.state))$('returnView').hidden=true;});
 // The More menu is an overlay: close it on any outside click or Escape.

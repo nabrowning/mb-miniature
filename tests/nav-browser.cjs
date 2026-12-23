@@ -24,6 +24,11 @@ const assert=require('node:assert/strict');
   await page.goBack();await page.locator('#panel h2').filter({hasText:'Pieces to cut'}).waitFor();
   await page.goBack();await page.locator('.home-grid').waitFor();assert.equal(await hash(),'#/build');
   await page.goForward();await page.locator('#panel h2').filter({hasText:'Pieces to cut'}).waitFor();
+  // A mistyped link (unknown object or page) lands on the nearest real page with a matching URL, pasted or loaded fresh (QA 2026-12-22: the old page stayed under the bad URL).
+  await page.goto(url+'#/explore/NOPE');await page.waitForFunction(()=>location.hash==='#/explore');
+  assert.match(await page.locator('#nav [data-primary-nav="full"]').first().getAttribute('class'),/active/);assert.equal(await crumbs(),0,'the Explore overview, not the old Pieces to cut page');
+  await page.goto(url+'#/nowhere');await page.waitForFunction(()=>location.hash==='#/build');await page.locator('.home-grid').waitFor();
+  await page.goto(url+'#/explore/NOPE/guide/3');await page.reload();await page.waitForFunction(()=>location.hash==='#/explore');
 
   // Search finds a tool, opens its steps, and the step has a real URL.
   await page.goto(url+'#/build');await page.reload();await page.locator('.home-grid').waitFor();
