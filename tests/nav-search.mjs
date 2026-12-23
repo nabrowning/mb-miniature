@@ -50,7 +50,11 @@ globalThis.history={get state(){return stack[hi]?.state},pushState(state,_t,url)
 for(const hash of ['#/build','#/explore','#/explore/B','#/explore/D/guide/7','#/pieces-to-cut/card','#/cut/thinSmall/sheet-3','#/pieces','#/pieces/B%3AB7','#/print','#/progress','#/floor','#/work']){
  loc.hash=hash;const r=routeFromHash();assert.ok(r,hash);assert.ok(applyRoute(r),hash);assert.equal(routeHash(currentRoute()),hash,'round trip '+hash);
 }
-loc.hash='#/nowhere';assert.equal(routeFromHash(),null);loc.hash='#/explore/ZZZ';assert.equal(routeFromHash(),null);
+// A bad link lands on the nearest real page: unknown page -> Build, unknown object -> the Explore overview, unknown board -> current board.
+loc.hash='#/nowhere';assert.deepEqual(routeFromHash(),{mb:{route:{page:'build'}}});
+loc.hash='#/explore/ZZZ/guide/2';assert.deepEqual(routeFromHash(),{mb:{route:{page:'full'}}});assert.ok(applyRoute(routeFromHash()));assert.equal(routeHash(currentRoute()),'#/explore');
+loc.hash='#/cut/nope';assert.equal(routeFromHash().mb.route.board,undefined);
+loc.hash='';assert.equal(routeFromHash(),null,'no hash is not a link');
 
 // Back/forward restore the page and its filters. Navigating never moves saved cutting data.
 stack.length=0;hi=-1;page='build';sceneSelection='';guideMode='';remainingMaterial='wood';catalogKey='';catalogQuery='';catalogUnit='all';syncRoute();
