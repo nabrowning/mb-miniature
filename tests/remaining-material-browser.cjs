@@ -21,6 +21,8 @@ const assert = require('node:assert/strict');
   assert.ok(before.remainingPlans?.wood?.sheets.length,'wood packs itself on first visit');
   await page.getByRole('button',{name:'Show only Sink',exact:true}).click();
   assert.equal(await page.locator('.remaining-furniture input:checked').count(),1);
+  // Let the Sink-only layout land first, so toggling back really has to restore the cached one (QA 2026-12-22: its time stamp changed).
+  await settle();assert.notDeepEqual((await state()).remainingPlans.wood.sheets,before.remainingPlans.wood.sheets,'Sink-only selection packs its own sheets');
   await page.locator('[data-remaining-material="card"]').click();
   assert.equal(await groupTotal(),initialCard);
   assert.equal(await groups.locator('[data-remaining-scope="S"]').count(),0);

@@ -35,6 +35,9 @@ const assert=require('node:assert/strict');
   await next.locator('xpath=ancestor::details[1]').evaluate(el=>el.open=true);await next.focus();await tip.waitFor();
   assert.ok(await tip.locator('[data-catalog-highlight="E:E4"][data-location-part="E4"]').count()>0);
   assert.notEqual(await tip.locator('svg').innerHTML(),firstArt);
+  // Keyboard focus keeps the tooltip when the pointer leaves the same element (or the page reflows under it; flaky at 390 px before).
+  await next.hover();await page.mouse.move(3,3);await page.waitForTimeout(100);
+  assert.equal(await tip.isVisible(),true,'focused tooltip stays when the pointer leaves');
   await next.press('Escape');await tip.waitFor({state:'hidden'});
   // The same stable key on the board is keyboard-accessible.
   const rect=page.locator('g[data-remaining-detail]').filter({has:page.locator('text',{hasText:/^E3$/})}).first();
@@ -62,7 +65,8 @@ const assert=require('node:assert/strict');
   await stock.locator('[name=w]').fill('200');await stock.locator('[name=h]').fill('280');await stock.locator('button').click();
   const form=page.locator('[data-remaining-add]');await form.locator('xpath=ancestor::details[1]').evaluate(el=>el.open=true);
   await form.locator('[name=name]').fill('Loose extra');await form.locator('[name=w]').fill('20');await form.locator('[name=h]').fill('25');await form.locator('button').click();
-  await page.locator('[data-repack="card"]').click();
+  // Wait for the card pack: its re-render would otherwise hide a tooltip mid-check (flaky under load).
+  await page.locator('[data-repack="card"]').click();await settle();
   const tri=target('C:GARDEN-LEFT-TRI1').first();await tri.locator('xpath=ancestor::details[1]').evaluate(el=>el.open=true);await hover(tri);
   assert.ok(await tip.locator('[data-catalog-highlight="C:GARDEN-LEFT-TRI1"]').count()>0);
   assert.ok((await tip.innerText()).includes('interchangeable'));

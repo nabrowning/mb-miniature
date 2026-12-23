@@ -2275,7 +2275,8 @@ function remainingRepackInput(kind,unlock=-1){
  return {keep,retired:[...retired],input:{kind,gap:preferredGap(),items,inventory:kind==='wood'?scrapInventory():[],used,stocks:Object.fromEntries(materials.map(m=>[m,remainingStock(m)]))}};
 }
 function remainingPlanFrom(job,fresh){
- return {gap:job.input.gap,sheets:[...job.keep,...fresh.sheets],unfit:fresh.unfit,created:new Date().toISOString(),...(fresh.scrapSignature?{scrapSignature:fresh.scrapSignature}:{}),...(job.retired.length?{retiredStock:job.retired}:{})};
+ // A layout served from the plan cache keeps the time it was first packed, so toggling back to an earlier selection restores it exactly.
+ return {gap:job.input.gap,sheets:[...job.keep,...fresh.sheets],unfit:fresh.unfit,created:fresh.created||new Date().toISOString(),...(fresh.scrapSignature?{scrapSignature:fresh.scrapSignature}:{}),...(job.retired.length?{retiredStock:job.retired}:{})};
 }
 const remainingGeometry=plan=>JSON.stringify(plan?[plan.sheets.map(s=>[s.stock?remainingStockKey(s.stock):s.size,s.axis,s.material,s.gap,s.printedAt||'',s.cutFrom||'',s.pieces.map(q=>[q.key,q.x,q.y,q.w,q.h,!!q.rotated])]),plan.unfit]:null);
 // Returns 'same' when nothing would move, so a repeat Repack says so instead of looking frozen.
@@ -2324,7 +2325,7 @@ async function runRemainingRepack(kind,{manual=false,unlock=-1}={}){
   job.busy=true;job.status=null;remainingRefreshIfShown();
   try{fresh=await packOffThread(prep.input)}
   catch(err){if(seq===job.seq){job.busy=false;job.status={error:true,text:'Couldn’t pack: '+err.message+' Your layout is unchanged.'};remainingRefreshIfShown()}return 'error'}
-  planMemo.set(memoKey,fresh);if(planMemo.size>24)planMemo.delete(planMemo.keys().next().value);
+  fresh={...fresh,created:new Date().toISOString()};planMemo.set(memoKey,fresh);if(planMemo.size>24)planMemo.delete(planMemo.keys().next().value);
  }
  if(seq!==job.seq)return 'superseded';
  // Pieces or settings changed while packing: pack again for what is selected now.
@@ -2502,7 +2503,8 @@ function openRemainingDetail(target){
 }
 document.addEventListener('pointerover',e=>{const el=hoverTarget(e.target);if(el&&el!==hoverTarget(e.relatedTarget))showRemainingHover(el,e.clientX,e.clientY)});
 document.addEventListener('pointermove',e=>{if(hoverTarget(e.target)===hoverSource)positionRemainingHover(e.clientX,e.clientY)});
-document.addEventListener('pointerout',e=>{if(hoverTarget(e.target)===hoverSource&&hoverTarget(e.relatedTarget)!==hoverSource)hideRemainingHover()});
+// The pointer leaving (or the page reflowing under it) never hides a tooltip whose element has keyboard focus.
+document.addEventListener('pointerout',e=>{if(hoverTarget(e.target)===hoverSource&&hoverTarget(e.relatedTarget)!==hoverSource&&hoverSource!==document.activeElement)hideRemainingHover()});
 document.addEventListener('focusin',e=>{const el=hoverTarget(e.target);if(el){const r=el.getBoundingClientRect();showRemainingHover(el,r.right,r.top)}});
 document.addEventListener('focusout',e=>{if(hoverTarget(e.target)===hoverSource)hideRemainingHover()});
 document.addEventListener('click',e=>{const el=e.target.closest?.('[data-remaining-detail],[data-piece-ref]');if(el&&!el.closest('#remainingHover')){e.preventDefault();e.stopPropagation();openRemainingDetail(el)}},true);
