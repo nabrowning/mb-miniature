@@ -30,7 +30,7 @@ All 47 files in `tests/` pass at 5113ed2 (34 `*.mjs` with `node tests/<name>.mjs
 Two QA sessions; the second took over the first's qa worktree mid-rebase and finished it. Every QA fix below has a test that fails without it.
 
 Bugs found and fixed (app):
-- Deep link pasted into an open tab did nothing (a3f5c6e/nav-browser). A mistyped link (`#/explore/K`, `#/nowhere`) left the old page under the bad URL; it now opens the nearest real page and rewrites the URL (802d4de, nav-browser, nav-search).
+- Deep link pasted into an open tab did nothing (nav-browser). A mistyped link (`#/explore/K`, `#/nowhere`) left the old page under the bad URL; it now opens the nearest real page and rewrites the URL (802d4de, nav-browser, nav-search).
 - An automatic pack finishing took keyboard focus and half-typed sizes (remaining-keep-edits). Adding a scrap closed My scraps, and a tick in a sheet's table closed that sheet: fold memory keyed panels by summary text with counts; it now ignores numbers and the sheet tag (7d167b5, 7f1ee26).
 - "I cut from A" with nothing ticked in A's own table tagged A "Cutting started" and hid "Printed". The tag now means some, not all, pieces ticked in that sheet's table (10b1e8e, remaining-autopack). `remainingSheetTag` is the one place.
 - Toggling back to an earlier furniture selection restored the cached layout with a new `created` stamp; cached plans keep their first time (5459864, remaining-material-browser).
