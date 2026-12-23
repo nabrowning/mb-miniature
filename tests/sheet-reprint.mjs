@@ -130,3 +130,30 @@ assert.ok(markRemainingSheetPrinted('wood',saved.remainingPlans.wood.sheets.inde
 assert.match(remainingSheet(H2,saved.remainingPlans.wood.sheets.indexOf(H2),0,remainingItems()),/Printed/);
 console.log('Passed reprint undo: one sheet only, ticked pieces back, other pieces and sheets unchanged, scrap free, layout kept, no repack.');
 `);
+
+// 3. Unlock and repack asks in the page and works with popups blocked (confirm throws in this test).
+records.clear();
+await boot(`
+page='build';remainingMaterial='wood';
+await runRemainingRepack('wood',{manual:true});
+const plan0=saved.remainingPlans.wood,scraps=plan0.sheets.map((s,i)=>[s,i]).filter(([s])=>s.stock);
+const [F,iF]=scraps.find(([s])=>s.pieces.length>=4),keyF=remainingStockKey(F.stock),pieceKeys=F.pieces.map(q=>q.key);
+assert.ok(cutFromScrap(keyF,{kind:'wood',index:iF}).ok);
+const curSheet=()=>saved.remainingPlans.wood.sheets[iF];
+assert.match(remainingSheet(curSheet(),iF,0,remainingItems()),/Unlock and repack/);
+const askedOk=askUnlockSheet('wood:'+iF);assert.ok(askedOk.ok);
+const askHtml=remainingSheet(curSheet(),iF,0,remainingItems());
+assert.match(askHtml,/data-unlock-yes="wood:\\d+">Yes, unlock and repack/);assert.match(askHtml,/data-unlock-no/);
+assert.ok(askHtml.replace(/<[^>]+>/g,' ').includes('moves the pieces not cut yet onto other wood; pieces already cut stay checked off, and Scrap '+F.stock.id+' is not offered again.'));
+assert.equal(saved.remainingPlans.wood.sheets.length,plan0.sheets.length,'asking changes nothing');
+const unlockRes=await unlockSheetNow('wood:'+iF);
+assert.equal(unlockRes.ok,true,unlockRes.text);assert.ok(unlockRes.text.includes('are on new sheets below'),unlockRes.text);
+const planAfter=saved.remainingPlans.wood;
+assert.ok(!planAfter.sheets.some(s=>s.stock&&remainingStockKey(s.stock)===keyF),'the used scrap is not offered again');
+assert.ok(planAfter.retiredStock.includes(keyF));
+const nowPlaced=new Set(planAfter.sheets.flatMap(s=>s.pieces.map(q=>q.key)).concat(planAfter.unfit));
+assert.ok(pieceKeys.every(k=>nowPlaced.has(k)),'every piece from the unlocked sheet has a place again');
+// A stale answer (the sheet moved or changed) changes nothing.
+const staleRes=await unlockSheetNow('wood:0');assert.equal(staleRes.ok,false);assert.match(staleRes.text,/Nothing was changed/);
+console.log('Passed Unlock and repack: asks in the page, no popup, pieces move to other wood, the used scrap is not offered again.');
+`);

@@ -2418,6 +2418,32 @@ function remainingReprintPrompt(sh,i,kind){
  if(remainingReprintAsk?.kind!==kind||remainingReprintAsk.index!==i||remainingReprintAsk.id!==remainingSheetId(sh))return '';
  return '<div class="reprint-ask" role="group" aria-label="Confirm reprint of '+esc(remainingSheetName(sh,i))+'"><p>'+esc(reprintSentence(sh,i))+'</p><button class="primary" data-reprint-yes="'+kind+':'+i+'">Yes, unlock it for reprint</button><button data-reprint-no="1">No, leave it as it is</button></div>';
 }
+// "Unlock and repack" asks in the page, not in a popup: a browser can block a popup and then the click does nothing.
+let remainingUnlockAsk=null;
+function unlockSentence(sh,i){
+ const name=remainingSheetName(sh,i);
+ if(sh.cutFrom)return 'Unlocking '+name+' moves the pieces not cut yet onto other wood; pieces already cut stay checked off'+(sh.stock?', and '+name+' is not offered again':'')+'.';
+ return 'Unlocking '+name+' moves its pieces to new places, so the template you printed will no longer match.';
+}
+function remainingUnlockPrompt(sh,i,kind){
+ if(remainingUnlockAsk?.kind!==kind||remainingUnlockAsk.index!==i||remainingUnlockAsk.id!==remainingSheetId(sh))return '';
+ return '<div class="reprint-ask" role="group" aria-label="Confirm unlock of '+esc(remainingSheetName(sh,i))+'"><p>'+esc(unlockSentence(sh,i))+'</p><button class="primary" data-unlock-yes="'+kind+':'+i+'">Yes, unlock and repack</button><button data-unlock-no="1">No, keep it as it is</button></div>';
+}
+function askUnlockSheet(spec){
+ const [kind,i]=spec.split(':'),sh=saved.remainingPlans?.[kind]?.sheets[Number(i)];
+ if(!sh)return {ok:false,text:'That sheet is not in the layout any more.'};
+ if(remainingJobs[kind].busy)return {ok:false,text:'Still packing. Press Unlock and repack again in a moment.'};
+ remainingUnlockAsk={kind,index:Number(i),id:remainingSheetId(sh)};remainingReprintAsk=null;
+ return {ok:true};
+}
+// Runs the unlock after "Yes". Always resolves to {ok,text}: what happened, in plain words.
+function unlockSheetNow(spec){
+ const [kind,i]=spec.split(':'),sh=saved.remainingPlans?.[kind]?.sheets[Number(i)],ask=remainingUnlockAsk;remainingUnlockAsk=null;
+ if(!(sh&&ask?.kind===kind&&ask.index===Number(i)&&ask.id===remainingSheetId(sh)))return Promise.resolve({ok:false,text:'Nothing was changed: the sheet is not the one you were asked about. Press Unlock and repack again.'});
+ if(remainingJobs[kind].busy)return Promise.resolve({ok:false,text:'Still packing. Press Unlock and repack again in a moment.'});
+ const name=remainingSheetName(sh,Number(i));
+ return runRemainingRepack(kind,{unlock:Number(i)}).then(r=>r==='new'?{ok:true,text:'Unlocked: the pieces from '+name+' are on new sheets below.'}:r==='same'?{ok:true,text:'Unlocked, but the best layout is the same, so nothing moved.'}:{ok:false,text:remainingJobs[kind].status?.text||'Could not repack. Your layout is unchanged.'});
+}
 function reprintRemainingSheet(kind,index){
  const plan=saved.remainingPlans?.[kind],sh=plan?.sheets[index];
  if(!sh||!(sh.printedAt||sh.cutFrom))return {ok:false,text:'Nothing to undo: this sheet is not printed or cut from.'};
@@ -2622,10 +2648,11 @@ function remainingSheetTools(sh,i,all,archived){
  const unlock=frozen?'<button data-remaining-unlock="'+kind+':'+i+'"'+whyIf(remainingJobs[kind].busy,'Packing… one moment.')+'>Unlock and repack</button>':'';
  const noPdf=!active.length?'Nothing is left to cut on this sheet, so there is nothing to print.':unavailable?'This scrap is used or re-cataloged. Repack on available stock to print it.':'';
  const canReprint=!archived&&!!(sh.printedAt||sh.cutFrom),reprintNote=!archived&&sh.reprint&&!sh.printedAt&&!sh.cutFrom?'<small class="sheet-reprint">Unlocked for reprint · the layout is unchanged, so the new template matches the old one.</small>':'',reprintAsk=canReprint?remainingReprintPrompt(sh,i,kind):'';
+ const unlockAsk=frozen?remainingUnlockPrompt(sh,i,kind):'';
  return '<div class="sheet-tools"><span class="sheet-gap" title="Spacing between cutouts">'+normalizeGap(sh.gap)+' mm gap</span>'+
  (archived?'<small>Previous layout · reference only</small>':(!globalThis.PrintBatch?'':'<button class="primary" data-print-sheet="'+i+'"'+(noPdf?whyOff(noPdf):' title="'+esc(PrintBatch.targets.jadens.use)+'"')+'>'+PrintBatch.targets.jadens.label+'</button><button data-batch-sheet="'+i+'"'+whyIf(!active.length,'Nothing is left to cut on this sheet, so there is nothing to add.')+'>'+(active.every(a=>printState().selection[a.key])&&active.length?'View print batch':'Add '+active.filter(a=>!printState().selection[a.key]).length+' to print batch')+'</button><details class="sheet-more"><summary>More</summary><button data-plain-sheet="'+i+'"'+(noPdf?whyOff(noPdf):' title="'+esc(PrintBatch.targets.plain.use)+'"')+'>'+PrintBatch.targets.plain.label+'</button><small>Exact saved positions; cut and deferred pieces left out. Print at 100% and measure the mm line; the screen is not a ruler.</small>'+(canReprint?'<button data-reprint-sheet="'+kind+':'+i+'">Undo: I need to reprint this sheet</button>':'')+'</details>')+
  (sh.stock?(sh.cutFrom?.scrap?'<small class="scrap-status">Cut from '+esc(sh.stock.id)+'</small>':unavailable?'<small class="scrap-status">Scrap unavailable · saved reference only</small>':'<button data-print-retire="'+esc(sh.stock.id+'@'+sh.stock.revision)+'" data-retire-sheet="'+i+'">I cut from '+esc(sh.stock.id)+'</button>'):'')+
- (sh.unlisted?'<small>Minimum rectangular footprint · find suitable scrap with matching grain.</small>':'')+reprintNote+unlock+reprintAsk)+'</div>';
+ (sh.unlisted?'<small>Minimum rectangular footprint · find suitable scrap with matching grain.</small>':'')+reprintNote+unlock+reprintAsk+unlockAsk)+'</div>';
 }
 function remainingSheetPdf(sh,i){
  if(stockUnavailable(sh))throw Error('This scrap is used or re-cataloged. Repack using available stock.');
@@ -2798,8 +2825,14 @@ $('panel').addEventListener('click',e=>{
  if(d.remainingScopeAll){scheduleRemainingRepack();setRemainingScope(d.remainingScopeAll==='yes'?'all':'none');return}
  if(d.repack){if(!remainingJobs[d.repack].busy)runRemainingRepack(d.repack,{manual:true});return}
  if(d.remainingUnlock){
-  const [kind,i]=d.remainingUnlock.split(':'),sh=saved.remainingPlans?.[kind]?.sheets[Number(i)];if(!sh||remainingJobs[kind].busy)return;
-  if(confirm(['printed','reprint'].includes(remainingSheetFrozen(sh))?'Unlock '+remainingSheetName(sh,Number(i))+'? Its printed template will no longer match.':'Unlock '+remainingSheetName(sh,Number(i))+'? Its uncut pieces move; cut pieces stay checked off.'))runRemainingRepack(kind,{unlock:Number(i)});
+  const r=askUnlockSheet(d.remainingUnlock);if(!r.ok)showToast(r.text);
+  refreshRemaining();if(r.ok)$('panel').querySelector('.reprint-ask button')?.focus();
+  return;
+ }
+ if(d.unlockNo){remainingUnlockAsk=null;refreshRemaining();return}
+ if(d.unlockYes){
+  const p=unlockSheetNow(d.unlockYes);refreshRemaining();
+  p.then(r=>{showToast(r.text);refreshRemaining()});
   return;
  }
  if(d.reprintSheet){
