@@ -286,6 +286,9 @@ globalThis.PrintBatch=(()=>{
  // dots, flip the wood, line the back template's dots up with the holes.
  // Worked out from the sheet at draw time, so saved layouts are never changed.
  const dotR=1,dotClear=4,dotEdge=4,dotCache=new WeakMap();
+// Closer to the pieces: every end of a long piece (the middle of a short one) gets a dot of its own within dotNear mm when a free spot
+// within dotReach mm exists, dots stay dotApart mm apart, at most dotMax per wood group. New wood gets thin dot lanes (see openDotLanes).
+const dotLong=60,dotNear=22,dotReach=40,dotApart=6,dotMax=16;
  function spreadDots(pts){
   if(pts.length<2)return [];
   // Opposite corners: the farthest pair among the extremes in 16 directions.
@@ -325,6 +328,8 @@ globalThis.PrintBatch=(()=>{
    const o=area(own),dot={x:x-r,y:y-r,X:x+r,Y:y+r},trim={x:Math.min(o.x,dot.x),y:Math.min(o.y,dot.y),X:Math.max(o.X,dot.X),Y:Math.max(o.Y,dot.Y)};
    return !overlap(dot,{...o,Y:own.y+(own.datum?3.4:1.8)})&&sheet.headers.every(h=>h===own||!overlap(trim,area(h)));
   };
+  // Trimming a template together with all its dots must still stay clear of every other template's paper.
+  const trimFits=(own,set)=>{const o=area(own),t=set.reduce((m,[x,y])=>({x:Math.min(m.x,x-r),y:Math.min(m.y,y-r),X:Math.max(m.X,x+r),Y:Math.max(m.Y,y+r)}),o);return sheet.headers.every(h=>h===own||!overlap(t,area(h)))};
   // Distance from a dot centre to the nearest piece edge, over every piece on the paper.
   const clear=(x,y,min)=>sheet.pieces.every(a=>Math.hypot(Math.max(a.x-x,0,x-a.x-a.w),Math.max(a.y-y,0,y-a.y-a.h))>=min-1e-9);
   const paired=sheet.headers.filter(h=>h.datum&&members.get(h).length);
@@ -342,22 +347,43 @@ globalThis.PrintBatch=(()=>{
     onWood=(u,v)=>{const [sx,sy]=toStock(u,v);return zones.some(([zx,zy,zw,zh])=>sx-zx>=e&&zx+zw-sx>=e&&sy-zy>=e&&zy+zh-sy>=e)};
     box=f.rotate?[f.H+f.minY-bh,f.H+f.minY,-f.minX,bw-f.minX]:[-f.minX,bw-f.minX,-f.minY,bh-f.minY];
    }else{onWood=(u,v)=>u>=e&&W-u>=e&&v>=e&&H-v>=e;box=[0,W,0,H]} // New stock: only the template's own area is known wood.
-   let picked=[];
-   // First choice keeps 4 mm of wood around the dot; otherwise a gap clear of every piece and its cut gap.
-   for(const min of [dotR+dotClear,dotR+Math.max(1,woodGap)+.5]){
+   const tight=dotR+Math.max(1,woodGap)+.5;
+   const pointsAt=min=>{
     const pts=[];
     for(let u=Math.ceil(box[0]);u<=box[1];u++)for(let v=Math.ceil(box[2]);v<=box[3];v++){
      const fx=x0+u,fy=y0+v,bxx=bx+mirrorX(W,u),byy=by+v;
      if(onWood(u,v)&&onPaper(h,fx,fy)&&onPaper(back,bxx,byy)&&clear(fx,fy,min)&&clear(bxx,byy,min))pts.push([u,v]);
     }
-    picked=spreadDots(pts);
-    if(picked.length)break;
-   }
+    return pts;
+   };
+   let picked=[];
+   // First choice keeps 4 mm of wood around the dot; otherwise a gap clear of every piece and its cut gap.
+   for(const min of [dotR+dotClear,tight]){picked=spreadDots(pointsAt(min));if(picked.length)break}
    if(!picked.length){out.misses.push(name);continue}
-   for(const [u,v] of picked)out.dots.push({x:num(x0+u),y:num(y0+v),face:'F',block:name},{x:num(bx+mirrorX(W,u)),y:num(by+v),face:'B',block:name});
+   const cands=pointsAt(tight);
+   const baseN=picked.length;
+   // The three spread dots keep the whole group lined up; the extra ones sit next to the pieces, longest first.
+   const fits=set=>trimFits(h,set.map(([u,v])=>[x0+u,y0+v]))&&trimFits(back,set.map(([u,v])=>[bx+mirrorX(W,u),by+v]));
+   for(const a of [...parts].sort((p,q)=>Math.max(q.w,q.h)-Math.max(p.w,p.h))){
+    const ends=Math.max(a.w,a.h)<dotLong?[[a.x+a.w/2,a.y+a.h/2]]:a.w>=a.h?[[a.x,a.y+a.h/2],[a.x+a.w,a.y+a.h/2]]:[[a.x+a.w/2,a.y],[a.x+a.w/2,a.y+a.h]];
+    for(const [ex,ey] of ends){
+     const d=c=>Math.hypot(x0+c[0]-ex,y0+c[1]-ey);
+     if(picked.length>=dotMax||picked.some(c=>d(c)<=dotNear))continue;
+     const best=cands.filter(c=>d(c)<=dotReach&&picked.every(q=>Math.hypot(q[0]-c[0],q[1]-c[1])>=dotApart)).sort((c1,c2)=>d(c1)-d(c2)).find(c=>fits([...picked,c]));
+     if(best)picked.push(best);
+    }
+   }
+   picked.forEach(([u,v],i)=>out.dots.push({x:num(x0+u),y:num(y0+v),face:'F',block:name,base:i<baseN},{x:num(bx+mirrorX(W,u)),y:num(by+v),face:'B',block:name,base:i<baseN}));
   }
   return out;
  }
+// New wood only: a thin free lane after every second row that holds long pieces, so each long piece has a dot spot right beside its ends.
+// Pieces below a lane move down by its height; nothing overlaps, and the back template is the mirror of this front.
+function openDotLanes(parts,lane){
+ const long=parts.filter(a=>Math.max(a.w,a.h)>=dotLong),rows=[...new Set(long.map(a=>a.y))].sort((p,q)=>p-q),cuts=[];
+ for(let i=1;i<rows.length-1;i+=2)cuts.push(Math.max(...long.filter(a=>a.y===rows[i]).map(a=>a.y+a.h)));
+ return cuts.length?parts.map(a=>({...a,y:num(a.y+lane*cuts.filter(c=>a.y>=c-1e-6).length)})):parts;
+}
  function pack(items,settings,stockPlan=null){
   const options=config(settings),{gap,margin,both}=options,avail=width-2*margin;
   if(!items.length)throw Error('Choose at least one piece.');
@@ -409,7 +435,7 @@ globalThis.PrintBatch=(()=>{
     const members=templates.filter(a=>a.material===m&&a.face!=='B'&&!assigned.has(a.token));
     if(!members.length)continue;
     const label=m==='card'?'Cardstock':'New / unlisted '+m+' stock';
-    const packed=placePaper(members,avail,gap).map(a=>({...a,stockLabel:m==='card'?'CARD':'NEW '+m.toUpperCase(),tag:a.tag+(m==='card'?' [CARD]':' [NEW]')}));
+    const lane=Math.ceil(2*(dotR+Math.max(1,stockPlan.gap??gap)+.5)),packed0=placePaper(members,avail,gap).map(a=>({...a,stockLabel:m==='card'?'CARD':'NEW '+m.toUpperCase(),tag:a.tag+(m==='card'?' [CARD]':' [NEW]')})),packed=both&&m!=='card'?openDotLanes(packed0,lane):packed0;
     addBlock(label,packed,both&&m!=='card');
    }
    // A whole scrap's template block keeps its relative wood positions; blocks nest independently on the roll.

@@ -27,11 +27,12 @@ for(const units of batches)for(const gap of [1,2,3]){
   if(!mine.length)continue;
   dotted++;
   const F=mine.filter(d=>d.face==='F'),Bk=mine.filter(d=>d.face==='B');
-  assert.ok(F.length>=2&&F.length<=3,'2 or 3 dots on '+name);
+  assert.ok(F.length>=2&&F.length<=16,'2 to 16 dots on '+name);
   assert.equal(F.length,Bk.length);
-  if(F.length===3){
+  const base=F.filter(d=>d.base);
+  if(base.length===3){
    threes++;
-   const [a,b,c]=F;assert.ok(Math.abs((b.x-a.x)*(c.y-a.y)-(c.x-a.x)*(b.y-a.y))/2>20,'third dot well off the line: one way round only');
+   const [a,b,c]=base;assert.ok(Math.abs((b.x-a.x)*(c.y-a.y)-(c.x-a.x)*(b.y-a.y))/2>20,'third dot well off the line: one way round only');
   }
   // Exact mirror: front x from the board datum = W - back x from its datum, same y, to 0.01 mm.
   const back=sheet.headers.find(b=>b.face==='B'&&b.label===h.label.replace('FRONT','BACK'));
@@ -118,3 +119,22 @@ art.dots.forEach((d,i)=>{
 });
 assert.equal(crosses(B.pdf(sheet,{dots:false})).out.length,0,'dots off: none in the PDF');
 console.log('Passed alignment dots: '+dotted+'/'+groups+' wood groups across '+sheets+' real sheets get 2-3 exactly mirrored dots ('+threes+' with 3), '+misses+' named as needing a bigger scrap; clear of pieces, gaps and text; no extra paper; none on front-only; PDF size and positions; JADENS shift once.');
+
+// New wood (no scrap) gets thin dot lanes: every long piece has a dot close to each end, nothing overlaps, front-only prints are unchanged.
+{
+ const names=['GL1','GL2','GL3','GL4','GB1','GB2','GB3','GB4'];
+ const rows=[...p.wallParts.filter(v=>names.includes(v[0])).map(v=>['M',v]),...p.units.find(u=>u.id==='S').parts.filter(v=>/^SN[1-6]$/.test(v[0])).map(v=>['S',v])];
+ const real=rows.map(([u,v])=>({key:u+':'+v[0],id:v[0],name:v[1],unit:u,w:v[2],h:v[3],t:v[4],material:'thick',grain:'x',shape:'rect',count:1}));
+ const sheet=B.pack(real,{gap:1,margin:5,both:true},B.planStock(real,[],{},2)),art=B.art(sheet);
+ assert.deepEqual(art.dotMisses,[]);
+ const fronts=sheet.pieces.filter(a=>a.face==='F'),F=art.dots.filter(d=>d.face==='F');
+ assert.equal(fronts.length,14);assert.ok(F.length>=3&&F.length<=16,F.length+' dots');
+ for(const a of fronts){
+  if(Math.max(a.w,a.h)<60)continue;
+  const ends=a.w>=a.h?[[a.x,a.y+a.h/2],[a.x+a.w,a.y+a.h/2]]:[[a.x+a.w/2,a.y],[a.x+a.w/2,a.y+a.h]];
+  for(const [x,y] of ends)assert.ok(Math.min(...F.map(d=>Math.hypot(d.x-x,d.y-y)))<=25,a.id+' has a dot within 25 mm of each end');
+ }
+ for(const a of fronts)for(const b of fronts)if(a!==b)assert.ok(a.x+a.w<=b.x+1e-6||b.x+b.w<=a.x+1e-6||a.y+a.h<=b.y+1e-6||b.y+b.h<=a.y+1e-6,a.id+' overlaps '+b.id);
+ const plain=B.pack(real,{gap:1,margin:5,both:false},B.planStock(real,[],{},2));assert.equal(B.art(plain).dots.length,0);
+ console.log('Passed new-wood dot lanes: every long piece has a dot within 25 mm of each end ('+F.length+' dots, '+Math.round(B.printLength(sheet,art))+' mm of paper).');
+}
